@@ -11,14 +11,14 @@ from scipy.signal import butter as _b, sosfiltfilt as _f
 bed=np.concatenate([cut(a,b) for a,b in CHALK]); bed=_f(_b(4,1500,'high',fs=SR,output='sos'),bed,axis=0); bed2=np.concatenate([bed,bed])
 def chalk(d,off):
     i=int(off*SR)%len(bed); s=bed2[i:i+int(d*SR)].copy(); f=int(.03*SR); r=np.linspace(0,1,f)[:,None]; s[:f]*=r; s[-f:]*=r[::-1]; return s
-CH=[(1.7,1.0),(3.0,.35),(3.4,1.2),(12.3,.9),(15.0,.35),(15.4,.35),(15.8,.35),(19.6,1.2),(27.0,.7),(28.1,.7),(29.0,.6)]
+CH=[(1.7,1.0),(3.0,.35),(3.4,1.2),(12.3,.9),(14.95,.3),(16.05,.26),(16.33,.26),(16.61,.26),(19.6,1.2),(27.0,.7),(28.1,.7),(29.0,.6)]
 fol=np.zeros((N+2*SR,2))
 def put(buf,t0,s):
     i=int(t0*SR); e=min(len(buf),i+len(s)); buf[i:e]+=s[:e-i]
 for k,(a,d) in enumerate(CH): put(fol,a,chalk(d,k*.37))
-for t0,s in [(0.0,cut(*PLACE[1])),(11.9,cut(*PLACE[0])),(4.6,cut(*STAMP)),(30.35,cut(*PLACE[2]))]: put(fol,t0,s)
-toon=[(5.9,pop(800),.24,.3),*[(7.9+i*.18,pop(700+(i%4)*60,0.05),.10,(i%3-1)*.3) for i in range(18)],(9.9,slide_whistle(700,300,0.5),.16,.4),
- (12.0,tri_gliss([84,88,91],0.05),.18,0),(14.65,pop(900),.24,0),(16.6,plink(84),.16,0),(17.05,plink(86),.16,0),(17.5,plink(88),.16,0),
+for t0,s in [(0.0,cut(*PLACE[1])),(11.9,cut(*PLACE[0])),(4.6,cut(*STAMP)),(14.68,cut(*PLACE[1])),(30.35,cut(*PLACE[2]))]: put(fol,t0,s)
+toon=[(5.9,pop(800),.24,.3),(7.95,pop(600,0.12),.32,-.3),(7.98,crackle(0.5),.16,-.2),*[(8.0+i*.045,pop(650+(i%5)*70,0.045),.09,(i%3-1)*.3) for i in range(14)],(8.3,zip_sweep(True,0.35),.14,.2),(9.6,buzzer(),.08,.3),(9.95,slide_whistle(700,250,0.6),.15,.3),
+ (12.0,tri_gliss([84,88,91],0.05),.18,0),(15.35,zip_sweep(True,0.4),.18,0),(15.78,pop(900),.2,0),(17.0,pop(850),.2,0),(17.15,plink(84),.15,0),(17.5,plink(86),.15,0),(17.85,plink(88),.15,0),
  (20.9,tri_gliss([84,88,91,96],0.05),.2,0),(22.0,zip_sweep(True,0.3),.16,0),(23.6,plink(88),.22,.3),
  *[(a,plink(84+i*2),.2,.3) for i,a in enumerate([26.8,27.9,28.8])],(29.55,drum_roll(0.8),.14,0),(30.4,tada(),.26,0),(30.6,zip_sweep(False,0.3),.14,-.4)]
 tb=np.zeros((N+2*SR,2))
