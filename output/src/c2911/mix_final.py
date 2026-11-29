@@ -5,8 +5,10 @@ R,_=sf.read('../ref/sep/htdemucs/refst/no_vocals.wav'); mu,_=sf.read('music.wav'
 v,_=sf.read('audio.wav'); N=len(v); mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N]
 def cut(a,b,fd=.012):
     s=R[int(a*SR):int(b*SR)].copy(); f=int(fd*SR); r=np.linspace(0,1,f)[:,None]; s[:f]*=r; s[-f:]*=r[::-1]; return s
-CHALK=[(25.95,27.45),(12.2,12.8),(0.85,1.45),(1.75,2.0)]; PLACE=[(6.42,6.95),(18.32,18.62),(27.72,28.35)]; STAMP=(22.72,23.55)
-bed=np.concatenate([cut(a,b) for a,b in CHALK]); bed2=np.concatenate([bed,bed])
+CHALK=[(25.95,27.45)];  # only the clean chalk scratch; other pieces were thuddy knocks (user: 'เอาะๆ เตาะๆ')
+PLACE=[(6.42,6.95),(18.32,18.62),(27.72,28.35)]; STAMP=(22.72,23.55)
+from scipy.signal import butter as _b, sosfiltfilt as _f
+bed=np.concatenate([cut(a,b) for a,b in CHALK]); bed=_f(_b(4,1500,'high',fs=SR,output='sos'),bed,axis=0); bed2=np.concatenate([bed,bed])
 def chalk(d,off):
     i=int(off*SR)%len(bed); s=bed2[i:i+int(d*SR)].copy(); f=int(.03*SR); r=np.linspace(0,1,f)[:,None]; s[:f]*=r; s[-f:]*=r[::-1]; return s
 CH=[(1.7,1.0),(3.0,.35),(3.4,1.2),(12.3,.9),(15.0,.35),(15.4,.35),(15.8,.35),(19.6,1.2),(27.0,.7),(28.1,.7),(29.0,.6)]
