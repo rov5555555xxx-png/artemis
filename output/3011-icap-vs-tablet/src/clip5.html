@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E01-0E5B}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden;font-family:K,sans-serif;background:radial-gradient(ellipse at 50% 40%,#2C2F34 0%,#1B1D21 55%,#0D0E10 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:45px 45px}
+svg{position:absolute;left:0;top:0;width:1080px;height:1080px}
+#cap{position:absolute;left:0;right:0;top:880px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:60px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.6);white-space:nowrap}
+.y{color:#FFD54A}.r{background:#E0342B;padding:0 20px 8px;border-radius:12px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+#pre{position:absolute;left:-9999px}
+</style></head><body><div id="grid"></div>
+<svg id="v" viewBox="0 0 1080 1080"><defs>
+<filter id="ck" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1280" height="1280"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-opacity=".6"/></filter>
+<radialGradient id="gG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3D0"/><stop offset=".55" stop-color="#E2BC74"/><stop offset="1" stop-color="#9C7536"/></radialGradient>
+<radialGradient id="gS" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9CED6"/><stop offset="1" stop-color="#7D838D"/></radialGradient>
+<radialGradient id="gB" cx="40%" cy="35%"><stop offset="0" stop-color="#CFE0FF"/><stop offset=".55" stop-color="#5B8FF2"/><stop offset="1" stop-color="#26509C"/></radialGradient>
+<linearGradient id="tab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5D9DF"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,244,214,.20)"/><stop offset=".85" stop-color="rgba(255,244,214,.04)"/><stop offset="1" stop-color="rgba(255,244,214,0)"/></linearGradient>
+<radialGradient id="flr"><stop offset="0" stop-color="rgba(255,240,200,.22)"/><stop offset="1" stop-color="rgba(255,240,200,0)"/></radialGradient>
+</defs><g id="g"></g></svg>
+<div id="cap"></div>
+<div id="pre"><img src="old.png"><img src="new.png"><img src="tabs_cap.jpg"><img src="cap_fing.jpg"></div>
+<script>
+// ---------- helpers (return SVG strings) ----------
+const cl=x=>Math.max(0,Math.min(1,x)),E=x=>1-Math.pow(1-cl(x),3),EIO=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},
+ B=x=>{x=cl(x);const c=1.4;x=x-1;return 1+(c+1)*x*x*x+c*x*x},lerp=(a,b,k)=>a+(b-a)*k;
+const ap=(t,t0,d=.55)=>cl((t-t0)/d); // appear progress
+function R(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const W='#F4F1EA';
+function grp(s,o=1,tx=0,ty=0,sc=1,cx=540,cy=540){if(o<=0)return'';return `<g opacity="${o.toFixed(3)}" transform="translate(${tx} ${ty}) translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})">${s}</g>`}
+function pop(s,k,cx,cy){if(k<=0)return'';return grp(s,cl(k*2.5),0,(1-E(k))*30,0.7+0.3*B(k),cx,cy)}
+function cone(x,o=1){return `<g opacity="${o}"><polygon points="${x-70},0 ${x+70},0 ${x+330},800 ${x-330},800" fill="url(#cone)"/><ellipse cx="${x}" cy="780" rx="300" ry="50" fill="url(#flr)"/></g>`}
+function ch(d,k=1,c=W,w=6,dash=''){ // chalk path with draw-on
+ if(k<=0)return'';return `<path d="${d}" pathLength="1000" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#ck)" stroke-dasharray="${dash||'1000 1000'}" stroke-dashoffset="${dash?0:1000*(1-E(k))}" ${dash?`opacity="${cl(k*2)}"`:''}/>`}
+function coin(x,y,r,k='G',t='Zn',o=1){const st=k=='G'?'#7A5B2E':k=='B'?'#1C3E7A':'#5E646D',tc=k=='G'?'#5A3F12':k=='B'?'#fff':'#3A3F47';
+ return `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g${k})" stroke="${st}" stroke-width="${r*.08}"/><text x="${x}" y="${y+r*.36}" text-anchor="middle" font-size="${r*.95}" font-weight="900" fill="${tc}" font-family="K">${t}</text></g>`}
+function jar(src,cx,by,h,o=1,bob=0){const w=h*.537;return `<image href="${src}" x="${cx-w/2}" y="${by-h+bob}" width="${w}" height="${h}" opacity="${o}" filter="url(#sh)"/>`}
+function photo(id,src,x,y,w,h,o=1,pos='xMidYMid'){return `<g opacity="${o}" filter="url(#sh)"><clipPath id="cp${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/></clipPath><image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${pos} slice" clip-path="url(#cp${id})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="#fff" stroke-width="5"/></g>`}
+function dashE(cx,cy,rx,ry,rot,k){if(k<=0)return'';return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" pathLength="1000" fill="none" stroke="#F2C14E" stroke-width="7" stroke-dasharray="22 14" transform="rotate(${rot} ${cx} ${cy})" filter="url(#gl)" opacity="${cl(k*1.5)}"/>`}
+function ring(cx,cy,rx,ry,k,rot=-3){if(k<=0)return'';const L=1000;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" pathLength="${L}" fill="none" stroke="#fff" stroke-width="13" opacity=".85" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-E(k))}" transform="rotate(${rot} ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" pathLength="${L}" fill="none" stroke="#E0342B" stroke-width="8" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-E(k))}" transform="rotate(${rot} ${cx} ${cy})"/>`}
+function txt(x,y,s,fs,c='#fff',a='middle',w=900){return `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}" font-family="K" style="paint-order:stroke" stroke="rgba(0,0,0,.45)" stroke-width="5">${s}</text>`}
+function pill(x,y,s,fs,k='G'){const w=s.length*fs*.62+60,h=fs*1.5;const bg=k=='G'?'#E8C98C':k=='B'?'#4F86F0':'#E0342B',sd=k=='G'?'#8A6731':k=='B'?'#24508F':'#8E1B14',tc=k=='G'?'#16171B':'#fff';
+ return `<rect x="${x-w/2}" y="${y-h/2+7}" width="${w}" height="${h}" rx="${h/2}" fill="${sd}"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/><text x="${x}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${tc}" font-family="K">${s}</text>`}
+function paper(x,y,w,h,inner,rot=0){return `<g transform="rotate(${rot} ${x+w/2} ${y+h/2})" filter="url(#sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#F1E8D6"/><rect x="${x+w/2-50}" y="${y-14}" width="100" height="30" fill="rgba(236,226,190,.85)"/>${inner}</g>`}
+function cross(x,y,s=1){return `<circle cx="${x}" cy="${y}" r="${42*s}" fill="#E0342B" stroke="#fff" stroke-width="${6*s}"/><path d="M${x-16*s} ${y-16*s} l${32*s} ${32*s} M${x+16*s} ${y-16*s} l${-32*s} ${32*s}" stroke="#fff" stroke-width="${10*s}" stroke-linecap="round"/>`}
+function check(x,y,s=1){return `<circle cx="${x}" cy="${y}" r="${42*s}" fill="#2FB55A" stroke="#fff" stroke-width="${6*s}"/><path d="M${x-18*s} ${y} l${13*s} ${14*s} l${24*s} ${-28*s}" fill="none" stroke="#fff" stroke-width="${10*s}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function tablet(x,y,w,rot=0,crack=0,split=0){const h=w*.36;let s='';const half=(dx,clipL)=>`<g transform="translate(${dx} ${split*10}) rotate(${(clipL?-1:1)*split*14} ${x} ${y})"><clipPath id="tb${clipL?1:2}"><rect x="${clipL?x-w:x}" y="${y-h}" width="${w}" height="${h*2.4}"/></clipPath><g clip-path="url(#tb${clipL?1:2})"><ellipse cx="${x}" cy="${y+h*.18}" rx="${w/2}" ry="${h/2}" fill="#A9AEB6"/><ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="url(#tab)" stroke="#C3C7CD" stroke-width="2"/><ellipse cx="${x-w*.14}" cy="${y-h*.16}" rx="${w*.2}" ry="${h*.11}" fill="#fff" opacity=".8"/></g></g>`;
+ s+=`<g transform="rotate(${rot} ${x} ${y})">`+half(-split*40,true)+half(split*40,false);
+ if(crack>0&&split<=0)s+=`<path d="M${x-w*.05} ${y-h*.5} l${w*.06} ${h*.3} l${-w*.05} ${h*.25} l${w*.06} ${h*.45}" pathLength="100" fill="none" stroke="#555" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="${100*(1-crack)}"/>`;
+ return s+'</g>'}
+function capsule(x,y,w,rot=0){const h=w*.36,L0=x-w/2,rr=R(7);let s=`<g transform="rotate(${rot} ${x} ${y})"><rect x="${L0}" y="${y-h/2}" width="${w*.56}" height="${h}" rx="${h/2}" fill="rgba(235,240,245,.35)" stroke="#E8ECF0" stroke-width="3"/>`;
+ for(let i=0;i<120;i++)s+=`<circle cx="${L0+h*.28+rr()*(w*.52-h*.28)}" cy="${y-h*.36+rr()*h*.72}" r="${h*.075}" fill="#FFFFFF" stroke="#E6E2D8" stroke-width="1"/>`;
+ return s+`<rect x="${x-w*.02}" y="${y-h/2-3}" width="${w*.52}" height="${h+6}" rx="${h/2}" fill="#F7F7F4" stroke="#D6D6D0" stroke-width="3"/><rect x="${x-w*.02}" y="${y-h/2-3}" width="${w*.16}" height="${h+6}" fill="#F7F7F4"/><text x="${x+w*.13}" y="${y-h*.02}" text-anchor="middle" font-size="${h*.3}" font-weight="900" fill="#222" font-family="K">Zn</text><text x="${x+w*.13}" y="${y+h*.28}" text-anchor="middle" font-size="${h*.22}" font-weight="900" fill="#222" font-family="K">Zinc</text></g>`}
+function clock(x,y,r,frac,gold=true){const a=frac*2*Math.PI,big=frac>.5?1:0;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#FBFBF8" stroke="${gold?'#D2A867':'#9AA3AF'}" stroke-width="${r*.12}"/>`+(frac>0.002?`<path d="M${x} ${y} L${x} ${y-r*.86} A${r*.86} ${r*.86} 0 ${big} 1 ${x+r*.86*Math.sin(a)} ${y-r*.86*Math.cos(a)} Z" fill="#F3D9A4"/>`:'')+
+ [...Array(12)].map((_,i)=>{const b=i/12*6.283;return `<line x1="${x+Math.sin(b)*r*.78}" y1="${y-Math.cos(b)*r*.78}" x2="${x+Math.sin(b)*r*.68}" y2="${y-Math.cos(b)*r*.68}" stroke="#888" stroke-width="${r*.03}"/>`}).join('')+
+ `<line x1="${x}" y1="${y}" x2="${x+r*.62*Math.sin(a)}" y2="${y-r*.62*Math.cos(a)}" stroke="#222" stroke-width="${r*.07}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r*.07}" fill="#222"/>`}
+function wall(x0,x1,y,doors,dw,k=1){if(k<=0)return'';let s=`<g opacity="${cl(k*2)}"><rect x="${x0}" y="${y}" width="${x1-x0}" height="26" fill="#C9806E" opacity=".5"/>`;doors.forEach(d=>s+=`<rect x="${d-dw/2}" y="${y-2}" width="${dw}" height="30" fill="#1E2024"/>`);
+ let d=`M${x0} ${y}`;doors.forEach(dx=>{d+=` L${dx-dw/2} ${y} M${dx+dw/2} ${y}`});d+=` L${x1} ${y}`;s+=ch(d,k,W,8);doors.forEach(dx=>s+=ch(`M${dx-dw/2} ${y-16} L${dx-dw/2} ${y+40} M${dx+dw/2} ${y-16} L${dx+dw/2} ${y+40}`,k,W,7));return s+'</g>'}
+function meter(x,y,w,h,f,lab,col='url(#gG)',horiz=false){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="rgba(0,0,0,.25)" stroke="${W}" stroke-width="5"/>`;
+ if(horiz)s+=`<rect x="${x+8}" y="${y+8}" width="${Math.max(0,(w-16)*f)}" height="${h-16}" rx="8" fill="${col}"/>`;else s+=`<rect x="${x+8}" y="${y+8+(h-16)*(1-f)}" width="${w-16}" height="${(h-16)*f}" rx="8" fill="${col}"/>`;
+ return s+txt(horiz?x+w/2:x+w/2,horiz?y+h+46:y+h+44,lab,38,'#F2EAD3')}
+function person(x,y,s=1){return ch(`M${x-150*s} ${y+330*s} C${x-150*s} ${y+180*s} ${x-90*s} ${y+150*s} ${x} ${y+150*s} C${x+90*s} ${y+150*s} ${x+150*s} ${y+180*s} ${x+150*s} ${y+330*s}`)+
+ `<circle cx="${x}" cy="${y+40*s}" r="${78*s}" fill="none" stroke="${W}" stroke-width="6" filter="url(#ck)"/><circle cx="${x-26*s}" cy="${y+30*s}" r="${7*s}" fill="${W}"/><circle cx="${x+26*s}" cy="${y+30*s}" r="${7*s}" fill="${W}"/>`+ch(`M${x-28*s} ${y+70*s} Q${x} ${y+92*s} ${x+28*s} ${y+70*s}`)}
+function arrow(x1,y1,x2,y2,k,c='#FFD54A',w=8){if(k<=0)return'';const a=Math.atan2(y2-y1,x2-x1),ex=lerp(x1,x2,E(k)),ey=lerp(y1,y2,E(k));
+ return `<path d="M${x1} ${y1} L${ex} ${ey}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" filter="url(#ck)"/>`+(k>.6?`<path d="M${ex-34*Math.cos(a-.5)} ${ey-34*Math.sin(a-.5)} L${ex} ${ey} L${ex-34*Math.cos(a+.5)} ${ey-34*Math.sin(a+.5)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#ck)"/>`:'')}
+function sparkle(x,y,s,o=1){return `<path opacity="${o}" d="M${x} ${y-s} Q${x+s*.15} ${y-s*.15} ${x+s} ${y} Q${x+s*.15} ${y+s*.15} ${x} ${y+s} Q${x-s*.15} ${y+s*.15} ${x-s} ${y} Q${x-s*.15} ${y-s*.15} ${x} ${y-s}Z" fill="#FFE7A8"/>`}
+function dim(x,y,w,h,o){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="#0B0C0E" opacity="${o}"/>`}
+function bin(x,y,k){return ch(`M${x-50} ${y} L${x+50} ${y} L${x+38} ${y+110} L${x-38} ${y+110} Z M${x-60} ${y-6} L${x+60} ${y-6} M${x-16} ${y+20} L${x-12} ${y+90} M${x+16} ${y+20} L${x+12} ${y+90}`,k)}
+
+// ---------- "flood vs drip" coin simulation ----------
+// flood: n coins burst from (sx,sy) at t0, rush to a jam above the wall, a few pass doors, rest slide off to (ox,oy)
+function flood(t,t0,sx,sy,x0,x1,wy,doors,ox,oy,n,r,passN,rs=1,ex=null){let s='';const rr=R(91+n);ex=ex??ox;
+ for(let i=0;i<n;i++){const a=rr()*6.283,rad=(60+rr()*110)*rs;const bx=sx+Math.cos(a)*rad,by=sy+Math.sin(a)*rad*.6;
+  const jx=lerp(x0+40,x1-40,rr()),jy=wy-r-6-rr()*90; const pass=i<passN,door=doors[i%doors.length];
+  const tb=t0+0.0,tr=t0+0.9+rr()*.15,tj=tr+0.75,tx=tj+0.35+i*(pass?0.32:0.06);
+  let x,y,o=1;
+  if(t<tb)continue;
+  if(t<tr){const k=E((t-tb)/0.7);x=lerp(sx,bx,k);y=lerp(sy,by,k)}
+  else if(t<tj){const k=EIO((t-tr)/0.75);x=lerp(bx,pass?door:jx,k);y=lerp(by,pass?wy-r-4:jy,k)}
+  else if(t<tx){x=pass?door:jx+Math.sin(t*20+i)*1.5;y=pass?wy-r-4:jy}
+  else{const k=cl((t-tx)/(pass?0.6:1.1));if(pass){x=door;y=lerp(wy-r-4,wy+110,EIO(k))}else{if(k<.6){const kk=EIO(k/.6);x=lerp(jx,ex,kk);y=lerp(jy,wy-r-6,kk)}else{const kk=(k-.6)/.4;x=lerp(ex,ox,kk);y=lerp(wy-r-6,oy,kk*kk);o=1-cl((kk-.8)/.2)}}}
+  s+=coin(x,y,r,'B','Zn',o)}
+ return s}
+// drip: one coin every gap s from (sx,sy) to a door, through it, then into the body below
+function drip(t,t0,sx,sy,wy,doors,r,gap,until){let s='';const n=Math.floor((Math.min(t,until)-t0)/gap)+1;
+ for(let i=0;i<n;i++){const ts=t0+i*gap,door=doors[i%doors.length],k=(t-ts)/1.3;if(k<0)continue;
+  let x,y;if(k<.55){const q=EIO(k/.55);x=lerp(sx,door,q);y=lerp(sy,wy-r-4,q)}else{const q=EIO((k-.55)/.45);x=door;y=lerp(wy-r-4,wy+90+ (i%3)*22,q)}
+  s+=coin(x,y,r,'G','Zn',k>1.4?1-cl((k-1.4)/.3):1)}
+ return s}
+
+// ---------- scenes ----------
+const TEND=41.8;
+function lab(x,y,s,fs=36,c='#F2EAD3',a='middle'){return txt(x,y,s,fs,c,a,900)}
+function redMark(cx,cy,rx,ry,k,ax,ay,rot=-3){if(k<=0)return'';return ring(cx,cy,rx,ry,k,rot)+(ax!=null?arrow(ax,ay,lerp(ax,cx,.55),lerp(ay,cy,.55),cl((k-.5)*2),'#E0342B',7):'')}
+function thumb(src,cx,by,h,o=1){return jar(src,cx,by,h,o)}
+function basket(x,y,sc,o=1){return `<g opacity="${o}" transform="translate(${x} ${y}) scale(${sc})"><path d="M-100 0 L100 0 L72 130 L-72 130 Z" fill="#FFD54A" stroke="${W}" stroke-width="4"/>${[ -50,0,50].map(d=>`<line x1="${d}" y1="10" x2="${d*.75}" y2="120" stroke="#C9A12B" stroke-width="5"/>`).join('')}<path d="M-65 0 C-60 -85 60 -85 65 0" fill="none" stroke="#FFD54A" stroke-width="12"/></g>`}
+function wall2(x0,x1,y,doors,dw,k,lit){if(k<=0)return'';let s=`<g opacity="${cl(k*2)}"><rect x="${x0}" y="${y}" width="${x1-x0}" height="30" rx="6" fill="#C9806E" opacity=".6"/>`;
+ doors.forEach((d,i)=>s+=`<rect x="${d-dw/2}" y="${y-2}" width="${dw}" height="34" fill="${lit&&lit[i]>0?`rgba(242,193,78,${.85*lit[i]})`:'#1E2024'}"/>`);
+ let p=`M${x0} ${y}`;doors.forEach(dx=>{p+=` L${dx-dw/2} ${y} M${dx+dw/2} ${y}`});p+=` L${x1} ${y}`;s+=ch(p,k,W,8);doors.forEach(dx=>s+=ch(`M${dx-dw/2} ${y-18} L${dx-dw/2} ${y+44} M${dx+dw/2} ${y-18} L${dx+dw/2} ${y+44}`,k,W,7));return s+'</g>'}
+// door light: 1 when a passing coin is at the door
+function doorLit(t,times){return times.map(ts=>ts.reduce((m,x)=>Math.max(m,1-Math.abs(t-x)/0.25),0)).map(v=>cl(v))}
+const SC=[
+// A 0–5.4
+{t0:0,t1:5.4,f(t){let s=cone(300)+cone(780);
+ s+=pop(jar('old.png',300,470,330,1,Math.sin(t*2)*4)+lab(300,525,'ตัวเก่า · เม็ดตอก',38,'#8FB4FF'),ap(t,0,.5),300,330);
+ s+=pop(jar('new.png',780,470,350,1,Math.sin(t*2+1)*4)+lab(780,525,'ตัวใหม่ · iCAP',38,'#F3D9A4'),ap(t,0.2,.5),780,330);
+ const pr=ap(t,0.5,.5)*(1-ap(t,1.7,.3));
+ s+=pop(paper(170,580,260,95,txt(300,645,'ราคา ฿',54,'#2A2A2A'),-3),pr,300,627)+pop(paper(630,580,300,95,txt(780,645,'ราคา ฿฿',54,'#2A2A2A'),3),pr,780,627);
+ if(pr>0)s+=arrow(965,700,965,580,ap(t,1.0,.4)*(1-ap(t,1.7,.3)),'#FFD54A',9);
+ const c=ap(t,1.75,.4);if(c>0){const g1=E((t-4.05)/.5),g2=E((t-4.05)/1.1);
+  const card=(x,title,icon)=>paper(x,575,410,250,txt(x+205,630,title,42,'#2A2A2A')+icon+
+    `<rect x="${x+150}" y="680" width="${230*0.45*g1}" height="36" rx="10" fill="#5B8FF2"/><rect x="${x+150}" y="735" width="${230*0.9*g2}" height="36" rx="10" fill="url(#gG)"/>`+
+    (g1>0?`<text x="${x+140}" y="709" text-anchor="end" font-size="30" font-weight="900" fill="#2B4F8F" font-family="K">เม็ดตอก</text><text x="${x+140}" y="764" text-anchor="end" font-size="30" font-weight="900" fill="#7A5B2E" font-family="K">iCAP</text>`:''),0);
+  s+=pop(card(95,'ดูดซึม',''),c,300,700);
+  s+=pop(card(575,'คงอยู่ในร่างกาย',''),ap(t,2.6,.45),780,700);
+  if(t>4.6){s+=pop(check(470,760,.7),ap(t,4.6,.3),470,760)+pop(check(950,760,.7),ap(t,4.75,.3),950,760)}}
+ return s},
+ caps:[[0,'ถ้าเรื่องราคา <span class="y">แพงกว่า</span>ก็จริง'],[1.8,'แต่เรื่อง<span class="y">ดูดซึม</span> และ<span class="y">คงอยู่ในร่างกาย</span>'],[4.0,'มัน<span class="r">แซงตัวนี้ไปหมด</span>เลย']]},
+// B 5.4–11.3
+{t0:5.4,t1:11.3,f(t){let s='';const T=t;
+ const ph=ap(T,5.4,.4),shr=EIO((T-6.35)/.4);
+ const px=lerp(250,30,shr),py=lerp(90,30,shr),pw=lerp(580,230,shr),phh=lerp(520,190,shr);
+ s+=photo('a','tabs_cap.jpg',px,py,pw,phh,cl(ph*2));s+=thumb('old.png',px+pw+lerp(70,45,shr),py+phh,lerp(200,110,shr),cl(ph*2));
+ if(T<6.4){s+=pop(pill(px+pw/2,py+phh+50,'เม็ดตอก',48,'B'),ap(T,5.65,.4),px+pw/2,py+phh+50)}
+ if(T>=6.55){const k=ap(T,6.55,.45),fd=1-0.7*ap(T,8.9,.5);
+  s+=grp(ch('M380 130 C330 250 380 410 540 450 C700 410 750 250 700 130',k)+lab(540,110,'กระเพาะ',38,'#FFFFFF'),fd);
+  const cr=cl((T-6.95)/.45),sp=E((T-7.4)/.5);if(T<8.0)s+=grp(tablet(540,290,230,-8,cr,sp),cl(k*2)*(1-cl((T-7.6)/.4)));
+  const D=[250,430,610,790];
+  const lit=doorLit(T,D.map((d,i)=>[8.3+0.9+0.75+0.35+i*0.32+0.2]));
+  s+=wall2(80,1000,620,D,74,ap(T,7.0,.5),lit);
+  s+=grp(lab(560,590-0,'',1)+lab(130,575,'ลำไส้',34,'#F2EAD3','start')+lab(330,700,'↓ ร่างกาย (ดูดซึมได้)',32,'#F2EAD3','start'),ap(T,7.2,.4));
+  s+=bin(965,700,ap(T,8.8,.4));s+=grp(lab(965,855,'ไม่ได้ใช้',34,'#FF8A80'),ap(T,9.6,.4));
+  s+=flood(T,7.45,540,300,120,940,620,D,965,745,30,20,4,1,1010);
+  const jam=ap(T,9.2,.3)*(1-ap(T,10.6,.3));if(jam>0)s+=pop(pill(540,500,'ล้น! เข้าไม่ทัน',40,'R'),jam,540,500);
+  s+=grp(meter(40,690,70,170,0.22*E((T-9.9)/1.2),'ดูดซึม','#E0342B'),ap(T,8.3,.4))}
+ return s},
+ caps:[[5.4,'ตัวเก่าเป็นแบบ<span class="y">เม็ดตอก</span>'],[6.5,'เวลาดูดซึม เม็ดจะ<span class="y">สลาย</span>'],[8.3,'เข้าสู่ร่างกาย<span class="y">รวดเดียว</span>'],[9.4,'ร่างกาย<span class="r">ดูดซึมไม่ทัน</span>']]},
+// C 11.3–17.9
+{t0:11.3,t1:17.9,f(t){let s=cone(540,1-ap(t,12.7,.35));
+ const jm=EIO((t-12.6)/.5);s+=pop(jar('new.png',lerp(540,1000,jm),lerp(740,170,jm),lerp(560,140,jm),1,Math.sin(t*2)*4),ap(t,11.25,.5),540,480);
+ if(t<12.8){s+=`<ellipse cx="540" cy="745" rx="${230*ap(t,11.5,.5)}" ry="40" fill="none" stroke="#D2A867" stroke-width="7" filter="url(#gl)"/>`;[[340,260],[760,220],[780,600],[320,620]].forEach(([x,y],i)=>s+=sparkle(x,y,26,cl(Math.sin(t*4+i)*.5+.5)*ap(t,11.7,.4)))}
+ const sh=EIO((t-14.3)/.5);
+ if(t>12.65){const x=lerp(250,40,sh),y=lerp(60,120,sh),w=lerp(580,360,sh),h=lerp(660,430,sh);
+  s+=photo('b','cap_fing.jpg',x,y,w,h,cl(ap(t,12.65,.4)*2),'xMidYMax');
+  const tx=x+w*.53,ty=y+h*.52;
+  if(t<14.4){s+=redMark(tx-w*.035,ty+h*.025,w*.17,h*.08,ap(t,13.2,.45),null,null,-38);s+=pill(x+w*.5,y+h+48,'เม็ดเล็กๆ เต็มแคปซูล',44)}
+  else{const cx=760,cy=330,k0=ap(t,14.5,.4);
+   s+=`<circle cx="${tx}" cy="${ty}" r="${16}" fill="none" stroke="#F2C14E" stroke-width="5" opacity="${k0}"/>`+ch(`M${tx+16} ${ty-6} L${cx-230} ${cy+40}`,k0,'#F2C14E',4);
+   const cols=['#B8925C','#C9A673','#D9B98A','#E8C88E','#F3D9A4'];
+   for(let i=0;i<5;i++){const k=ap(t,14.6+i*.32,.35);if(k>0)s+=`<circle cx="${cx}" cy="${cy}" r="${(225-i*28)*B(k)}" fill="${cols[i]}" stroke="#7A5B2E" stroke-width="4" opacity="${cl(k*2)}"/>`}
+   s+=coin(cx,cy,82*B(ap(t,14.5,.45)),'S');
+   s+=grp(lab(640,85,'ชั้นเคลือบหลายชั้น',42,'#F3D9A4'),ap(t,15.3,.4))+arrow(620,110,600,175,ap(t,15.5,.4),'#F3D9A4',6);
+   const rel=ap(t,16.0,.4);if(rel>0){const D=[400,620,840];s+=grp(`<rect x="0" y="0" width="1080" height="1080" fill="#16171B" opacity="0"/>`,1);
+    s+=wall2(120,1040,760,D,74,rel,doorLit(t,D.map((d,i)=>{const a=[];for(let j=i;j<12;j+=3)a.push(16.15+j*.42+.72);return a})));
+    s+=drip(t,16.15,cx,cy+110,760,D,26,.42,40);s+=grp(clock(105,625,55,((t-16.0)/3)%1)+lab(230,635,'ค่อยๆ ปล่อย',34,'#F2EAD3','start'),rel)}}}
+ return s},
+ caps:[[11.3,'ตัวใหม่เลยออกมา<span class="y">แก้จุดนี้</span>'],[12.8,'ทำเป็น<span class="y">เม็ดเล็กๆ</span> ใส่ในแคปซูล'],[14.5,'<span class="y">เคลือบไว้หลายชั้น</span>'],[16.7,'<span class="y">ค่อยๆ</span> ปลดปล่อยออกมา']]},
+// D 17.9–25.0
+{t0:17.9,t1:25.0,f(t){let s=ch('M540 40 L540 850',1,'rgba(244,241,234,.35)',4);
+ s+=pop(lab(250,135,'ยัดทีเดียว',54,'#8FB4FF')+thumb('old.png',455,160,90)+(t<18.7?tablet(270,250,150,-6,cl((t-18.3)/.3)):''),ap(t,17.85,.4),270,180);
+ const DL=[170,370],DR=[710,910];
+ s+=wall2(30,510,540,DL,66,ap(t,17.9,.4),doorLit(t,DL.map((d,i)=>[18.6+0.9+0.75+0.35+i*0.32+0.2])));
+ s+=flood(t,18.6,270,265,60,480,540,DL,10,800,22,17,3,.5,20);
+ s+=grp(meter(110,770,320,46,0.2*E((t-20)/1),'ดูดซึมได้','#E0342B',true),ap(t,18.6,.4));
+ const R1=ap(t,19.7,.45),pre=0.3*ap(t,17.95,.4);
+ s+=grp(lab(790,135,'ทีละนิด',54,'#F3D9A4')+thumb('new.png',985,160,90)+capsule(810,250,200,-6),Math.max(pre,R1));
+ s+=wall2(570,1050,540,DR,66,Math.max(pre,R1),doorLit(t,DR.map((d,i)=>{const a=[];for(let j=i;j<14;j+=2)a.push(19.95+j*.42+.72);return a})));
+ if(t>19.9)s+=drip(t,19.95,810,280,540,DR,19,.42,40);
+ s+=grp(meter(650,770,320,46,0.12+0.83*cl((t-20.3)/3.5),'ดูดซึมได้','url(#gG)',true),Math.max(pre,R1));
+ const q=ap(t,21.1,.35)*(1-ap(t,22.4,.3));if(q>0)s+=pop(`<text x="540" y="380" text-anchor="middle" font-size="180" font-weight="900" fill="#E0342B" font-family="K" filter="url(#ck)">?</text>`,q,540,320);
+ const f=ap(t,22.5,.5);if(f>0){s+=dim(10,30,520,820,.4*f);s+=ring(810,500,245,320,ap(t,23.8,.6));s+=pop(check(1000,250,1),ap(t,24.2,.35),1000,250);s+=pop(cross(470,790,.75),ap(t,24.2,.35),470,790)}
+ return s},
+ caps:[[17.9,'ระหว่าง<span class="r">ยัดทีเดียว</span>'],[19.7,'กับให้มัน<span class="y">ดูดซึมทีละนิด</span>'],[21.1,'คิดว่าอันไหน<span class="y">ดูดซึมดีกว่า</span>?'],[22.5,'นั่นแหละ <span class="y">จุดขาย</span>ของตัวนี้'],[23.9,'คือ <span class="r">ดูดซึมดีกว่า</span>']]},
+// E 25.0–28.6 chart (EXACT levels)
+{t0:25.0,t1:28.6,f(t){const X0=150,Y0=660,Wd=720,H=440,HM=8,N=200;let s='';
+ const fast=h=>0.75*Math.pow(h/2,2)*Math.exp(2*(1-h/2)),slow=h=>0.62*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*0.3));
+ const path=(fn,pr)=>{const n=Math.max(2,Math.floor(N*pr));let d='';for(let i=0;i<=n;i++){const h=HM*i/N;d+=(i?'L':'M')+(X0+Wd*h/HM).toFixed(1)+' '+(Y0-H*fn(h)).toFixed(1)}return [d,X0+Wd*n/N]};
+ const ax=ap(t,24.95,.35);s+=grp(`<path d="M${X0} ${Y0-H-20} V${Y0} H${X0+Wd+30}" stroke="#9AA0AC" stroke-width="5" fill="none"/>`+[0,2,4,6,8].map(h=>txt(X0+Wd*h/HM,Y0+46,h,34,'#C9CED6')).join('')+lab(X0+Wd,Y0+100,'ชั่วโมง →',34,'#C9CED6','end')+lab(X0-10,Y0-H-36,'ซิงค์ในร่างกาย ↑',34,'#C9CED6','start'),ax);
+ const bp=EIO((t-25.1)/1.2),gp=EIO((t-25.9)/1.7);
+ if(bp>0){const [d]=path(fast,bp);s+=`<path d="${d}" stroke="#7FA8E0" stroke-width="10" fill="none" stroke-linecap="round"/>`}
+ if(gp>0){const [d,xe]=path(slow,gp);s+=`<path d="${d} L${xe} ${Y0} L${X0} ${Y0}Z" fill="#F3D9A4" opacity=".18"/><path d="${d}" stroke="#F3D9A4" stroke-width="13" fill="none" stroke-linecap="round"/>`}
+ s+=grp(txt(X0+Wd*7.0/HM,Y0-H*fast(7.0)-24,'เม็ดตอก',34,'#9CC0FF'),ap(t,26.2,.35));
+ s+=grp(lab(X0+Wd*5/HM,Y0-H*0.62-34,'iCAP: อยู่นานกว่า',36,'#F3D9A4'),ap(t,26.8,.35));
+ const m=ap(t,27.7,.4);if(m>0){const x6=X0+Wd*6/HM;s+=`<path d="M${x6} ${Y0-H} V${Y0}" stroke="#F3D9A4" stroke-width="4" stroke-dasharray="10 8" opacity="${m}"/>`+pop(pill(x6,Y0-H-50,'6 ชม.',40),m,x6,Y0-H-50)}
+ s+=grp(jar('new.png',975,330,170)+lab(975,380,'iCAP',32,'#F3D9A4'),ap(t,25.9,.35));
+ s+=grp(jar('old.png',975,610,150)+lab(975,660,'เม็ดตอก',32,'#9CC0FF'),ap(t,25.0,.35));
+ return s},
+ caps:[[25.0,'ค่อยๆ ปล่อย เลย<span class="y">อยู่ในร่างกายนานกว่า</span>']]},
+// F 28.6–32.9 quality zinc -> body fills up
+{t0:28.6,t1:32.9,f(t){let s=cone(460);const mv=EIO((t-30.0)/.6);
+ s+=`<circle cx="${lerp(540,460,mv)}" cy="${lerp(380,110,mv)}" r="${lerp(190,70,mv)}" fill="none" stroke="#C9CED6" stroke-width="5" opacity="${.5*ap(t,28.55,.45)}"/>`+pop(coin(lerp(540,460,mv),lerp(380,110,mv),lerp(150,55,mv),'S'),ap(t,28.55,.5),540,380);
+ if(t<30.1)[[330,230],[760,520]].forEach(([x,y],i)=>s+=sparkle(x,y,28,cl(Math.sin(t*4+i)*.5+.5)*ap(t,28.9,.4)));
+ const p=ap(t,30.0,.45);if(p>0){const bx=460,f=cl((t-30.4)/2.2)*.92;
+  const body=`M${bx-150} 760 C${bx-150} 610 ${bx-90} 580 ${bx} 580 C${bx+90} 580 ${bx+150} 610 ${bx+150} 760 Z`;
+  s+=`<clipPath id="bodyc"><path d="${body}"/></clipPath><rect x="${bx-160}" y="${760-180*f}" width="320" height="${180*f}" fill="url(#gG)" opacity=".6" clip-path="url(#bodyc)"/><circle cx="${bx}" cy="470" r="${95}" fill="#F3D9A4" opacity="${.22*f}" filter="url(#gl)"/>`;
+  s+=grp(ch(`M${bx-150} 760 C${bx-150} 610 ${bx-90} 580 ${bx} 580 C${bx+90} 580 ${bx+150} 610 ${bx+150} 760`)+`<circle cx="${bx}" cy="470" r="78" fill="none" stroke="${W}" stroke-width="6" filter="url(#ck)"/><circle cx="${bx-26}" cy="460" r="7" fill="${W}"/><circle cx="${bx+26}" cy="460" r="7" fill="${W}"/>`+ch(`M${bx-28} 500 Q${bx} 522 ${bx+28} 500`),p);
+  for(let i=0;i<18;i++){const k=(t-30.4-i*.12)/.75;if(k<0||k>1)continue;const jx=((i*37)%31)-15,jy=((i*53)%31)-15,q=EIO(k),x=lerp(860+jx,bx+(i%5-2)*45,q),y=lerp(260+jy,725-150*f*.5,q)-Math.sin(q*Math.PI)*110;s+=coin(x,y,18,'G','Zn',1-cl((k-.85)/.15))}
+  s+=grp(meter(820,420,80,280,f,'ร่างกายได้ใช้','url(#gG)')+thumb('new.png',900,290,120),ap(t,30.3,.4))}
+ return s},
+ caps:[[28.6,'ใครต้องการ<span class="y">ซิงค์คุณภาพ</span>'],[30.3,'เอาให้<span class="y">ดูดซึมได้เยอะๆ</span>'],[31.5,'ร่างกาย<span class="y">หยิบไปใช้ได้ตลอด</span>']]},
+// G 32.9–39.0
+{t0:32.9,t1:39.0,f(t){let s=cone(290);s+=pop(jar('new.png',290,770,560,1,Math.sin(t*2)*5),ap(t,32.85,.5),290,480);
+ const out=EIO((t-36.55)/.18),cf=1-out,dx=60*out;
+ s+=grp(pop(paper(540,150,500,150,txt(770,248,'ดูดซึมดีกว่า',62,'#2A2A2A'),-2),ap(t,33.9,.45),790,225)+(t>34.4?pop(check(1000,170,1),ap(t,34.4,.3),1000,170):''),cf,dx);
+ s+=grp(pop(paper(540,400,500,150,txt(790,495,'อยู่ในร่างกายนานกว่า',52,'#2A2A2A'),2),ap(t,35.3,.45),790,475)+(t>35.8?pop(check(1000,420,1),ap(t,35.8,.3),1000,420):''),cf,dx);
+ const ck=ap(t,36.68,.35);if(ck>0){s+=grp(clock(770,380,175,.5*EIO((t-37.0)/1.3)),cl(ck*2),0,0,0.85+0.15*B(ck),770,380)+pop(pill(770,630,'6 ชั่วโมง',60),ap(t,37.9,.35),770,630);
+  for(let i=0;i<5;i++){const a=t*.9+i*1.257;s+=coin(770+Math.cos(a)*245,380+Math.sin(a)*205,28,'G','Zn',cl(ck*2))}}
+ return s},
+ caps:[[32.9,'แนะนำ<span class="y">สูตรใหม่</span>เลยครับ'],[33.9,'เพราะ<span class="y">ดูดซึมดีกว่า</span>'],[35.3,'<span class="y">คงอยู่ในร่างกายนานกว่า</span>'],[36.6,'ปลดปล่อยให้ใช้ได้ <span class="r">6 ชั่วโมง</span>']]},
+// H 39.0–41.8 CTA (held after VO)
+{t0:39.0,t1:TEND,f(t){let s=cone(700);s+=`<ellipse cx="700" cy="745" rx="${220*ap(t,39.05,.4)}" ry="40" fill="none" stroke="#D2A867" stroke-width="7" filter="url(#gl)"/>`+pop(grp(jar('new.png',700,740,540,1,Math.sin(t*2)*5),1,0,0,1+0.04*EIO((t-39.7)/2),700,470),ap(t,38.95,.45),700,470);
+ const pu=1+0.07*Math.max(0,Math.sin((t-39.6)*6))*((t>39.6&&t<40.1)||(t>41.0&&t<41.5)?1:0);
+ s+=pop(basket(180,720,pu),ap(t,39.15,.4),180,780);s+=arrow(470,430,270,660,ap(t,39.35,.5),'#FFD54A',10);return s},
+ caps:[[39.0,'สูตรใหม่ <span class="y">ตะกร้าซ้ายล่าง</span>นะ']]}
+];
+
+const g=document.getElementById('g'),capEl=document.getElementById('cap');let lastCap='';
+let ready=null;
+window.render=async function(t){
+ if(!ready)ready=Promise.all([...document.querySelectorAll('#pre img')].map(i=>i.decode().catch(()=>0)));await ready;
+ let i=SC.findIndex(s=>t<s.t1);if(i<0)i=SC.length-1;const sc=SC[i],p=t-sc.t0,dur=sc.t1-sc.t0;
+ const fin=E(p/.15),z=(1+0.025*cl(p/dur))*(0.96+0.04*E(p/.3));
+ g.setAttribute('transform',`translate(540 450) scale(${z}) translate(-540 -450)`);g.setAttribute('opacity',fin.toFixed(3));g.innerHTML=sc.f(t);
+ let c=lastCap;for(const [ct,tx] of sc.caps)if(t>=ct-0.02)c=tx;
+ if(c!==lastCap){capEl.innerHTML=c;lastCap=c;capEl.style.fontSize='60px';const w=capEl.scrollWidth;if(w>1030)capEl.style.fontSize=(60*1030/w)+'px'}
+ let ct0=sc.caps.filter(x=>t>=x[0]-0.02).pop();const kc=ct0?cl((t-ct0[0]+0.02)/.2):1;capEl.style.opacity=0.55+0.45*kc;capEl.style.transform=`translateY(${(1-E(kc))*14}px)`;
+};
+render(+(location.hash.slice(1)||0));
+</script></body></html>
