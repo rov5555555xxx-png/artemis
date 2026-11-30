@@ -16,8 +16,8 @@ fol=np.zeros((N+2*SR,2))
 def put(buf,t0,s):
     i=int(t0*SR); e=min(len(buf),i+len(s)); buf[i:e]+=s[:e-i]
 for k,(a,d) in enumerate(CH): put(fol,a,chalk(d,k*.37))
-for t0,s in [(0.0,cut(*PLACE[0])),(0.25,cut(*PLACE[2])),(12.7,cut(*PLACE[1])),(4.1,cut(*STAMP)),(22.7,cut(*STAMP))]: put(fol,t0,s)
-toon=[(0.6,pop(800),.2,-.3),(1.2,pop(900),.22,.3),(2.3,plink(84),.15,.3),(3.0,plink(88),.15,.3),(5.32,pop(800),.22,0),
+for t0,s in [(12.7,cut(*PLACE[1])),(4.1,cut(*STAMP)),(22.7,cut(*STAMP))]: put(fol,t0,s)
+toon=[(0.0,pop(750),.2,-.3),(0.15,pop(800),.2,.3),(0.6,pop(800),.2,-.3),(1.2,pop(900),.22,.3),(2.3,plink(84),.15,.3),(3.0,plink(88),.15,.3),(5.32,pop(800),.22,0),
  (7.6,pop(600,0.12),.3,-.3),(7.62,crackle(0.5),.16,-.3),*[(7.65+i*.05,pop(650+(i%5)*70,0.045),.08,(i%3-1)*.3) for i in range(12)],(8.3,pop(850),.2,-.3),(10.6,buzzer(),.08,.2),(10.9,slide_whistle(700,250,0.6),.14,.2),
  (11.35,pop(800),.22,0),(13.35,zip_sweep(True,0.4),.17,0),(13.75,pop(900),.2,0),(15.6,pop(850),.2,0),*[(15.55+i*.42,plink(84+i*2),.13,0) for i in range(4)],
  *[(17.95+i*.03,pop(600+(i%4)*60,0.04),.07,-.4) for i in range(10)],*[(19.5+i*.32,plink(86+(i%3)*2),.1,.4) for i in range(8)],(20.7,pop(950),.24,0),(22.4,tri_gliss([84,88,91,96],0.05),.18,.3),

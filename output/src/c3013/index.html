@@ -147,13 +147,12 @@ const S=[];const sc=(s,e,f)=>S.push({s,e,f});
 // 1. pricier (0.5-1.8), but absorption (1.9-2.7) + staying power (2.7-3.4) -> beats it completely (3.94-5.3)
 sc(0,5.3,t=>{let o='',h='';const dim=P(t,4.2,.5);
  o+=spot(290,1-dim*.6,.75)+spot(790,1,.75);
- const pb=placeHand(t,'hold',290+112,700-190,-0.45,.45,.3);o+=bjar(290+(pb.arrived?0:pb.dx),700+(pb.arrived?0:pb.dy),400,1-dim*.45);h+=pb.hand;
- o+=label(290,760,'ตัวเก่า',40,1-dim*.45);
- const ph=placeHand(t,'hold',790+112,700-190,-0.2,.45,.3);o+=jar(790+(ph.arrived?0:ph.dx),700+(ph.arrived?0:ph.dy),400);h+=ph.hand;
- o+=tag(290,150,'฿ ถูกกว่า',-4,34,P(t,.6,.2),pop(t,.6));
- o+=tag(790,150,'฿ แพงกว่า',4,34,P(t,1.2,.2),pop(t,1.2),RED);
- o+=tag(680,780,'ดูดซึม ✓',-3,30,P(t,2.3,.2),pop(t,2.3),GRN)+tag(900,780,'คงอยู่ ✓',3,30,P(t,3.0,.2),pop(t,3.0),GRN);
- const st=stampMark(560,520,'แซงหมด!',t,3.7,RED,280,-8);o+=st.o;h+=st.h;
+ o+=g(bjar(0,0,380,1-dim*.45),{x:290,y:640,s:pop(t,0,.35)});
+ o+=g(jar(0,0,380),{x:790,y:640,s:pop(t,.15,.35)});
+ o+=tag(290,715,'ตัวเก่า ฿ ถูกกว่า',-2,32,P(t,.6,.2)*(1-dim*.45),pop(t,.6));
+ o+=tag(790,715,'iCAP ฿ แพงกว่า',2,32,P(t,1.2,.2),pop(t,1.2),RED);
+ o+=tag(680,815,'ดูดซึม ✓',-3,30,P(t,2.3,.2),pop(t,2.3),GRN)+tag(900,815,'คงอยู่ ✓',3,30,P(t,3.0,.2),pop(t,3.0),GRN);
+ const st=stampMark(790,420,'แซงหมด!',t,3.7,RED,280,-8);o+=st.o;h+=st.h;
  return {o,h};});
 // 2. the old one is a pressed tablet (5.36-6.4): blue jar + real photo of its tablets
 sc(5.3,6.45,t=>{let o='',h='';o+=spot(540,1,1);
