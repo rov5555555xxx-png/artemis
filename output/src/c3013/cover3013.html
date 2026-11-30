@@ -223,7 +223,7 @@ function imgPanel(href,cx,cy,w,h,rot=0,o=1,s=1){if(o<=0||s<=0)return '';return `
 window.render=function(){UID=0;let o='';
  o+=spot(290,.55,.75)+spot(790,1,.75);
  o+=`<text x="540" y="140" font-family="K" font-weight="900" font-size="84" text-anchor="middle" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.45)" stroke-width="8">แพงกว่า แต่<tspan fill="${YEL}">ดูดซึมดีกว่า</tspan></text>`;
- o+=imgPanel('tabs.jpg',290,520,360,360,-4,.85);o+=label(290,760,'เม็ดตอก',44,.85);
+ o+=ch('M120,800 L460,800',1,8);o+=`<g opacity='.9'><ellipse cx='290' cy='796' rx='100' ry='10' fill='rgba(0,0,0,.45)'/><image href='bluejar.png' x='${290-420*870/1621/2}' y='380' width='${420*870/1621}' height='420'/></g>`;o+=imgPanel('tabs.jpg',190,420,170,170,-8,1);o+=label(290,870,'เม็ดตอก',44,.9);
  o+=`<text x="540" y="560" font-family="K" font-weight="900" font-size="80" text-anchor="middle" fill="#fff">VS</text>`;
  o+=ch('M610,800 L970,800',1,8);o+=jar(790,800,420);
  o+=`<g transform="translate(800,890) rotate(-4)"><rect x="-190" y="-40" width="380" height="80" rx="16" fill="${GRN}"/><text y="16" font-family="K" font-weight="900" font-size="46" text-anchor="middle" fill="#fff">อยู่ได้ 6 ชม.</text></g>`;
