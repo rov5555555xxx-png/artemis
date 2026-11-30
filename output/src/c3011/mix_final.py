@@ -11,13 +11,13 @@ from scipy.signal import butter as _b, sosfiltfilt as _f
 bed=np.concatenate([cut(a,b) for a,b in CHALK]); bed=_f(_b(4,1500,'high',fs=SR,output='sos'),bed,axis=0); bed2=np.concatenate([bed,bed])
 def chalk(d,off):
     i=int(off*SR)%len(bed); s=bed2[i:i+int(d*SR)].copy(); f=int(.03*SR); r=np.linspace(0,1,f)[:,None]; s[:f]*=r; s[-f:]*=r[::-1]; return s
-CH=[(0.9,.45),(3.9,.9),(5.85,.25),(6.1,.3),(10.25,.85),(13.9,.2),(14.75,.4),(15.8,.15),(15.96,.15),(16.12,.15),(16.28,.15),(18.6,.4),(20.4,.4),(23.0,.4)]
+CH=[(0.35,.4),(3.9,.9),(5.85,.25),(6.1,.3),(10.25,.85),(13.9,.2),(14.75,.4),(15.8,.15),(15.96,.15),(16.12,.15),(16.28,.15),(18.6,.4),(20.4,.4),(23.0,.4)]
 fol=np.zeros((N+2*SR,2))
 def put(buf,t0,s):
     i=int(t0*SR); e=min(len(buf),i+len(s)); buf[i:e]+=s[:e-i]
 for k,(a,d) in enumerate(CH): put(fol,a,chalk(d,k*.37))
 for t0,s in [(7.9,cut(*PLACE[0])),(27.2,cut(*STAMP))]: put(fol,t0,s)
-toon=[(0.0,pop(800),.22,0),(0.5,pop(900),.24,0),(1.35,tri_gliss([84,88,91],0.05),.16,0),
+toon=[(0.0,pop(800),.22,0),(0.05,pop(900),.24,0),(0.78,tri_gliss([84,88,91],0.05),.16,0),
  *[(1.85+k*.42,pop(750,0.08),.2,(k%3-1)*.4) for k in range(5)],*[(2.05+k*.42,pop(550,0.12),.26,(k%3-1)*.4) for k in range(5)],(5.1,pop(850),.2,-.4),
  (6.3,pop(900),.28,0),(6.32,tri_gliss([84,88,91,96],0.05),.18,0),(7.9,pop(800),.22,.3),(8.9,pop(950),.26,.3),
  *[(10.25+i*.22,plink(84+i*2),.14,0) for i in range(4)],(10.6,pop(900),.22,0),(11.62,pop(800),.2,-.4),(11.9,pop(850),.2,.4),(11.95,plink(88),.14,0),(12.2,pop(950),.24,0),

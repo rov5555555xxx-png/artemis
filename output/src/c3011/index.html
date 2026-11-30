@@ -153,8 +153,8 @@ const FW=1000,FH=FW*130/630;const FXs=[66,191,316,441,566];
 // 1. product centre + real price bar enlarged (user picked option 3)
 sc(0,1.8,t=>{let o='',h='';
  o+=soyTub(540,640,520,1,pop(t,0.0,.35));
- const cw=820,chh=cw*135/470,q2=pop(t,0.5,.35);o+=imgPanel('pricecut.png',540,770,cw,chh,-2,cl(q2*2),q2);
- const ex=540-cw/2+300*cw/470,ey=770-chh/2+52*cw/470;const hs=drawSeq(t,'chalk',[{d:`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,a:0.9,dur:.45}],{exit:.3});o+=ch(`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,hs.p[0],12,YEL);h+=hs.hand;
+ const cw=820,chh=cw*135/470,q2=pop(t,0.0,.3);o+=imgPanel('pricecut.png',540,770,cw,chh,-2,cl(q2*2),q2);
+ const ex=540-cw/2+300*cw/470,ey=770-chh/2+52*cw/470;const hs=drawSeq(t,'chalk',[{d:`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,a:0.35,dur:.4}],{exit:.3});o+=ch(`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,hs.p[0],12,YEL);h+=hs.hand;
  return {o,h};});
 // 2. sold out, one flavour at a time (real greyed thumbnails from the shop), each stamped หมด
 sc(1.8,4.9,t=>{let o='',h='';
