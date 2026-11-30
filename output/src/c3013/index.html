@@ -210,24 +210,33 @@ sc(15.4,17.6,t=>{let o='',h='';o+=spot(540,1,.95);const cxs=540,cys=450;
  for(let i=0;i<4;i++){const q=P(t,15.55+i*.42,1.1);if(q<=0||q>=1)continue;const ang=(-50+i*35)*Math.PI/180;o+=smallZn(cxs+Math.cos(ang)*lerp(200,330,q),cys+Math.sin(ang)*lerp(200,330,q),15,1-q*q);}
  o+=tag(cxs,760,'ค่อยๆ ปล่อย',-3,40,P(t,15.6,.2),pop(t,15.6));
  return {o,h};});
-// 6+7. all at once vs a little at a time -> which absorbs better? -> the slow one
-function compare(t,win){let o='',h='';const L=290,R=790,BY=560,s=.78;
- const dimL=win?.45:1;o+=spot(L,dimL,.7)+spot(R,win||t>=19.25?1:0,.7);
- const BL=body(L,BY,s);o+=`<g opacity="${dimL}">`+ch(BL.head,win?1:P(t,17.65,.3),7)+ch(BL.torso,win?1:P(t,17.7,.35),7);
- for(let i=0;i<22;i++){const t0=17.95+i*.012;const tt=win?30:t;if(tt<t0)continue;const u=tt-t0;const ex=L+(rnd(i,7)-.5)*110,ey=BY-50+(rnd(i,8)-.5)*80;let x,y,op=1;
-  if(u<.35){const e=eio(u/.35);x=lerp(L,ex,e);y=lerp(150,ey,e);}else if(i<4){x=ex;y=ey;}else{const w=u-.35-i*.03;if(w<0){x=ex;y=ey;}else{x=ex+(rnd(i,9)-.5)*60*w;y=ey+220*w+240*w*w;op=cl(1-(y-760)/150);}}
-  if(op>0)o+=smallZn(x,y,15,op);}
- o+='</g>';
- if(win||t>=19.25){const BR=body(R,BY,s);o+=ch(BR.head,win?1:P(t,19.25,.3),7)+ch(BR.torso,win?1:P(t,19.3,.35),7);
-  const slots=[[-50,-40],[0,-50],[50,-40],[-30,0],[30,0],[-55,40],[0,40],[55,40]];
-  for(let i=0;i<8;i++){const t0=19.5+i*.32;const tt=win?30:t;if(tt<t0)continue;const e=eio(cl((tt-t0)/.35));o+=smallZn(R+slots[i][0],lerp(150,BY-30+slots[i][1],e),15);}}
- if(!win){let w=write(t,[[L,175,'ยัดทีเดียว',64,17.75,.6,RED]]);o+=w.o;h+=w.h;if(t>=19.25){w=write(t,[[R,175,'ทีละนิด',64,19.35,.55,YEL]]);o+=w.o;h+=w.h;}else if(t>=18.4)o+=ctext(L,175,'ยัดทีเดียว',64,1,RED,'middle',900);
-  o+=g(`<text font-family="K" font-weight="900" font-size="130" text-anchor="middle" fill="#fff">?</text>`,{x:540,y:480,s:pop(t,20.7,.35)});}
- else{o+=ctext(L,175,'ยัดทีเดียว',64,1,RED,'middle',900)+ctext(R,175,'ทีละนิด',64,1,YEL,'middle',900);
-  o+=cross(L,BY-30,150,P(t,22.15,.3));const st=stampMark(R,BY-30,'ดูดซึมดีกว่า!',t,22.4,GRN,330,-6);o+=st.o;h+=st.h;}
- return {o,h};}
-sc(17.6,22.0,t=>compare(t,false));
-sc(22.0,24.5,t=>compare(t,true));
+// 6+7. the real mechanism: the gut wall has a LIMITED number of zinc doors (transporters, ZIP4).
+// All at once -> doors full, extra zinc flows on and is lost. A little at a time -> each zinc finds a free door.
+const DX=[330,470,610,750];
+function gut(y,title,col,p=1){if(p<=0)return '';let o=`<g opacity="${cl(p*2)}">`;
+ o+=label(110,y+14,title,36,1,col);
+ o+=`<rect x="200" y="${y-70}" width="760" height="140" rx="20" fill="rgba(255,240,220,.06)"/>`;
+ o+=ch(`M200,${y-70} L960,${y-70}`,p,7)+ch(`M200,${y+70} L960,${y+70}`,p,7);
+ DX.forEach(x=>o+=`<rect x="${x-26}" y="${y+60}" width="52" height="22" rx="6" fill="${YEL}"/>`);
+ o+=`<rect x="200" y="${y+90}" width="760" height="54" rx="12" fill="rgba(226,51,47,.22)"/>`+label(900,y+128,'เลือด',28,1,'#ff9b95');
+ return o+'</g>';}
+function flowE(t,y,n,gap){let o='',inBlood=0;
+ for(let i=0;i<n;i++){const t0=i*gap;if(t<t0)continue;const u=t-t0;const lane=y-40+(i%3)*35;
+  const door=DX[i%4];const x=200+u*380;const takes=gap>=.12?true:(i%5==0);
+  if(takes&&x>=door){const v=u-(door-200)/380;const yy=lerp(lane,y+115,cl(v/.35));if(v<.35)o+=smallZn(door,yy,13);else inBlood++;}
+  else if(x<1000)o+=smallZn(x,lane,13);}
+ for(let k=0;k<inBlood;k++)o+=smallZn(250+k*42,y+117,13,1,YEL);
+ return o;}
+sc(17.6,24.5,t=>{let o='',h='';o+=spot(540,1,1.2);
+ const w=write(t,[[540,120,'ช่องดูดซึมในลำไส้มีจำกัด',56,17.7,1.0,CH]]);o+=w.o;h+=w.h;
+ const dimTop=P(t,22.2,.4);
+ o+=`<g opacity="${1-dimTop*.5}">`+gut(330,'ทีเดียว',RED,P(t,17.6,.3));if(t>=17.8)o+=flowE(t-17.8,330,30,.04);
+ o+=ch('M965,330 L1040,330',P(t,18.6,.2),8,RED)+label(1000,300,'ทิ้ง',30,P(t,18.6,.2),RED)+'</g>';
+ o+=gut(690,'ทีละนิด',YEL,P(t,19.3,.3));if(t>=19.4)o+=flowE(t-19.4,690,8,.35);
+ o+=tag(560,480,'30 เม็ด เข้าได้แค่ 6',-2,30,P(t,21.0,.2)*(1-dimTop*.5),pop(t,21.0),RED);
+ o+=tag(560,840,'8 เม็ด เข้าได้ครบ 8 ✓',2,30,P(t,23.7,.2),pop(t,23.7),GRN);
+ const st=stampMark(760,610,'ดูดซึมดีกว่า!',t,22.4,GRN,320,-6);o+=st.o;h+=st.h;
+ return {o,h};});
 // 8. released slowly -> stays longer: old 2 h vs iCAP 6 h
 sc(24.5,28.6,t=>{let o='',h='';o+=spot(540,1,1.1);
  o+=axes(1)+ch(BLUE,1,10,BLU)+label(hx(1.8),vy(.8)-30,'ตัวเก่า 2 ชม.',34,1,BLU);
