@@ -150,20 +150,19 @@ function tapBurst(x,y,p){if(p<=0||p>=1.6)return '';const k=Math.min(p,1),o=p<1?1
  return `<g opacity="${o}">${r}<text x="${x}" y="${y+14}" font-family="K" font-weight="900" font-size="40" text-anchor="middle" fill="#fff">กด!</text></g>`;}
 const PW=980,PH=PW*135/886;const PX=(px,cx)=>cx-PW/2+px*PW/886, PY=(py,cy)=>cy-PH/2+py*PW/886;
 const FW=1000,FH=FW*130/630;const FXs=[66,191,316,441,566];
-// 1. this price: product + big price on top, real shop price bar low where the eye lands
-sc(0,1.8,t=>{let o='',h='';const cy=770,q=pop(t,0.0,.35);
- o+=ch('M90,600 L510,600',1,8);o+=soyTub(300,600,420,1,pop(t,0.0,.35));
- o+=big(760,420,'฿1,183',150,YEL,pop(t,1.0,.35),-3);
- o+=imgPanel('price.png',540,cy,PW,PH,-2,cl(q*2+.5),q||1);
- const ex=PX(292,540),ey=PY(52,cy);const hs=drawSeq(t,'chalk',[{d:`M${ex+120},${ey} A120,62 0 1 1 ${ex+119.9},${ey-1}`,a:0.45,dur:.45}],{exit:.3});o+=ch(`M${ex+120},${ey} A120,62 0 1 1 ${ex+119.9},${ey-1}`,hs.p[0],10,YEL);h+=hs.hand;
+// 1. product centre + real price bar enlarged (user picked option 3)
+sc(0,1.8,t=>{let o='',h='';
+ o+=soyTub(540,640,520,1,pop(t,0.0,.35));
+ const cw=820,chh=cw*135/470,q2=pop(t,0.5,.35);o+=imgPanel('pricecut.png',540,770,cw,chh,-2,cl(q2*2),q2);
+ const ex=540-cw/2+300*cw/470,ey=770-chh/2+52*cw/470;const hs=drawSeq(t,'chalk',[{d:`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,a:0.9,dur:.45}],{exit:.3});o+=ch(`M${ex+175},${ey} A175,80 0 1 1 ${ex+174.9},${ey-1}`,hs.p[0],12,YEL);h+=hs.hand;
  return {o,h};});
-// 2. everyone tapped last night: real sold-out flavour row, 'หมด' on each greyed one
-sc(1.8,4.9,t=>{let o='',h='';const cy=650,q=pop(t,1.82,.35);
- o+=imgPanel('flavors5.png',540,cy,FW,FH,0,cl(q*2),q);
- const fx=i=>540-FW/2+FXs[i]*FW/630;
- [0,2,3,4].forEach((i,k)=>{const p2=pop(t,2.25+k*.18,.3);if(p2>0)o+=g(`<rect x="-78" y="-34" width="156" height="68" rx="10" fill="${RED}" stroke="#fff" stroke-width="4"/><text y="20" font-family="K" font-weight="900" font-size="50" text-anchor="middle" fill="#fff">หมด</text>`,{x:fx(i),y:cy,s:p2,r:-8+k*5});});
- [[170,420],[900,410],[200,880],[880,870],[540,450]].forEach(([x,y],i)=>o+=tapBurst(x,y,P(t,2.0+i*.15,.35)));
- const w=write(t,[[540,200,'ไม่เคยลดขนาดนี้!',80,3.3,1.0,YEL]]);o+=w.o;h+=w.h;
+// 2. sold out, one flavour at a time (real greyed thumbnails from the shop), each stamped หมด
+sc(1.8,4.9,t=>{let o='',h='';
+ const pos=[[220,430],[540,430],[860,430],[380,720],[700,720]];
+ pos.forEach(([x,y],k)=>{const a=1.85+k*.42,q=pop(t,a,.3);if(q<=0)return;
+  o+=imgPanel('so'+k+'.png',x,y,230,234,(k%2?4:-4),cl(q*2),q);
+  const p2=pop(t,a+.2,.25);if(p2>0)o+=g(`<rect x="-70" y="-30" width="140" height="60" rx="10" fill="${RED}" stroke="#fff" stroke-width="4"/><text y="17" font-family="K" font-weight="900" font-size="44" text-anchor="middle" fill="#fff">หมด</text>`,{x:x+40,y:y+95,s:p2*(1+.25*(1-cl((t-a-.2)/.15))),r:-10+k*5});});
+ const w=write(t,[[540,190,'ไม่เคยลดขนาดนี้!',80,3.9,.9,YEL]]);o+=w.o;h+=w.h;
  return {o,h};});
 // 3. real earlier price 1,669 -> now 1,183
 const QW=980,QH=QW*174/1080;const QX=(px,cx)=>cx-QW/2+px*QW/1080,QY=(py,cy)=>cy-QH/2+py*QW/1080;
