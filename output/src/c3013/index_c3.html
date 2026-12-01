@@ -176,7 +176,7 @@ sc(6.45,11.3,t=>{let o='',h='';o+=spot(C,1,1);
  else{const e=eo(P(t,7.6,.5));[[-1,-1,-30],[1,-1,25],[-1,1,40],[1,1,-20],[0,-1.3,10]].forEach(([dx,dy,r])=>o+=shard(C+dx*e*120,TY+dy*e*60+e*e*40,.9,r*e,1-P(t,8.0,.5)));
   const fp=P(t,7.6,.35);if(fp<1)o+=`<circle cx="${C}" cy="${TY}" r="${40+fp*130}" fill="none" stroke="${YEL}" stroke-width="${8*(1-fp)}" opacity="${1-fp}"/>`;}
  // a thick stream falls straight down into the chest; most keeps falling through
- for(let i=0;i<36;i++){const t0=7.65+i*.05;if(t<t0)continue;const u=t-t0;const keep=rnd(i,6)<.62;const x=keep?C+(rnd(i,3)-.5)*150:C+(rnd(i,3)-.5)*170;let y=TY+u*520,op=1;
+ for(let i=0;i<36;i++){const t0=7.65+i*.05;if(t<t0)continue;const u=t-t0;const keep=rnd(i,6)<.85;const x=keep?C+(rnd(i,3)-.5)*150:C+(rnd(i,3)-.5)*170;let y=TY+u*520,op=1;
   const stop=575+rnd(i,4)*170;if(keep&&y>stop)y=stop;if(!keep)op=cl(1-(y-820)/120);
   if(op>0)o+=smallZn(x,y,17,op);}
  o+=pill(150,'ดูดซึมไม่ทัน บางส่วนทิ้ง',RED,1,pop(t,10.6,.4),44);
@@ -190,6 +190,7 @@ sc(11.3,12.6,t=>{let o='',h='';o+=spot(C,1,.9);
 function capReal(L,tx,ty,hi){const h=L*.36,r=h/2;let pel='';
  for(let i=0;i<140;i++){const px=-L/2+r*.35+rnd(i,11)*(L*.52),py=(rnd(i,12)-.5)*(h-26);const dx=px-(-L/2+r);if(px<-L/2+r&&dx*dx+py*py>(r-12)**2)continue;if(px>-6)continue;
   pel+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(9+rnd(i,13)*4).toFixed(1)}" fill="#fbfaf4" stroke="#d6d2c4" stroke-width="1.4"/>`;}
+ pel+=`<circle cx="${tx}" cy="${ty}" r="11" fill="#fbfaf4" stroke="#c9c4b4" stroke-width="1.6"/>`;
  return `<defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f1ee"/><stop offset="1" stop-color="#d9d9d4"/></linearGradient></defs>
  <rect x="${-L/2+8}" y="${-r+16}" width="${L}" height="${h}" rx="${r}" fill="rgba(0,0,0,.45)"/>
  <path d="M0,${-r} H${-L/2+r} A${r},${r} 0 0 0 ${-L/2+r},${r} H0Z" fill="rgba(220,232,240,.18)"/>${pel}
