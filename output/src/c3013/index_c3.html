@@ -153,7 +153,7 @@ function pill(y,txt,col,o=1,s=1,fs=44){if(s<=0||o<=0)return '';const w=tw(txt,fs
 sc(0,5.3,t=>{let o='',h='';
  const m=eio(P(t,3.9,.5));                      // morph into the scale
  o+=spot(lerp(300,C,m),1,lerp(.75,1.1,m))+spot(780,1-m,.75);
- const PX=C,PY=300,L=300;
+ const PX=C,PY=420,L=300;
  const tilt=t<4.3?lerp(0,-9,m):lerp(-9,13,eio(P(t,4.3,.6)));const a=tilt*Math.PI/180;
  const lx=PX-L*Math.cos(a),ly=PY-L*Math.sin(a),rx=PX+L*Math.cos(a),ry=PY+L*Math.sin(a);
  if(m>0){let sc_=`<g opacity="${m}"><rect x="${PX-10}" y="${PY}" width="20" height="500" fill="${CH}"/><path d="M${PX-100},800 L${PX+100},800" stroke="${CH}" stroke-width="12" stroke-linecap="round"/><circle cx="${PX}" cy="${PY}" r="16" fill="${CH}"/>`;
@@ -173,7 +173,9 @@ sc(0,5.3,t=>{let o='',h='';
  [[2.1,'ดูดซึม ✓',150,0],[2.8,'คงอยู่ ✓',235,1]].forEach(([a0,txt,y,k])=>{const x=lerp(540,rx,fly),yy=lerp(y,ry+150-ijh-40-k*62,fly);
   o+=g(`<rect x="-125" y="-34" width="250" height="68" rx="34" fill="${GRN}"/><text y="14" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y:yy,s:pop(t,a0,.35)*lerp(1,.8,fly)});});
  if(t<3.95)o+=g(`<text font-family="K" font-weight="900" font-size="90" text-anchor="middle" fill="#fff">?</text>`,{x:540,y:420,s:pop(t,2.4,.3)*(1-P(t,3.8,.15))});
- o+=pill(150,'คุ้มกว่า!',GRN,1,pop(t,4.75,.35),56);
+ o+=pill(190,'คุ้มกว่า!',GRN,1,pop(t,4.75,.35),56);
+ // "...แซงตัวนี้..." (4.5): arrow points at the blue jar = "ตัวนี้"
+ {const ap=P(t,4.45,.3);if(ap>0){const tx=lx,ty=ly+150-125;o+=ch(`M${tx-170},${ty-170} Q${tx-150},${ty-60} ${tx-75},${ty-20}`,ap,11,YEL)+ch(`M${tx-112},${ty-14} L${tx-72},${ty-18} L${tx-92},${ty-56}`,cl(ap*2-1),11,YEL);o+=label(tx-175,ty-190,'ตัวนี้',40,cl(ap*2),YEL);}}
  return {o,h};});
 // 2. 5.3-6.45 the old one = pressed tablet (real photo, centre)
 sc(5.3,6.45,t=>{let o='',h='';o+=spot(C,1,.9);
