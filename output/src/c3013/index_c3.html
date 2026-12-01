@@ -228,7 +228,7 @@ sc(17.6,24.5,t=>{let o='',h='';o+=spot(C,1,1);
  const B=body(C,600,1);o+=ch(B.head,1,8)+ch(B.torso,1,8);
  if(t<20.4){o+=pill(150,'ยัดทีเดียว',RED,1,pop(t,17.65,.3),50);o+=bin(P(t,17.7,.3));
   let used=0;const T=t-17.8;
-  for(let i=0;i<12;i++){const sx=C+((i%4)-1.5)*55,sy=260+Math.floor(i/4)*50;const keep=![2,4,9,11].includes(i);
+  for(let i=0;i<12;i++){const sx=C+((i%4)-1.5)*55,sy=260+Math.floor(i/4)*50;const keep=![4,9,11].includes(i);
    if(T<.3){o+=zn2(sx,sy,0);continue;}
    const u=T-.3-(i%4)*.03;const y=sy+u*480;
    if(keep){const st=600+SLOT[used][1];const yy=Math.min(y,st);const xx=C+SLOT[used][0];const done=y>=st;o+=zn2(lerp(sx,xx,cl(u*2)),yy,done?cl((y-st)/60):0);used++;}
