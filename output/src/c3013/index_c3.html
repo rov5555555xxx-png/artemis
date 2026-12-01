@@ -148,20 +148,32 @@ const C=540;const TEALB='#2f6fb3',INK2='#3a3d44',GOLDB='#c9932e';
 function bigTxt(y,txt,fs,col,o=1,s=1){return s>0&&o>0?g(`<text font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${col}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="10">${txt}</text>`,{x:C,y,s,o}):'';}
 function pill(y,txt,col,o=1,s=1,fs=44){if(s<=0||o<=0)return '';const w=tw(txt,fs,900)+70;return g(`<rect x="${-w/2}" y="-40" width="${w}" height="80" rx="40" fill="${col}"/><text y="15" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="#fff">${txt}</text>`,{x:C,y,s,o});}
 
-// 1. 0-5.3  pricier / absorbs + stays (neutral first) / reveal: they belong to iCAP, the blue one gets overtaken
-sc(0,5.3,t=>{let o='',h='';o+=spot(300,1,.75)+spot(780,1,.75);
- const dim=P(t,4.4,.5);
- o+=g(bjar(0,0,440,1-dim*.72),{x:300,y:720,s:pop(t,0,.4)});
- o+=g(jar(0,0,440),{x:780,y:720,s:pop(t,.2,.4)});
- o+=g(`<rect x="-90" y="-32" width="180" height="64" rx="32" fill="${TEALB}"/><text y="14" font-family="K" font-weight="900" font-size="36" text-anchor="middle" fill="#fff">฿ ถูก</text>`,{x:300,y:800,s:pop(t,.6,.3),o:1-dim*.6});
- o+=g(`<rect x="-120" y="-32" width="240" height="64" rx="32" fill="${RED}"/><text y="14" font-family="K" font-weight="900" font-size="36" text-anchor="middle" fill="#fff">฿ แพงกว่า</text>`,{x:780,y:800,s:pop(t,1.2,.3)});
- // the two wins appear first in the middle (not yet anyone's), then fly onto the iCAP jar at the reveal
- const fly=eio(P(t,3.95,.6));
- [[2.1,'ดูดซึม ✓',150],[2.8,'คงอยู่ ✓',235]].forEach(([a,txt,y],k)=>{const x=lerp(540,780,fly),yy=lerp(y,y+190,fly);
-  o+=g(`<rect x="-125" y="-36" width="250" height="72" rx="36" fill="${GRN}"/><text y="15" font-family="K" font-weight="900" font-size="40" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y:yy,s:pop(t,a,.35)*lerp(1,.85,fly)});});
- o+=g(`<circle r="70" fill="${GRN}"/><path d="M-32,2 L-8,28 L36,-26" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`,{x:900,y:300,s:pop(t,4.0,.4)});
+// 1. 0-5.3  original opening (pricier / absorbs + stays, neutral), then at "แซงไปหมด" (3.94) it becomes a balance scale:
+// "฿ ถูก" sits on blue's pan, the two wins land on iCAP's pan -> the scale tips to iCAP -> "คุ้มกว่า!"
+sc(0,5.3,t=>{let o='',h='';
+ const m=eio(P(t,3.9,.5));                      // morph into the scale
+ o+=spot(lerp(300,C,m),1,lerp(.75,1.1,m))+spot(780,1-m,.75);
+ const PX=C,PY=300,L=300;
+ const tilt=t<4.3?lerp(0,-9,m):lerp(-9,13,eio(P(t,4.3,.6)));const a=tilt*Math.PI/180;
+ const lx=PX-L*Math.cos(a),ly=PY-L*Math.sin(a),rx=PX+L*Math.cos(a),ry=PY+L*Math.sin(a);
+ if(m>0){let sc_=`<g opacity="${m}"><rect x="${PX-10}" y="${PY}" width="20" height="500" fill="${CH}"/><path d="M${PX-100},800 L${PX+100},800" stroke="${CH}" stroke-width="12" stroke-linecap="round"/><circle cx="${PX}" cy="${PY}" r="16" fill="${CH}"/>`;
+  sc_+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${CH}" stroke-width="12" stroke-linecap="round"/>`;
+  [[lx,ly],[rx,ry]].forEach(([x,y])=>sc_+=`<line x1="${x}" y1="${y}" x2="${x-85}" y2="${y+150}" stroke="${CH}" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x+85}" y2="${y+150}" stroke="${CH}" stroke-width="3"/><path d="M${x-110},${y+150} Q${x},${y+200} ${x+110},${y+150}Z" fill="${CH}"/>`);
+  o+=sc_+'</g>';}
+ // jars: from the original spots onto the pans
+ const bjx=lerp(300,lx,m),bjy=lerp(720,ly+150,m),bjh=lerp(440,250,m);
+ const ijx=lerp(780,rx,m),ijy=lerp(720,ry+150,m),ijh=lerp(440,250,m);
+ o+=g(bjar(0,0,bjh,1-P(t,4.6,.5)*.5),{x:bjx,y:bjy,s:pop(t,0,.4)});
+ o+=g(jar(0,0,ijh),{x:ijx,y:ijy,s:pop(t,.2,.4)});
+ // price tags: stay under the jars, then ride with the pans
+ o+=g(`<rect x="-90" y="-32" width="180" height="64" rx="32" fill="${TEALB}"/><text y="14" font-family="K" font-weight="900" font-size="36" text-anchor="middle" fill="#fff">฿ ถูก</text>`,{x:bjx,y:lerp(800,ly+240,m),s:pop(t,.6,.3)});
+ o+=g(`<rect x="-120" y="-32" width="240" height="64" rx="32" fill="${RED}"/><text y="14" font-family="K" font-weight="900" font-size="36" text-anchor="middle" fill="#fff">฿ แพงกว่า</text>`,{x:ijx,y:lerp(800,ry+240,m),s:pop(t,1.2,.3)*(1-m)});
+ // the two wins: neutral in the middle first, then they drop onto iCAP's pan (that is what tips the scale)
+ const fly=eio(P(t,4.15,.45));
+ [[2.1,'ดูดซึม ✓',150,0],[2.8,'คงอยู่ ✓',235,1]].forEach(([a0,txt,y,k])=>{const x=lerp(540,rx,fly),yy=lerp(y,ry+150-ijh-40-k*62,fly);
+  o+=g(`<rect x="-125" y="-34" width="250" height="68" rx="34" fill="${GRN}"/><text y="14" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y:yy,s:pop(t,a0,.35)*lerp(1,.8,fly)});});
  if(t<3.95)o+=g(`<text font-family="K" font-weight="900" font-size="90" text-anchor="middle" fill="#fff">?</text>`,{x:540,y:420,s:pop(t,2.4,.3)*(1-P(t,3.8,.15))});
- {const q=P(t,4.2,.2);if(q>0)o+=g(`<rect x="-140" y="-46" width="280" height="92" rx="12" fill="rgba(0,0,0,.55)" stroke="${RED}" stroke-width="9"/><text y="20" font-family="K" font-weight="900" font-size="60" text-anchor="middle" fill="${RED}">โดนแซง!</text>`,{x:300,y:470,s:lerp(1.35,1,eo(q)),o:cl(q*2),r:-8});}
+ o+=pill(150,'คุ้มกว่า!',GRN,1,pop(t,4.75,.35),56);
  return {o,h};});
 // 2. 5.3-6.45 the old one = pressed tablet (real photo, centre)
 sc(5.3,6.45,t=>{let o='',h='';o+=spot(C,1,.9);
