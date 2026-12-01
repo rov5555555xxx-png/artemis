@@ -270,7 +270,7 @@ sc(28.6,33.2,t=>{let o='',h='';o+=spot(C,1,.95);
  const full=P(t,31.8,.6),wig=full>0?Math.sin((t-31.8)*14)*4*(1-cl((t-31.8)/1.2)):0;
  const gw=P(t,30.3,1.4);if(gw>0)o+=`<ellipse cx="${C}" cy="640" rx="${170+8*Math.sin(t*4)}" ry="${140+6*Math.sin(t*4)}" fill="rgba(255,210,63,${.22*gw})"/>`;
  let body_='';const B=body(C,600,1.05);body_+=ch(B.head,1,8)+ch(B.torso,1,8);
- const sm=P(t,29.4,.4);if(sm>0)body_+=`<g opacity="${sm}"><circle cx="${C-20}" cy="${600-168}" r="6" fill="${CH}"/><circle cx="${C+20}" cy="${600-168}" r="6" fill="${CH}"/><path d="M${C-24},${600-146} Q${C},${600-146+20*sm} ${C+24},${600-146}" fill="none" stroke="${CH}" stroke-width="6" stroke-linecap="round"/></g>`;
+ const sm=P(t,29.4,.4);if(sm>0){const hy=600-160;body_+=`<g opacity="${sm}"><circle cx="${C-25}" cy="${hy+8}" r="9.5" fill="#ff6b6b" opacity=".75"/><circle cx="${C+25}" cy="${hy+8}" r="9.5" fill="#ff6b6b" opacity=".75"/><circle cx="${C-16}" cy="${hy-6}" r="4.5" fill="${CH}"/><circle cx="${C+16}" cy="${hy-6}" r="4.5" fill="${CH}"/><path d="M${C-9},${hy+14} Q${C},${hy+21} ${C+9},${hy+14}" fill="none" stroke="${CH}" stroke-width="4" stroke-linecap="round"/></g>`;}
  for(let i=0;i<12;i++){const c=i%4,r=Math.floor(i/4);const x=C-90+c*60+(r%2)*20,y=560+r*55;const a=30.3+i*.14;if(t<a)continue;const u=t-a;
   const yy=u<.35?lerp(380,y,eio(u/.35)):y-Math.abs(Math.sin((u-.35)*9))*14*Math.exp(-(u-.35)*4);body_+=zdot(x,yy,14,YEL,1);}
  o+=`<g transform="rotate(${wig} ${C} 770)">${body_}</g>`;
