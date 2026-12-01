@@ -174,8 +174,10 @@ sc(0,5.3,t=>{let o='',h='';
   o+=g(`<rect x="-125" y="-34" width="250" height="68" rx="34" fill="${GRN}"/><text y="14" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y:yy,s:pop(t,a0,.35)*lerp(1,.8,fly)});});
  if(t<3.95)o+=g(`<text font-family="K" font-weight="900" font-size="90" text-anchor="middle" fill="#fff">?</text>`,{x:540,y:420,s:pop(t,2.4,.3)*(1-P(t,3.8,.15))});
  o+=pill(190,'คุ้มกว่า!',GRN,1,pop(t,4.75,.35),56);
- // "...แซงตัวนี้..." (4.5): red marker circle around the blue jar = "ตัวนี้"
- {const cx=lx,cy=ly+150-125,rx_=128,ry_=160;const d=`M${cx+rx_},${cy} A${rx_},${ry_} 0 1 1 ${cx+rx_-.5},${cy-12}`;const mh=drawSeq(t,'marker',[{d,a:4.45,dur:.45}],{exit:.35});o+=ch(d,mh.p[0],11,RED);h+=mh.hand;}
+ // "...แซงตัวนี้..." (4.5): a BIG arrow from the iCAP jar over to the blue jar
+ {const ap=eio(P(t,4.45,.45));if(ap>0){const x1=rx-80,y1=ry+150-150,x2=lx+80,y2=ly+150-140,mx=(x1+x2)/2,my=Math.min(y1,y2)-110;
+  const d=`M${x1},${y1} Q${mx},${my} ${x2},${y2}`;o+=`<path d="${d}" fill="none" stroke="${RED}" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-ap}"/>`;
+  if(ap>.95){const ang=Math.atan2(y2-my,x2-mx);const hx=x2,hy=y2;const L1=60;o+=`<path d="M${hx+Math.cos(ang+2.6)*L1},${hy+Math.sin(ang+2.6)*L1} L${hx+Math.cos(ang)*14},${hy+Math.sin(ang)*14} L${hx+Math.cos(ang-2.6)*L1},${hy+Math.sin(ang-2.6)*L1}Z" fill="${RED}"/>`;}}}
  return {o,h};});
 // 2. 5.3-6.45 the old one = pressed tablet (real photo, centre)
 sc(5.3,6.45,t=>{let o='',h='';o+=spot(C,1,.9);
@@ -270,7 +272,7 @@ sc(28.6,33.2,t=>{let o='',h='';o+=spot(C,1,.95);
  const full=P(t,31.8,.6),wig=full>0?Math.sin((t-31.8)*14)*4*(1-cl((t-31.8)/1.2)):0;
  const gw=P(t,30.3,1.4);if(gw>0)o+=`<ellipse cx="${C}" cy="640" rx="${170+8*Math.sin(t*4)}" ry="${140+6*Math.sin(t*4)}" fill="rgba(255,210,63,${.22*gw})"/>`;
  let body_='';const B=body(C,600,1.05);body_+=ch(B.head,1,8)+ch(B.torso,1,8);
- const sm=P(t,29.4,.4);if(sm>0){const hy=600-160;body_+=`<g opacity="${sm}" fill="none" stroke="${CH}" stroke-width="5" stroke-linecap="round"><path d="M${C-26},${hy-2} Q${C-17},${hy-13} ${C-8},${hy-2}"/><path d="M${C+8},${hy-2} Q${C+17},${hy-13} ${C+26},${hy-2}"/><path d="M${C-14},${hy+14} Q${C},${hy+26} ${C+14},${hy+14}"/></g>`;}
+ const sm=P(t,29.4,.4);if(sm>0)body_+=`<g opacity="${sm}"><circle cx="${C-20}" cy="${600-168}" r="6" fill="${CH}"/><circle cx="${C+20}" cy="${600-168}" r="6" fill="${CH}"/><path d="M${C-24},${600-146} Q${C},${600-146+20*sm} ${C+24},${600-146}" fill="none" stroke="${CH}" stroke-width="6" stroke-linecap="round"/></g>`;
  for(let i=0;i<12;i++){const c=i%4,r=Math.floor(i/4);const x=C-90+c*60+(r%2)*20,y=560+r*55;const a=30.3+i*.14;if(t<a)continue;const u=t-a;
   const yy=u<.35?lerp(380,y,eio(u/.35)):y-Math.abs(Math.sin((u-.35)*9))*14*Math.exp(-(u-.35)*4);body_+=zdot(x,yy,14,YEL,1);}
  o+=`<g transform="rotate(${wig} ${C} 770)">${body_}</g>`;
