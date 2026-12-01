@@ -79,7 +79,7 @@ function drawSeq(t,k,segs,{enter=.3,exit=.4,wob=1}={}){const H=HANDS[k];const ps
  else if(t>=last.a+last.dur){const q=ptAt(last.d,1),e=eio(P(t,last.a+last.dur,exit));tip={x:q.x+H.off[0]*e,y:q.y+H.off[1]*e};}
  else{for(let i=0;i<segs.length;i++){const s=segs[i];if(t>=s.a&&t<s.a+s.dur){tip=ptAt(s.d,P(t,s.a,s.dur));break;}
    const n=segs[i+1];if(n&&t>=s.a+s.dur&&t<n.a){const A=ptAt(s.d,1),B=ptAt(n.d,0),e=eio(P(t,s.a+s.dur,n.a-s.a-s.dur));tip={x:lerp(A.x,B.x,e),y:lerp(A.y,B.y,e)-Math.sin(e*Math.PI)*30};break;}}}
- const rot=Math.sin(t*23)*1.2*wob;return {p:ps,hand:handImg(k,tip.x,tip.y,rot)};}
+ const rot=Math.sin(t*23)*1.2*wob;const idle=t<first.a-enter||t>last.a+last.dur+exit;return {p:ps,hand:idle?'':handImg(k,tip.x,tip.y,rot)};}
 // a hand that brings/places something at (x,y) by time a+dur, holds for hold s, leaves. returns {hand, held(0..1 arrival), placed}
 function placeHand(t,k,x,y,a,dur=.45,hold=.25,exit=.4){const H=HANDS[k];let px=x,py=y;
  if(t<a+dur){const e=eo(P(t,a,dur));px=x+H.off[0]*(1-e);py=y+H.off[1]*(1-e);}
@@ -144,18 +144,18 @@ const S=[];const sc=(s,e,f)=>S.push({s,e,f});
 function ftFrame(t,off=0){const n=19,k=Math.floor(t*30*.6)+off,m=k%(2*n-2);return 1+(m<n?m:2*n-2-m);}
 // 1. 0-2.6 almost 4 months: the TUB is shown first (so viewers know what we talk about), month sheets ticked above it
 sc(0,2.6,t=>{let o='',h='';
- const ph=placeHand(t,'hold',540+200,900-240,-0.45,.45,.3);o+=soyTub(540+(ph.arrived?0:ph.dx),900+(ph.arrived?0:ph.dy),400);h+=ph.hand;
+ const ph=placeHand(t,'hold',540+200,790-240,-0.45,.45,.3);o+=soyTub(540+(ph.arrived?0:ph.dx),790+(ph.arrived?0:ph.dy),380);h+=ph.hand;
  const q=pop(t,0.2,.4);
  let boxes='';for(let i=0;i<4;i++){boxes+=`<rect x="${-300+i*150}" y="-60" width="130" height="120" rx="8" fill="#fbf7ec" stroke="#b9b3a6" stroke-width="3"/><text x="${-235+i*150}" y="-18" font-family="K" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">เดือน ${i+1}</text>`;}
- o+=paper(540,200,660,200,-2,boxes,cl(q*2),q);
- const segs=[0,1,2,3].map(i=>({d:`M${540-280+i*150},${220} L${540-240+i*150},${260} L${540-180+i*150},${180}`,a:0.6+i*.22,dur:.18}));
+ o+=paper(540,160,660,200,-2,boxes,cl(q*2),q);
+ const segs=[0,1,2,3].map(i=>({d:`M${540-280+i*150},${180} L${540-240+i*150},${220} L${540-180+i*150},${140}`,a:0.6+i*.22,dur:.18}));
  const mh=drawSeq(t,'marker',segs,{enter:.25,exit:.3});segs.forEach((s2,i)=>o+=ch(s2.d,mh.p[i],10,RED));h+=mh.hand;
- o+=g(`<text font-family="K" font-weight="900" font-size="84" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.45)" stroke-width="8">เกือบ 4 เดือน</text>`,{x:540,y:420,s:pop(t,1.6,.35)});
+ o+=g(`<text font-family="K" font-weight="900" font-size="84" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.45)" stroke-width="8">เกือบ 4 เดือน</text>`,{x:540,y:360,s:pop(t,1.6,.35)});
  return {o,h};});
 // 2. 2.6-5.0 113 servings (tub placed, number written)
 sc(2.6,5.0,t=>{let o='',h='';
- const ph=placeHand(t,'hold',310+220,840-260,2.5,.45,.3);o+=soyTub(310+(ph.arrived?0:ph.dx),840+(ph.arrived?0:ph.dy),500);h+=ph.hand;
- o+=ticks(310,580,260,P(t,3.1,.5),YEL,8);
+ const ph=placeHand(t,'hold',310+220,790-260,2.5,.45,.3);o+=soyTub(310+(ph.arrived?0:ph.dx),790+(ph.arrived?0:ph.dy),480);h+=ph.hand;
+ o+=ticks(310,540,250,P(t,3.1,.5),YEL,8);
  const w=write(t,[[780,420,'กินได้',72,3.3,.5,CH],[780,600,'113 ครั้ง',104,3.8,.9,YEL]]);o+=w.o;h+=w.h;
  return {o,h};});
 // 3. 5.0-6.8 each time = 2 scoops = 30 g protein (real scoop footage)
@@ -168,16 +168,17 @@ sc(5.0,6.8,t=>{let o='',h='';
  const w=write(t,[[540,770,'ครั้งละ โปรตีน 30 g',76,5.7,.8,YEL]]);o+=w.o;h+=w.h;
  return {o,h};});
 // 4. 6.8-11.5 the most protein I've seen: look at the bucket size, 10 lb = 4.5 kg
-sc(6.8,11.5,t=>{let o='',h='';
- o+=soyTub(430,860,640);
- const d1='M860,250 L860,850',d2='M840,280 L860,250 L880,280',d3='M840,820 L860,850 L880,820';
+sc(6.8,13.6,t=>{let o='',h='';
+ o+=soyTub(430,800,520);
+ const d1='M870,300 L870,790',d2='M850,330 L870,300 L890,330',d3='M850,760 L870,790 L890,760';
  const hs=drawSeq(t,'chalk',[{d:d1,a:7.0,dur:.5},{d:d2,a:7.55,dur:.12},{d:d3,a:7.75,dur:.12}],{exit:.3});o+=ch(d1,hs.p[0],8)+ch(d2,hs.p[1],8)+ch(d3,hs.p[2],8);h+=hs.hand;
- o+=g(`<text font-family="K" font-weight="900" font-size="64" text-anchor="middle" fill="${YEL}">ใหญ่!</text>`,{x:860,y:215,s:pop(t,8.0,.35),r:8});
- const w=write(t,[[540,140,'10 ปอนด์ = 4.5 กก.',70,9.5,1.1,CH]]);o+=w.o;h+=w.h;
+ o+=g(`<text font-family="K" font-weight="900" font-size="64" text-anchor="middle" fill="${YEL}">ใหญ่!</text>`,{x:880,y:270,s:pop(t,8.0,.35),r:8});
+ const w=write(t,[[300,150,'10 ปอนด์',78,9.5,.7,CH]]);o+=w.o;h+=w.h;
+ o+=g(`<text font-family="K" font-weight="900" font-size="120" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="10">= 4.5 กก.</text>`,{x:720,y:165,s:pop(t,11.5,.4),r:-3});
  return {o,h};});
 // 5. 11.5-16.4 most people order at the start of the month because it's cheaper (calendar, first days circled with marker)
-sc(11.5,16.4,t=>{let o='',h='';
- const q=pop(t,11.55,.35);let cells='';for(let d=0;d<28;d++){const x=-210+(d%7)*70,y=-50+Math.floor(d/7)*55;cells+=`<text x="${x}" y="${y}" font-family="K" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">${d+1}</text>`;}
+sc(13.6,16.4,t=>{let o='',h='';
+ const q=pop(t,13.62,.3);let cells='';for(let d=0;d<28;d++){const x=-210+(d%7)*70,y=-50+Math.floor(d/7)*55;cells+=`<text x="${x}" y="${y}" font-family="K" font-weight="800" font-size="30" text-anchor="middle" fill="${INK}">${d+1}</text>`;}
  o+=paper(540,420,560,310,-2,`<rect x="-280" y="-155" width="560" height="50" rx="8" fill="${RED}"/><text y="-118" font-family="K" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">ปฏิทิน</text>`+cells,cl(q*2),q);
  const d=`M${540-245},${420-82} L${540+245},${420-82} Q${540+262},${420-82} ${540+262},${420-64} L${540+262},${420-30} Q${540+262},${420-14} ${540+245},${420-14} L${540+105},${420-14} L${540+105},${420+22} Q${540+105},${420+38} ${540+88},${420+38} L${540-245},${420+38} Q${540-262},${420+38} ${540-262},${420+22} L${540-262},${420-64} Q${540-262},${420-82} ${540-245},${420-82}`;
  const mh=drawSeq(t,'marker',[{d,a:13.8,dur:.9}],{exit:.35});o+=ch(d,mh.p[0],9,RED);h+=mh.hand;
@@ -185,8 +186,8 @@ sc(11.5,16.4,t=>{let o='',h='';
  return {o,h};});
 // 6. 16.4-21.2 real shop prices: normally 2,188 (crossed) -> start of month 1,208 (circled)
 sc(16.4,21.2,t=>{let o='',h='';
- const W1=760,H1=W1*98/620,q1=pop(t,16.5,.35);o+=imgPanel('price2188c.png',540,280,W1,H1,-2,cl(q1*2)*(1-P(t,18.9,.3)*.4),q1);
- o+=tag(200,170,'ปกติ',-5,40,P(t,16.7,.2),pop(t,16.7));
+ const W1=760,H1=W1*98/620,q1=pop(t,16.4,.25);o+=imgPanel('price2188c.png',540,280,W1,H1,-2,cl(q1*2)*(1-P(t,18.9,.3)*.4),q1);
+ o+=tag(200,170,'ปกติ',-5,40,P(t,16.5,.2),pop(t,16.5));
  o+=ch(`M${540-W1/2+170},${300} L${540-W1/2+380},${255}`,P(t,18.2,.25),14,RED);
  o+=ch('M540,400 L540,480',P(t,18.55,.2),10,YEL)+ch('M505,445 L540,485 L575,445',P(t,18.72,.1),10,YEL);
  const W2=980,H2=W2*177/1080,cy=620,q2=pop(t,18.9,.35);o+=imgPanel('price1208.png',540,cy,W2,H2,2,cl(q2*2),q2);
@@ -196,26 +197,27 @@ sc(16.4,21.2,t=>{let o='',h='';
 // 7. 21.2-24.3 about 10-odd baht a day ... and you get 30 g protein (30 g gets its own emphasis when it is said ~23.4)
 sc(21.2,24.3,t=>{let o='',h='';
  o+=disc(540,300,95,g(IC.protein,{s:1.05,y:6}),pop(t,21.25,.35));
- const w=write(t,[[540,470,'วันละ 10 กว่าบาท',80,21.5,1.0,CH]]);o+=w.o;h+=w.h;
+ const w=write(t,[[540,470,'วันละ 10 กว่าบาท',80,21.3,1.0,CH]]);o+=w.o;h+=w.h;
  const e=pop(t,23.3,.45);if(e>0){const gl=P(t,23.3,.8);o+=`<circle cx="540" cy="700" r="${150+gl*30}" fill="rgba(255,210,63,${.18*(1-gl)})"/>`;
   o+=g(`<text font-family="K" font-weight="900" font-size="170" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="12">30 g</text>`,{x:540,y:760,s:e*1.05,r:-3});
   o+=label(540,590,'ได้โปรตีน',52,cl(e*2),CH);}
  return {o,h};});
 // 8. 24.3-30.2 worth it, buy once, eat 4 months (checklist written by hand)
 sc(24.3,30.2,t=>{let o='',h='';
- o+=soyTub(250,820,420);
+ o+=soyTub(250,780,420);
  const items=[[480,330,'คุ้มค่า',64,24.8,.6,CH,'start'],[480,500,'ซื้อครั้งเดียว',62,25.8,.8,CH,'start'],[480,670,'กินยาว 4 เดือน',62,27.2,.9,YEL,'start']];
  const w=write(t,items);o+=w.o;h+=w.h;
  [[440,312,24.6],[440,482,25.6],[440,652,27.0]].forEach(([x,y,a])=>o+=check(x,y,54,P(t,a,.25)));
  return {o,h};});
 // 9. 30.2-37.3 end card: prices change, start of month is cheapest, tap the basket bottom-left
 sc(30.2,37.3,t=>{let o='',h='';
- o+=ch('M300,800 L800,800',1,8)+ch('M320,822 Q550,835 780,820',P(t,30.3,.35),9,YEL);
- o+=soyTub(550,800,520);
+ o+=ch('M300,760 L800,760',1,8)+ch('M320,782 Q550,795 780,780',P(t,30.3,.35),9,YEL);
+ o+=soyTub(550,760,480);
  const w=write(t,[[550,200,'BAAM!! ISO SOY',80,30.5,1.1,YEL]]);o+=w.o;h+=w.h;
- const st=stampMark(820,380,'ต้นเดือนลดเยอะ!',t,33.0,RED,420,10);o+=st.o;h+=st.h;
- const q=pop(t,34.4,.4);o+=g(`<path d="M-55,-10 L55,-10 L42,45 L-42,45Z" fill="${YEL}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-35,-10 Q0,-60 35,-10" fill="none" stroke="${YEL}" stroke-width="8"/>`,{x:120,y:780,s:q});
- const ar=P(t,34.6,.35);o+=ch('M290,700 Q200,690 160,740',ar,10,YEL)+ch('M160,705 L160,742 L198,744',cl(ar*2-1),10,YEL);
+ const st=stampMark(800,360,'ต้นเดือนลดเยอะ!',t,33.0,RED,460,10);o+=st.o;h+=st.h;
+ const q=pop(t,30.8,.4);o+=g(`<path d="M-55,-10 L55,-10 L42,45 L-42,45Z" fill="${YEL}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-35,-10 Q0,-60 35,-10" fill="none" stroke="${YEL}" stroke-width="8"/>`,{x:120,y:780,s:q*1.4});
+ {const rq=pop(t,35.5,.35);if(rq>0){o+=g(`<rect x="-130" y="-36" width="260" height="72" rx="36" fill="#6b7078"/><text y="14" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="#fff">ราคาเต็ม</text>`,{x:180,y:470,s:rq,r:-4});o+=ch('M60,485 L300,455',P(t,35.8,.25),7,RED);}}
+ const ar=P(t,31.0,.35);o+=ch('M290,700 Q200,690 160,740',ar,10,YEL)+ch('M160,705 L160,742 L198,744',cl(ar*2-1),10,YEL);
  return {o,h};});
 
 // ---------- render ----------
