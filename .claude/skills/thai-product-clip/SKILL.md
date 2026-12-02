@@ -81,6 +81,9 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 - Covers: everything centred with margins, black background, no extra pills unless asked; respect the TikTok profile-grid safe zone (top ~30% background only) and send the 9:16 preview.
 - Box cutouts: the cleaned 30/60 boxes are in `assets/products/` (white top-edge line removed, original bottom edge). Don't re-run fringe fixes on them.
 
+- Men's sexual-health scripts (e.g. 'น้ำน้อย ไม่พุ่ง', 'แฟนบ่นไม่อึด'): keep visuals tasteful — water drops, dripping faucet vs stream, couple standing by a bed with a low battery, hearts; never explicit anatomy. Example: templates/dark_motion/example_0312 (user approved, 02/12/26).
+- New-session quick start: copy templates/dark_motion/* + assets/products PNGs + assets/fonts kanit woff2 into work/<ddmm>/, transcribe, then follow the README.
+
 ## User feedback log (apply by default)
 
 - "ตากาสายล้าง" in Whisper = **ตะกร้าสีเหลือง** (yellow basket), not orange. Yellow basket on a non-yellow background.
