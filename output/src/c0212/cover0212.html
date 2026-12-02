@@ -267,12 +267,12 @@ window.render=async function(t){UID=0;FTS=[];let o='',h='';
 render(0);
 </script><script>
 window.render=async function(){UID=0;let o='';
- o+=`<text x="540" y="150" font-family="K" font-weight="800" font-size="78" text-anchor="middle" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="6">ถังเดียว กินได้</text>`;
- o+=`<text x="540" y="285" font-family="K" font-weight="900" font-size="118" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="8">เกือบ 4 เดือน!</text>`;
- o+=ch('M170,320 Q540,345 910,318',1,9,YEL);
- o+=ch('M560,820 L960,820',1,8);o+=soyTub(760,820,430);
- o+=tag(280,470,'113 ครั้ง',-4,52)+tag(280,630,'ครั้งละ 30 g',3,46);
- const W2=900,H2=W2*177/1080;o+=`<g transform="translate(540,935) rotate(-1)"><rect x="${-W2/2-10}" y="${-H2/2-10}" width="${W2+20}" height="${H2+20}" rx="14" fill="#fbfaf6"/><image href="price1208.png" x="${-W2/2}" y="${-H2/2}" width="${W2}" height="${H2}" preserveAspectRatio="none"/></g>`;
+ o+=`<text x="540" y="135" font-family="K" font-weight="800" font-size="74" text-anchor="middle" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="6">ถังเดียว กินได้</text>`;
+ o+=`<text x="540" y="268" font-family="K" font-weight="900" font-size="124" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.4)" stroke-width="9">เกือบ 4 เดือน!</text>`;
+ o+=ch('M160,302 Q540,326 920,300',1,9,YEL);
+ o+=`<g transform="translate(540,375)"><rect x="-300" y="-36" width="600" height="72" rx="36" fill="${GRN}"/><text y="14" font-family="K" font-weight="900" font-size="40" text-anchor="middle" fill="#fff">113 ครั้ง • ครั้งละ 30 g</text></g>`;
+ o+=`<ellipse cx="540" cy="855" rx="300" ry="26" fill="rgba(255,210,63,.18)"/>`;o+=soyTub(540,855,420);
+ const W2=860,H2=W2*177/1080;o+=`<g transform="translate(540,960) rotate(-1.5)"><rect x="${-W2/2-10}" y="${-H2/2-10}" width="${W2+20}" height="${H2+20}" rx="14" fill="rgba(0,0,0,.4)" transform="translate(6,8)"/><rect x="${-W2/2-10}" y="${-H2/2-10}" width="${W2+20}" height="${H2+20}" rx="14" fill="#fbfaf6"/><image href="price1208.png" x="${-W2/2}" y="${-H2/2}" width="${W2}" height="${H2}" preserveAspectRatio="none"/></g>`;
  sv.innerHTML=DEFS+o;capEl.innerHTML='';};
 render();
 </script></body></html>
