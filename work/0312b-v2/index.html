@@ -95,14 +95,14 @@ body{font-family:K,sans-serif;color:#fff}
  <div class="a big cx wht" data-at="7.4" data-an="up" style="top:790px;font-size:80px">วันละ <span class="hl" data-hl="7.6">1 เม็ด</span> หลังอาหาร</div>
 </div>
 <!-- S5 8.4-10.6 also acne, skin, hair -->
-<div class="scene" data-s="8.4" data-e="10.6" data-bg="studio" data-tr="wipe" data-cam="8.4:1:720:540;10.6:1.03:720:510">
+<div class="scene" data-s="8.4" data-e="10.75" data-bg="studio" data-tr="wipe" data-cam="8.4:1:720:540;10.75:1.03:720:510">
  <div class="cam"><svg class="a vsvg" id="v5" data-at="8.42" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
- <div class="a big cx wht" data-at="8.45" data-an="up" style="top:800px;font-size:80px">ช่วยทั้ง<span class="hl" data-hl="8.8">สิว ผิว ผม</span></div>
+ <div class="a big cx wht" data-at="8.45" data-an="up" style="top:800px;font-size:72px">ช่วยทั้ง<span class="hl" data-hl="8.9">สิว ผิว ผม ภูมิ ฮอร์โมน</span></div>
 </div>
 <!-- S6 10.6-12.9 body uses zinc to make "water" -->
-<div class="scene" data-s="10.6" data-e="12.9" data-bg="studio" data-tr="wipe" data-cam="10.6:1:720:540;12.9:1.03:720:510">
- <div class="cam"><svg class="a vsvg" id="v6" data-at="10.62" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
- <div class="a big cx wht" data-at="10.65" data-an="up" style="top:800px;font-size:78px">ร่างกายใช้ซิงค์<span class="blu">สร้างน้ำ</span>ด้วย</div>
+<div class="scene" data-s="10.75" data-e="12.9" data-bg="studio" data-tr="wipe" data-cam="10.75:1:720:540;12.9:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v6" data-at="10.77" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="10.8" data-an="up" style="top:800px;font-size:78px">ร่างกายใช้ซิงค์<span class="blu">สร้างน้ำ</span>ด้วย</div>
 </div>
 <!-- S7 12.9-17.3 low/weak -> want her to be impressed: try this -->
 <div class="scene" data-s="12.9" data-e="17.3" data-bg="studio" data-tr="wipe" data-cam="12.9:1:720:540;17.3:1.03:720:510">
@@ -466,7 +466,8 @@ function headP(x,y,sc,rot,g,mood){let s=`<rect x="-18" y="-448" width="36" heigh
  if(g==='m')s+=`<path d="M-56 -500 Q-58 -560 0 -562 Q58 -560 56 -500 Q40 -532 0 -530 Q-30 -530 -56 -500Z" fill="${HAIR}"/>`;
  else s+=`<path d="M-60 -470 Q-70 -566 0 -568 Q70 -566 60 -470 Q58 -528 0 -530 Q-58 -528 -60 -470Z" fill="${HAIR}"/><path d="M40 -540 Q96 -520 84 -440 Q74 -470 52 -480Z" fill="${HAIR}"/>`;
  const ey=-494;
- s+=`<path d="M-30 ${ey+2} Q-20 ${ey-10} -10 ${ey+2}M10 ${ey+2} Q20 ${ey-10} 30 ${ey+2}" stroke="${HAIR}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-20 ${ey+26} Q0 ${ey+46} 20 ${ey+26}Z" fill="#8A3B2E"/>`;
+ if(mood==='annoyed')s+=`<path d="M-34 ${ey-20} L-10 ${ey-10}M34 ${ey-20} L10 ${ey-10}" stroke="${HAIR}" stroke-width="6" stroke-linecap="round"/><path d="M-30 ${ey-2} H-10 M10 ${ey-2} H30" stroke="${HAIR}" stroke-width="5" stroke-linecap="round"/><circle cx="-20" cy="${ey+3}" r="5" fill="${HAIR}"/><circle cx="20" cy="${ey+3}" r="5" fill="${HAIR}"/><path d="M-16 ${ey+40} Q0 ${ey+28} 16 ${ey+40}" stroke="#8A3B2E" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ else s+=`<path d="M-30 ${ey+2} Q-20 ${ey-10} -10 ${ey+2}M10 ${ey+2} Q20 ${ey-10} 30 ${ey+2}" stroke="${HAIR}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-20 ${ey+26} Q0 ${ey+46} 20 ${ey+26}Z" fill="#8A3B2E"/>`;
  s+=`<ellipse cx="-34" cy="${ey+18}" rx="10" ry="6" fill="#F09A8A" opacity=".5"/><ellipse cx="34" cy="${ey+18}" rx="10" ry="6" fill="#F09A8A" opacity=".5"/>`;
  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc}) translate(0 492)">${s}</g>`}
 window.extra=function(t){
@@ -480,7 +481,7 @@ window.extra=function(t){
   s+=`<rect x="300" y="600" width="840" height="70" rx="16" fill="#8A6240"/><rect x="318" y="556" width="810" height="56" rx="26" fill="#ECE6DA"/>`;
   s+=`<ellipse cx="430" cy="548" rx="96" ry="34" fill="#fff"/>`;
   // woman: same character style as the next scenes, lying on the pillow
-  s+=headP(448,516,0.82,-78,'f','happy');
+  s+=headP(448,516,0.82,-78,'f','annoyed');
   // man: shoulder/back + head (above her), same style as the next scenes
   s+=`<g transform="translate(${dx} ${dy})"><path d="M548 470 Q600 430 680 440 Q740 448 760 480 L760 540 L560 540Z" fill="${SK}"/>`+headP(560,414,0.86,-22,'m','happy')+`</g>`;
   // blanket hump (covers both bodies), top contour rocks
@@ -509,13 +510,14 @@ window.extra=function(t){
   if(p>0){const k=eOB(p);s+=`<g transform="translate(860 300) scale(${k}) rotate(-25)"><path d="M0 -40 H-60 A40 40 0 0 0 -60 40 H0Z" fill="#fff" stroke="#B9BEC8" stroke-width="4"/><path d="M-2 -42 H60 A42 42 0 0 1 60 42 H-2Z" fill="#F4EFE4" stroke="#B9AF9B" stroke-width="4"/></g>`+pill(860,420,'1 เม็ด',p,'#F3D9A4','#16171B',50);
    const q=cl((lt-1.4)/0.35);if(q>0)s+=`<g transform="translate(1150 320) scale(${eOB(q)})"><circle r="110" fill="#16171B" stroke="#D9B98A" stroke-width="6"/><ellipse rx="70" ry="22" cy="30" fill="#F3EEE3"/><path d="M-50 20 Q0 -40 50 20Z" fill="#C9874A"/></g>`+pill(1150,470,'หลังอาหาร',q,'#16171B','#F3D9A4',40)}
   $('v4').innerHTML=s}
- // S5 acne skin hair
- if(on(8.4,10.6)){const lt=t-8.4;let s='';
-  const HAIR2=`<g><path d="M-30 -48 Q-56 -20 -50 30 Q-46 56 -60 70 L60 70 Q46 56 50 30 Q56 -20 30 -48 Q0 -66 -30 -48Z" fill="#7A5230"/><ellipse cx="0" cy="-4" rx="30" ry="36" fill="${SK}"/><path d="M-32 -30 Q0 -62 32 -30 Q20 -44 0 -44 Q-20 -44 -32 -30Z" fill="#7A5230"/><path d="M-44 0 Q-40 30 -50 56 M44 0 Q40 30 50 56" stroke="#C9A06A" stroke-width="4" fill="none"/></g>`;
-  [['สิว',0.2,IC.acne],['ผิว',0.6,IC.skin],['ผม',1.0,HAIR2]].forEach(([l,d,ic],i)=>{const x=420+i*300;s+=`<g transform="translate(${x} 360) scale(1.4) translate(${-x} -360)">`+icoTile(x,360,cl((lt-d)/0.35),l,ic)+`</g>`});
+ // S5 acne skin hair immunity hormone (on the spoken words)
+ if(on(8.4,10.75)){let s='';
+  const HAIR2=`<g><path d="M-30 -48 Q-56 -20 -50 30 Q-46 56 -60 70 L60 70 Q46 56 50 30 Q56 -20 30 -48 Q0 -66 -30 -48Z" fill="#7A5230"/><ellipse cx="0" cy="-4" rx="30" ry="36" fill="${SK}"/><path d="M-32 -30 Q0 -62 32 -30 Q20 -44 0 -44 Q-20 -44 -32 -30Z" fill="#7A5230"/></g>`;
+  const HORM=sym(0,0,50,'m');
+  [['สิว',8.96,IC.acne],['ผิว',9.3,IC.skin],['ผม',9.68,HAIR2],['ภูมิ',10.0,IC.shield],['ฮอร์โมน',10.3,HORM]].forEach(([l,d,ic],i)=>{const x=240+i*240;s+=`<g transform="translate(${x} 380) scale(1.25) translate(${-x} -380)">`+icoTile(x,380,cl((t-d+0.08)/0.3),l,ic)+`</g>`});
   $('v5').innerHTML=s}
  // S6 Zn -> body -> water drops
- if(on(10.6,12.9)){const lt=t-10.6;let s=ZG+bodyS(720,'#7FD6F0',0.18);
+ if(on(10.75,12.9)){const lt=t-10.75;let s=ZG+bodyS(720,'#7FD6F0',0.18);
   for(let i=0;i<6;i++){const p=((lt*0.8+i/6)%1);s+=`<g opacity="${Math.sin(Math.PI*p)}">${silverCoin(lerp(260,640,p),lerp(260,420,p),26)}</g>`}
   for(let i=0;i<5;i++){const p=((lt*0.7+i/5)%1);s+=drop(lerp(800,1180,p),lerp(450,330,p),0.6,'#7FD6F0',Math.sin(Math.PI*p))}
   $('v6').innerHTML=s.replace(/id="sg7"/g,'id="sg6"').replace(/url\(#sg7\)/g,'url(#sg6)')}
