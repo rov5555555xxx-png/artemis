@@ -38,7 +38,7 @@ window.extra=function(t){
   s+=`<g opacity="${mo}" stroke="#D9B98A" stroke-width="7" stroke-linecap="round" fill="none"><path d="M${790+dx} 392 q14 -16 30 -4"/><path d="M${830+dx} 412 q18 -18 38 -6"/><path d="M${640+dx} 380 q-10 -18 -28 -12"/></g>`;
   // hearts rising
   for(let i=0;i<4;i++){const p=((t*0.55+i/4)%1);s+=`<g opacity="${Math.sin(Math.PI*p)}">${heart(500+i*80+Math.sin(t*3+i)*14,360-p*190,0.42+0.1*(i%2),i%2?'#FF7BB0':'#E5484D')}</g>`}
-  $('v1').innerHTML=`<g transform="${window.MIRROR?'translate(1440 0) scale(-1 1) ':''}translate(720 470) scale(1.12) translate(-720 -470)">${s}</g>`}
+  $('v1').innerHTML=`<g transform="${(window.MIRROR!==0)?'translate(1440 0) scale(-1 1) ':''}translate(720 470) scale(1.12) translate(-720 -470)">${s}</g>`}
  // S2 couple: she complains, his battery low
  if(on(2.2,4.6)){const lt=t-2.2;let s=bed(720,600,1.0);
   s+=person({x:520,y:640,s:0.82,g:'m',mood:'tired'})+person({x:940,y:640,s:0.8,g:'f',mood:'sad'});
