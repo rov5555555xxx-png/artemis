@@ -161,10 +161,10 @@ sc(2.6,5.0,t=>{let o='',h='';
 // 3. 5.0-6.8 each time = 2 scoops = 30 g protein (real scoop footage)
 sc(5.0,6.8,t=>{let o='',h='';
  const a=pop(t,5.02,.35),b=pop(t,5.35,.35);
- if(a>0)FTS.push({id:'ft1',x:290,y:370,size:400,s:a,o:cl(a*2),r:-3,frame:ftFrame(t)});
- if(b>0)FTS.push({id:'ft2',x:790,y:370,size:400,s:b,o:cl(b*2),r:3,frame:ftFrame(t,7)});
- o+=tag(290,612,'ช้อนที่ 1',-3,34,cl(a*2),a)+tag(790,612,'ช้อนที่ 2',3,34,cl(b*2),b);
- o+=g(`<text font-family="K" font-weight="900" font-size="110" text-anchor="middle" fill="${YEL}">+</text>`,{x:540,y:410,s:pop(t,5.4,.3)});
+ if(a>0)FTS.push({id:'ft1',x:300,y:430,size:330,s:a,o:cl(a*2),r:-3,frame:ftFrame(t)});
+ if(b>0)FTS.push({id:'ft2',x:780,y:430,size:330,s:b,o:cl(b*2),r:3,frame:ftFrame(t,7)});
+ o+=tag(300,200,'ช้อนที่ 1',-3,40,cl(a*2),a)+tag(780,200,'ช้อนที่ 2',3,40,cl(b*2),b);
+ o+=g(`<text font-family="K" font-weight="900" font-size="110" text-anchor="middle" fill="${YEL}">+</text>`,{x:540,y:470,s:pop(t,5.4,.3)});
  const w=write(t,[[540,770,'ครั้งละ โปรตีน 30 g',76,5.7,.8,YEL]]);o+=w.o;h+=w.h;
  return {o,h};});
 // 4. 6.8-11.5 the most protein I've seen: look at the bucket size, 10 lb = 4.5 kg
