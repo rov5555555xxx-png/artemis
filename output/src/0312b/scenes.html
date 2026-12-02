@@ -1,0 +1,91 @@
+.jar{background-image:url(jar.png)}.b30{background-image:url(box30.png)}.b60{background-image:url(box60.png)}
+.red{color:#FF6B6E;text-shadow:0 6px 0 #6E1416,0 14px 30px rgba(0,0,0,.6)}
+.blu{color:#7FD6F0;text-shadow:0 6px 0 #1F4E79,0 14px 30px rgba(0,0,0,.6)}
+.vsvg{position:absolute;overflow:visible}
+#confetti{display:none}
+</style></head><body>
+<div id="stage">
+<!-- S1 0-2.2 zinc is needed to make "water" -->
+<div class="scene" data-s="0" data-e="2.2" data-bg="studio" data-cam="0:1.04:720:500;2.2:1:720:540">
+ <div class="cam"><svg class="a vsvg" id="v1" data-at="-1" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="-1" data-an="fade" style="top:790px;font-size:80px">ซิงค์ จำเป็นต่อการ<span class="blu">สร้างน้ำ</span></div>
+</div>
+<!-- S2 2.2-4.6 girlfriend complains: short stamina -->
+<div class="scene" data-s="2.2" data-e="4.6" data-bg="studio" data-tr="wipe" data-cam="2.2:1:720:540;4.6:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v2" data-at="2.22" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="2.25" data-an="up" style="top:800px;font-size:76px">แฟนบ่น <span class="red">ไม่อึด</span> แป๊บเดียวหมดแรง</div>
+</div>
+<!-- S3 4.6-6.3 low volume, weak -->
+<div class="scene" data-s="4.6" data-e="6.3" data-bg="studio" data-tr="wipe" data-cam="4.6:1:720:540;6.3:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v3" data-at="4.62" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="4.65" data-an="up" style="top:800px;font-size:80px"><span class="red">น้ำน้อย</span> ไม่ค่อยพุ่ง</div>
+</div>
+<!-- S4 6.3-8.4 take this, 1 capsule after meals -->
+<div class="scene" data-s="6.3" data-e="8.4" data-bg="studio" data-tr="flash" data-cam="6.3:1.05:720:490;8.4:1:720:540">
+ <div class="cam">
+  <div class="a rays" data-at="6.25" data-an="fade" data-spin="12" style="left:110px;top:-40px;width:640px;height:640px"></div>
+  <div class="a glow" data-at="6.3" data-an="fade" style="left:190px;top:60px;width:500px;height:500px"></div>
+  <div class="a img jar" data-at="6.32" data-an="drop" data-float="0.3" style="left:300px;top:90px;width:280px;height:523px"></div>
+  <svg class="a vsvg" id="v4" data-at="6.35" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg>
+ </div>
+ <div class="a big cx wht" data-at="6.35" data-an="up" data-out="7.35" style="top:790px;font-size:80px">เอาตัวนี้ไปทานเลย!</div>
+ <div class="a big cx wht" data-at="7.4" data-an="up" style="top:790px;font-size:80px">วันละ <span class="hl" data-hl="7.6">1 เม็ด</span> หลังอาหาร</div>
+</div>
+<!-- S5 8.4-10.6 also acne, skin, hair -->
+<div class="scene" data-s="8.4" data-e="10.6" data-bg="studio" data-tr="wipe" data-cam="8.4:1:720:540;10.6:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v5" data-at="8.42" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="8.45" data-an="up" style="top:800px;font-size:80px">ช่วยทั้ง<span class="hl" data-hl="8.8">สิว ผิว ผม</span></div>
+</div>
+<!-- S6 10.6-12.9 body uses zinc to make "water" -->
+<div class="scene" data-s="10.6" data-e="12.9" data-bg="studio" data-tr="wipe" data-cam="10.6:1:720:540;12.9:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v6" data-at="10.62" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="10.65" data-an="up" style="top:800px;font-size:78px">ร่างกายใช้ซิงค์<span class="blu">สร้างน้ำ</span>ด้วย</div>
+</div>
+<!-- S7 12.9-17.3 low/weak -> want her to be impressed: try this -->
+<div class="scene" data-s="12.9" data-e="17.3" data-bg="studio" data-tr="wipe" data-cam="12.9:1:720:540;17.3:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v7" data-at="12.92" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="12.95" data-an="up" data-out="14.35" style="top:800px;font-size:80px">ใครที่<span class="red">น้ำน้อย ไม่พุ่ง</span></div>
+ <div class="a big cx wht" data-at="14.4" data-an="up" data-out="16.05" style="top:800px;font-size:80px">อยากให้แฟน<span class="hl" data-hl="14.9">ติดใจ</span></div>
+ <div class="a big cx gold" data-at="16.1" data-an="slam" style="top:800px;font-size:86px">ลองตัวนี้เลย!</div>
+</div>
+<!-- S8 17.3-22.0 basic mineral = raw material for making "water" -->
+<div class="scene" data-s="17.3" data-e="22.0" data-bg="studio" data-tr="iris" data-cam="17.3:1.04:720:500;22.0:1:720:540">
+ <div class="cam"><svg class="a vsvg" id="v8" data-at="17.32" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="17.35" data-an="up" data-out="19.65" style="top:800px;font-size:78px">แร่ธาตุพื้นฐานที่ใช้<span class="blu">สร้างน้ำ</span></div>
+ <div class="a big cx wht" data-at="19.7" data-an="up" style="top:800px;font-size:80px">= <span class="gold">วัตถุดิบ</span>ของผู้ชาย</div>
+</div>
+<!-- S9 22.0-25.0 30 / 60, recommend 60 -->
+<div class="scene" data-s="22.0" data-e="25.0" data-bg="studio" data-tr="wipe" data-cam="22.0:1:720:540;25.0:1.03:720:510">
+ <div class="cam">
+  <div class="a card new" data-at="22.02" data-an="left" style="left:200px;top:110px;width:480px;height:540px"></div>
+  <div class="a card new" data-at="22.1" data-an="right" style="left:760px;top:110px;width:480px;height:540px"></div>
+  <div class="a img b30" data-at="22.06" data-an="left" data-float="0.5" data-dim="23.7" style="left:330px;top:140px;width:220px;height:349px"></div>
+  <div class="a img b60" data-at="22.14" data-an="right" data-float="1.5" style="left:870px;top:130px;width:260px;height:413px"></div>
+  <div class="a cx" data-at="22.4" data-an="pop" data-dim="23.7" style="left:200px;width:480px;top:540px;text-align:center"><span class="pill p-white" style="font-size:50px">30 เม็ด</span></div>
+  <div class="a cx" data-at="22.9" data-an="pop" style="left:760px;width:480px;top:540px;text-align:center"><span class="pill p-gold" style="font-size:50px">60 เม็ด</span></div>
+  <div class="a" data-at="23.7" data-an="stamp" style="left:1150px;top:70px;width:150px;height:130px"><svg viewBox="0 0 150 130" width="150" height="130"><path d="M10 110L22 30L52 70L75 15L98 70L128 30L140 110Z" fill="#F3D9A4" stroke="#7A5B2E" stroke-width="6" stroke-linejoin="round"/></svg></div>
+ </div>
+ <div class="a big cx wht" data-at="22.05" data-an="up" data-out="23.6" style="top:790px;font-size:80px">มี <span class="hl" data-hl="22.3">30 กับ 60 เม็ด</span></div>
+ <div class="a big cx wht" data-at="23.65" data-an="up" style="top:790px;font-size:80px">แนะนำ <span class="gold">60 เม็ด</span></div>
+</div>
+<!-- S10 25.0-26.6 two months -->
+<div class="scene" data-s="25.0" data-e="26.6" data-bg="studio" data-tr="wipe" data-cam="25.0:1:720:540;26.6:1.03:720:510">
+ <div class="cam"><svg class="a vsvg" id="v10" data-at="25.02" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="25.05" data-an="up" style="top:790px;font-size:80px">กินได้ยาวๆ <span class="gold">2 เดือน</span></div>
+</div>
+<!-- S11 26.6-27.8 FDA registered, safe -->
+<div class="scene" data-s="26.6" data-e="27.8" data-bg="studio" data-tr="wipe" data-cam="26.6:1.03:720:510;27.8:1:720:540">
+ <div class="cam"><svg class="a vsvg" id="v11" data-at="26.62" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg></div>
+ <div class="a big cx wht" data-at="26.65" data-an="up" style="top:790px;font-size:80px">มี <span class="gold">อย.</span> ถูกต้อง ปลอดภัย</div>
+</div>
+<!-- S12 27.8-end basket -->
+<div class="scene" data-s="27.8" data-e="99" data-bg="studio" data-tr="flash" data-cam="27.8:1.05:720:490;30.53:1:720:540">
+ <div id="confetti"></div>
+ <div class="cam">
+  <div class="a glow" data-at="27.8" data-an="fade" style="left:140px;top:60px;width:480px;height:480px"></div>
+  <div class="a img jar" data-at="27.82" data-an="left" data-float="0.4" style="left:245px;top:100px;width:270px;height:504px"></div>
+  <svg class="a vsvg" id="v12" data-at="27.85" data-an="fade" style="left:0;top:0;width:1440px;height:1080px" viewBox="0 0 1440 1080"></svg>
+ </div>
+ <div class="a big cx wht" data-at="27.85" data-an="up" data-out="28.9" style="top:790px;font-size:80px">ใครที่อยาก<span class="blu">น้ำเยอะ</span></div>
+ <div class="a big cx wht" data-at="28.95" data-an="up" style="top:790px;font-size:80px">กด<span class="hl" data-hl="29.3">ตะกร้าสีเหลือง</span>ได้เลย!</div>
+</div>
