@@ -267,11 +267,12 @@ window.render=async function(t){UID=0;FTS=[];let o='',h='';
 render(0);
 </script><script>
 window.render=async function(){UID=0;let o='';
- o+=`<text x="540" y="180" font-family="K" font-weight="800" font-size="80" text-anchor="middle" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="6">ถังเดียว กินได้</text>`;
- o+=`<text x="540" y="320" font-family="K" font-weight="900" font-size="120" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="8">เกือบ 4 เดือน!</text>`;
- o+=ch('M170,355 Q540,380 910,353',1,9,YEL);
- o+=ch('M560,920 L960,920',1,8);o+=soyTub(760,920,480);
- o+=tag(280,560,'113 ครั้ง',-4,52)+tag(280,720,'ครั้งละ 30 g',3,46);
+ o+=`<text x="540" y="150" font-family="K" font-weight="800" font-size="78" text-anchor="middle" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="6">ถังเดียว กินได้</text>`;
+ o+=`<text x="540" y="285" font-family="K" font-weight="900" font-size="118" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="8">เกือบ 4 เดือน!</text>`;
+ o+=ch('M170,320 Q540,345 910,318',1,9,YEL);
+ o+=ch('M560,820 L960,820',1,8);o+=soyTub(760,820,430);
+ o+=tag(280,470,'113 ครั้ง',-4,52)+tag(280,630,'ครั้งละ 30 g',3,46);
+ const W2=900,H2=W2*177/1080;o+=`<g transform="translate(540,935) rotate(-1)"><rect x="${-W2/2-10}" y="${-H2/2-10}" width="${W2+20}" height="${H2+20}" rx="14" fill="#fbfaf6"/><image href="price1208.png" x="${-W2/2}" y="${-H2/2}" width="${W2}" height="${H2}" preserveAspectRatio="none"/></g>`;
  sv.innerHTML=DEFS+o;capEl.innerHTML='';};
 render();
 </script></body></html>
