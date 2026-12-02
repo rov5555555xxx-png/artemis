@@ -8,6 +8,13 @@ function arc(x0,y0,dist,h,p,col){const n=14;let s='';for(let i=0;i<n;i++){const 
 function bubble(x,y,w,h,txt,p){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="30" fill="#fff"/><path d="M${-w/2+40} ${h/2-4} l-20 40 l50 -40Z" fill="#fff"/><text y="14" text-anchor="middle" font-family="K" font-weight="900" font-size="40" fill="#16171B">${txt}</text></g>`}
 function cal2(x,y,m,p){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-130" y="-120" width="260" height="245" rx="26" fill="#16171B" stroke="#D9B98A" stroke-width="6"/><rect x="-130" y="-120" width="260" height="66" rx="26" fill="#D9B98A"/><text y="-74" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#16171B">เดือนที่ ${m}</text><text y="70" text-anchor="middle" font-family="K" font-weight="900" font-size="110" fill="#fff">30</text></g>`}
 function basket(x,y,s,t){const b=Math.sin(t*6)*8;return `<g transform="translate(${x} ${y+b}) scale(${s})"><path d="M-110 -50 H110 L85 75 H-85Z" fill="#FFD23F" stroke="#16171B" stroke-width="8" stroke-linejoin="round"/><path d="M-66 -50 Q-66 -125 0 -125 Q66 -125 66 -50" fill="none" stroke="#16171B" stroke-width="10"/><path d="M-50 -15 V50 M0 -15 V50 M50 -15 V50" stroke="#16171B" stroke-width="6"/></g>`}
+function headP(x,y,sc,rot,g,mood){let s=`<rect x="-18" y="-448" width="36" height="40" rx="10" fill="${SKD}"/><ellipse cx="0" cy="-492" rx="54" ry="60" fill="${SK}"/>`;
+ if(g==='m')s+=`<path d="M-56 -500 Q-58 -560 0 -562 Q58 -560 56 -500 Q40 -532 0 -530 Q-30 -530 -56 -500Z" fill="${HAIR}"/>`;
+ else s+=`<path d="M-60 -470 Q-70 -566 0 -568 Q70 -566 60 -470 Q58 -528 0 -530 Q-58 -528 -60 -470Z" fill="${HAIR}"/><path d="M40 -540 Q96 -520 84 -440 Q74 -470 52 -480Z" fill="${HAIR}"/>`;
+ const ey=-494;
+ s+=`<path d="M-30 ${ey+2} Q-20 ${ey-10} -10 ${ey+2}M10 ${ey+2} Q20 ${ey-10} 30 ${ey+2}" stroke="${HAIR}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-20 ${ey+26} Q0 ${ey+46} 20 ${ey+26}Z" fill="#8A3B2E"/>`;
+ s+=`<ellipse cx="-34" cy="${ey+18}" rx="10" ry="6" fill="#F09A8A" opacity=".5"/><ellipse cx="34" cy="${ey+18}" rx="10" ry="6" fill="#F09A8A" opacity=".5"/>`;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc}) translate(0 492)">${s}</g>`}
 window.extra=function(t){
  const on=(a,b)=>t>=a-0.05&&t<b+0.45;
  // S1 (v2) couple under the blanket, blanket rocking
@@ -18,24 +25,10 @@ window.extra=function(t){
   s+=`<rect x="290" y="250" width="44" height="440" rx="14" fill="#6B4A2E"/><rect x="1110" y="430" width="36" height="260" rx="12" fill="#6B4A2E"/>`;
   s+=`<rect x="300" y="600" width="840" height="70" rx="16" fill="#8A6240"/><rect x="318" y="556" width="810" height="56" rx="26" fill="#ECE6DA"/>`;
   s+=`<ellipse cx="430" cy="548" rx="96" ry="34" fill="#fff"/>`;
-  // woman: nicer frontal face, tilted toward him
-  s+=`<g transform="translate(436 512) rotate(${window.WROT==null?14:window.WROT})">`+
-   `<path d="M-58 -8 Q-62 -60 0 -62 Q62 -60 58 -8 Q62 30 50 50 Q20 40 0 44 Q-20 40 -50 50 Q-62 30 -58 -8Z" fill="${HAIR}"/>`+
-   `<path d="M-50 30 Q-90 40 -96 60 Q-70 58 -40 50Z M48 34 Q80 50 84 62 Q60 60 38 50Z" fill="${HAIR}"/>`+
-   `<ellipse cx="0" cy="4" rx="41" ry="47" fill="${SK}"/>`+
-   `<path d="M-45 0 Q-48 -50 0 -54 Q48 -50 45 0 Q40 -26 12 -34 Q4 -24 -2 -36 Q-30 -30 -45 0Z" fill="${HAIR}"/>`+
-   `<path d="M-27 6 q10 9 20 0 M7 6 q10 9 20 0" stroke="#2B1E19" stroke-width="4.5" fill="none" stroke-linecap="round"/>`+
-   `<path d="M-27 7 l-6 -3 M7 7 l-1 0 M27 7 l6 -3" stroke="#2B1E19" stroke-width="3.5" stroke-linecap="round"/>`+
-   `<path d="M-26 -8 q10 -5 18 -1 M8 -9 q10 -4 18 1" stroke="#3A2A22" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>`+
-   `<path d="M1 14 q-4 9 3 11" stroke="${SKD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`+
-   `<ellipse cx="-24" cy="22" rx="10" ry="6" fill="#F29A9A" opacity=".75"/><ellipse cx="24" cy="22" rx="10" ry="6" fill="#F29A9A" opacity=".75"/>`+
-   `<path d="M-9 32 Q-4 29 0 31 Q4 29 9 32 Q4 39 0 39 Q-4 39 -9 32Z" fill="#E0566B"/>`+
-   `</g>`;
-  // man: shoulder/back + head (above her, facing left)
-  s+=`<g transform="translate(${dx} ${dy})"><path d="M548 470 Q600 430 680 440 Q740 448 760 480 L760 540 L560 540Z" fill="${SK}"/>`;
-  s+=`<rect x="540" y="438" width="34" height="40" rx="10" fill="${SKD}" transform="rotate(-30 557 458)"/>`;
-  s+=`<ellipse cx="540" cy="418" rx="50" ry="54" fill="${SK}"/><path d="M490 406 Q484 354 540 352 Q600 354 596 420 Q588 400 570 394 Q560 384 536 386 Q512 386 498 400Z" fill="${HAIR}"/><path d="M500 402 q10 -6 22 -2" stroke="${HAIR}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  s+=`<path d="M512 416 q-8 6 -14 2" stroke="#3A2A22" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="510" cy="436" rx="9" ry="5" fill="#F29A9A" opacity=".8"/><path d="M582 424 a8 10 0 1 0 0.1 0" fill="${SKD}"/></g>`;
+  // woman: same character style as the next scenes, lying on the pillow
+  s+=headP(448,516,0.82,-78,'f','happy');
+  // man: shoulder/back + head (above her), same style as the next scenes
+  s+=`<g transform="translate(${dx} ${dy})"><path d="M548 470 Q600 430 680 440 Q740 448 760 480 L760 540 L560 540Z" fill="${SK}"/>`+headP(560,414,0.86,-22,'m','happy')+`</g>`;
   // blanket hump (covers both bodies), top contour rocks
   const T=(x,y)=>`${x} ${y}`;
   s+=`<path d="M330 600 L330 572 Q400 548 470 ${566} Q520 ${520+dy} ${560+dx} ${490+dy} Q${640+dx} ${452+hu} ${740+dx} ${450+hu} Q${860+dx*0.6} ${452+hu*0.8} 930 ${500+hu*0.4} Q1020 540 1110 548 L1120 600Z" fill="#3B4F7A" stroke="#2A3A5E" stroke-width="6" stroke-linejoin="round"/>`;
