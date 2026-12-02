@@ -169,12 +169,14 @@ sc(5.0,6.8,t=>{let o='',h='';
  return {o,h};});
 // 4. 6.8-11.5 the most protein I've seen: look at the bucket size, 10 lb = 4.5 kg
 sc(6.8,13.6,t=>{let o='',h='';
- o+=soyTub(430,800,520);
- const d1='M870,300 L870,790',d2='M850,330 L870,300 L890,330',d3='M850,760 L870,790 L890,760';
- const hs=drawSeq(t,'chalk',[{d:d1,a:7.0,dur:.5},{d:d2,a:7.55,dur:.12},{d:d3,a:7.75,dur:.12}],{exit:.3});o+=ch(d1,hs.p[0],8)+ch(d2,hs.p[1],8)+ch(d3,hs.p[2],8);h+=hs.hand;
- o+=g(`<text font-family="K" font-weight="900" font-size="64" text-anchor="middle" fill="${YEL}">ใหญ่!</text>`,{x:880,y:270,s:pop(t,8.0,.35),r:8});
- const w=write(t,[[300,150,'10 ปอนด์',78,9.5,.7,CH]]);o+=w.o;h+=w.h;
- o+=g(`<text font-family="K" font-weight="900" font-size="120" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="10">= 4.5 กก.</text>`,{x:720,y:165,s:pop(t,11.5,.4),r:-3});
+ // after "ใหญ่!" the tub + arrow slide left so the numbers can sit lower, on the right, away from the top edge
+ const sl=eio(P(t,8.6,.6));const tx=lerp(430,290,sl),ax=lerp(870,580,sl);
+ o+=soyTub(tx,800,520);
+ const d1=`M${ax},300 L${ax},790`,d2=`M${ax-20},330 L${ax},300 L${ax+20},330`,d3=`M${ax-20},760 L${ax},790 L${ax+20},760`;
+ const hs=drawSeq(t,'chalk',[{d:'M870,300 L870,790',a:7.0,dur:.5},{d:'M850,330 L870,300 L890,330',a:7.55,dur:.12},{d:'M850,760 L870,790 L890,760',a:7.75,dur:.12}],{exit:.3});o+=ch(d1,hs.p[0],8)+ch(d2,hs.p[1],8)+ch(d3,hs.p[2],8);h+=hs.hand;
+ o+=g(`<text font-family="K" font-weight="900" font-size="64" text-anchor="middle" fill="${YEL}">ใหญ่!</text>`,{x:ax+10,y:270,s:pop(t,8.0,.35),r:8});
+ const w=write(t,[[810,430,'10 ปอนด์',80,9.5,.7,CH]]);o+=w.o;h+=w.h;
+ o+=g(`<text font-family="K" font-weight="900" font-size="92" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="10">= 4.5 กก.</text>`,{x:810,y:580,s:pop(t,11.5,.4),r:-3});
  return {o,h};});
 // 5. 11.5-16.4 most people order at the start of the month because it's cheaper (calendar, first days circled with marker)
 sc(13.6,16.4,t=>{let o='',h='';
