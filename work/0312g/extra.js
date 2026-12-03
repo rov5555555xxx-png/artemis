@@ -31,9 +31,9 @@ window.extra=function(t){
   $('v1').innerHTML=s}
  // S2 split VS: absorption meters, then old dims + red ring on new
  if(on(2.7,4.9)){const lt=t-2.7;const dim=cl((lt-1.2)/0.3);let s='';
-  s+=`<g opacity="${1-0.55*dim}">${jarAt('biotin.png',380,720,480)}${meter(160,820,440,0.55*eOC(cl((lt-0.2)/0.8)),BLU,'การดูดซึม')}${chip(380,170,'สูตรเก่า',1,'#fff',BLD,50)}</g>`;
-  s+=jarAt('jar.png',1060,720,480)+meter(840,820,440,0.92*eOC(cl((lt-1.2)/0.7)),SIL,'การดูดซึม')+chip(1060,170,'สูตรใหม่',1,'#141414','#fff',50,SIL);
-  s+=vsBadge(720,520,t)+annot(1060,852,250,52,(lt-1.7)/0.3);
+  s+=`<g opacity="${1-0.55*dim}">${jarAt('biotin.png',380,790,680)}${meter(140,880,480,0.55*eOC(cl((lt-0.2)/0.8)),BLU,'การดูดซึม')}</g>`;
+  s+=jarAt('jar.png',1060,790,680)+meter(820,880,480,0.92*eOC(cl((lt-1.2)/0.7)),SIL,'การดูดซึม');
+  s+=vsBadge(720,470,t)+annot(1060,915,270,44,(lt-1.7)/0.3);
   $('v2').innerHTML=s}
  // S3 old (blue theme): hourly bars, peak at 2 h then leaves the body
  if(on(4.9,7.0)){const lt=t-4.9;let s=bars(250,940,940,560,fOld,cl((lt-0.1)/1.0),'#7FC4FF');
@@ -51,14 +51,13 @@ window.extra=function(t){
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#141414',40);
   s+=arw(X(2),by(fNew,4)-10,X(6)+15,by(fNew,4)-10,'#fff',(lt-0.8)/0.4);
   s+=chip(X(4),by(fNew,4)-90,'คงที่ถึง 6 ชม.',cl((lt-0.9)/0.3),'#fff','#141414',40);
-  s+=chip(X(6),250,'6 ชม.',cl((lt-1.15)/0.3),'#E5484D','#fff',46);
   s+=arw(X(6)+25,by(fNew,6)+5,X(10),by(fNew,10)-15,'#FF9F43',(lt-1.4)/0.45);
   $('v4').innerHTML=s}
  // S5 split scoreboard tiles
- if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',380,400,280)+jarAt('jar.png',1060,400,280)+vsBadge(720,300,t);
-  s+=tile(190,460,380,230,'ดูดซึม','ดี',0,(lt-0.2)/0.3)+tile(870,460,380,230,'ดูดซึม','ดีกว่า',1,(lt-0.4)/0.3,1);
-  s+=tile(190,740,380,230,'อยู่ในร่างกาย','2–8 ชม.',0,(lt-1.2)/0.3,0,68)+tile(870,740,380,230,'อยู่ในร่างกาย','6–10 ชม.',1,(lt-1.4)/0.3,1,74);
-  s+=annot(1060,715,240,300,(lt-2.2)/0.3);
+ if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',1060,400,280)+jarAt('jar.png',380,400,280)+vsBadge(720,300,t);
+  s+=tile(870,460,380,230,'ดูดซึม','ดี',0,(lt-0.2)/0.3)+tile(190,460,380,230,'ดูดซึม','ดีกว่า',1,(lt-0.4)/0.3,1);
+  s+=tile(870,740,380,230,'อยู่ในร่างกาย','2–8 ชม.',0,(lt-1.2)/0.3,0,68)+tile(190,740,380,230,'อยู่ในร่างกาย','6–10 ชม.',1,(lt-1.4)/0.3,1,74);
+  s+=annot(380,715,240,300,(lt-2.2)/0.3);
   $('v5').innerHTML=s}
  // S6 quality: capsule (pellets) + silver quality seal
  if(on(12.8,16.1)){const lt=t-12.8;let s=halo(720,470,330,t,SIL);
