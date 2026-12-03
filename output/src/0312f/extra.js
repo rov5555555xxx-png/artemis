@@ -14,7 +14,7 @@ function bars(x0,y0,W,H,fn,prog,col,hl,n){n=n||9;let s=`<rect x="${x0-50}" y="${
  s+=`<text x="${x0+W+10}" y="${y0+46}" text-anchor="start" font-family="K" font-weight="800" font-size="30" fill="rgba(255,255,255,.75)"> ชม.</text>`;return s}
 const fOld=h=>[0.12,0.7,1.0,0.72,0.48,0.3,0.18,0.1,0.05][h], fNew=h=>[0.1,0.62,0.82,0.85,0.86,0.86,0.86,0.66,0.46,0.3,0.17][h];
 function annot(cx,cy,rx,ry,p){if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(rx+ry)*1.1;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-5 ${cx} ${cy})"/>`}
-function tile(x,y,w,h,head,val,dark,p,big){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x+w/2} ${y+h/2}) scale(${k}) translate(${-x-w/2} ${-y-h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dark?'#141414':'#fff'}" stroke="${dark?SIL:'#BFD6F5'}" stroke-width="6"/><text x="${x+w/2}" y="${y+62}" text-anchor="middle" font-family="K" font-weight="800" font-size="36" fill="${dark?SIL:'#5B7BB0'}">${head}</text><text x="${x+w/2}" y="${y+h-44}" text-anchor="middle" font-family="K" font-weight="900" font-size="${big?86:70}" fill="${dark?'#fff':BLD}">${val}</text></g>`}
+function tile(x,y,w,h,head,val,dark,p,big,fs){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x+w/2} ${y+h/2}) scale(${k}) translate(${-x-w/2} ${-y-h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dark?'#141414':'#fff'}" stroke="${dark?SIL:'#BFD6F5'}" stroke-width="6"/><text x="${x+w/2}" y="${y+62}" text-anchor="middle" font-family="K" font-weight="800" font-size="36" fill="${dark?SIL:'#5B7BB0'}">${head}</text><text x="${x+w/2}" y="${y+h-44}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||(big?86:70)}" fill="${dark?'#fff':BLD}">${val}</text></g>`}
 function podium(cx,by,w,h,col,num,p){if(p<=0)return '';const k=eOC(cl(p));const hh=h*k;return `<rect x="${cx-w/2}" y="${by-hh}" width="${w}" height="${hh}" rx="14" fill="${col}"/><text x="${cx}" y="${by-hh+90}" text-anchor="middle" font-family="K" font-weight="900" font-size="90" fill="rgba(0,0,0,.35)">${num}</text>`}
 function medal(x,y,s,p){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${s*eOB(cl(p))})"><path d="M-40 -110 L-10 -30 M40 -110 L10 -30" stroke="#E5484D" stroke-width="26"/><circle r="62" fill="#E7EAF0" stroke="${SIL2}" stroke-width="8"/><circle r="44" fill="none" stroke="${SIL2}" stroke-width="4"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="52" fill="#141414">1</text></g>`}
 function tickRow(x,y,txt,p){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-20" y="-50" width="${txt.length*26+150}" height="100" rx="26" fill="#fff"/><circle cx="40" cy="0" r="32" fill="#2EC4B6"/><path d="M24 2 l11 11 22 -24" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="16" font-family="K" font-weight="900" font-size="46" fill="#141414">${txt}</text></g>`}
@@ -42,7 +42,7 @@ window.extra=function(t){
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#0B2A55',40);
   s+=chip(x2,250,'2 ชม.',cl((lt-0.85)/0.3),'#E5484D','#fff',46);
   s+=arw(bx(2)+25,by(fOld,2)+5,bx(8),by(fOld,8)-15,'#FF5A5F',(lt-1.1)/0.5);
-  s+=chip(bx(6)+20,by(fOld,5)-110,'2–8 ชม. ลดลง = ขับออก',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
+  s+=chip(bx(6)+20,by(fOld,5)-110,'2–8 ชม. ลดลง',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
   $('v3').innerHTML=s}
  // S4 iCAP (black theme): 0-10 h, stays high to 6 h, then eases down 6-10 h
  if(on(7.0,9.3)){const lt=t-7.0,N=11,X=i=>bx(i,N);let s=bars(250,940,940,560,fNew,cl((lt-0.1)/1.0),SIL,lt>1.2?[1,2,3,4,5,6]:null,N);
@@ -59,7 +59,7 @@ window.extra=function(t){
  // S5 split scoreboard tiles
  if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',380,400,280)+jarAt('jar.png',1060,400,280)+vsBadge(720,300,t);
   s+=tile(190,460,380,230,'ดูดซึม','ดี',0,(lt-0.2)/0.3)+tile(870,460,380,230,'ดูดซึม','ดีกว่า',1,(lt-0.4)/0.3,1);
-  s+=tile(190,740,380,230,'อยู่ในร่างกาย','2 ชม.',0,(lt-1.2)/0.3)+tile(870,740,380,230,'อยู่ในร่างกาย','6 ชม.',1,(lt-1.4)/0.3,1);
+  s+=tile(190,740,380,230,'อยู่ในร่างกาย','2–8 ชม.',0,(lt-1.2)/0.3,0,68)+tile(870,740,380,230,'อยู่ในร่างกาย','6–10 ชม.',1,(lt-1.4)/0.3,1,74);
   s+=annot(1060,715,240,300,(lt-2.2)/0.3);
   $('v5').innerHTML=s}
  // S6 quality: capsule (pellets) + silver quality seal
