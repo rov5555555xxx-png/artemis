@@ -66,13 +66,15 @@ window.extra=function(t){
   s+=silverCoin(320,860,90);
   for(let i=0;i<4;i++)s+=shine(420+i*200,180+(i%2)*560,1.1,((t*0.7+i/4)%1));
   $('v6').innerHTML=s}
- // S7 podium: iCAP #1 (silver), old #2 (blue)
- if(on(16.1,19.4)){const lt=t-16.1;let s='';
-  s+=podium(400,1040,360,200,'#3F7FE0','2',(lt-0.1)/0.4)+podium(1040,1040,360,330,'#C9CED8','1',(lt-0.2)/0.4);
-  if(lt>0.4)s+=`<g opacity="${0.6}">${jarAt('biotin.png',400,840,300)}</g>`;
-  if(lt>0.5){const k=eOB(cl((lt-0.5)/0.4));s+=`<g transform="translate(1040 710) scale(${k}) translate(-1040 -710)">${jarAt('jar.png',1040,710,400)}</g>`}
-  s+=medal(1270,300,1,(lt-1.0)/0.35)+chip(1040,200,'คุณภาพสูง',cl((lt-1.3)/0.3),'#fff','#141414',44);
-  s+=annot(1040,520,230,270,(lt-2.3)/0.3);
+ // S7 real capsule photos (polaroid stack) -> iCAP answers it
+ if(on(16.1,19.4)){const lt=t-16.1;let s='';const mv=eIO(cl((lt-2.15)/0.45));
+  const gx=720-260*mv,gy=560+40*mv,gs=1-0.38*mv;
+  let g='';[['ph3.jpg',-9,-70,0.05],['ph1.jpg',7,60,0.45],['ph2.jpg',-2,0,0.85]].forEach(([f,r,dx,st])=>{const p=cl((lt-st)/0.35);if(p<=0)return;const k=eOB(p);
+   g+=`<g transform="translate(${dx*k} ${(1-k)*500}) rotate(${r*k})" opacity="${cl(p*3)}"><rect x="-300" y="-300" width="600" height="660" rx="22" fill="#fff" stroke="${SIL}" stroke-width="4"/><rect x="-300" y="-300" width="600" height="660" rx="22" fill="none" filter="none"/><image href="${f}" x="-276" y="-276" width="552" height="552" preserveAspectRatio="xMidYMid slice"/><text y="330" text-anchor="middle" font-family="K" font-weight="900" font-size="40" fill="#141414">Zn · iCAP</text></g>`});
+  s+=`<g transform="translate(${gx} ${gy}) scale(${gs})"><ellipse cx="0" cy="390" rx="320" ry="30" fill="rgba(0,0,0,.35)"/>${g}</g>`;
+  s+=chip(720-260*mv,150+40*mv,'ซิงค์คุณภาพสูง',cl((lt-1.25)/0.3),'#fff','#141414',50,SIL);
+  if(lt>2.25){const k=eOB(cl((lt-2.25)/0.4));s+=`<g transform="translate(1040 960) scale(${k}) translate(-1040 -960)">${jarAt('jar.png',1040,960,560)}</g>`;
+   s+=medal(1250,360,1,(lt-2.55)/0.35)+chip(1040,1060,'ตอบโจทย์กว่า ✓',cl((lt-2.6)/0.3),'#2EC4B6','#fff',46)}
   $('v7').innerHTML=s}
  // S8 price a bit higher -> quality ticks
  if(on(19.4,23.8)){const lt=t-19.4;let s='';
@@ -83,7 +85,7 @@ window.extra=function(t){
   $('v8').innerHTML=s}
  // S9 finale
  if(on(23.8,99)){const lt=t-23.8;const k=eOB(cl(lt/0.4));let s=halo(720,620,420,t,SIL);
-  s+=`<g transform="translate(720 900) scale(${k}) translate(-720 -900)">${jarAt('jar.png',470,920,560)}${jarAt('box60.png',1000,920,520)}</g>`;
+  s+=`<g transform="translate(720 900) scale(${k}) translate(-720 -900)">${jarAt('box60.png',880,920,520)}${jarAt('jar.png',560,930,560)}</g>`;
   s+=tickRow(170,1060,'ดูดซึมดีกว่า',(lt-0.4)/0.3)+tickRow(790,1060,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
   for(let i=0;i<6;i++)s+=shine(300+i*170,420+(i%2)*450,1.2,((t*0.9+i/6)%1));
   $('v9').innerHTML=s}
