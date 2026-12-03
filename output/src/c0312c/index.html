@@ -187,7 +187,7 @@ sc(12.3,15.1,t=>{let o='',h='';
 // 5b. 15.1-16.56 NEW LINE "ราคาแต่ละช่วงยังไม่เท่ากันนะ": the real price bars flip in the SAME spot (1,208 -> 1,669 -> 2,188)
 sc(15.1,16.56,t=>{let o='',h='';
  o+=soyTub(540,500,330);
- const vals=['1,6XX','1,8XX','2,0XX','2,XXX'],cols=['#2faa58','#e0a020','#e8641c','#e2332f'];const k=Math.min(3,Math.floor((t-15.1)/.36));
+ const vals=['1,6XX','1,8XX','2,0XX','2,2XX'],cols=['#2faa58','#e0a020','#e8641c','#e2332f'];const k=Math.min(3,Math.floor((t-15.1)/.36));
  o+=g(`<rect x="-230" y="-70" width="460" height="140" rx="26" fill="${cols[k]}" stroke="#fff" stroke-width="6"/><text y="30" font-family="K" font-weight="900" font-size="96" text-anchor="middle" fill="#fff">฿${vals[k]}</text>`,{x:540,y:680,s:pop(t,15.1+k*.36,.22)});
  o+=ch('M820,760 L820,600',P(t,15.15,1.2),12,RED)+ch('M790,632 L820,598 L850,632',P(t,16.2,.15),12,RED);
  o+=g(`<rect x="-250" y="-40" width="500" height="80" rx="40" fill="${RED}"/><text y="15" font-family="K" font-weight="900" font-size="44" text-anchor="middle" fill="#fff">แต่ละช่วงราคาไม่เท่ากัน</text>`,{x:540,y:150,s:pop(t,15.15,.3)});
