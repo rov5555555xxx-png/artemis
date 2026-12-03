@@ -19,6 +19,9 @@ function podium(cx,by,w,h,col,num,p){if(p<=0)return '';const k=eOC(cl(p));const 
 function medal(x,y,s,p){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${s*eOB(cl(p))})"><path d="M-40 -110 L-10 -30 M40 -110 L10 -30" stroke="#E5484D" stroke-width="26"/><circle r="62" fill="#E7EAF0" stroke="${SIL2}" stroke-width="8"/><circle r="44" fill="none" stroke="${SIL2}" stroke-width="4"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="52" fill="#141414">1</text></g>`}
 function tickRow(x,y,txt,p){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-20" y="-50" width="${txt.length*26+150}" height="100" rx="26" fill="#fff"/><circle cx="40" cy="0" r="32" fill="#2EC4B6"/><path d="M24 2 l11 11 22 -24" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="16" font-family="K" font-weight="900" font-size="46" fill="#141414">${txt}</text></g>`}
 function shine(x,y,s,p){return sparkle(x,y,s,p).replace(/fill="#F[0-9A-F]+"/,'fill="#fff"')}
+function arw(x1,y1,x2,y2,col,p){if(p<=0)return '';const k=eOC(cl(p));const ex=x1+(x2-x1)*k,ey=y1+(y2-y1)*k,a=Math.atan2(y2-y1,x2-x1)*57.3;
+ return `<path d="M${x1} ${y1} L${ex} ${ey}" stroke="rgba(0,0,0,.35)" stroke-width="22" stroke-linecap="round" transform="translate(0 6)"/><path d="M${x1} ${y1} L${ex} ${ey}" stroke="${col}" stroke-width="16" stroke-linecap="round"/><g transform="translate(${ex} ${ey}) rotate(${a})"><path d="M14 0 L-34 -30 L-24 0 L-34 30Z" fill="${col}" stroke="${col}" stroke-width="6" stroke-linejoin="round"/></g>`}
+const bx=i=>250+940*(i+0.5)/9, by=(f,i)=>940-560*f(i)-55;
 window.extra=function(t){
  const on=(a,b)=>t>=a-0.05&&t<b+0.45;
  // S1 iCAP hero on black/silver, silver halo + NEW chip
@@ -35,16 +38,21 @@ window.extra=function(t){
  // S3 old (blue theme): hourly bars, peak at 2 h then leaves the body
  if(on(4.9,7.0)){const lt=t-4.9;let s=bars(250,940,940,560,fOld,cl((lt-0.1)/1.0),'#7FC4FF');
   s+=jarAt('biotin.png',1180,330,200);
-  const x2=250+940*2.5/9;s+=chip(x2,250,'2 ชม.',cl((lt-0.9)/0.3),'#E5484D','#fff',46)+annot(x2,380,90,60,(lt-1.1)/0.3);
-  if(lt>1.3){for(let i=0;i<6;i++){const q=((lt*0.8+i/6)%1);s+=`<circle cx="${x2+120+q*520}" cy="${440+Math.sin(q*6+i)*30}" r="14" fill="#7FC4FF" opacity="${(1-q)*cl((lt-1.3)/0.3)}"/>`}
-   s+=chip(900,520,'ขับออก →',cl((lt-1.4)/0.3),'#fff','#E5484D',42)}
+  const x2=bx(2);s+=arw(bx(0),by(fOld,0)-10,bx(2)-20,by(fOld,2)+5,'#2EE59D',(lt-0.45)/0.35);
+  s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#0B2A55',40);
+  s+=chip(x2,250,'2 ชม.',cl((lt-0.85)/0.3),'#E5484D','#fff',46);
+  s+=arw(bx(2)+25,by(fOld,2)+5,bx(8),by(fOld,8)-15,'#FF5A5F',(lt-1.1)/0.5);
+  s+=chip(bx(6)+20,by(fOld,5)-110,'ลดลง = ขับออก',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
   $('v3').innerHTML=s}
  // S4 iCAP (black theme): bars stay high to 6 h + padlock
  if(on(7.0,9.3)){const lt=t-7.0;let s=bars(250,940,940,560,fNew,cl((lt-0.1)/1.0),SIL,lt>1.3?[1,2,3,4,5,6]:null);
   s+=jarAt('jar.png',1180,330,200);
   const lk=lt<0.8;s+=`<g transform="translate(300 230)">${lock(0,0,0.9,lk,SIL)}</g>`;
-  const x6=250+940*6.5/9;s+=chip(x6,250,'6 ชม.',cl((lt-1.3)/0.3),'#E5484D','#fff',46);
-  s+=annot(250+940*3.9/9,420,330,90,(lt-1.5)/0.3);
+  const x6=250+940*6.5/9;s+=chip(x6+60,250,'6 ชม.',cl((lt-1.3)/0.3),'#E5484D','#fff',46);
+  s+=arw(bx(0),by(fNew,0)-10,bx(2)-20,by(fNew,2)+5,'#2EE59D',(lt-0.45)/0.35);
+  s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#141414',40);
+  s+=arw(bx(2)+10,by(fNew,4)-10,bx(6)+20,by(fNew,4)-10,'#fff',(lt-0.9)/0.5);
+  s+=chip(bx(4),by(fNew,4)-90,'คงที่ →',cl((lt-1.0)/0.3),'#fff','#141414',40);
   $('v4').innerHTML=s}
  // S5 split scoreboard tiles
  if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',380,400,280)+jarAt('jar.png',1060,400,280)+vsBadge(720,300,t);
@@ -60,11 +68,11 @@ window.extra=function(t){
   $('v6').innerHTML=s}
  // S7 podium: iCAP #1 (silver), old #2 (blue)
  if(on(16.1,19.4)){const lt=t-16.1;let s='';
-  s+=podium(470,1080,360,220,'#3F7FE0','2',(lt-0.1)/0.4)+podium(970,1080,360,360,'#C9CED8','1',(lt-0.2)/0.4);
-  if(lt>0.4)s+=`<g opacity="${0.6}">${jarAt('biotin.png',470,860,330)}</g>`;
-  if(lt>0.5){const k=eOB(cl((lt-0.5)/0.4));s+=`<g transform="translate(970 720) scale(${k}) translate(-970 -720)">${jarAt('jar.png',970,720,420)}</g>`}
-  s+=medal(1200,300,1,(lt-1.0)/0.35)+chip(970,200,'คุณภาพสูง',cl((lt-1.3)/0.3),'#fff','#141414',44);
-  s+=annot(970,520,230,280,(lt-2.3)/0.3);
+  s+=podium(400,1040,360,200,'#3F7FE0','2',(lt-0.1)/0.4)+podium(1040,1040,360,330,'#C9CED8','1',(lt-0.2)/0.4);
+  if(lt>0.4)s+=`<g opacity="${0.6}">${jarAt('biotin.png',400,840,300)}</g>`;
+  if(lt>0.5){const k=eOB(cl((lt-0.5)/0.4));s+=`<g transform="translate(1040 710) scale(${k}) translate(-1040 -710)">${jarAt('jar.png',1040,710,400)}</g>`}
+  s+=medal(1270,300,1,(lt-1.0)/0.35)+chip(1040,200,'คุณภาพสูง',cl((lt-1.3)/0.3),'#fff','#141414',44);
+  s+=annot(1040,520,230,270,(lt-2.3)/0.3);
   $('v7').innerHTML=s}
  // S8 price a bit higher -> quality ticks
  if(on(19.4,23.8)){const lt=t-19.4;let s='';
@@ -74,9 +82,9 @@ window.extra=function(t){
    s+=tickRow(760,780,'ดูดซึมดีกว่า',(lt-2.4)/0.3)+tickRow(760,910,'อยู่นานกว่า',(lt-3.4)/0.3)}
   $('v8').innerHTML=s}
  // S9 finale
- if(on(23.8,99)){const lt=t-23.8;const k=eOB(cl(lt/0.4));let s=halo(720,600,400,t,SIL);
-  s+=`<g transform="translate(720 900) scale(${k}) translate(-720 -900)">${jarAt('jar.png',600,920,620)}${jarAt('box60.png',900,920,560)}</g>`;
-  s+=tickRow(130,230,'ดูดซึมดีกว่า',(lt-0.4)/0.3)+tickRow(860,230,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
+ if(on(23.8,99)){const lt=t-23.8;const k=eOB(cl(lt/0.4));let s=halo(720,620,420,t,SIL);
+  s+=`<g transform="translate(720 900) scale(${k}) translate(-720 -900)">${jarAt('jar.png',470,920,560)}${jarAt('box60.png',1000,920,520)}</g>`;
+  s+=tickRow(170,1060,'ดูดซึมดีกว่า',(lt-0.4)/0.3)+tickRow(790,1060,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
   for(let i=0;i<6;i++)s+=shine(300+i*170,420+(i%2)*450,1.2,((t*0.9+i/6)%1));
   $('v9').innerHTML=s}
 };
