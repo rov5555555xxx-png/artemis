@@ -280,6 +280,7 @@ window.render=async function(){UID=0;let o='';
  const h=480,w=h*826/890;o+=`<image href="isosoy.png" x="${540-w/2}" y="${930-h}" width="${w}" height="${h}"/>`;
  // one accent: red "price up" arrow
  o+=`<g transform="translate(870,620) rotate(8)"><path d="M0,-95 L72,0 L28,0 L28,95 L-28,95 L-28,0 L-72,0Z" fill="#e2332f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>`;
+ o+=`<g transform="translate(220,560) rotate(-8)"><rect x="-155" y="-55" width="310" height="110" rx="18" fill="#fff" stroke="#e2336b" stroke-width="7"/><text y="24" font-family="K" font-weight="900" font-size="70" text-anchor="middle" fill="#e2336b">฿1,2XX</text><path d="M-110,-48 L110,48 M110,-48 L-110,48" stroke="#e2332f" stroke-width="9" stroke-linecap="round" opacity=".9"/></g>`;
  sv.innerHTML=o;capEl.innerHTML='';};
 render();
 </script></body></html>
