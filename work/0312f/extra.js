@@ -7,12 +7,12 @@ function chip(x,y,txt,p,bg,fg,fs,stroke){if(p<=0)return '';const k=eOB(cl(p));fs
  return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h*0.3}" fill="${bg}" ${stroke?`stroke="${stroke}" stroke-width="5"`:''}/><text y="${fs*0.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fg}">${txt}</text></g>`}
 function vsBadge(x,y,t){return `<g transform="translate(${x} ${y}) scale(${1+0.05*Math.sin(t*5)})"><circle r="78" fill="#fff" stroke="#141414" stroke-width="8"/><text y="26" text-anchor="middle" font-family="K" font-weight="900" font-size="74" fill="#E5484D">VS</text></g>`}
 function meter(x,y,w,v,col,lab){return `<g><rect x="${x}" y="${y}" width="${w}" height="64" rx="32" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.45)" stroke-width="4"/><rect x="${x+8}" y="${y+8}" width="${Math.max(0,(w-16)*v)}" height="48" rx="24" fill="${col}"/><text x="${x+w/2}" y="${y-22}" text-anchor="middle" font-family="K" font-weight="900" font-size="40" fill="#fff">${lab}</text></g>`}
-function bars(x0,y0,W,H,fn,prog,col,hl){let s=`<rect x="${x0-50}" y="${y0-H-80}" width="${W+100}" height="${H+170}" rx="34" fill="rgba(0,0,0,.28)"/><path d="M${x0-10} ${y0} H${x0+W+10}" stroke="rgba(255,255,255,.6)" stroke-width="5"/>`;
- const n=9,bw=W/n*0.62;for(let i=0;i<n;i++){const x=x0+W*(i+0.5)/n;const p=cl(prog*n-i);const h=H*fn(i)*eOC(p);
+function bars(x0,y0,W,H,fn,prog,col,hl,n){n=n||9;let s=`<rect x="${x0-50}" y="${y0-H-80}" width="${W+100}" height="${H+170}" rx="34" fill="rgba(0,0,0,.28)"/><path d="M${x0-10} ${y0} H${x0+W+10}" stroke="rgba(255,255,255,.6)" stroke-width="5"/>`;
+ const bw=W/n*0.62;for(let i=0;i<n;i++){const x=x0+W*(i+0.5)/n;const p=cl(prog*n-i);const h=H*fn(i)*eOC(p);
   s+=`<rect x="${x-bw/2}" y="${y0-h}" width="${bw}" height="${h}" rx="14" fill="${hl&&hl.includes(i)?col:col}" opacity="${hl&&!hl.includes(i)?0.45:1}"/>`;
   s+=`<text x="${x}" y="${y0+46}" text-anchor="middle" font-family="K" font-weight="800" font-size="32" fill="rgba(255,255,255,.75)">${i}</text>`}
  s+=`<text x="${x0+W+10}" y="${y0+46}" text-anchor="start" font-family="K" font-weight="800" font-size="30" fill="rgba(255,255,255,.75)"> ชม.</text>`;return s}
-const fOld=h=>[0.12,0.7,1.0,0.72,0.48,0.3,0.18,0.1,0.05][h], fNew=h=>[0.1,0.62,0.82,0.85,0.86,0.86,0.86,0.6,0.4][h];
+const fOld=h=>[0.12,0.7,1.0,0.72,0.48,0.3,0.18,0.1,0.05][h], fNew=h=>[0.1,0.62,0.82,0.85,0.86,0.86,0.86,0.66,0.46,0.3,0.17][h];
 function annot(cx,cy,rx,ry,p){if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(rx+ry)*1.1;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-5 ${cx} ${cy})"/>`}
 function tile(x,y,w,h,head,val,dark,p,big){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x+w/2} ${y+h/2}) scale(${k}) translate(${-x-w/2} ${-y-h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dark?'#141414':'#fff'}" stroke="${dark?SIL:'#BFD6F5'}" stroke-width="6"/><text x="${x+w/2}" y="${y+62}" text-anchor="middle" font-family="K" font-weight="800" font-size="36" fill="${dark?SIL:'#5B7BB0'}">${head}</text><text x="${x+w/2}" y="${y+h-44}" text-anchor="middle" font-family="K" font-weight="900" font-size="${big?86:70}" fill="${dark?'#fff':BLD}">${val}</text></g>`}
 function podium(cx,by,w,h,col,num,p){if(p<=0)return '';const k=eOC(cl(p));const hh=h*k;return `<rect x="${cx-w/2}" y="${by-hh}" width="${w}" height="${hh}" rx="14" fill="${col}"/><text x="${cx}" y="${by-hh+90}" text-anchor="middle" font-family="K" font-weight="900" font-size="90" fill="rgba(0,0,0,.35)">${num}</text>`}
@@ -21,7 +21,7 @@ function tickRow(x,y,txt,p){if(p<=0)return '';const k=eOB(cl(p));return `<g tran
 function shine(x,y,s,p){return sparkle(x,y,s,p).replace(/fill="#F[0-9A-F]+"/,'fill="#fff"')}
 function arw(x1,y1,x2,y2,col,p){if(p<=0)return '';const k=eOC(cl(p));const ex=x1+(x2-x1)*k,ey=y1+(y2-y1)*k,a=Math.atan2(y2-y1,x2-x1)*57.3;
  return `<path d="M${x1} ${y1} L${ex} ${ey}" stroke="rgba(0,0,0,.35)" stroke-width="22" stroke-linecap="round" transform="translate(0 6)"/><path d="M${x1} ${y1} L${ex} ${ey}" stroke="${col}" stroke-width="16" stroke-linecap="round"/><g transform="translate(${ex} ${ey}) rotate(${a})"><path d="M14 0 L-34 -30 L-24 0 L-34 30Z" fill="${col}" stroke="${col}" stroke-width="6" stroke-linejoin="round"/></g>`}
-const bx=i=>250+940*(i+0.5)/9, by=(f,i)=>940-560*f(i)-55;
+const bx=(i,n=9)=>250+940*(i+0.5)/n, by=(f,i)=>940-560*f(i)-55;
 window.extra=function(t){
  const on=(a,b)=>t>=a-0.05&&t<b+0.45;
  // S1 iCAP hero on black/silver, silver halo + NEW chip
@@ -42,17 +42,19 @@ window.extra=function(t){
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#0B2A55',40);
   s+=chip(x2,250,'2 ชม.',cl((lt-0.85)/0.3),'#E5484D','#fff',46);
   s+=arw(bx(2)+25,by(fOld,2)+5,bx(8),by(fOld,8)-15,'#FF5A5F',(lt-1.1)/0.5);
-  s+=chip(bx(6)+20,by(fOld,5)-110,'ลดลง = ขับออก',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
+  s+=chip(bx(6)+20,by(fOld,5)-110,'2–8 ชม. ลดลง = ขับออก',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
   $('v3').innerHTML=s}
- // S4 iCAP (black theme): bars stay high to 6 h + padlock
- if(on(7.0,9.3)){const lt=t-7.0;let s=bars(250,940,940,560,fNew,cl((lt-0.1)/1.0),SIL,lt>1.3?[1,2,3,4,5,6]:null);
+ // S4 iCAP (black theme): 0-10 h, stays high to 6 h, then eases down 6-10 h
+ if(on(7.0,9.3)){const lt=t-7.0,N=11,X=i=>bx(i,N);let s=bars(250,940,940,560,fNew,cl((lt-0.1)/1.0),SIL,lt>1.2?[1,2,3,4,5,6]:null,N);
   s+=jarAt('jar.png',1180,330,200);
   const lk=lt<0.8;s+=`<g transform="translate(300 230)">${lock(0,0,0.9,lk,SIL)}</g>`;
-  const x6=250+940*6.5/9;s+=chip(x6+60,250,'6 ชม.',cl((lt-1.3)/0.3),'#E5484D','#fff',46);
-  s+=arw(bx(0),by(fNew,0)-10,bx(2)-20,by(fNew,2)+5,'#2EE59D',(lt-0.45)/0.35);
+  s+=arw(X(0),by(fNew,0)-10,X(2)-15,by(fNew,2)+5,'#2EE59D',(lt-0.45)/0.35);
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#141414',40);
-  s+=arw(bx(2)+10,by(fNew,4)-10,bx(6)+20,by(fNew,4)-10,'#fff',(lt-0.9)/0.5);
-  s+=chip(bx(4),by(fNew,4)-90,'คงที่ →',cl((lt-1.0)/0.3),'#fff','#141414',40);
+  s+=arw(X(2),by(fNew,4)-10,X(6)+15,by(fNew,4)-10,'#fff',(lt-0.8)/0.4);
+  s+=chip(X(4),by(fNew,4)-90,'คงที่ถึง 6 ชม.',cl((lt-0.9)/0.3),'#fff','#141414',40);
+  s+=chip(X(6),250,'6 ชม.',cl((lt-1.15)/0.3),'#E5484D','#fff',46);
+  s+=arw(X(6)+25,by(fNew,6)+5,X(10),by(fNew,10)-15,'#FF9F43',(lt-1.4)/0.45);
+  s+=chip(1110,500,'6–10 ชม. ค่อยๆ ลด',cl((lt-1.6)/0.3),'#fff','#141414',40);
   $('v4').innerHTML=s}
  // S5 split scoreboard tiles
  if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',380,400,280)+jarAt('jar.png',1060,400,280)+vsBadge(720,300,t);
