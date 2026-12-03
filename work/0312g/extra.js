@@ -51,13 +51,15 @@ window.extra=function(t){
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#141414',40);
   s+=arw(X(2),by(fNew,4)-10,X(6)+15,by(fNew,4)-10,'#fff',(lt-0.8)/0.4);
   s+=chip(X(4),by(fNew,4)-90,'คงที่ถึง 6 ชม.',cl((lt-0.9)/0.3),'#fff','#141414',40);
-  s+=arw(X(6)+25,by(fNew,6)+5,X(10),by(fNew,10)-15,'#FF9F43',(lt-1.4)/0.45);
   $('v4').innerHTML=s}
- // S5 split scoreboard tiles
- if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',1060,400,280)+jarAt('jar.png',380,400,280)+vsBadge(720,300,t);
-  s+=tile(870,460,380,230,'ดูดซึม','ดี',0,(lt-0.2)/0.3)+tile(190,460,380,230,'ดูดซึม','ดีกว่า',1,(lt-0.4)/0.3,1);
-  s+=tile(870,740,380,230,'อยู่ในร่างกาย','2–8 ชม.',0,(lt-1.2)/0.3,0,68)+tile(190,740,380,230,'อยู่ในร่างกาย','6–10 ชม.',1,(lt-1.4)/0.3,1,74);
-  s+=annot(380,715,240,300,(lt-2.2)/0.3);
+ // S5 split scoreboard tiles: old left, new right; 6-10 h hero tile
+ if(on(9.3,12.8)){const lt=t-9.3;const dm=cl((lt-1.7)/0.3);let s=`<g opacity="${1-0.5*dm}">`+jarAt('biotin.png',380,400,280);
+  s+=tile(190,460,380,230,'ดูดซึม','ดี',0,(lt-0.2)/0.3)+tile(190,740,380,230,'อยู่ในร่างกาย','2–8 ชม.',0,(lt-1.2)/0.3,0,60)+'</g>';
+  s+=jarAt('jar.png',1060,400,280)+vsBadge(720,300,t)+tile(870,460,380,230,'ดูดซึม','ดีกว่า',1,(lt-0.4)/0.3,1);
+  const hp=cl((lt-1.4)/0.35);if(hp>0){const k=eOB(hp)*(1+0.035*Math.sin(t*7)*cl((lt-1.8)/0.2));const g=0.5+0.5*Math.sin(t*6);
+   s+=`<g transform="translate(1060 885) scale(${k*1.1})"><rect x="-235" y="-150" width="470" height="300" rx="40" fill="none" stroke="#FFD23F" stroke-width="${10+8*g}" opacity="${0.35+0.4*g}"/><rect x="-215" y="-130" width="430" height="260" rx="32" fill="#E5484D" stroke="#fff" stroke-width="8"/><text y="-62" text-anchor="middle" font-family="K" font-weight="800" font-size="38" fill="#FFE3E3">อยู่ในร่างกาย</text><text y="70" text-anchor="middle" font-family="K" font-weight="900" font-size="94" fill="#fff">6–10 ชม.</text></g>`;
+   for(let i=0;i<4;i++)s+=shine([830,1290,850,1280][i],[700,720,1030,1040][i],1.3,((t*0.9+i/4)%1));
+   s+=chip(1290,690,'นานกว่า!',cl((lt-1.9)/0.3),'#FFD23F','#141414',44)}
   $('v5').innerHTML=s}
  // S6 quality: capsule (pellets) + silver quality seal
  if(on(12.8,16.1)){const lt=t-12.8;let s=halo(720,470,330,t,SIL);
