@@ -272,14 +272,14 @@ window.render=async function(){UID=0;let o='';
   <radialGradient id="glow" cx=".5" cy=".6" r=".45"><stop offset="0" stop-color="#ffb21e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb21e" stop-opacity="0"/></radialGradient></defs>
   <rect width="1080" height="1080" fill="url(#bgW)"/><rect width="1080" height="1080" fill="url(#glow)"/>`;
  // 1) one keyword headline
- o+=`<text x="540" y="210" font-family="K" font-weight="900" font-size="140" text-anchor="middle" fill="#1c1e24" style="paint-order:stroke" stroke="#fff" stroke-width="18" stroke-linejoin="round">หมดโปร<tspan fill="#e2332f">แล้ว!</tspan></text>`;
+ o+=`<text x="540" y="280" font-family="K" font-weight="900" font-size="120" text-anchor="middle" fill="#1c1e24" style="paint-order:stroke" stroke="#fff" stroke-width="18" stroke-linejoin="round">หมดโปร<tspan fill="#e2332f">แล้ว!</tspan></text>`;
  // 2) short action
- o+=`<g transform="translate(540,300) rotate(-2)"><rect x="-230" y="-42" width="460" height="84" rx="12" fill="#1a0d05"/><text y="18" font-family="K" font-weight="900" font-size="52" text-anchor="middle" fill="#ffd23f">รีบเช็คก่อนแพง</text></g>`;
+ o+=`<g transform="translate(540,370) rotate(-2)"><rect x="-230" y="-42" width="460" height="84" rx="12" fill="#1a0d05"/><text y="18" font-family="K" font-weight="900" font-size="52" text-anchor="middle" fill="#ffd23f">รีบเช็คก่อนแพง</text></g>`;
  // hero product
- o+=`<ellipse cx="540" cy="940" rx="300" ry="30" fill="rgba(0,0,0,.45)"/>`;
- const h=580,w=h*826/890;o+=`<image href="isosoy.png" x="${540-w/2}" y="${940-h}" width="${w}" height="${h}"/>`;
+ o+=`<ellipse cx="540" cy="930" rx="260" ry="30" fill="rgba(0,0,0,.45)"/>`;
+ const h=480,w=h*826/890;o+=`<image href="isosoy.png" x="${540-w/2}" y="${930-h}" width="${w}" height="${h}"/>`;
  // one accent: red "price up" arrow
- o+=`<g transform="translate(905,560) rotate(8)"><path d="M0,-95 L72,0 L28,0 L28,95 L-28,95 L-28,0 L-72,0Z" fill="#e2332f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>`;
+ o+=`<g transform="translate(870,620) rotate(8)"><path d="M0,-95 L72,0 L28,0 L28,95 L-28,95 L-28,0 L-72,0Z" fill="#e2332f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>`;
  sv.innerHTML=o;capEl.innerHTML='';};
 render();
 </script></body></html>
