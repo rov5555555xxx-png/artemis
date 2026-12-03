@@ -276,11 +276,11 @@ window.render=async function(){UID=0;let o='';
  // 2) short action
  o+=`<g transform="translate(540,370) rotate(-2)"><rect x="-230" y="-42" width="460" height="84" rx="12" fill="#1a0d05"/><text y="18" font-family="K" font-weight="900" font-size="52" text-anchor="middle" fill="#ffd23f">รีบเช็คก่อนแพง</text></g>`;
  // hero product
- o+=`<ellipse cx="320" cy="930" rx="220" ry="30" fill="rgba(0,0,0,.45)"/>`;
- const h=470,w=h*826/890;o+=`<image href="isosoy.png" x="${320-w/2}" y="${930-h}" width="${w}" height="${h}"/>`;
+ o+=`<ellipse cx="540" cy="800" rx="200" ry="30" fill="rgba(0,0,0,.45)"/>`;
+ const h=345,w=h*826/890;o+=`<image href="isosoy.png" x="${540-w/2}" y="${800-h}" width="${w}" height="${h}"/>`;
  // one accent: red "price up" arrow
- o+=`<g transform="translate(770,800) scale(.8) rotate(8)"><path d="M0,-95 L72,0 L28,0 L28,95 L-28,95 L-28,0 L-72,0Z" fill="#e2332f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>`;
- o+=`<g transform="translate(770,600) rotate(-4) scale(.74)"><rect x="-280.0" y="-95.5" width="560" height="191" rx="16" fill="rgba(0,0,0,.3)" transform="translate(6,9)"/><rect x="-280.0" y="-95.5" width="560" height="191" rx="16" fill="#fff"/><image href="price1208L.png" x="-270.0" y="-85.5" width="540" height="171" preserveAspectRatio="none"/><g stroke-linecap="round" opacity=".85"><path d="M-250.0,-73.5 L250.0,73.5 M250.0,-73.5 L-250.0,73.5" stroke="#fff" stroke-width="9"/><path d="M-250.0,-73.5 L250.0,73.5 M250.0,-73.5 L-250.0,73.5" stroke="#1c1e24" stroke-width="4"/></g></g>`;
+ 
+ o+=`<g transform="translate(540,905) rotate(-2) scale(.82)"><rect x="-280.0" y="-95.5" width="560" height="191" rx="16" fill="rgba(0,0,0,.3)" transform="translate(6,9)"/><rect x="-280.0" y="-95.5" width="560" height="191" rx="16" fill="#fff"/><image href="price1208L.png" x="-270.0" y="-85.5" width="540" height="171" preserveAspectRatio="none"/><g stroke-linecap="round" opacity=".85"><path d="M-250.0,-73.5 L250.0,73.5 M250.0,-73.5 L-250.0,73.5" stroke="#fff" stroke-width="9"/><path d="M-250.0,-73.5 L250.0,73.5 M250.0,-73.5 L-250.0,73.5" stroke="#1c1e24" stroke-width="4"/></g></g>`;
  sv.innerHTML=o;capEl.innerHTML='';};
 render();
 </script></body></html>
