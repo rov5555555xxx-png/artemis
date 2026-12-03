@@ -42,7 +42,6 @@ window.extra=function(t){
   s+=chip(245,560,'ขึ้น ↑',cl((lt-0.5)/0.3),'#2EE59D','#0B2A55',40);
   s+=chip(x2,250,'2 ชม.',cl((lt-0.85)/0.3),'#E5484D','#fff',46);
   s+=arw(bx(2)+25,by(fOld,2)+5,bx(8),by(fOld,8)-15,'#FF5A5F',(lt-1.1)/0.5);
-  s+=chip(bx(6)+20,by(fOld,5)-110,'2–8 ชม. ลดลง',cl((lt-1.3)/0.3),'#fff','#E5484D',42);
   $('v3').innerHTML=s}
  // S4 iCAP (black theme): 0-10 h, stays high to 6 h, then eases down 6-10 h
  if(on(7.0,9.3)){const lt=t-7.0,N=11,X=i=>bx(i,N);let s=bars(250,940,940,560,fNew,cl((lt-0.1)/1.0),SIL,lt>1.2?[1,2,3,4,5,6]:null,N);
@@ -54,7 +53,6 @@ window.extra=function(t){
   s+=chip(X(4),by(fNew,4)-90,'คงที่ถึง 6 ชม.',cl((lt-0.9)/0.3),'#fff','#141414',40);
   s+=chip(X(6),250,'6 ชม.',cl((lt-1.15)/0.3),'#E5484D','#fff',46);
   s+=arw(X(6)+25,by(fNew,6)+5,X(10),by(fNew,10)-15,'#FF9F43',(lt-1.4)/0.45);
-  s+=chip(1110,500,'6–10 ชม. ค่อยๆ ลด',cl((lt-1.6)/0.3),'#fff','#141414',40);
   $('v4').innerHTML=s}
  // S5 split scoreboard tiles
  if(on(9.3,12.8)){const lt=t-9.3;let s=jarAt('biotin.png',380,400,280)+jarAt('jar.png',1060,400,280)+vsBadge(720,300,t);
