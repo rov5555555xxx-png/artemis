@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+#st{position:relative;width:1440px;height:1440px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2A2620 0%,#15130F 45%,#060504 100%)}
+svg{position:absolute;left:0;top:0}
+#sub{position:absolute;left:60px;right:60px;top:1080px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:76px;line-height:1.3;white-space:nowrap}
+#sub .w{display:inline-block}
+.g{color:#141006;background:linear-gradient(180deg,#FFE29A,#E9B949);border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8A6A1E}
+.r{color:#fff;background:#E5484D;border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8E1F23}
+.sh{text-shadow:0 6px 0 rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.8)}
+</style></head><body><div id="st">
+<svg id="bg" width="1440" height="1440" viewBox="0 0 1440 1440"></svg>
+<div id="sub"></div>
+</div><script>
+const L=[ // start,end,html (wrap emphasis in [g:..] gold or [r:..] red)
+[0.0,1.25,'INZENT'],
+[1.25,3.35,'ปล่อยคูปองส่วนลด [r:40 นาที]สุดท้าย'],
+[3.35,4.6,'สำหรับซิงค์บิสไกลซิเนต [g:iCAP]'],
+[4.6,6.4,'ตัวนี้อยู่ในร่างกายได้[g:นานกว่า]'],
+[6.4,7.9,'[g:ดูดซึม]ได้ดีกว่าตัวทั่วไป'],
+[7.9,9.7,'ร่างกายเอาไปใช้ได้[g:เต็มที่]'],
+[9.7,11.9,'อยู่ได้นาน ซิงค์ทั่วไป[g:เทียบไม่ติด]'],
+[11.9,13.5,'ปล่อยคูปองส่วนลด [r:40 นาที]'],
+[13.5,14.8,'ใครจะกด [r:รีบกดได้เลย]นะ'],
+[14.8,16.2,'หลังจากนี้[r:ไม่ใช่ราคานี้]แล้ว'],
+[16.2,17.4,'ราคาจะถูก[r:ปรับขึ้น]'],
+[17.4,19.3,'คูปองแต่ละคน [g:ราคาไม่เท่ากัน]'],
+[19.3,99,'ลองกดดู ก่อนคูปอง[r:หมดเวลา]นะ'],
+];
+const seg=new Intl.Segmenter('th',{granularity:'grapheme'});
+function html(s){return s.replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>').replace(/(^|>)([^<]+)(?=<|$)/g,(m,a,b)=>a+'<span class="sh">'+b+'</span>')}
+const sub=document.getElementById('sub'),bg=document.getElementById('bg');
+const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},eOC=p=>1-Math.pow(1-p,3);
+let cur=-1;
+// dust
+const D=[...Array(60)].map((_,i)=>({x:(i*733)%1440,y:(i*397)%1440,r:1.5+(i%4),s:8+(i%7)*4,o:.15+(i%5)*.08}));
+window.render=function(t){
+ let li=L.findIndex(l=>t>=l[0]&&t<l[1]);if(li<0)li=L.length-1;const l=L[li],lt=t-l[0];
+ if(li!==cur){sub.innerHTML=html(l[2]);cur=li}
+ const k=eOB(cl(lt/0.28));sub.style.transform=`translateY(${(1-cl(lt/0.2))*40}px) scale(${0.92+0.08*k})`;sub.style.opacity=cl(lt/0.12);
+ [...sub.querySelectorAll('.w')].forEach(e=>{const q=cl((lt-0.15)/0.3);e.style.transform=`scale(${1+0.12*Math.sin(q*Math.PI)})`});
+ // centre focus: gold light, rings, pulse at each new line
+ const cx=720,cy=560,pu=Math.exp(-lt*3.5)*(li?1:0.6),hot=/\[r:/.test(l[2]);
+ let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".85"/><stop offset=".35" stop-color="#E9B949" stop-opacity=".35"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cr"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".6" stop-color="#F2C764"/><stop offset="1" stop-color="#A97A1E"/></radialGradient>
+ <linearGradient id="fl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9B949" stop-opacity="0"/><stop offset="1" stop-color="#E9B949" stop-opacity=".12"/></linearGradient></defs>`;
+ // perspective floor lines
+ s+=`<rect x="0" y="820" width="1440" height="620" fill="url(#fl)"/>`;
+ for(let i=-8;i<=8;i++)s+=`<path d="M${cx+i*40} 820 L${cx+i*260} 1440" stroke="rgba(233,185,73,.08)" stroke-width="2"/>`;
+ for(let j=0;j<6;j++){const y=820+Math.pow((j+((t*0.25)%1))/6,2)*620;s+=`<path d="M0 ${y} H1440" stroke="rgba(233,185,73,.07)" stroke-width="2"/>`}
+ // light beams
+ for(let i=0;i<10;i++){const a=i/10*6.283+t*0.12;s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-0.06)*900} ${cy+Math.sin(a-0.06)*900} L${cx+Math.cos(a+0.06)*900} ${cy+Math.sin(a+0.06)*900}Z" fill="#E9B949" opacity=".045"/>`}
+ s+=`<circle cx="${cx}" cy="${cy}" r="${430+40*pu}" fill="url(#gl)"/>`;
+ // rings
+ s+=`<circle cx="${cx}" cy="${cy}" r="300" fill="none" stroke="rgba(242,199,100,.35)" stroke-width="3"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="340" fill="none" stroke="rgba(242,199,100,.55)" stroke-width="8" stroke-dasharray="26 22" transform="rotate(${t*18} ${cx} ${cy})"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="250" fill="none" stroke="rgba(242,199,100,.25)" stroke-width="2" stroke-dasharray="4 12" transform="rotate(${-t*30} ${cx} ${cy})"/>`;
+ // pulse ring on each new line
+ s+=`<circle cx="${cx}" cy="${cy}" r="${200+300*(1-pu)}" fill="none" stroke="${hot?'#FF6B6F':'#FFE29A'}" stroke-width="${10*pu}" opacity="${pu}"/>`;
+ // central orb (Zn coin-like gem)
+ const b=1+0.03*Math.sin(t*3)+0.08*pu;
+ s+=`<g transform="translate(${cx} ${cy}) scale(${b})"><circle r="150" fill="url(#cr)" stroke="#FFF1C4" stroke-width="6"/><circle r="118" fill="none" stroke="rgba(120,80,10,.45)" stroke-width="5"/><ellipse cx="-50" cy="-62" rx="56" ry="26" fill="#fff" opacity=".45" transform="rotate(-30 -50 -62)"/><text y="38" text-anchor="middle" font-family="K" font-weight="900" font-size="120" fill="#4A3409">Zn</text></g>`;
+ // orbiting sparks
+ for(let i=0;i<3;i++){const a=t*1.3+i*2.094;s+=`<circle cx="${cx+Math.cos(a)*340}" cy="${cy+Math.sin(a)*340}" r="9" fill="#FFF1C4"/>`}
+ // dust
+ for(const d of D){const y=((d.y-t*d.s)%1440+1440)%1440;s+=`<circle cx="${d.x}" cy="${y}" r="${d.r}" fill="#F2C764" opacity="${d.o}"/>`}
+ // vignette
+ bg.innerHTML=s;
+};
+render(0);
+</script></body></html>
