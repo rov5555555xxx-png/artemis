@@ -37,7 +37,7 @@ a copy is in `references/rules.md`). **Never use a paid or credit-spending trans
 ## 4. Grade
 
 Go sentence by sentence (voice), then each on-screen text / sticker, the cover, caption, and the whole-clip format.
-Use `references/rules.md` for the colour of each kind of claim and `references/replacements.md` for safer wording.
+Read the UPDATE block at the top of `references/rules.md` first (law is stricter than TikTok; grade by the stricter). Use it for the colour of each kind of claim and `references/replacements.md` for safer wording.
 Write replacements that keep the selling point but drop the disease/body-effect claim, and that the user can say naturally.
 
 Output (in chat; publish as a Claude Doc only if the user asks or the clip has many lines):
@@ -49,8 +49,9 @@ Output (in chat; publish as a Claude Doc only if the user asks or the clip has m
 
 ## Channel-specific risks (check every clip)
 
-- **เสื้อกาวน์ / ดูเหมือนแพทย์ เภสัช** → 🟡 leaning 🔴 when combined with health claims: implies medical endorsement (อย. forbids
-  ads using medical professionals/look-alikes to endorse food/supplements; TikTok treats it as misleading authority). Fix: normal clothes, or say clearly "ไม่ใช่แพทย์".
+- **เสื้อกาวน์ / ดูเหมือนแพทย์ เภสัช** → 🔴: อย. 2569 ข้อ 4(6) bans endorsement by medical staff or anyone appearing to be one. Fix: normal clothes.
+- **Mandatory supplement warnings missing** → 🔴 (อย. บัญชี 4): check voice or ≥5 s on-screen text for all three warnings.
+- **Any benefit claim** (even label text) → ask whether the brand has an ฆอ. advertising licence; without it 🔴 under อย.
 - **หน้ากากปลาปิดหน้า (presenter masked)** → 🟡: TikTok Shop's "do" examples all show the creator's face; a fully covered face + pre-recorded voice
   matches the low-quality/non-interactive pattern. Fix: show the face at least in part of the clip, or hands using the real product throughout.
 - **ไม่ถือสินค้าจริง / ใช้แต่กราฟิก** → 🟡: "วางสินค้าเฉยๆ ไม่สาธิต" and graphics-only clips are listed as low quality. Fix: hold, open, take the real jar/box shown in the basket.

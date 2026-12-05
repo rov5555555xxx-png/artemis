@@ -1,3 +1,36 @@
+# UPDATE 5 Dec 2026 — verified against the original texts (overrides anything below)
+Sources: อย. ประกาศ หลักเกณฑ์การโฆษณาอาหาร พ.ศ. 2569 (ราชกิจจาฯ 27 ก.ค. 69, in force 28 ก.ค. 69, full 30 pages read);
+TikTok Shop TH Seller University pages (health/beauty misleading claims 14/09/69, weight+supplement+protein 25/06/69,
+non-interactive 05/11/69, CHR 19/10/69, price 20/05/69, medical claims 30/06/68). Doc tab "กฎล่าสุด + วิธีพูดที่ทำได้".
+
+Law (อย.) is stricter than TikTok — grade by the stricter one:
+- ข้อ 4(6): endorsement by medical staff OR anyone presenting/appearing as one → **lab coat = RED**.
+- ข้อ 4(7): no comparing with/attacking others' products; comparisons only within the same company.
+- ข้อ 5: banned — false/exaggerated; treat/prevent disease; effects on body structure/organ function/body systems;
+  sexual; skin/beauty; weight loss; shaping/fat-trapping; unassessed studies/statistics.
+- บัญชี 1 explicit banned words include: เสริมสร้าง/กระตุ้นระบบภูมิคุ้มกัน เพิ่มภูมิคุ้มกัน เพิ่มภูมิต้านทาน; บำรุงสมอง/ตับ/ไต/สายตา/อวัยวะ;
+  ปรับสมดุลร่างกาย; ช่วยให้ผมและเล็บแข็งแรง; ผิวขาว กระจ่าง ใส นุ่ม เด้ง ออร่า; ลดสิว ฝ้า กระ; แก้ผมร่วง; อาหารเสริมสำหรับชาย/หญิง;
+  เพิ่มฮอร์โมนเพศ; อึด ถึก ทน ปลุกความเป็นชาย; คืนความเป็นหนุ่มสาว; เพิ่มความจำ; detox; Before/After; เห็นผลเร็ว/ทันที;
+  ไม่มีผลข้างเคียง; อย. รับรอง ปลอดภัย; หายห่วง หายขาด หมดกังวล; มหัศจรรย์ ปาฏิหาริย์. "ข้อความ" includes images/symbols/gestures (ข้อ 3).
+- ข้อ 7: ANY benefit/quality claim — even exactly as on the อย.-approved label — needs an advertising licence (ฆอ.) first.
+- บัญชี 2 (no licence needed): promos/price/quantity; own-product value comparisons; where sold; Halal/มอก. with cert; awards with
+  proof+year; GMP/HACCP factory statement with cert (no อย. logo); name/ingredients/how to take; "ใหม่/สูตรใหม่" ≤1 yr; "ยอดขายอันดับ 1"
+  with survey proof+year+scope; taste/texture words; feelings "ชอบ ถูกใจ เป็นที่นิยม"; "Recommend/ขอแนะนำ"; imported from X; "ที่หนึ่งในใจ";
+  Premium/Best formula grades vs own products; "ได้รับเลขสารบบอาหารจาก อย." ; phone/Line/QR allowed by อย. (but TikTok forbids off-platform).
+- บัญชี 3 (licence needed): natural, ประโยชน์/คุณค่า, "ดูแลตัวเอง ใส่ใจตัวเอง + อาหาร 5 หมู่ พักผ่อน ออกกำลังกาย", better than own old formula, healthy, probiotic…
+- บัญชี 4 + ข้อ 9: supplement ads MUST carry "เด็กและสตรีมีครรภ์ไม่ควรรับประทาน", "ไม่มีผลในการป้องกันหรือรักษาโรค",
+  "อ่านคำเตือนในฉลากก่อนบริโภค" — clearly spoken, or on-screen text ≥5 s with letter height ≥1/25 of frame. Missing → RED.
+- ข้อ 10(9): supplement presenters must be ≥15 and not pregnant.
+
+TikTok TH (current):
+- Supplements: allowed examples include "เสริมสร้างป้องกันภูมิคุ้มกันตามธรรมชาติ", "สนับสนุนสุขภาพหัวใจ" (TikTok OK, but อย. still RED w/o ฆอ.).
+- Protein: "ช่วยซ่อมแซมกล้ามเนื้อ", "บำรุงกล้ามเนื้อ", "รองรับการฟื้นตัว" OK on TikTok; banned "เพิ่มกล้ามชั่วข้ามคืน", "ลดน้ำหนัก", "ช่วยให้อิ่ม".
+- Health claims are OK on TikTok if the exact words appear on the packaging or a government ad licence AND are shown/zoomed in the clip.
+- Banned: medical (treat/prevent/relieve) incl. hormone/reproductive/sexual dysfunction; time-bound results; permanent effects; AI doctors.
+- Non-interactive: pre-recorded/computer voice instead of talking to viewers; mostly stills; creator face covered. Stills OK if <50% of screen
+  and not covering the creator. CHR 0–1,000, start 200; deductions: medical claim (low) ≤20, misleading results ≤20, price ≤20,
+  pre-recorded ≤20, low-quality ≤10, unoriginal ≤40.
+
 # Rules (copy of the user's checklist doc, 4 Dec 2026 — source: https://claude.ai/artifact/TxjedybH2Nm3fEbiC4PWZL)
 
 A cart clip must pass 3 layers at once: TikTok Community Guidelines + TikTok Shop content policy + Thai law
