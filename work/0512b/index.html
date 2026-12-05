@@ -53,6 +53,7 @@ window.render=function(t){
  for(let j=0;j<6;j++){const y=820+Math.pow((j+((t*0.25)%1))/6,2)*620;s+=`<path d="M0 ${y} H1440" stroke="rgba(233,185,73,.07)" stroke-width="2"/>`}
  // light beams
  for(let i=0;i<10;i++){const a=i/10*6.283+t*0.12;s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-0.06)*900} ${cy+Math.sin(a-0.06)*900} L${cx+Math.cos(a+0.06)*900} ${cy+Math.sin(a+0.06)*900}Z" fill="#E9B949" opacity=".045"/>`}
+ s+=`<g transform="translate(${cx} ${cy}) scale(.6) translate(${-cx} ${-cy})">`;
  s+=`<circle cx="${cx}" cy="${cy}" r="${430+40*pu}" fill="url(#gl)"/>`;
  // rings
  s+=`<circle cx="${cx}" cy="${cy}" r="300" fill="none" stroke="rgba(242,199,100,.35)" stroke-width="3"/>`;
@@ -65,6 +66,7 @@ window.render=function(t){
  s+=`<g transform="translate(${cx} ${cy}) scale(${b})"><circle r="150" fill="url(#cr)" stroke="#FFF1C4" stroke-width="6"/><circle r="118" fill="none" stroke="rgba(120,80,10,.45)" stroke-width="5"/><ellipse cx="-50" cy="-62" rx="56" ry="26" fill="#fff" opacity=".45" transform="rotate(-30 -50 -62)"/><text y="38" text-anchor="middle" font-family="K" font-weight="900" font-size="120" fill="#4A3409">Zn</text></g>`;
  // orbiting sparks
  for(let i=0;i<3;i++){const a=t*1.3+i*2.094;s+=`<circle cx="${cx+Math.cos(a)*340}" cy="${cy+Math.sin(a)*340}" r="9" fill="#FFF1C4"/>`}
+ s+='</g>';
  // dust
  for(const d of D){const y=((d.y-t*d.s)%1440+1440)%1440;s+=`<circle cx="${d.x}" cy="${y}" r="${d.r}" fill="#F2C764" opacity="${d.o}"/>`}
  // vignette
