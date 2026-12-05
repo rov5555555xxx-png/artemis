@@ -85,12 +85,13 @@ def snap():
     t=T(0.05); return bp(rng.standard_normal(len(t)),2500,8000)*np.exp(-t*150)
 
 cues=[
- (0.1, bike_bell(), .18, 0),
- (1.45, pop(800), .24, .2),
- (12.0, clap1(), .25, -.2),
- (13.55, drum_roll(0.5), .16, 0),
- (16.3, boing(220,0.4), .2, .2),
- (19.45, cuckoo(), .16, 0),
+ (0.05, thump(130), .35, 0), (0.1, bike_bell(), .2, 0),
+ (1.25, zip_sweep(True), .22, 0), (1.5, pop(800), .25, .2),
+ (3.35, plink(84), .2, -.2), (4.6, plink(84), .2, .2), (6.4, wobble_bubble(0.4), .22, -.2), (7.9, squeak(1100), .2, .2),
+ (9.7, zip_sweep(True), .22, 0), (11.9, snap(), .25, 0), (12.1, pop(850), .25, -.2),
+ (13.5, drum_roll(0.5), .18, 0), (14.0, bike_bell(), .18, .3),
+ (14.8, zip_sweep(False), .22, 0), (16.2, slide_whistle(500,1100,0.45), .18, .2),
+ (17.4, clap1(), .22, -.2), (19.3, zip_sweep(True), .22, 0), (19.6, pop(750), .25, .2), (20.6, tada(), .2, 0),
 ]
 voice_path, music_path, out_full, out_novo = sys.argv[1:5]
 def rd(p):
