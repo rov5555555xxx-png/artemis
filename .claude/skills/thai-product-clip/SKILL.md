@@ -69,6 +69,8 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 
 - **Dr.Aum Lutein+ (beige foil pouch, yellow LUTEIN+ label, marigold)** — cutout `assets/products/lutein_draum_pouch.png`. Label: Lutein (20%) 80 mg, Zeaxanthin (5%) 80 mg, MCT Oil Powder 50 mg, 30 capsules, 1 a day after a meal. Clip source `output/src/lutein-draum`.
 
+- **Dr.Aum Vitamin D3K2 (pink foil pouch, green VITAMIN D3K2 label)** — cutout `assets/products/d3k2_draum_pouch.png`; label "VITAMIN D3+K2 600IU/80MCG", 30 capsules. Clip source `output/src/d3k2-draum` (when to take it: any time after a meal, not before bed).
+
 - **Dr.Aum Ubiquinol Coenzyme Q10 (beige box, red label)** — cutout `assets/products/coq10_draum_box.png`. Ubiquinol (83%) 36.14 mg = CoQ10 30 mg, 30 capsules, 1 after breakfast. rembg only keeps the label on this box: crop the rectangle from the white-background photo instead (rounded corners 8 px). Clip source `output/src/coq10-draum`.
 
 - INZENT D3+K2 two-bottle footage frame (clean at t≈10 s of the 19/11/26 voiceover) also cuts cleanly; voiceover facts: 2 capsules = D3 1200 IU, below 2,000 IU no test needed, 4,000–5,000 IU needs a test, 2 a day after the first meal. Clip source `output/src/vitd3k2`.
