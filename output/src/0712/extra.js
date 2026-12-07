@@ -34,11 +34,12 @@ window.extra=function(t){
   s+=numB(1120,330,'2',1.25+0.06*Math.sin(t*7),1)+chip(1120,470,'จุดเด่น',1,'#fff','#141414',46);
   for(let i=0;i<5;i++)s+=shine(380+i*170,240+(i%2)*720,1.2,((t*0.8+i/5)%1));
   $('v1').innerHTML=s}
- // S2 point 1: absorption meter generic vs iCAP
- if(on(1.75,3.0)){const lt=t-1.75;let s=numB(170,200,'1',1,1);
-  s+=plainJar(420,760,420,0.9)+meter(200,840,440,0.45*eOC(cl((lt-0.1)/0.6)),'#9AA6B8','ซิงค์ทั่วไป');
-  s+=jarAt('jar.png',1040,760,460)+meter(820,840,440,0.92*eOC(cl((lt-0.2)/0.7)),SIL,'iCAP');
-  s+=annot(1040,872,260,48,(lt-0.8)/0.25);
+ // S2 point 1: absorption meter generic vs iCAP (big)
+ if(on(1.75,3.0)){const lt=t-1.75;let s=numB(720,200,'1',1,1);
+  s+=plainJar(380,780,560,0.9)+chip(380,150,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',50);
+  s+=jarAt('jar.png',1060,780,600)+chip(1060,150,'iCAP',1,SIL,'#141414',54);
+  s+=meter(130,880,500,0.45*eOC(cl((lt-0.1)/0.6)),'#9AA6B8','การดูดซึม')+meter(810,880,500,0.92*eOC(cl((lt-0.2)/0.7)),SIL,'การดูดซึม');
+  s+=vsBadge(720,520,t)+annot(1060,914,285,38,(lt-0.8)/0.25);
   $('v2').innerHTML=s}
  // S3 point 2: padlock + clock ring filling to 6 h
  if(on(3.0,6.0)){const lt=t-3.0;let s=numB(170,200,'2',1,1);
@@ -57,22 +58,22 @@ window.extra=function(t){
   s+=vsBadge(720,500,t)+annot(1060,500,240,240,(lt-2.6)/0.3);
   s+=chip(1060,230,'ดูดซึมดี',cl((lt-1.2)/0.3),'#fff','#141414',46);
   $('v4').innerHTML=s}
- // S5 upgrade stairs -> iCAP capsule photo
- if(on(10.15,13.85)){const lt=t-10.15;let s='';
-  s+=`<rect x="160" y="820" width="460" height="200" rx="20" fill="#3A3F49"/><rect x="760" y="640" width="520" height="380" rx="20" fill="#C9CED8"/>`;
-  s+=coin(390,680,130,'Zn','BISGLYCINATE',1);
-  s+=arw(520,620,760,440,'#2EE59D',(lt-0.2)/0.4)+chip(560,430,'UP!',cl((lt-0.4)/0.3),'#2EE59D','#141414',50);
-  if(lt>0.5){const k=eOB(cl((lt-0.5)/0.4));s+=`<g transform="translate(1020 640) scale(${k}) translate(-1020 -640)">${jarAt('jar.png',1020,640,470)}</g>`}
-  if(lt>1.6){const k=eOB(cl((lt-1.6)/0.4));s+=`<g transform="translate(1110 330) scale(${k}) rotate(6)"><rect x="-230" y="-230" width="460" height="510" rx="20" fill="#fff" stroke="${SIL}" stroke-width="4"/><image href="ph1.jpg" x="-212" y="-212" width="424" height="424" preserveAspectRatio="xMidYMid slice"/><text y="255" text-anchor="middle" font-family="K" font-weight="900" font-size="38" fill="#141414">iCAP Pellet</text></g>`;
-   s+=annot(1110,330,250,250,(lt-2.3)/0.3)}
-  for(let i=0;i<4;i++)s+=shine(300+i*260,200+(i%2)*380,1.1,((t*0.8+i/4)%1));
+ // S5 bisglycinate -> upgraded to iCAP (arrow), then real capsule photo big
+ if(on(10.15,13.85)){const lt=t-10.15;let s='';const ph=eIO(cl((lt-1.55)/0.4));
+  s+=`<g opacity="${1-ph}">`+coin(330,600,190,'Zn','BISGLYCINATE',1)+chip(330,860,'ดีอยู่แล้ว',1,'#fff','#141414',46);
+  s+=arw(560,600,800,600,'#2EE59D',(lt-0.15)/0.4)+chip(680,500,'อัปเกรด!',cl((lt-0.35)/0.3),'#2EE59D','#141414',46);
+  if(lt>0.5){const k=eOB(cl((lt-0.5)/0.4));s+=`<g transform="translate(1060 880) scale(${k}) translate(-1060 -880)">${jarAt('jar.png',1060,880,620)}</g>`}
+  s+='</g>';
+  if(ph>0){const k=0.6+0.4*eOB(ph);s+=halo(720,580,400,t,SIL)+`<g transform="translate(720 580) scale(${k})" opacity="${ph}"><rect x="-360" y="-360" width="720" height="790" rx="26" fill="#fff" stroke="${SIL}" stroke-width="8"/><image href="ph1.jpg" x="-332" y="-332" width="664" height="664" preserveAspectRatio="xMidYMid slice"/><text y="400" text-anchor="middle" font-family="K" font-weight="900" font-size="48" fill="#141414">iCAP Pellet Technology</text></g>`;
+   s+=annot(700,640,190,140,(lt-2.4)/0.3)}
+  for(let i=0;i<4;i++)s+=shine(250+i*320,180+(i%2)*700,1.1,((t*0.8+i/4)%1));
   $('v5').innerHTML=s}
  // S6 timeline bars: generic short, iCAP long with lock
  if(on(13.85,17.3)){const lt=t-13.85;let s='';const x0=300,W=960,X=h=>x0+W*h/8;
   s+=`<rect x="140" y="230" width="1180" height="760" rx="34" fill="rgba(0,0,0,.28)"/>`;
   for(let h=0;h<=8;h++)s+=`<path d="M${X(h)} 330 V880" stroke="rgba(255,255,255,.12)" stroke-width="3"/><text x="${X(h)}" y="935" text-anchor="middle" font-family="K" font-weight="800" font-size="34" fill="rgba(255,255,255,.75)">${h}</text>`;
   s+=`<text x="${X(8)+60}" y="935" font-family="K" font-weight="800" font-size="30" fill="rgba(255,255,255,.75)">ชม.</text>`;
-  s+=plainJar(215,500,150,0.95)+jarAt('jar.png',215,790,170);
+  s+=plainJar(215,520,190,0.95)+jarAt('jar.png',215,820,210)+chip(X(1.15),340,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',40)+chip(X(0.6),630,'iCAP',1,SIL,'#141414',44);
   const g=eOC(cl((lt-0.2)/0.6))*2.3,n=eOC(cl((lt-0.3)/1.3))*6;
   s+=`<rect x="${x0}" y="400" width="${W*g/8}" height="90" rx="45" fill="#9AA6B8"/>`;
   s+=`<rect x="${x0}" y="690" width="${W*n/8}" height="90" rx="45" fill="${SIL}"/>`;
@@ -92,10 +93,10 @@ window.extra=function(t){
  if(on(19.6,22.45)){const lt=t-19.6;let s='';
   s+=`<g opacity="${lt>1.0?0.6:1}">`+body(380,560,0.95,'rgba(255,255,255,.18)');
   for(let i=0;i<6;i++){const q=((lt*0.7+i/6)%1);const y=250+q*820;s+=`<circle cx="${380+Math.sin(i*1.7)*70}" cy="${y}" r="17" fill="#C9D2DE" opacity="${y>930?Math.max(0,1-(y-930)/120):1}"/>`}
-  s+=plainJar(380,250,150,1)+`<path d="M330 960 Q380 1010 430 960" stroke="#E5484D" stroke-width="10" fill="none"/>`+'</g>';
-  s+=body(1060,560,0.95,'rgba(255,255,255,.18)');
+  s+=chip(380,1110,'หลุดออก',cl((lt-1.2)/0.3),'#E5484D','#fff',40)+`<path d="M330 960 Q380 1010 430 960" stroke="#E5484D" stroke-width="10" fill="none"/>`+'</g>';
+  s+=body(1060,560,0.95,'rgba(233,185,73,.45)');
   for(let i=0;i<10;i++){const a=i*0.63+t*0.8,r=60+((i*37)%90);s+=`<circle cx="${1060+Math.cos(a)*r*0.9}" cy="${560+Math.sin(a)*r*1.3}" r="17" fill="#fff"/>`}
-  s+=jarAt('jar.png',1060,250,170);
+  s+=chip(380,170,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',44)+chip(1060,170,'iCAP',1,SIL,'#141414',48);
   if(lt>1.1){s+=`<g transform="translate(380 1010) scale(${eOB(cl((lt-1.1)/0.3))})"><circle r="44" fill="#E5484D"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g>`;
    s+=`<g transform="translate(1060 1010) scale(${eOB(cl((lt-1.3)/0.3))})"><circle r="44" fill="#2EC4B6"/><path d="M-20 2 l13 13 26 -28" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
    s+=annot(1060,600,250,330,(lt-1.5)/0.3)}
@@ -132,11 +133,13 @@ window.extra=function(t){
   if(m>0.6)s+=chip(720,250,'ครบในเม็ดเดียว',cl((m-0.6)/0.3),'#fff','#141414',48,SIL);
   for(let i=0;i<5;i++)s+=shine(380+i*170,420+(i%2)*420,1.2,((t*0.9+i/5)%1));
   $('v12').innerHTML=s}
- // S10 finale: jar + box60, two ticks
- if(on(32.8,99)){const lt=t-32.8;const k=eOB(cl(lt/0.4));let s=halo(720,620,420,t,SIL);
-  s+=`<g transform="translate(720 900) scale(${k}) translate(-720 -900)">${jarAt('box60.png',880,920,520)}${jarAt('jar.png',560,930,560)}</g>`;
-  s+=numB(720,240,'2',1+0.05*Math.sin(t*7),(lt-0.2)/0.3);
+ // S13 finale: real capsule photo hero + jar, two ticks
+ if(on(32.8,99)){const lt=t-32.8;const k=eOB(cl(lt/0.4));let s=halo(720,560,420,t,SIL);
+  s+=`<g transform="translate(560 560) scale(${k}) rotate(-3)"><rect x="-330" y="-330" width="660" height="720" rx="24" fill="#fff" stroke="${SIL}" stroke-width="8"/><image href="ph3.jpg" x="-304" y="-304" width="608" height="608" preserveAspectRatio="xMidYMid slice"/><text y="368" text-anchor="middle" font-family="K" font-weight="900" font-size="46" fill="#141414">1 เม็ด iCAP</text></g>`;
+  const j=eOB(cl((lt-0.3)/0.4));s+=`<g transform="translate(1110 900) scale(${j}) translate(-1110 -900)">${jarAt('jar.png',1110,900,440)}</g>`;
+  s+=numB(1180,240,'2',1+0.05*Math.sin(t*7),(lt-0.2)/0.3);
   s+=tickRow(170,1060,'ดูดซึมดี',(lt-0.4)/0.3)+tickRow(790,1060,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
-  for(let i=0;i<6;i++)s+=shine(300+i*170,420+(i%2)*450,1.2,((t*0.9+i/6)%1));
+  s+=annot(560,500,250,200,(lt-1.3)/0.3);
+  for(let i=0;i<6;i++)s+=shine(300+i*170,250+(i%2)*600,1.2,((t*0.9+i/6)%1));
   $('v13').innerHTML=s}
 };
