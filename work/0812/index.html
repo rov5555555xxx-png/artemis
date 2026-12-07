@@ -6,7 +6,7 @@
 html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
 #st{position:relative;width:1440px;height:1440px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2A2620 0%,#15130F 45%,#060504 100%)}
 svg{position:absolute;left:0;top:0}
-#sub{position:absolute;left:60px;right:60px;top:1170px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:76px;line-height:1.3;white-space:nowrap}
+#sub{position:absolute;left:60px;right:60px;top:1075px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:76px;line-height:1.3;white-space:nowrap}
 #sub .w{display:inline-block}
 .g{color:#141006;background:linear-gradient(180deg,#FFE29A,#E9B949);border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8A6A1E}
 .r{color:#fff;background:#E5484D;border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8E1F23}
@@ -15,7 +15,7 @@ svg{position:absolute;left:0;top:0}
 <svg id="bg" width="1440" height="1440" viewBox="0 0 1440 1440"></svg>
 <canvas id="cv" width="2160" height="2160" style="position:absolute;left:0;top:0;width:1440px;height:1440px"></canvas><div id="sub"></div><div id="pre" style="display:none"></div>
 </div><script>
-document.write([...Array(646)].map((_,i)=>`<img id="c${i}" src="card/${String(i+1).padStart(4,'0')}.jpg" style="display:none">`).join(''));
+document.write([...Array(646)].map((_,i)=>`<img id="c${i}" src="card2/${String(i+1).padStart(4,'0')}.jpg" style="display:none">`).join(''));
 
 const L=[
 [0.0,2.15,'ปล่อยคูปองส่วนลด [r:40 นาที]สุดท้าย'],
@@ -45,15 +45,9 @@ const eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function drawCard(t,li,lt){const c=cx2,D=1.5;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,2160,2160);c.setTransform(D,0,0,D,0,0);
  const im=document.getElementById('c'+Math.min(645,Math.max(0,Math.round(t*30))));
- const k=zoomK(t),s0=1.5,s1=2.75,sc=s0+(s1-s0)*k,fx=225,fy=359+(598-359)*k,ty=572+205*k;
- const pk=1+0.025*Math.exp(-lt*4)*(1-k);
- const S=sc*pk,X=720-fx*S,Y=ty-fy*S,W=450*S,H=718*S;
- // visible box = card ∩ stage window
- const bx=Math.max(X,40),by=Math.max(Y,26),bw=Math.min(X+W,1400)-bx,bh=Math.min(Y+H,1125)-by;
- c.save();c.shadowColor='rgba(255,214,120,'+(0.55+0.25*Math.sin(t*4))+')';c.shadowBlur=60;rr(c,bx-12,by-12,bw+24,bh+24,34);c.fillStyle='#E9B949';c.fill();c.restore();
- c.save();rr(c,bx,by,bw,bh,24);c.clip();c.fillStyle='#fff';c.fillRect(bx,by,bw,bh);c.imageSmoothingQuality='high';c.drawImage(im,X,Y,W,H);c.restore();
- // red pulse frame on hot lines while zoomed
- if(k>0.5&&/\[r:/.test(L[li][2])){c.save();c.globalAlpha=(k-0.5)*2*(0.6+0.4*Math.sin(t*9));c.lineWidth=10;c.strokeStyle='#FF3B3F';rr(c,bx-26,by-26,bw+52,bh+52,40);c.stroke();c.restore()}
+ const X=404,Y=24,W=630,H=1508/1.5;
+ c.save();c.shadowColor='rgba(255,214,120,.6)';c.shadowBlur=50;rr(c,X-10,Y-10,W+20,H+20,30);c.fillStyle='#E9B949';c.fill();c.restore();
+ c.save();rr(c,X,Y,W,H,20);c.clip();c.imageSmoothingEnabled=false;c.drawImage(im,X,Y,W,H);c.restore();
 }
 window.render=function(t){
  let li=L.findIndex(l=>t>=l[0]&&t<l[1]);if(li<0)li=L.length-1;const l=L[li],lt=t-l[0];
