@@ -13,7 +13,7 @@ function bars(x0,y0,W,H,fn,prog,col,hl,n){n=n||9;let s=`<rect x="${x0-50}" y="${
   s+=`<text x="${x}" y="${y0+46}" text-anchor="middle" font-family="K" font-weight="800" font-size="32" fill="rgba(255,255,255,.75)">${i}</text>`}
  s+=`<text x="${x0+W+10}" y="${y0+46}" text-anchor="start" font-family="K" font-weight="800" font-size="30" fill="rgba(255,255,255,.75)"> ชม.</text>`;return s}
 const fOld=h=>[0.12,0.7,1.0,0.72,0.48,0.3,0.18,0.1,0.05][h], fNew=h=>[0.1,0.62,0.82,0.85,0.86,0.86,0.86,0.66,0.46,0.3,0.17][h];
-function annot(cx,cy,rx,ry,p){if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(rx+ry)*1.1;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-5 ${cx} ${cy})"/>`}
+function annot(cx,cy,rx,ry,p,rot){rot=rot==null?-5:rot;if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(rx+ry)*1.1;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(${rot} ${cx} ${cy})"/>`}
 function tile(x,y,w,h,head,val,dark,p,big,fs){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x+w/2} ${y+h/2}) scale(${k}) translate(${-x-w/2} ${-y-h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dark?'#141414':'#fff'}" stroke="${dark?SIL:'#BFD6F5'}" stroke-width="6"/><text x="${x+w/2}" y="${y+62}" text-anchor="middle" font-family="K" font-weight="800" font-size="36" fill="${dark?SIL:'#5B7BB0'}">${head}</text><text x="${x+w/2}" y="${y+h-44}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||(big?86:70)}" fill="${dark?'#fff':BLD}">${val}</text></g>`}
 function podium(cx,by,w,h,col,num,p){if(p<=0)return '';const k=eOC(cl(p));const hh=h*k;return `<rect x="${cx-w/2}" y="${by-hh}" width="${w}" height="${hh}" rx="14" fill="${col}"/><text x="${cx}" y="${by-hh+90}" text-anchor="middle" font-family="K" font-weight="900" font-size="90" fill="rgba(0,0,0,.35)">${num}</text>`}
 function medal(x,y,s,p){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${s*eOB(cl(p))})"><path d="M-40 -110 L-10 -30 M40 -110 L10 -30" stroke="#E5484D" stroke-width="26"/><circle r="62" fill="#E7EAF0" stroke="${SIL2}" stroke-width="8"/><circle r="44" fill="none" stroke="${SIL2}" stroke-width="4"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="52" fill="#141414">1</text></g>`}
@@ -39,18 +39,26 @@ window.extra=function(t){
   s+=plainJar(380,780,560,0.9)+chip(380,150,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',50);
   s+=jarAt('jar.png',1060,780,600)+chip(1060,150,'iCAP',1,SIL,'#141414',54);
   s+=meter(130,880,500,0.45*eOC(cl((lt-0.1)/0.6)),'#9AA6B8','การดูดซึม')+meter(810,880,500,0.92*eOC(cl((lt-0.2)/0.7)),SIL,'การดูดซึม');
-  s+=vsBadge(720,520,t)+annot(1060,914,285,38,(lt-0.8)/0.25);
+  s+=vsBadge(720,520,t)+annot(1060,914,270,46,(lt-0.8)/0.25,0);
   $('v2').innerHTML=s}
- // S3 point 2: padlock + clock ring filling to 6 h
- if(on(3.0,6.0)){const lt=t-3.0;let s=numB(170,200,'2',1,1);
-  const p=eOC(cl((lt-0.3)/1.6)),R=300,cx=720,cy=600,a=p*6/12*6.283;
+ // S3a point 2: zinc locked inside body (padlock clicks shut)
+ if(on(3.0,4.3)){const lt=t-3.0;let s=numB(170,200,'2',1,1)+halo(620,600,330,t,SIL);
+  s+=body(620,640,1.0,'rgba(233,185,73,.35)');
+  for(let i=0;i<9;i++){const a=i*0.7+t*0.9,r=50+((i*41)%110);s+=`<circle cx="${620+Math.cos(a)*r*0.9}" cy="${600+Math.sin(a)*r*1.3}" r="16" fill="#fff"/>`}
+  const k=eOB(cl((lt-0.1)/0.35));s+=`<g transform="translate(620 560) scale(${k})">${lock(0,0,1.7,lt<0.7,SIL)}</g>`;
+  if(lt>0.7){const q=cl((lt-0.7)/0.35);s+=`<circle cx="620" cy="590" r="${120+200*q}" fill="none" stroke="#FFE29A" stroke-width="${12*(1-q)}" opacity="${1-q}"/>`}
+  s+=chip(620,200,'ล็อกไว้!',cl((lt-0.75)/0.25),SIL,'#141414',52)+jarAt('jar.png',1140,1010,420);
+  $('v3').innerHTML=s}
+ // S3b clock ring filling to 6 h
+ if(on(4.3,6.0)){const lt=t-4.3;let s=numB(170,200,'2',1,1);
+  const p=eOC(cl((lt-0.05)/1.2)),R=300,cx=720,cy=600,a=p*6/12*6.283;
   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="40"/>`;
   s+=`<path d="M${cx} ${cy-R} A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${cx+R*Math.sin(a)} ${cy-R*Math.cos(a)}" fill="none" stroke="${SIL}" stroke-width="40" stroke-linecap="round"/>`;
   for(let h=0;h<12;h++){const b=h/12*6.283;s+=`<text x="${cx+(R-80)*Math.sin(b)}" y="${cy-(R-80)*Math.cos(b)+14}" text-anchor="middle" font-family="K" font-weight="800" font-size="40" fill="${h<=6&&h>0&&h<=p*6+0.01?'#fff':'rgba(255,255,255,.35)'}">${h||12}</text>`}
-  s+=`<g transform="translate(${cx} ${cy-30})">${lock(0,0,1.3,lt<0.9,SIL)}</g>`;
-  s+=chip(cx,cy+130,Math.round(p*6)+' ชม.',cl((lt-0.3)/0.2),'#E5484D','#fff',60);
+  s+=`<text x="${cx}" y="${cy+40}" text-anchor="middle" font-family="K" font-weight="900" font-size="150" fill="#fff">${Math.round(p*6)}</text><text x="${cx}" y="${cy+110}" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${SIL}">ชม.</text>`;
+  if(lt>1.25){const q=cl((lt-1.25)/0.4);s+=`<circle cx="${cx}" cy="${cy}" r="${R+30+120*q}" fill="none" stroke="#FFE29A" stroke-width="${14*(1-q)}" opacity="${1-q}"/>`}
   s+=jarAt('jar.png',1200,1010,300);
-  $('v3').innerHTML=s}
+  $('v3b').innerHTML=s}
  // S4 bisglycinate vs normal form (coins + meters)
  if(on(6.0,10.15)){const lt=t-6.0;const dm=cl((lt-2.5)/0.3);let s='';
   s+=`<g opacity="${1-0.5*dm}">`+coin(380,500,170,'Zn','ฟอร์มปกติ',0)+meter(160,800,440,0.4*eOC(cl((lt-0.3)/0.8)),'#9AA6B8','การดูดซึม')+'</g>';
@@ -89,17 +97,18 @@ window.extra=function(t){
   s+=`<text x="1060" y="560" text-anchor="middle" font-family="K" font-weight="900" font-size="140" fill="#fff">${1+Math.round(f*5)} ชม.</text><text x="1060" y="640" text-anchor="middle" font-family="K" font-weight="800" font-size="44" fill="${SIL}">ร่างกายได้ใช้ต่อเนื่อง</text>`;
   s+=arw(1060,880,1060,720,'#2EE59D',(lt-0.4)/0.4)+jarAt('jar.png',1240,1060,260);
   $('v7').innerHTML=s}
- // S8 good absorption = zinc not wasted (generic leaks out, iCAP keeps)
- if(on(19.6,22.45)){const lt=t-19.6;let s='';
-  s+=`<g opacity="${lt>1.0?0.6:1}">`+body(380,560,0.95,'rgba(255,255,255,.18)');
-  for(let i=0;i<6;i++){const q=((lt*0.7+i/6)%1);const y=250+q*820;s+=`<circle cx="${380+Math.sin(i*1.7)*70}" cy="${y}" r="17" fill="#C9D2DE" opacity="${y>930?Math.max(0,1-(y-930)/120):1}"/>`}
-  s+=chip(380,1110,'หลุดออก',cl((lt-1.2)/0.3),'#E5484D','#fff',40)+`<path d="M330 960 Q380 1010 430 960" stroke="#E5484D" stroke-width="10" fill="none"/>`+'</g>';
-  s+=body(1060,560,0.95,'rgba(233,185,73,.45)');
-  for(let i=0;i<10;i++){const a=i*0.63+t*0.8,r=60+((i*37)%90);s+=`<circle cx="${1060+Math.cos(a)*r*0.9}" cy="${560+Math.sin(a)*r*1.3}" r="17" fill="#fff"/>`}
-  s+=chip(380,170,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',44)+chip(1060,170,'iCAP',1,SIL,'#141414',48);
-  if(lt>1.1){s+=`<g transform="translate(380 1010) scale(${eOB(cl((lt-1.1)/0.3))})"><circle r="44" fill="#E5484D"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g>`;
-   s+=`<g transform="translate(1060 1010) scale(${eOB(cl((lt-1.3)/0.3))})"><circle r="44" fill="#2EC4B6"/><path d="M-20 2 l13 13 26 -28" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-   s+=annot(1060,600,250,330,(lt-1.5)/0.3)}
+ // S8 good absorption = zinc not wasted (generic leaks into toilet, iCAP keeps)
+ if(on(19.6,22.45)){const lt=t-19.6;let s='';const BY=520,S=0.8;
+  const tx=380,TY=990,tk=eOB(cl((lt-0.3)/0.35));
+  s+=`<g transform="translate(${tx} ${TY}) scale(${tk})"><rect x="-75" y="-125" width="150" height="100" rx="16" fill="#F4F6F9" stroke="#B9C0CC" stroke-width="6"/><rect x="-30" y="-110" width="60" height="14" rx="7" fill="#B9C0CC"/><path d="M-112 2 Q-100 92 -48 112 L-54 160 H54 L48 112 Q100 92 112 2Z" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="6"/><ellipse cx="0" cy="0" rx="118" ry="30" fill="#FFFFFF" stroke="#B9C0CC" stroke-width="6"/><ellipse cx="0" cy="2" rx="88" ry="19" fill="#5B9BD5"/></g>`;
+  s+=body(tx,BY,S,'rgba(255,255,255,.2)');
+  for(let i=0;i<6;i++){const q=((lt*0.7+i/6)%1);const y=260+q*740,x0=tx+Math.sin(i*1.7)*60,x=y>820?tx+(x0-tx)*Math.max(0,1-(y-820)/170):x0;s+=`<circle cx="${x}" cy="${y}" r="15" fill="#C9D2DE" opacity="${y>930?Math.max(0,1-(y-930)/60):1}"/>`}
+  s+=chip(tx+205,890,'หลุดออก',cl((lt-1.2)/0.3),'#E5484D','#fff',40);
+  s+=body(1060,BY,S,'rgba(233,185,73,.45)');
+  for(let i=0;i<10;i++){const a=i*0.63+t*0.8,r=50+((i*37)%75);s+=`<circle cx="${1060+Math.cos(a)*r*0.9}" cy="${BY+Math.sin(a)*r*1.3}" r="15" fill="#fff"/>`}
+  s+=chip(380,150,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',44)+chip(1060,150,'iCAP',1,SIL,'#141414',48);
+  if(lt>1.1){s+=`<g transform="translate(1060 960) scale(${eOB(cl((lt-1.3)/0.3))})"><circle r="44" fill="#2EC4B6"/><path d="M-20 2 l13 13 26 -28" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+   s+=annot(1060,540,210,300,(lt-1.5)/0.3,0)}
   $('v8').innerHTML=s}
  // S9 developed better than other formulas: iCAP on top step, plain jars dimmed
  if(on(22.45,24.5)){const lt=t-22.45;let s=halo(720,560,300,t,SIL);
@@ -139,7 +148,7 @@ window.extra=function(t){
   const j=eOB(cl((lt-0.3)/0.4));s+=`<g transform="translate(1110 900) scale(${j}) translate(-1110 -900)">${jarAt('jar.png',1110,900,440)}</g>`;
   s+=numB(1180,240,'2',1+0.05*Math.sin(t*7),(lt-0.2)/0.3);
   s+=tickRow(170,1060,'ดูดซึมดี',(lt-0.4)/0.3)+tickRow(790,1060,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
-  s+=annot(560,500,250,200,(lt-1.3)/0.3);
+  s+=annot(515,622,115,215,(lt-1.3)/0.3,-25);
   for(let i=0;i<6;i++)s+=shine(300+i*170,250+(i%2)*600,1.2,((t*0.9+i/6)%1));
   $('v13').innerHTML=s}
 };
