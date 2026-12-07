@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+#st{position:relative;width:1440px;height:1440px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2A2620 0%,#15130F 45%,#060504 100%)}
+svg{position:absolute;left:0;top:0}
+#sub{position:absolute;left:60px;right:60px;top:1050px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:76px;line-height:1.3;white-space:nowrap}
+#sub .w{display:inline-block}
+.g{color:#141006;background:linear-gradient(180deg,#FFE29A,#E9B949);border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8A6A1E}
+.r{color:#fff;background:#E5484D;border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8E1F23}
+.sh{text-shadow:0 6px 0 rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.8)}
+</style></head><body><div id="st">
+<svg id="bg" width="1440" height="1440" viewBox="0 0 1440 1440"></svg>
+<div id="sub"></div>
+</div><script>
+const L=[
+[0.0,2.15,'ปล่อยคูปองส่วนลด [r:40 นาที]สุดท้าย'],
+[2.15,3.48,'สำหรับซิงค์บิสไกลซิเนต [g:iCAP]'],
+[3.48,5.36,'ตัวนี้อยู่ในร่างกายได้[g:นานกว่า]'],
+[5.36,6.74,'[g:ดูดซึม]ได้ดีกว่าตัวทั่วไป'],
+[6.74,8.6,'ร่างกายเอาไปใช้ได้[g:เต็มที่]'],
+[8.6,10.86,'อยู่ได้นาน ซิงค์ทั่วไป[g:เทียบไม่ติด]'],
+[10.86,12.42,'ปล่อยคูปองส่วนลด [r:40 นาที]'],
+[12.42,13.6,'ใครจะกด [r:รีบกดได้เลย]นะ'],
+[13.6,15.14,'หลังจากนี้[r:ไม่ใช่ราคานี้]แล้ว'],
+[15.14,16.2,'ราคาจะถูก[r:ปรับขึ้น]'],
+[16.2,18.14,'คูปองแต่ละคน [g:ราคาไม่เท่ากัน]'],
+[18.14,99,'ลองกดดู ก่อนคูปอง[r:หมดเวลา]นะ'],
+];
+const seg=new Intl.Segmenter('th',{granularity:'grapheme'});
+function html(s){return s.replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>').replace(/(^|>)([^<]+)(?=<|$)/g,(m,a,b)=>a+'<span class="sh">'+b+'</span>')}
+const sub=document.getElementById('sub'),bg=document.getElementById('bg');
+const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},eOC=p=>1-Math.pow(1-p,3);
+let cur=-1;
+// dust
+const D=[...Array(60)].map((_,i)=>({x:(i*733)%1440,y:(i*397)%1440,r:1.5+(i%4),s:8+(i%7)*4,o:.15+(i%5)*.08}));
+window.render=function(t){
+ let li=L.findIndex(l=>t>=l[0]&&t<l[1]);if(li<0)li=L.length-1;const l=L[li],lt=t-l[0];
+ if(li!==cur){sub.innerHTML=html(l[2]);cur=li}
+ const k=eOB(cl(lt/0.28));sub.style.transform=`translateY(${(1-cl(lt/0.2))*40}px) scale(${0.92+0.08*k})`;sub.style.opacity=cl(lt/0.12);
+ [...sub.querySelectorAll('.w')].forEach(e=>{const q=cl((lt-0.15)/0.3);e.style.transform=`scale(${1+0.12*Math.sin(q*Math.PI)})`});
+ // centre focus: gold light, rings, pulse at each new line
+ const cx=720,cy=520,pu=Math.exp(-lt*3.5)*(li?1:0.6),hot=/\[r:/.test(l[2]);
+ let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".85"/><stop offset=".35" stop-color="#E9B949" stop-opacity=".35"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cr"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".6" stop-color="#F2C764"/><stop offset="1" stop-color="#A97A1E"/></radialGradient>
+ <linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".5" stop-color="#F2C764"/><stop offset="1" stop-color="#C8922A"/></linearGradient><linearGradient id="fl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9B949" stop-opacity="0"/><stop offset="1" stop-color="#E9B949" stop-opacity=".12"/></linearGradient></defs>`;
+ // perspective floor lines
+ s+=`<rect x="0" y="820" width="1440" height="620" fill="url(#fl)"/>`;
+ for(let i=-8;i<=8;i++)s+=`<path d="M${cx+i*40} 820 L${cx+i*260} 1440" stroke="rgba(233,185,73,.08)" stroke-width="2"/>`;
+ for(let j=0;j<6;j++){const y=820+Math.pow((j+((t*0.25)%1))/6,2)*620;s+=`<path d="M0 ${y} H1440" stroke="rgba(233,185,73,.07)" stroke-width="2"/>`}
+ // light beams
+ for(let i=0;i<10;i++){const a=i/10*6.283+t*0.12;s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-0.06)*900} ${cy+Math.sin(a-0.06)*900} L${cx+Math.cos(a+0.06)*900} ${cy+Math.sin(a+0.06)*900}Z" fill="#E9B949" opacity=".045"/>`}
+ // glow behind content
+ s+=`<circle cx="720" cy="520" r="${520+30*pu}" fill="url(#gl)" opacity=".55"/>`;
+ // jar
+ const jb=1+0.02*Math.sin(t*2.5);
+ s+=`<g transform="translate(400 560) scale(${jb}) translate(-400 -560)"><ellipse cx="400" cy="800" rx="170" ry="26" fill="rgba(0,0,0,.45)"/><image href="jar.png" x="215" y="250" width="370" height="560" preserveAspectRatio="xMidYMid meet"/></g>`;
+ // price block
+ const up=li===8||li===9, sh=up?Math.sin(t*40)*6*Math.exp(-lt*2):0, pk=1+0.07*pu;
+ s+=`<g transform="translate(${1000+sh} 0)">`;
+ s+=`<g transform="translate(0 290)"><rect x="-150" y="-44" width="300" height="88" rx="44" fill="#141006" stroke="#E9B949" stroke-width="4"/><text y="17" text-anchor="middle" font-family="K" font-weight="900" font-size="48" fill="#FFE29A">ราคาพิเศษ</text></g>`;
+ s+=`<g transform="translate(0 500) scale(${pk})"><text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="200" fill="#141006" stroke="#141006" stroke-width="26" stroke-linejoin="round">฿169.15</text><text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="200" fill="url(#pg)">฿169.15</text></g>`;
+ s+=`<g transform="translate(0 630)"><rect x="-135" y="-52" width="270" height="104" rx="26" fill="#E5484D" stroke="#fff" stroke-width="5"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="64" fill="#fff">ลด 15%</text></g>`;
+ if(up){const q=eOB(cl(lt/0.3));s+=`<g transform="translate(320 330) scale(${q})"><circle r="62" fill="#E5484D" stroke="#fff" stroke-width="6"/><path d="M0 34 V-30 M-26 -6 L0 -34 L26 -6" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+ s+='</g>';
+ // countdown (real coupon timer from the user's screen: 00:40:35 at t=0)
+ const sec=Math.max(0,2435-Math.floor(t+0.4)),fr=(t+0.4)%1,hh='00',mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
+ const hotT=li===0||li===6||li>=11, fl=hotT?0.5+0.5*Math.sin(t*8):0;
+ s+=`<rect x="150" y="${800}" width="1140" height="180" rx="40" fill="#C8191E" stroke="#FFE29A" stroke-width="${6+6*fl}"/>`;
+ s+=`<rect x="150" y="800" width="1140" height="180" rx="40" fill="none" stroke="#FF6B6F" stroke-width="22" opacity="${0.5*fl}"/>`;
+ s+=`<g transform="translate(275 890)"><circle r="54" fill="#fff"/><circle r="40" fill="none" stroke="#C8191E" stroke-width="8"/><path d="M0 0 L${Math.sin(t*6.283)*28} ${-Math.cos(t*6.283)*28}" stroke="#C8191E" stroke-width="8" stroke-linecap="round"/><rect x="-12" y="-74" width="24" height="18" rx="5" fill="#fff"/></g>`;
+ s+=`<text x="360" y="868" font-family="K" font-weight="900" font-size="44" fill="#FFE29A">คูปองหมดใน</text><text x="360" y="935" font-family="K" font-weight="800" font-size="40" fill="#fff" opacity=".85">รีบกดก่อนหมด!</text>`;
+ const digs=(hh+':'+mm+':'+ss).split('');let x=690;
+ digs.forEach((d,i)=>{if(d===':'){s+=`<text x="${x+18}" y="930" text-anchor="middle" font-family="K" font-weight="900" font-size="100" fill="#fff">:</text>`;x+=36;return}
+  const last=i>=6, k=last&&fr<0.18?eOB(fr/0.18):1;
+  s+=`<rect x="${x}" y="822" width="64" height="136" rx="14" fill="#fff"/><g transform="translate(${x+32} 890) scale(1 ${0.4+0.6*k}) translate(${-x-32} -890)"><text x="${x+32}" y="925" text-anchor="middle" font-family="K" font-weight="900" font-size="104" fill="#141006">${d}</text></g>`;x+=72});
+
+ // dust
+ for(const d of D){const y=((d.y-t*d.s)%1440+1440)%1440;s+=`<circle cx="${d.x}" cy="${y}" r="${d.r}" fill="#F2C764" opacity="${d.o}"/>`}
+ // vignette
+ bg.innerHTML=s;
+};
+render(0);
+</script></body></html>
