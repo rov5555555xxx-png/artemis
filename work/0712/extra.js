@@ -13,7 +13,7 @@ function bars(x0,y0,W,H,fn,prog,col,hl,n){n=n||9;let s=`<rect x="${x0-50}" y="${
   s+=`<text x="${x}" y="${y0+46}" text-anchor="middle" font-family="K" font-weight="800" font-size="32" fill="rgba(255,255,255,.75)">${i}</text>`}
  s+=`<text x="${x0+W+10}" y="${y0+46}" text-anchor="start" font-family="K" font-weight="800" font-size="30" fill="rgba(255,255,255,.75)"> ชม.</text>`;return s}
 const fOld=h=>[0.12,0.7,1.0,0.72,0.48,0.3,0.18,0.1,0.05][h], fNew=h=>[0.1,0.62,0.82,0.85,0.86,0.86,0.86,0.66,0.46,0.3,0.17][h];
-function annot(cx,cy,rx,ry,p,rot){rot=rot==null?-5:rot;if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(rx+ry)*1.1;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(${rot} ${cx} ${cy})"/>`}
+function annot(cx,cy,rx,ry,p,rot){rot=rot==null?-5:rot;if(p<=0)return '';const k=eOC(cl(p)),L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.06;return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#FF3B3F" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(${rot} ${cx} ${cy})"/>`}
 function tile(x,y,w,h,head,val,dark,p,big,fs){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x+w/2} ${y+h/2}) scale(${k}) translate(${-x-w/2} ${-y-h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${dark?'#141414':'#fff'}" stroke="${dark?SIL:'#BFD6F5'}" stroke-width="6"/><text x="${x+w/2}" y="${y+62}" text-anchor="middle" font-family="K" font-weight="800" font-size="36" fill="${dark?SIL:'#5B7BB0'}">${head}</text><text x="${x+w/2}" y="${y+h-44}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||(big?86:70)}" fill="${dark?'#fff':BLD}">${val}</text></g>`}
 function podium(cx,by,w,h,col,num,p){if(p<=0)return '';const k=eOC(cl(p));const hh=h*k;return `<rect x="${cx-w/2}" y="${by-hh}" width="${w}" height="${hh}" rx="14" fill="${col}"/><text x="${cx}" y="${by-hh+90}" text-anchor="middle" font-family="K" font-weight="900" font-size="90" fill="rgba(0,0,0,.35)">${num}</text>`}
 function medal(x,y,s,p){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${s*eOB(cl(p))})"><path d="M-40 -110 L-10 -30 M40 -110 L10 -30" stroke="#E5484D" stroke-width="26"/><circle r="62" fill="#E7EAF0" stroke="${SIL2}" stroke-width="8"/><circle r="44" fill="none" stroke="${SIL2}" stroke-width="4"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="52" fill="#141414">1</text></g>`}
@@ -39,15 +39,19 @@ window.extra=function(t){
   s+=plainJar(380,780,560,0.9)+chip(380,150,'ซิงค์ทั่วไป',1,'#8A93A3','#fff',50);
   s+=jarAt('jar.png',1060,780,600)+chip(1060,150,'iCAP',1,SIL,'#141414',54);
   s+=meter(130,880,500,0.45*eOC(cl((lt-0.1)/0.6)),'#9AA6B8','การดูดซึม')+meter(810,880,500,0.92*eOC(cl((lt-0.2)/0.7)),SIL,'การดูดซึม');
-  s+=vsBadge(720,520,t)+annot(1060,914,270,46,(lt-0.8)/0.25,0);
+  s+=vsBadge(720,520,t)+annot(1060,892,315,95,(lt-0.8)/0.25,0);
   $('v2').innerHTML=s}
- // S3a point 2: zinc locked inside body (padlock clicks shut)
- if(on(3.0,4.3)){const lt=t-3.0;let s=numB(170,200,'2',1,1)+halo(620,600,330,t,SIL);
-  s+=body(620,640,1.0,'rgba(233,185,73,.35)');
-  for(let i=0;i<9;i++){const a=i*0.7+t*0.9,r=50+((i*41)%110);s+=`<circle cx="${620+Math.cos(a)*r*0.9}" cy="${600+Math.sin(a)*r*1.3}" r="16" fill="#fff"/>`}
-  const k=eOB(cl((lt-0.1)/0.35));s+=`<g transform="translate(620 560) scale(${k})">${lock(0,0,1.7,lt<0.7,SIL)}</g>`;
-  if(lt>0.7){const q=cl((lt-0.7)/0.35);s+=`<circle cx="620" cy="590" r="${120+200*q}" fill="none" stroke="#FFE29A" stroke-width="${12*(1-q)}" opacity="${1-q}"/>`}
-  s+=chip(620,200,'ล็อกไว้!',cl((lt-0.75)/0.25),SIL,'#141414',52)+jarAt('jar.png',1140,1010,420);
+ // S3a point 2: zinc locked in a vault (door swings shut, wheel spins)
+ if(on(3.0,4.3)){const lt=t-3.0;let s=numB(170,200,'2',1,1)+halo(620,600,340,t,SIL);
+  const cx=620,cy=600,R=230;
+  s+=`<rect x="${cx-290}" y="${cy-290}" width="580" height="580" rx="60" fill="#2A2620" stroke="${SIL}" stroke-width="12"/><rect x="${cx-262}" y="${cy-262}" width="524" height="524" rx="44" fill="none" stroke="rgba(233,185,73,.35)" stroke-width="4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0E0C09" stroke="#5A4A2A" stroke-width="8"/>`;
+  [[-70,-40],[70,-40],[0,70]].forEach(([dx,dy],i)=>{s+=`<g transform="translate(${cx+dx} ${cy+dy+Math.sin(t*4+i)*6})"><circle r="68" fill="${SIL}" stroke="#FFF1C4" stroke-width="5"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="56" fill="#4A3409">Zn</text></g>`});
+  const d=eIO(cl((lt-0.25)/0.4)),sx=Math.max(0.04,d),rot=eOC(cl((lt-0.7)/0.45))*180;
+  s+=`<g transform="translate(${cx-R} ${cy}) scale(${sx} 1) translate(${R} 0)"><circle r="${R}" fill="url(#vd3)" stroke="#FFF1C4" stroke-width="8"/><circle r="${R-34}" fill="none" stroke="rgba(74,52,9,.5)" stroke-width="6"/>${[...Array(12)].map((_,i)=>{const a=i/12*6.283;return `<circle cx="${Math.cos(a)*(R-17)}" cy="${Math.sin(a)*(R-17)}" r="8" fill="#7A5B1E"/>`}).join('')}<g transform="rotate(${rot})"><circle r="40" fill="#7A5B1E"/>${[0,60,120].map(a=>`<g transform="rotate(${a})"><rect x="-130" y="-11" width="260" height="22" rx="11" fill="#7A5B1E"/><circle cx="-130" r="20" fill="#7A5B1E"/><circle cx="130" r="20" fill="#7A5B1E"/></g>`).join('')}</g></g>`;
+  s=`<defs><radialGradient id="vd3" cx=".4" cy=".35"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".6" stop-color="#E9B949"/><stop offset="1" stop-color="#A97A1E"/></radialGradient></defs>`+s;
+  if(lt>1.0){const q=cl((lt-1.0)/0.3);s+=`<circle cx="${cx}" cy="${cy}" r="${260+180*q}" fill="none" stroke="#FFE29A" stroke-width="${12*(1-q)}" opacity="${1-q}"/>`}
+  s+=chip(cx,250,'ล็อกไว้!',cl((lt-0.95)/0.2),'#E5484D','#fff',52)+jarAt('jar.png',1150,1010,400);
   $('v3').innerHTML=s}
  // S3b clock ring filling to 6 h
  if(on(4.3,6.0)){const lt=t-4.3;let s=numB(170,200,'2',1,1);
@@ -144,11 +148,10 @@ window.extra=function(t){
   $('v12').innerHTML=s}
  // S13 finale: real capsule photo hero + jar, two ticks
  if(on(32.8,99)){const lt=t-32.8;const k=eOB(cl(lt/0.4));let s=halo(720,560,420,t,SIL);
-  s+=`<g transform="translate(560 560) scale(${k}) rotate(-3)"><rect x="-330" y="-330" width="660" height="720" rx="24" fill="#fff" stroke="${SIL}" stroke-width="8"/><image href="ph3.jpg" x="-304" y="-304" width="608" height="608" preserveAspectRatio="xMidYMid slice"/><text y="368" text-anchor="middle" font-family="K" font-weight="900" font-size="46" fill="#141414">1 เม็ด iCAP</text></g>`;
+  s+=`<g transform="translate(560 560) scale(${k}) rotate(-3)"><rect x="-330" y="-330" width="660" height="720" rx="24" fill="#fff" stroke="${SIL}" stroke-width="8"/><image href="ph3.jpg" x="-304" y="-304" width="608" height="608" preserveAspectRatio="xMidYMid slice"/><text y="368" text-anchor="middle" font-family="K" font-weight="900" font-size="46" fill="#141414">1 เม็ด iCAP</text>${annot(-34,34,112,205,(lt-1.3)/0.3,-25.3)}</g>`;
   const j=eOB(cl((lt-0.3)/0.4));s+=`<g transform="translate(1110 900) scale(${j}) translate(-1110 -900)">${jarAt('jar.png',1110,900,440)}</g>`;
   s+=numB(1180,240,'2',1+0.05*Math.sin(t*7),(lt-0.2)/0.3);
   s+=tickRow(170,1060,'ดูดซึมดี',(lt-0.4)/0.3)+tickRow(790,1060,'อยู่นาน 6 ชม.',(lt-0.7)/0.3);
-  s+=annot(515,622,115,215,(lt-1.3)/0.3,-25);
   for(let i=0;i<6;i++)s+=shine(300+i*170,250+(i%2)*600,1.2,((t*0.9+i/6)%1));
   $('v13').innerHTML=s}
 };
