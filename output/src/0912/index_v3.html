@@ -20,7 +20,7 @@ function pop(x,y,p,inner,rot){if(p<=0)return '';const k=eOB(p);return `<g transf
 function stk(s,fs,bg,fg,w){w=w||s.length*fs*0.52+80;const h=fs*1.45;return `<rect x="${-w/2}" y="${-h/2+10}" width="${w}" height="${h}" rx="${h/2}" fill="${N}"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${N}" stroke-width="7"/><text y="${fs*0.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fg}">${s}</text>`}
 function photo(x,y,S,src,p,rot,t){if(p<=0)return '';const k=eOB(p),b=1+0.012*Math.sin(t*2.2),h=S/2;return `<g transform="translate(${x} ${y}) scale(${k*b}) rotate(${rot||0})"><rect x="${-h-18}" y="${-h-18+14}" width="${S+36}" height="${S+36}" rx="40" fill="${N}"/><rect x="${-h-18}" y="${-h-18}" width="${S+36}" height="${S+36}" rx="40" fill="#fff" stroke="${N}" stroke-width="7"/><clipPath id="c${src}"><rect x="${-h}" y="${-h}" width="${S}" height="${S}" rx="26"/></clipPath><image href="${src}.jpg" x="${-h}" y="${-h}" width="${S}" height="${S}" clip-path="url(#c${src})" preserveAspectRatio="xMidYMid slice"/></g>`}
 function photoR(x,y,W,H,src,p,rot,t){if(p<=0)return '';const k=eOB(p),b=1+0.012*Math.sin(t*2.2),w=W/2,h=H/2;return `<g transform="translate(${x} ${y}) scale(${k*b}) rotate(${rot||0})"><rect x="${-w-18}" y="${-h-18+14}" width="${W+36}" height="${H+36}" rx="40" fill="${N}"/><rect x="${-w-18}" y="${-h-18}" width="${W+36}" height="${H+36}" rx="40" fill="#fff" stroke="${N}" stroke-width="7"/><clipPath id="r${src}"><rect x="${-w}" y="${-h}" width="${W}" height="${H}" rx="26"/></clipPath><image href="${src}" x="${-w}" y="${-h}" width="${W}" height="${H}" clip-path="url(#r${src})" preserveAspectRatio="xMidYMid slice"/></g>`}
-function jar(x,y,H,t){const W=H*499/775,b=Math.sin(t*2.2)*8;return `<ellipse cx="${x}" cy="${y+H/2-10}" rx="${W*0.42}" ry="26" fill="${N}" opacity=".18"/><image href="jar_cut.png" x="${x-W/2}" y="${y-H/2+b}" width="${W}" height="${H}"/>`}
+function jar(x,y,H,t){const W=H*650/1007,b=Math.sin(t*2.2)*8;return `<ellipse cx="${x}" cy="${y+H/2-10}" rx="${W*0.42}" ry="26" fill="${N}" opacity=".18"/><image href="jar2.png" x="${x-W/2}" y="${y-H/2+b}" width="${W}" height="${H}"/>`}
 function burst(n,r1,r2){let p='';for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,r=i%2?r2:r1;p+=`${Math.cos(a)*r},${Math.sin(a)*r} `}return p}
 function annot(x,y,rx,ry,p){if(p<=0)return '';const L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08;return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${R}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-eOC(p/0.3))}" transform="rotate(-4 ${x} ${y})"/>`}
 function orb(r,c1,c2,lab,fs){return `<circle r="${r}" cy="12" fill="${N}"/><circle r="${r}" fill="url(#o${lab})" stroke="${N}" stroke-width="8"/><defs><radialGradient id="o${lab}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><ellipse cx="${-r*.35}" cy="${-r*.45}" rx="${r*.28}" ry="${r*.14}" fill="#fff" opacity=".7" transform="rotate(-30 ${-r*.35} ${-r*.45})"/><text y="${fs*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="#fff" stroke="${N}" stroke-width="10" paint-order="stroke">${lab}</text>`}
@@ -44,12 +44,12 @@ window.render=function(t){
  S.innerHTML=s};
 function scene(i,t,lt){let s='';
  if(i===0){ // new D3 from Dr.PONG
-  s+=`<circle cx="720" cy="580" r="380" fill="#fff" opacity=".55"/>`;s+=pop(720,580,lt/0.01+1,jar(0,0,820,t));
+  s+=`<circle cx="720" cy="580" r="380" fill="#fff" opacity=".55"/>`;s+=pop(720,560,lt/0.01+1,jar(0,0,860,t));
   s+=pop(1150,210,1,`<polygon points="${burst(12,150,115)}" fill="${R}" stroke="${N}" stroke-width="8" transform="rotate(${t*20})"/><text y="30" text-anchor="middle" font-family="K" font-weight="900" font-size="80" fill="#fff">ใหม่!</text>`,0);
   s+=cap(t,lt+0.3,'วิตามิน D3 ตัวใหม่!',108);
  }
  if(i===1){ // 60 capsules
-  s+=photoR(720,575,520,778,'p_one.jpg',1,2,t);
+  s+=photo(720,560,720,'p_one2',1,0,t);
   s+=pop(1060,830,(t-3.2)/0.3,`<circle r="150" cy="12" fill="${N}"/><circle r="150" fill="${Y}" stroke="${N}" stroke-width="8"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="120" fill="${N}">60</text><text y="90" text-anchor="middle" font-family="K" font-weight="900" font-size="50" fill="${N}">เม็ด</text>`,-8);
   s+=cap(t,lt,'สูตรนี้ให้มา 60 เม็ด',104);
  }
@@ -64,13 +64,13 @@ function scene(i,t,lt){let s='';
   s+=cap(t,lt,'รวม D3 + วิตามิน E',104);
  }
  if(i===3){ // previous formula: bone
-  s+=photo(720,560,640,'p_bone',1,-2,t);
+  s+=photo(720,560,640,'p_bone',1,0,t);
   s+=pop(720,175,1,stk('สูตรก่อน',60,'#E4E8F0',N,330));
   s+=cap(t,lt,'เด่นเรื่อง กระดูก',108);
  }
  if(i===4){ // this formula: free radicals
   s+=pop(720,170,1,stk('สูตรใหม่',62,Y,N,340));
-  s+=pop(720,620,(lt-0.05)/0.35,shield(1.85,`<image href="jar_cut.png" x="-74" y="-120" width="148" height="230"/>`));
+  s+=pop(720,620,(lt-0.05)/0.35,shield(1.85,`<image href="jar2.png" x="-78" y="-125" width="156" height="242"/>`));
   for(let k=0;k<6;k++){const a=k/6*6.283+0.4,ph=((lt*0.9+k/6)%1),d=ph<0.6?520-ph/0.6*190:330+(ph-0.6)/0.4*420,op=ph<0.6?1:1-(ph-0.6)/0.4;
    s+=`<g transform="translate(${720+Math.cos(a)*d} ${620+Math.sin(a)*d*0.8}) rotate(${t*120})" opacity="${op}">${radical()}</g>`}
   s+=cap(t,lt,'เด่นเรื่อง อนุมูลอิสระ',100);
@@ -85,21 +85,21 @@ function scene(i,t,lt){let s='';
  }
  if(i===6){ // E -> free radicals, D3 -> immunity
   const c1=(t-12.45)/0.35,c2=(t-15.2)/0.35;
-  s+=pop(430,560,c1,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)"><circle r="125" fill="#FFE3EC" stroke="${N}" stroke-width="8"/><circle cx="-10" cy="5" r="48" fill="#FF8FB1" stroke="${N}" stroke-width="7"/><circle cx="58" cy="-58" r="12" fill="#FFB8CC"/><circle cx="-62" cy="62" r="9" fill="#FFB8CC"/><g transform="translate(120 -105) scale(.8) rotate(${t*90})">${radical()}</g><g transform="translate(150 -105)"><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="${R}" stroke-width="0"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="58" fill="${N}">อนุมูลอิสระในเซลล์</text>`,-3);
-  s+=pop(1010,560,c2,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)">${shield(0.8,`<circle cy="-40" r="36" fill="#fff" stroke="${N}" stroke-width="7"/><path d="M-58 70 Q-58 8 0 8 Q58 8 58 70Z" fill="#fff" stroke="${N}" stroke-width="7"/>`)}<g transform="translate(95 85)"><circle r="46" fill="#FFD23F" stroke="${N}" stroke-width="6"/><path d="M-18 0H18M0 -18V18" stroke="${N}" stroke-width="12" stroke-linecap="round"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="62" fill="${N}">ภูมิคุ้มกัน</text>`,3);
+  s+=pop(430,560,c1,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)"><circle r="125" fill="#FFE3EC" stroke="${N}" stroke-width="8"/><circle cx="-10" cy="5" r="48" fill="#FF8FB1" stroke="${N}" stroke-width="7"/><circle cx="58" cy="-58" r="12" fill="#FFB8CC"/><circle cx="-62" cy="62" r="9" fill="#FFB8CC"/><g transform="translate(120 -105) scale(.8) rotate(${t*90})">${radical()}</g><g transform="translate(150 -105)"><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="${R}" stroke-width="0"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="58" fill="${N}">อนุมูลอิสระในเซลล์</text>`,0);
+  s+=pop(1010,560,c2,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)">${shield(0.8,`<circle cy="-40" r="36" fill="#fff" stroke="${N}" stroke-width="7"/><path d="M-58 70 Q-58 8 0 8 Q58 8 58 70Z" fill="#fff" stroke="${N}" stroke-width="7"/>`)}<g transform="translate(95 85)"><circle r="46" fill="#FFD23F" stroke="${N}" stroke-width="6"/><path d="M-18 0H18M0 -18V18" stroke="${N}" stroke-width="12" stroke-linecap="round"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="62" fill="${N}">ภูมิคุ้มกัน</text>`,0);
   if(t<14.6)s+=cap(t,lt,'ตัวหนึ่ง ดูแลอนุมูลอิสระ',90);else s+=cap(t,t-14.6,'อีกตัว ดูแลภูมิคุ้มกัน',92);
  }
- if(i===7){ // recommend the new formula: tap ORDER NOW
-  s+=photo(720,560,760,'p_hand',1,0,t);
-  // ORDER NOW button in photo: crop px x 310-597, y 54-151 of 900 -> photo scale 760/900
-  const bx=780,by=338;
-  s+=annot(bx,by,175,66,t-17.85);
-  if(t>17.85)s+=pop(bx+190,by+110,(t-17.95)/0.3,`<path d="M0 0 L-50 -80" stroke="${R}" stroke-width="16" stroke-linecap="round"/><path d="M-62 -54 L-50 -80 L-24 -64" stroke="${R}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ if(i===7){ // recommend the new formula: tap button
+  s+=`<circle cx="720" cy="500" r="330" fill="#fff" opacity=".55"/>`+jar(720,480,700,t);
+  const tp=t>17.9&&t<18.15?0.92:1;
+  s+=pop(720,930,(t-17.4)/0.3,`<g transform="scale(${tp})">${stk('กดสูตรใหม่',70,R,'#fff',470)}</g>`);
+  if(t>17.5){const q=eOC((t-17.5)/0.4);s+=`<g transform="translate(${980-80*q+0} ${1080-60*q})"><path d="M0 0 L0 -70 Q0 -84 14 -84 Q28 -84 28 -70 L28 -30 L60 -22 Q78 -18 76 2 L70 50 Q66 70 46 70 L10 70 Q-6 70 -14 56 L-40 14 Q-48 0 -34 -6 Q-22 -10 -12 2Z" fill="#fff" stroke="${N}" stroke-width="8" stroke-linejoin="round"/></g>`}
+  if(t>17.9){const r=(t-17.9)/0.5;if(r<1)s+=`<circle cx="900" cy="1010" r="${30+90*r}" fill="none" stroke="${R}" stroke-width="${10*(1-r)}" opacity="${1-r}"/>`}
   if(t<17.4)s+=cap(t,lt,'อยากเน้น อนุมูลอิสระ?',98);else s+=cap(t,t-17.4,'กดสูตรใหม่ เลย!',110,null,'#FF6B6B');
  }
  if(i===8){ // softgel
   s+=`<image href="p_gels.jpg" x="-100" y="-100" width="1640" height="1640" preserveAspectRatio="xMidYMid slice" opacity=".35"/>`;
-  s+=photo(720,560,660,'p_finger',1,-3,t);
+  s+=photo(720,560,660,'p_finger',1,0,t);
   s+=pop(1110,240,(lt-0.3)/0.3,stk('ซอฟต์เจล',62,Y,N,360),6);
   s+=cap(t,lt,'เป็นแบบ ซอฟต์เจล',110);
  }
@@ -112,7 +112,7 @@ function scene(i,t,lt){let s='';
   s+=cap(t,lt,'ดูดซึม D3 ดียิ่งขึ้น!',104);
  }
  if(i===10){ // end card
-  s+=photo(720,560,720,'p_two',1,-2,t);
+  s+=`<circle cx="720" cy="560" r="370" fill="#fff" opacity=".55"/>`+jar(720,560,840,t);
   s+=pop(1150,200,1,`<polygon points="${burst(12,160,122)}" fill="${Y}" stroke="${N}" stroke-width="8" transform="rotate(${t*20})"/><text y="-6" text-anchor="middle" font-family="K" font-weight="900" font-size="60" fill="${N}">D3+E</text><text y="54" text-anchor="middle" font-family="K" font-weight="900" font-size="48" fill="${R}">สูตรใหม่</text>`);
   for(let k=0;k<26;k++){const x=(k*163)%1440,y=((k*97)+lt*(260+k%5*60))%1500-60;s+=`<rect x="${x}" y="${y}" width="18" height="30" rx="5" fill="${[Y,'#FF6B6B','#7FA2FF','#3DDC97'][k%4]}" transform="rotate(${k*40+lt*200} ${x+9} ${y+15})"/>`}
   s+=cap(t,lt,'Dr.PONG D3+E สูตรใหม่',98);
