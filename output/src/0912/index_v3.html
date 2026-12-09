@@ -20,7 +20,20 @@ function pop(x,y,p,inner,rot){if(p<=0)return '';const k=eOB(p);return `<g transf
 function stk(s,fs,bg,fg,w){w=w||s.length*fs*0.52+80;const h=fs*1.45;return `<rect x="${-w/2}" y="${-h/2+10}" width="${w}" height="${h}" rx="${h/2}" fill="${N}"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${N}" stroke-width="7"/><text y="${fs*0.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fg}">${s}</text>`}
 function photo(x,y,S,src,p,rot,t){if(p<=0)return '';const k=eOB(p),b=1+0.012*Math.sin(t*2.2),h=S/2;return `<g transform="translate(${x} ${y}) scale(${k*b}) rotate(${rot||0})"><rect x="${-h-18}" y="${-h-18+14}" width="${S+36}" height="${S+36}" rx="40" fill="${N}"/><rect x="${-h-18}" y="${-h-18}" width="${S+36}" height="${S+36}" rx="40" fill="#fff" stroke="${N}" stroke-width="7"/><clipPath id="c${src}"><rect x="${-h}" y="${-h}" width="${S}" height="${S}" rx="26"/></clipPath><image href="${src}.jpg" x="${-h}" y="${-h}" width="${S}" height="${S}" clip-path="url(#c${src})" preserveAspectRatio="xMidYMid slice"/></g>`}
 function photoR(x,y,W,H,src,p,rot,t){if(p<=0)return '';const k=eOB(p),b=1+0.012*Math.sin(t*2.2),w=W/2,h=H/2;return `<g transform="translate(${x} ${y}) scale(${k*b}) rotate(${rot||0})"><rect x="${-w-18}" y="${-h-18+14}" width="${W+36}" height="${H+36}" rx="40" fill="${N}"/><rect x="${-w-18}" y="${-h-18}" width="${W+36}" height="${H+36}" rx="40" fill="#fff" stroke="${N}" stroke-width="7"/><clipPath id="r${src}"><rect x="${-w}" y="${-h}" width="${W}" height="${H}" rx="26"/></clipPath><image href="${src}" x="${-w}" y="${-h}" width="${W}" height="${H}" clip-path="url(#r${src})" preserveAspectRatio="xMidYMid slice"/></g>`}
-function jar(x,y,H,t){const W=H*650/1007,b=Math.sin(t*2.2)*8;return `<ellipse cx="${x}" cy="${y+H/2-10}" rx="${W*0.42}" ry="26" fill="${N}" opacity=".18"/><image href="jar2.png" x="${x-W/2}" y="${y-H/2+b}" width="${W}" height="${H}"/>`}
+function jar(x,y,H,t){const W=H*651/999,b=Math.sin(t*2.2)*8;return `<ellipse cx="${x}" cy="${y+H/2-10}" rx="${W*0.42}" ry="26" fill="${N}" opacity=".18"/><image href="jar2.png" x="${x-W/2}" y="${y-H/2+b}" width="${W}" height="${H}"/>`}
+function angry(sc){return `<g transform="scale(${sc})">${radical()}<path d="M-20 -18 L-4 -10 M20 -18 L4 -10" stroke="${N}" stroke-width="5" stroke-linecap="round"/></g>`}
+function cellArt(t){let o='';
+ // protective bubble
+ o+=`<circle r="150" fill="#BFE6FF" opacity=".45"/><circle r="150" fill="none" stroke="#3AA8F0" stroke-width="7" stroke-dasharray="26 14" transform="rotate(${t*30})"/>`;
+ // cell body
+ o+=`<circle r="108" fill="#FFD3E1" stroke="${N}" stroke-width="8"/><ellipse cx="-50" cy="40" rx="14" ry="9" fill="#FF9DBB"/><ellipse cx="55" cy="-40" rx="12" ry="8" fill="#FF9DBB"/><ellipse cx="40" cy="58" rx="9" ry="6" fill="#FF9DBB"/>`;
+ o+=`<circle cx="-6" cy="-6" r="44" fill="#FF6F9C" stroke="${N}" stroke-width="7"/><circle cx="-20" cy="-20" r="10" fill="#fff" opacity=".7"/>`;o+=`<circle cx="-30" cy="62" r="7" fill="${N}"/><circle cx="18" cy="62" r="7" fill="${N}"/><path d="M-18 84 Q-6 76 6 84" stroke="${N}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ // radicals bounce off the bubble
+ const A=[-2.3,-0.8,0.55,2.6];
+ A.forEach((a,k)=>{const ph=Math.abs(Math.sin(t*3.2+k*1.3)),d=178+34*ph;const x=Math.cos(a)*d,y=Math.sin(a)*d;
+  o+=`<g transform="translate(${x} ${y}) rotate(${Math.sin(t*6+k)*14})">${angry(1.4)}</g>`;
+  if(ph<0.22){const bx=Math.cos(a)*155,by=Math.sin(a)*155;o+=`<g transform="translate(${bx} ${by}) rotate(${a*57.3})" opacity="${1-ph/0.22}">`+[-30,0,30].map(r=>`<path d="M10 0 L44 0" stroke="#FFB800" stroke-width="11" stroke-linecap="round" transform="rotate(${r})"/>`).join('')+`</g>`}});
+ return o}
 function burst(n,r1,r2){let p='';for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,r=i%2?r2:r1;p+=`${Math.cos(a)*r},${Math.sin(a)*r} `}return p}
 function annot(x,y,rx,ry,p){if(p<=0)return '';const L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08;return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${R}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-eOC(p/0.3))}" transform="rotate(-4 ${x} ${y})"/>`}
 function orb(r,c1,c2,lab,fs){return `<circle r="${r}" cy="12" fill="${N}"/><circle r="${r}" fill="url(#o${lab})" stroke="${N}" stroke-width="8"/><defs><radialGradient id="o${lab}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><ellipse cx="${-r*.35}" cy="${-r*.45}" rx="${r*.28}" ry="${r*.14}" fill="#fff" opacity=".7" transform="rotate(-30 ${-r*.35} ${-r*.45})"/><text y="${fs*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="#fff" stroke="${N}" stroke-width="10" paint-order="stroke">${lab}</text>`}
@@ -60,7 +73,7 @@ function scene(i,t,lt){let s='';
   s+=pop(720,520,(t-5.8)/0.3,`<circle r="70" fill="#fff" stroke="${N}" stroke-width="8"/><path d="M-36 0H36M0 -36V36" stroke="${N}" stroke-width="16" stroke-linecap="round"/>`);
   s+=pop(1010,520-fl,(t-6.0)/0.35,orb(190,'#F7E36B','#E0B400','E',150));
   s+=pop(1010,800,(t-6.66)/0.3,stk('15 mg',64,'#fff','#C99A00',300));
-  s+=annot(430,800,190,70,t-5.2);
+  s+=annot(430,806,235,92,t-5.2);
   s+=cap(t,lt,'รวม D3 + วิตามิน E',104);
  }
  if(i===3){ // previous formula: bone
@@ -85,7 +98,8 @@ function scene(i,t,lt){let s='';
  }
  if(i===6){ // E -> free radicals, D3 -> immunity
   const c1=(t-12.45)/0.35,c2=(t-15.2)/0.35;
-  s+=pop(430,560,c1,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)"><circle r="125" fill="#FFE3EC" stroke="${N}" stroke-width="8"/><circle cx="-10" cy="5" r="48" fill="#FF8FB1" stroke="${N}" stroke-width="7"/><circle cx="58" cy="-58" r="12" fill="#FFB8CC"/><circle cx="-62" cy="62" r="9" fill="#FFB8CC"/><g transform="translate(120 -105) scale(.8) rotate(${t*90})">${radical()}</g><g transform="translate(150 -105)"><path d="M-70 -70 L70 70 M70 -70 L-70 70" stroke="${R}" stroke-width="0"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="58" fill="${N}">อนุมูลอิสระในเซลล์</text>`,0);
+  const mv=eIO((t-15.0)/0.45),cx=720-290*mv,cs=1.18-0.18*mv;
+  s+=pop(cx,560,c1,`<g transform="scale(${cs})"><rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><clipPath id="cc1"><rect x="-246" y="-286" width="492" height="572" rx="40"/></clipPath><g clip-path="url(#cc1)"><g transform="translate(0 -78) scale(1.0)">${cellArt(t)}</g></g><text y="200" text-anchor="middle" font-family="K" font-weight="900" font-size="60" fill="${N}">อนุมูลอิสระ</text><text y="252" text-anchor="middle" font-family="K" font-weight="800" font-size="40" fill="#5A6B8C">ในเซลล์</text></g>`,0);
   s+=pop(1010,560,c2,`<rect x="-250" y="-290" width="500" height="580" rx="44" fill="${N}" transform="translate(0 14)"/><rect x="-250" y="-290" width="500" height="580" rx="44" fill="#fff" stroke="${N}" stroke-width="8"/><g transform="translate(0 -80)">${shield(0.8,`<circle cy="-40" r="36" fill="#fff" stroke="${N}" stroke-width="7"/><path d="M-58 70 Q-58 8 0 8 Q58 8 58 70Z" fill="#fff" stroke="${N}" stroke-width="7"/>`)}<g transform="translate(95 85)"><circle r="46" fill="#FFD23F" stroke="${N}" stroke-width="6"/><path d="M-18 0H18M0 -18V18" stroke="${N}" stroke-width="12" stroke-linecap="round"/></g></g><text y="190" text-anchor="middle" font-family="K" font-weight="900" font-size="62" fill="${N}">ภูมิคุ้มกัน</text>`,0);
   if(t<14.6)s+=cap(t,lt,'ตัวหนึ่ง ดูแลอนุมูลอิสระ',90);else s+=cap(t,t-14.6,'อีกตัว ดูแลภูมิคุ้มกัน',92);
  }
