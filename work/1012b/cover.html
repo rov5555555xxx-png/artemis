@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1440" height="1440" viewBox="0 0 1440 1440" font-family="K" font-weight="900">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2E2920"/><stop offset=".5" stop-color="#15130F"/><stop offset="1" stop-color="#050403"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".85"/><stop offset=".35" stop-color="#E9B949" stop-opacity=".35"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
+<linearGradient id="gp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".5" stop-color="#F2C764"/><stop offset="1" stop-color="#C8922A"/></linearGradient>
+<filter id="ds"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1440" height="1440" fill="url(#bg)"/>
+<g id="rays"></g>
+<circle cx="430" cy="800" r="560" fill="url(#gl)"/>
+<!-- headline -->
+<g filter="url(#ds)">
+<text x="560" y="250" text-anchor="end" font-size="150" fill="#fff">ราคา</text>
+<rect x="600" y="105" width="560" height="190" rx="50" fill="#9C1A1F" transform="translate(0 14)"/>
+<rect x="600" y="105" width="560" height="190" rx="50" fill="#E5232A"/>
+<text x="880" y="252" text-anchor="middle" font-size="160" fill="#fff">12.12</text>
+</g>
+<image href="jar.png" x="185" y="370" width="482" height="900" filter="url(#ds)"/>
+<!-- price column -->
+<g transform="translate(1035 0)">
+<rect x="-140" y="520" width="280" height="104" rx="26" fill="#FFD9A8" filter="url(#ds)"/>
+<text x="0" y="603" text-anchor="middle" font-size="86" fill="#7A2A00">-21%</text>
+<text x="0" y="870" text-anchor="middle" fill="url(#gp)" stroke="#141006" stroke-width="12" paint-order="stroke" filter="url(#ds)"><tspan font-size="120">฿</tspan><tspan font-size="270">157</tspan><tspan font-size="120">.21</tspan></text>
+<text x="-20" y="1030" text-anchor="end" font-size="72" fill="#B8AE98">ปกติ</text>
+<text x="10" y="1032" text-anchor="start" font-size="96" fill="#B8AE98">฿199</text>
+<path d="M2 998 H232" stroke="#E5232A" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>
+<script>
+let s='';for(let i=0;i<14;i++){const a=i/14*6.283,c=[430,800];s+=`<path d="M${c[0]} ${c[1]} L${c[0]+Math.cos(a-0.05)*1600} ${c[1]+Math.sin(a-0.05)*1600} L${c[0]+Math.cos(a+0.05)*1600} ${c[1]+Math.sin(a+0.05)*1600}Z" fill="#E9B949" opacity=".05"/>`}
+document.getElementById('rays').innerHTML=s;
+</script></body></html>
