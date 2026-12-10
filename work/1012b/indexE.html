@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+#st{position:relative;width:1440px;height:1440px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2A2620 0%,#15130F 45%,#060504 100%)}
+svg{position:absolute;left:0;top:0}
+#sub{position:absolute;left:60px;right:60px;top:1075px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:76px;line-height:1.3;white-space:nowrap}
+#sub .w{display:inline-block}
+.g{color:#141006;background:linear-gradient(180deg,#FFE29A,#E9B949);border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8A6A1E}
+.r{color:#fff;background:#E5484D;border-radius:16px;padding:0 18px 4px;margin:0 22px;box-shadow:0 6px 0 #8E1F23}
+.sh{text-shadow:0 6px 0 rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.8)}
+</style></head><body><div id="st">
+<svg id="bg" width="1440" height="1440" viewBox="0 0 1440 1440"></svg>
+<canvas id="cv" width="2160" height="2160" style="position:absolute;left:0;top:0;width:1440px;height:1440px"></canvas><div id="sub"></div><img id="card" src="card.jpg" style="display:none"><img src="jar.png" style="display:none"><img src="box60.png" style="display:none">
+</div><script>
+const L=[
+[0.0,1.72,'โปรโมชันพิเศษ [r:12.12]'],
+[1.72,3.34,'ราคานี้ [r:เฉพาะ 12.12] เท่านั้น'],
+[3.34,4.88,'จากปกติต้องจ่าย[g:ราคาเต็ม]'],
+[4.88,7.62,'วันนี้กดใน[r:ราคานี้]ได้เลย'],
+[7.62,9.36,'ซิงค์ [g:iCAP] ขนาด [g:60 เม็ด]'],
+[9.36,10.7,'กินได้[g:2 เดือน]'],
+[10.7,12.44,'ซิงค์[g:สูตรใหม่] เหนือกว่าสูตรอื่น'],
+[12.44,14.1,'อยู่ในร่างกาย[g:ได้นานกว่า]'],
+[14.1,16.24,'ร่างกายเอาไป[g:ใช้ได้เยอะ]'],
+[16.24,18.28,'เห็นผล[g:ดีกว่า]สูตรธรรมดา'],
+[18.28,20.24,'อยากลองซิงค์[g:สูตรที่ดีกว่า]'],
+[20.24,21.24,'กด[r:ตะกร้าด้านล่าง]นะ'],
+[21.24,22.9,'ราคานี้ [r:เฉพาะ 12.12]'],
+[22.9,24.3,'หลังจากนั้น[r:ราคาไม่เท่านี้]'],
+[24.3,99,'ลองกดดู ได้[r:ราคานี้]นะ'],
+];
+// rings on the card (canvas coords, px of the 1440 page): [start,end,cx,cy,rx,ry]
+const RING=[[1.8,3.34,574,712,96,44],[3.9,4.9,452,760,74,28],[5.5,7.62,574,712,96,44],[12.5,14.1,648,601,64,60],[21.3,99,574,712,96,44]];
+function html(s){return s.replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>').replace(/(^|>)([^<]+)(?=<|$)/g,(m,a,b)=>a+'<span class="sh">'+b+'</span>')}
+const sub=document.getElementById('sub'),bg=document.getElementById('bg');
+const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},eOC=p=>1-Math.pow(1-p,3);
+let cur=-1;
+const cv=document.getElementById('cv'),cx2=cv.getContext('2d');
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const X=380,Y=30,W=680,H=1590*680/1080;
+const SEG=[[1.72,3.34,560,735,2.8],[3.8,4.9,480,750,2.8],[5.4,7.62,575,728,3.0]];
+function cam(t){for(const [a,b,x,y,z] of SEG){if(t>=a&&t<b){const p=cl((t-a)/0.32),e=1-Math.pow(1-p,3),cr=1+0.025*cl((t-a-0.32)/(b-a));return [720+(x-720)*e,530+(y-530)*e,(1+(z-1)*e)*cr]}}return [720,530,1]}
+const WB=[110,40,1220,960];
+function drawCard(t){const c=cx2,D=1.5;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,2160,2160);
+ if(t<EX[0]){let [ccx,ccy,s]=cam(t);const ww=Math.min(1220,W*s),wh=Math.min(1000,H*s);
+  ccx=Math.max(X+ww/2/s,Math.min(X+W-ww/2/s,ccx));ccy=Math.max(Y+wh/2/s,Math.min(Y+H-wh/2/s,ccy));
+  const fx=720-ww/2,fy=520-wh/2,fw=ww,fh=wh;
+  c.setTransform(D,0,0,D,0,0);c.save();c.shadowColor='rgba(255,214,120,.6)';c.shadowBlur=50;rr(c,fx-10,fy-10,fw+20,fh+20,30);c.fillStyle='#E9B949';c.fill();c.restore();
+  c.save();rr(c,fx,fy,fw,fh,20);c.clip();
+  const ox=720-ccx*s,oy=520-ccy*s;c.setTransform(D*s,0,0,D*s,D*ox,D*oy);
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(document.getElementById('card'),X,Y,W,H);
+  for(const [a,b,x,y,rx,ry] of RING){if(t<a||t>b)continue;const p=cl((t-a-0.25)/0.35),L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08;
+   c.save();c.translate(x,y);c.rotate(-0.05);c.strokeStyle='#E5232A';c.lineWidth=9/Math.sqrt(s);c.lineCap='round';c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=8;
+   c.setLineDash([L,L]);c.lineDashOffset=L*(1-eOC(p));c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.stroke();c.restore();}
+  c.restore();return}
+ const bk=t>=EX[1]?eOB(cl((t-EX[1])/0.35)):1;c.setTransform(D*bk,0,0,D*bk,720*D*(1-bk),540*D*(1-bk));
+ const im=document.getElementById('card');
+ c.save();c.shadowColor='rgba(255,214,120,.6)';c.shadowBlur=50;rr(c,X-10,Y-10,W+20,H+20,30);c.fillStyle='#E9B949';c.fill();c.restore();
+ c.save();rr(c,X,Y,W,H,20);c.clip();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,X,Y,W,H);c.restore();
+ for(const [a,b,x,y,rx,ry] of RING){if(t<a||t>b)continue;const p=cl((t-a)/0.35),L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08;
+  c.save();c.translate(x,y);c.rotate(-0.05);c.strokeStyle='#E5232A';c.lineWidth=9;c.lineCap='round';c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=8;
+  c.setLineDash([L,L]);c.lineDashOffset=L*(1-eOC(p));c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.stroke();c.restore();}
+}
+
+const N='#141006',G='#E9B949',GL='#FFE29A',R='#E5232A';
+const EX=[7.62,18.28];
+function pop(x,y,p,inner,sc){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k*(sc||1)})">${inner}</g>`}
+function ring(x,y,rx,ry,p){if(p<=0)return '';const L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08;return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${R}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-eOC(cl(p/0.35)))}" transform="rotate(-4 ${x} ${y})"/>`}
+function txt(x,y,s,fs,fill,anc){return `<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" font-family="K" font-weight="900" font-size="${fs}" fill="${fill||'#fff'}">${s}</text>`}
+function chip(s,fs,bg,fg,w){const h=fs*1.5;w=w||s.length*fs*0.62+70;return `<rect x="${-w/2}" y="${-h/2+8}" width="${w}" height="${h}" rx="${h/2}" fill="#000" opacity=".5"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>${txt(0,fs*0.36,s,fs,fg)}`}
+function jarImg(x,y,H){const W=H*434/810;return `<image href="jar.png" x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}"/>`}
+function boxImg(x,y,H){const W=H*660/1048;return `<image href="box60.png" x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}"/>`}
+function halo(x,y,r,o){return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gl)" opacity="${o??.9}"/>`}
+function genJar(x,y,H,op){const w=H*0.56;return `<g transform="translate(${x} ${y})" opacity="${op}"><rect x="${-w*0.36}" y="${-H/2}" width="${w*0.72}" height="${H*0.16}" rx="10" fill="#9AA0A8"/><rect x="${-w/2}" y="${-H/2+H*0.14}" width="${w}" height="${H*0.86}" rx="${w*0.18}" fill="#5E646C"/><rect x="${-w/2}" y="${-H*0.02}" width="${w}" height="${H*0.34}" fill="#D9DCE0"/>${txt(0,H*0.2,'ZINC',H*0.13,'#5E646C')}</g>`}
+function podium(x,y,w,h,col,lab){return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="${col}"/>${txt(x,y+h/2+28,lab,80,'#141006')}`}
+function star(x,y,r,f){let p='';for(let i=0;i<10;i++){const a=i/10*6.283-1.5708,rr=i%2?r*.45:r;p+=`${x+Math.cos(a)*rr},${y+Math.sin(a)*rr} `}return `<polygon points="${p}" fill="${f}" stroke="#141006" stroke-width="4" stroke-linejoin="round"/>`}
+function card2(x,y,w,h,op,inner){return `<g transform="translate(${x} ${y})" opacity="${op}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="36" fill="#1F1A12" stroke="${G}" stroke-width="5"/>${inner}</g>`}
+function body(x,y,s,fill,lvl,t){const id='bd';let o=`<defs><clipPath id="${id}"><circle cx="0" cy="-230" r="78"/><path d="M-150 -120 Q-150 -150 -110 -150 H110 Q150 -150 150 -120 V170 Q150 200 120 200 H-120 Q-150 200 -150 170Z"/></clipPath></defs>`;
+ o+=`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-230" r="78" fill="#2A241A" stroke="${G}" stroke-width="6"/><path d="M-150 -120 Q-150 -150 -110 -150 H110 Q150 -150 150 -120 V170 Q150 200 120 200 H-120 Q-150 200 -150 170Z" fill="#2A241A" stroke="${G}" stroke-width="6"/>`;
+ const top=200-lvl*510;o+=`<g clip-path="url(#${id})"><rect x="-160" y="${top}" width="320" height="560" fill="${fill}" opacity=".85"/>`;
+ for(let i=0;i<40;i++){const px=-140+(i*53)%280,py=top+((i*37)%500)+Math.sin(t*3+i)*6;if(py>top)o+=`<circle cx="${px}" cy="${py}" r="${5+i%4}" fill="#FFF3C8" opacity=".8"/>`}
+ o+=`</g></g>`;return o}
+function person(x,y,sc,lt,t){const lv=eOC(cl((lt-0.5)/1.3));
+ const sh=(w,col)=>`<circle cx="0" cy="-300" r="${74+w/2}" fill="${col}"/><rect x="${-32-w/2}" y="-250" width="${64+w}" height="70" fill="${col}"/><path d="M-120 -200 Q-150 -200 -150 -165 V100 Q-150 135 -115 135 H115 Q150 135 150 100 V-165 Q150 -200 120 -200Z" fill="${col}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`+
+  `<path d="M-145 -165 L-205 70 M145 -165 L205 70" stroke="${col}" stroke-width="${62+w}" stroke-linecap="round"/><path d="M-62 120 L-72 420 M62 120 L72 420" stroke="${col}" stroke-width="${78+w}" stroke-linecap="round"/>`;
+ const top=480-lv*870;
+ let o=`<defs><mask id="pm" maskUnits="userSpaceOnUse" x="-400" y="-500" width="800" height="1000">${sh(0,'#fff')}</mask></defs><g transform="translate(${x} ${y}) scale(${sc})">`;
+ o+=sh(14,G)+sh(0,'#2A241A');
+ o+=`<g mask="url(#pm)"><rect x="-300" y="${top}" width="600" height="900" fill="url(#gp)" opacity=".9"/><path d="M-300 ${top} Q-150 ${top-18+Math.sin(t*6)*8} 0 ${top} T300 ${top}" fill="none" stroke="#FFF3C8" stroke-width="8" opacity="${lv>0.02&&lv<0.98?1:0}"/>`;
+ const vein='M0 -90 L0 -260 M0 -90 L-150 -150 L-205 70 M0 -90 L150 -150 L205 70 M0 -90 L0 60 L-66 200 L-72 420 M0 60 L66 200 L72 420 M0 -90 L-70 -20 M0 -90 L70 -20 M0 -30 L-60 40 M0 -30 L60 40';
+ o+=`<path d="${vein}" fill="none" stroke="#FFF6D6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-eOC(cl((lt-0.4)/1.4))}" opacity=".9"/>`;
+ for(let i=0;i<22;i++){const px=-180+(i*71)%360,py=-340+((i*113)%760)+Math.sin(t*4+i)*8;if(py>top+10)o+=`<circle cx="${px}" cy="${py}" r="${6+i%4*2}" fill="#FFFBEA" opacity=".9"/>`}
+ o+=`</g>`;
+ const hp=cl((lt-1.4)/0.3);o+=`<circle cx="0" cy="-90" r="${40+90*hp}" fill="#FFF3C8" opacity="${hp>0?0.6*(1-hp):0}"/>`;
+ return o+`</g>`}
+function explain(t){let s='';const cx=720;
+ if(t<9.36){const lt=t-7.62;s+=halo(cx,520,430);s+=pop(cx,520,lt/0.35,boxImg(0,0,800));
+  s+=pop(1070,300,(t-8.62)/0.3,`<circle r="125" fill="#000" opacity=".4" cy="10"/><circle r="125" fill="url(#gp)" stroke="#141006" stroke-width="6"/>${txt(0,16,'60',110,'#141006')}${txt(0,80,'เม็ด',46,'#141006')}`);
+  s+=ring(1070,300,160,150,t-8.85);}
+ else if(t<10.7){const lt=t-9.36;
+  for(let k=0;k<2;k++){const x=cx+(k?190:-190),p=(lt-0.05-k*0.35)/0.3;s+=pop(x,500,p,`<rect x="-150" y="-170" width="300" height="340" rx="30" fill="#000" opacity=".4" transform="translate(0 12)"/><rect x="-150" y="-170" width="300" height="340" rx="30" fill="#FFF8E6"/><rect x="-150" y="-170" width="300" height="90" rx="30" fill="${G}"/><rect x="-150" y="-110" width="300" height="30" fill="${G}"/><circle cx="-80" cy="-170" r="14" fill="#141006"/><circle cx="80" cy="-170" r="14" fill="#141006"/>${txt(0,-108,'เดือน',50,'#141006')}${txt(0,95,String(k+1),190,'#141006')}`)}
+  s+=pop(cx,790,(lt-0.75)/0.3,chip('กินได้ 2 เดือน',62,R,'#fff',460));}
+ else if(t<12.44){const lt=t-10.7;
+  s+=podium(470,760,330,140,'#6B6F75','2');s+=podium(970,640,360,260,G,'1');
+  s+=genJar(470,560,380,0.45+0.55*(1-cl((lt-0.9)/0.3)*0.5));s+=halo(970,420,330,.8);s+=pop(970,410,lt/0.35,jarImg(0,0,440));
+  s+=pop(470,330,(lt-0.2)/0.3,chip('สูตรทั่วไป',48,'#3A3F46','#fff',300));s+=pop(970,118,(lt-0.4)/0.3,chip('iCAP สูตรใหม่',52,G,'#141006',400));
+  s+=ring(970,410,220,265,lt-0.95);}
+ else if(t<14.1){const lt=t-12.44,a=eOC(cl((lt-0.2)/0.7)),b=eOC(cl((lt-0.35)/1.1));
+  s+=txt(300,365,'ซิงค์ทั่วไป',56,'#C9CDD2','start');s+=`<rect x="300" y="390" width="840" height="80" rx="40" fill="#2A2A2A"/><rect x="300" y="390" width="${80+180*a}" height="80" rx="40" fill="#7A7F86"/>`;
+  s+=txt(300,605,'iCAP',62,GL,'start');s+=`<rect x="300" y="630" width="840" height="80" rx="40" fill="#2A2A2A"/><rect x="300" y="630" width="${80+760*b}" height="80" rx="40" fill="url(#gp)"/>`;
+  s+=pop(1150,670,(lt-1.0)/0.3,`<circle r="105" fill="#141006" stroke="${G}" stroke-width="8"/>${txt(0,20,'6',90,GL)}${txt(0,72,'ชม.',40,GL)}`);
+  s+=ring(1150,670,140,135,lt-1.2);}
+ else if(t<16.24){const lt=t-14.1;s+=person(800,560,0.86,lt,t);
+  s+=halo(330,560,260,.7);s+=pop(330,560,lt/0.3,jarImg(0,0,330));
+  for(let i=0;i<14;i++){const ph=(lt*0.9+i/14)%1;if(lt<0.25+i*0.02)continue;const x0=380,y0=540,x1=800,y1=470,x=x0+(x1-x0)*ph,y=y0+(y1-y0)*ph-Math.sin(ph*Math.PI)*150+(i%3-1)*14,gold=ph>0.75;
+   s+=`<circle cx="${x}" cy="${y}" r="${13+i%3*3}" fill="${gold?GL:'#F4F4F2'}" stroke="#141006" stroke-width="3" opacity="${ph<0.9?1:(1-ph)*10}"/>`}
+  s+=pop(1180,250,(lt-1.1)/0.3,chip('ใช้ได้เต็มที่',52,G,'#141006',380));}
+ else {const lt=t-16.24,ox=250,oy=810,da=p=>`pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-eOC(cl(p))}"`;
+  const gp='M250 810 C 560 800 820 620 1010 330',gr='M250 810 C 560 795 850 760 1130 715';
+  s+=`<path d="M${ox} 150 V${oy} H1200" fill="none" stroke="#8C7A55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M${ox-18} 172 L${ox} 146 L${ox+18} 172 M1178 ${oy-18} L1204 ${oy} L1178 ${oy+18}" fill="none" stroke="#8C7A55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=txt(ox+30,190,'ผลลัพธ์',44,'#C9B78E','start')+txt(1190,875,'เวลา',44,'#C9B78E','end');
+  const ga=cl((lt-0.9)/0.5);s+=`<path d="${gp} L1010 810 Z" fill="url(#ga)" opacity="${ga*0.6}"/>`;
+  s+=`<path d="${gr}" fill="none" stroke="#7A7F86" stroke-width="16" stroke-linecap="round" ${da((lt-0.05)/0.8)}/>`;
+  s+=`<path d="${gp}" fill="none" stroke="${G}" stroke-width="40" stroke-linecap="round" opacity=".25" ${da((lt-0.25)/1.0)}/><path d="${gp}" fill="none" stroke="url(#gp)" stroke-width="20" stroke-linecap="round" ${da((lt-0.25)/1.0)}/>`;
+  s+=pop(960,665,(lt-0.85)/0.3,chip('สูตรธรรมดา',44,'#3A3F46','#fff',290));
+  s+=halo(1010,250,250,.8*cl((lt-1.15)/0.3))+pop(1010,250,(lt-1.15)/0.35,jarImg(0,0,300));
+    s+=pop(560,330,(lt-1.35)/0.3,chip('เห็นผลชัดกว่า',58,G,'#141006',440)+`<path d="M175 40 Q260 40 300 -10" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round"/><path d="M276 -24 L304 -14 L298 16" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`);
+  s+=ring(1010,250,150,190,lt-1.5);}
+ return s}
+window.render=function(t){
+ let li=L.findIndex(l=>t>=l[0]&&t<l[1]);if(li<0)li=L.length-1;const l=L[li],lt=t-l[0];
+ if(li!==cur){sub.innerHTML=html(l[2]);cur=li}
+ const k=eOB(cl(lt/0.28));sub.style.transform=`translateY(${(1-cl(lt/0.2))*40}px) scale(${0.92+0.08*k})`;sub.style.opacity=cl(lt/0.12);
+ [...sub.querySelectorAll('.w')].forEach(e=>{const q=cl((lt-0.15)/0.3);e.style.transform=`scale(${1+0.12*Math.sin(q*Math.PI)})`});
+ const cx=720,cy=520,pu=Math.exp(-lt*3.5)*(li?1:0.6);
+ let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".85"/><stop offset=".35" stop-color="#E9B949" stop-opacity=".35"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient><linearGradient id="gp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".5" stop-color="#F2C764"/><stop offset="1" stop-color="#C8922A"/></linearGradient><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9B949" stop-opacity=".45"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></linearGradient><linearGradient id="fl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9B949" stop-opacity="0"/><stop offset="1" stop-color="#E9B949" stop-opacity=".12"/></linearGradient></defs>`;
+ s+=`<rect x="0" y="820" width="1440" height="620" fill="url(#fl)"/>`;
+ for(let i=-8;i<=8;i++)s+=`<path d="M${cx+i*40} 820 L${cx+i*260} 1440" stroke="rgba(233,185,73,.08)" stroke-width="2"/>`;
+ for(let j=0;j<6;j++){const y=820+Math.pow((j+((t*0.25)%1))/6,2)*620;s+=`<path d="M0 ${y} H1440" stroke="rgba(233,185,73,.07)" stroke-width="2"/>`}
+ for(let i=0;i<10;i++){const a=i/10*6.283+t*0.12;s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-0.06)*900} ${cy+Math.sin(a-0.06)*900} L${cx+Math.cos(a+0.06)*900} ${cy+Math.sin(a+0.06)*900}Z" fill="#E9B949" opacity=".045"/>`}
+ s+=`<circle cx="720" cy="520" r="${560+30*pu}" fill="url(#gl)" opacity=".5"/>`;
+ const inEx=t>=EX[0]&&t<EX[1];if(inEx){s+=explain(t);bg.innerHTML=s;const c=cx2;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,2160,2160);}else{bg.innerHTML=s;drawCard(t);}
+};
+document.getElementById('card').complete?render(0):document.getElementById('card').onload=()=>render(0);
+</script></body></html>
