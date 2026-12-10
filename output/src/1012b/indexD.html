@@ -81,17 +81,17 @@ function person(x,y,sc,lt,t){const lv=eOC(cl((lt-0.5)/1.3));
  o+=`</g>`;
  const hp=cl((lt-1.4)/0.3);o+=`<circle cx="0" cy="-90" r="${40+90*hp}" fill="#FFF3C8" opacity="${hp>0?0.6*(1-hp):0}"/>`;
  return o+`</g>`}
-function opening(t){let s='';const k=1+0.07*cl(t/7.6)+0.05*Math.exp(-Math.max(0,t-1.9)*5)*(t>1.9)+0.05*Math.exp(-Math.max(0,t-4.95)*5)*(t>4.95);
+function opening(t){let s='';const k=1+0.04*cl(t/7.6)+0.05*Math.exp(-Math.max(0,t-1.9)*5)*(t>1.9)+0.05*Math.exp(-Math.max(0,t-4.95)*5)*(t>4.95);
  s+=`<g transform="translate(720 520) scale(${k}) translate(-720 -520)">`;
  s+=halo(400,520,470,.95);s+=pop(400,540,t/0.4,jarImg(0,0,860));
  const bp=1+0.08*Math.sin(cl(t/1.6)*Math.PI*3)*(t<1.72);
- s+=pop(880,230,(t-0.15)/0.3,`<g transform="scale(${bp})"><rect x="-165" y="-58" width="330" height="128" rx="40" fill="#000" opacity=".45"/><rect x="-165" y="-66" width="330" height="128" rx="40" fill="${R}"/>${txt(0,30,'12.12',96,'#fff')}</g>`);
- s+=pop(1188,232,(t-0.3)/0.3,`<rect x="-120" y="-44" width="240" height="88" rx="20" fill="#FFD9A8"/>${txt(0,26,'-21%',72,'#7A2A00')}`);
- s+=pop(1010,520,(t-0.4)/0.35,`<text x="0" y="70" text-anchor="middle" font-family="K" font-weight="900" fill="url(#gp)" stroke="#141006" stroke-width="10" paint-order="stroke" style="filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))"><tspan font-size="120">฿</tspan><tspan font-size="250">157</tspan><tspan font-size="120">.21</tspan></text>`);
- s+=pop(1010,690,(t-0.55)/0.3,`${txt(-14,28,'ปกติ',62,'#B8AE98','end')}${txt(14,30,'฿199',84,'#B8AE98','start')}<path d="M8 2 H${14+200}" stroke="#E5232A" stroke-width="8" stroke-linecap="round"/>`);
- if(t>=1.9&&t<3.34)s+=ring(1022,500,415,158,t-1.9);
- if(t>=3.4&&t<4.88)s+=ring(1136,690,132,60,t-3.4);
- if(t>=4.95)s+=ring(1022,500,415,158,t-4.95);
+ s+=pop(860,230,(t-0.15)/0.3,`<g transform="scale(${bp})"><rect x="-165" y="-58" width="330" height="128" rx="40" fill="#000" opacity=".45"/><rect x="-165" y="-66" width="330" height="128" rx="40" fill="${R}"/>${txt(0,30,'12.12',96,'#fff')}</g>`);
+ s+=pop(1168,232,(t-0.3)/0.3,`<rect x="-120" y="-44" width="240" height="88" rx="20" fill="#FFD9A8"/>${txt(0,26,'-21%',72,'#7A2A00')}`);
+ s+=pop(990,520,(t-0.4)/0.35,`<text x="0" y="70" text-anchor="middle" font-family="K" font-weight="900" fill="url(#gp)" stroke="#141006" stroke-width="10" paint-order="stroke" style="filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))"><tspan font-size="110">฿</tspan><tspan font-size="230">157</tspan><tspan font-size="110">.21</tspan></text>`);
+ s+=pop(990,718,(t-0.55)/0.3,`${txt(-14,28,'ปกติ',62,'#B8AE98','end')}${txt(14,30,'฿199',84,'#B8AE98','start')}<path d="M8 2 H${14+200}" stroke="#E5232A" stroke-width="8" stroke-linecap="round"/>`);
+ if(t>=1.9&&t<3.34)s+=ring(992,500,370,158,t-1.9);
+ if(t>=3.4&&t<4.88)s+=ring(1116,718,132,60,t-3.4);
+ if(t>=4.95)s+=ring(992,500,370,158,t-4.95);
  return s+'</g>'}
 function explain(t){let s='';const cx=720;
  if(t<9.36){const lt=t-7.62;s+=halo(cx,520,430);s+=pop(cx,520,lt/0.35,boxImg(0,0,800));
