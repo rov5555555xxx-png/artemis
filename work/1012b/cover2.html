@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1440" height="1440" viewBox="0 0 1440 1440" font-family="K" font-weight="900">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#2E2920"/><stop offset=".5" stop-color="#15130F"/><stop offset="1" stop-color="#050403"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".85"/><stop offset=".35" stop-color="#E9B949" stop-opacity=".35"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient>
+<filter id="ds"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".6"/></filter>
+<clipPath id="sc"><rect x="130" y="860" width="1180" height="480" rx="40"/></clipPath>
+</defs>
+<rect width="1440" height="1440" fill="url(#bg)"/>
+<g id="rays"></g>
+<circle cx="720" cy="440" r="520" fill="url(#gl)"/>
+<image href="jar.png" x="512" y="50" width="416" height="776" filter="url(#ds)"/>
+<rect x="116" y="846" width="1208" height="508" rx="52" fill="#E9B949" filter="url(#ds)"/>
+<image href="strip.png" x="130" y="860" width="1180" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#sc)"/>
+<g filter="url(#ds)" transform="translate(1180 860) rotate(6)"><rect x="-150" y="-70" width="300" height="130" rx="40" fill="#E5232A"/><text x="0" y="32" text-anchor="middle" font-size="100" fill="#fff">12.12</text></g>
+</svg>
+<script>
+let s='';for(let i=0;i<14;i++){const a=i/14*6.283,c=[720,440];s+=`<path d="M${c[0]} ${c[1]} L${c[0]+Math.cos(a-0.05)*1600} ${c[1]+Math.sin(a-0.05)*1600} L${c[0]+Math.cos(a+0.05)*1600} ${c[1]+Math.sin(a+0.05)*1600}Z" fill="#E9B949" opacity=".05"/>`}
+document.getElementById('rays').innerHTML=s;
+</script></body></html>
