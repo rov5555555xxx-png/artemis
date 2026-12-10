@@ -33,7 +33,7 @@ const L=[
 [24.3,99,'ลองกดดู ได้[r:ราคานี้]นะ'],
 ];
 // rings on the card (canvas coords, px of the 1440 page): [start,end,cx,cy,rx,ry]
-const RING=[[0.25,1.72,574,712,96,44],[1.9,3.34,574,712,96,44],[3.4,4.88,452,760,74,28],[4.95,7.62,574,712,96,44],[12.5,14.1,648,601,64,60],[21.3,22.9,574,712,96,44],[22.95,24.3,574,712,96,44],[24.35,99,574,712,96,44]];
+const RING=[[0.25,7.62,574,712,96,44],[3.4,4.88,452,760,74,28],[12.5,14.1,648,601,64,60],[21.3,99,574,712,96,44]];
 function html(s){return s.replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>').replace(/(^|>)([^<]+)(?=<|$)/g,(m,a,b)=>a+'<span class="sh">'+b+'</span>')}
 const sub=document.getElementById('sub'),bg=document.getElementById('bg');
 const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},eOC=p=>1-Math.pow(1-p,3);
