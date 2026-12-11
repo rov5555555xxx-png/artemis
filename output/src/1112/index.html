@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#E6F2FA}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:0;width:1440px;top:1098px;text-align:center;font-family:K;font-weight:900;font-size:80px;line-height:1.25;color:#1B2A4A}
+#cap .box{display:inline-block;background:#fff;border-radius:44px;padding:16px 46px 22px;box-shadow:0 10px 0 rgba(27,42,74,.12),0 18px 40px rgba(27,42,74,.14);transform-origin:50% 50%}
+#cap span{border-radius:22px;padding:0 14px;margin:0 2px}
+.b{background:#2F7DE1;color:#fff}.s{background:linear-gradient(#A9B4C4,#7D8899);color:#fff}.g{background:#1FAE6A;color:#fff}.r{background:#E5484D;color:#fff}
+</style></head><body>
+<svg id="sv" width="1440" height="1440" viewBox="0 0 1440 1440">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F9FE"/><stop offset=".72" stop-color="#DCEDF8"/><stop offset="1" stop-color="#CFE5F3"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#E5323B"/><stop offset=".2" stop-color="#F39A1E"/><stop offset=".4" stop-color="#F7D21C"/><stop offset=".6" stop-color="#3DB54A"/><stop offset=".8" stop-color="#2F7DE1"/><stop offset="1" stop-color="#7B4BC4"/></linearGradient>
+<linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D1DC"/><stop offset=".5" stop-color="#9AA6B6"/><stop offset="1" stop-color="#7A8698"/></linearGradient>
+<linearGradient id="blu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E95EE"/><stop offset="1" stop-color="#2468C9"/></linearGradient>
+<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1B2A4A" flood-opacity=".18"/></filter>
+<clipPath id="pc"><rect x="500" y="215" width="440" height="760" rx="34"/></clipPath>
+</defs>
+<rect width="1440" height="1440" fill="url(#bg)"/>
+<rect x="0" y="0" width="1440" height="14" fill="url(#rb)"/>
+<g id="deco"></g>
+<ellipse id="glw" cx="720" cy="640" rx="560" ry="460" fill="url(#glow)"/>
+<g id="back"></g>
+<ellipse id="shW" cx="0" cy="1012" rx="150" ry="20" fill="#1B2A4A" opacity=".22" filter="url(#sh)"/>
+<ellipse id="shS" cx="0" cy="1012" rx="150" ry="20" fill="#1B2A4A" opacity=".22" filter="url(#sh)"/>
+<image id="imW" href="white.png" preserveAspectRatio="none"/>
+<image id="imS" href="silver.png" preserveAspectRatio="none"/>
+<g id="photo" opacity="0"><rect x="488" y="203" width="464" height="784" rx="44" fill="#fff" filter="url(#ds)"/><image href="photo.jpg" x="500" y="215" width="440" height="760" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/></g>
+<g id="fx"></g>
+</svg>
+<div id="cap"></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x));
+const eOB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOC=x=>1-Math.pow(1-x,3);
+const NV='#1B2A4A',BL='#2F7DE1',GR='#1FAE6A',RD='#E5484D';
+const AW=223/426,AS=227/424,BASE=1010;
+// bottle keys: [t, cx, h, alpha]
+const KW=[[0,545,600,1],[3.9,720,680,1],[6.6,440,640,1],[12.3,720,680,1],[13.8,170,680,0],[17.1,330,400,1],[18.6,170,400,0],[26.7,545,600,1]];
+const KS=[[0,898,600,1],[3.9,1270,680,0],[13.8,720,680,1],[15.2,440,640,1],[17.1,960,660,1],[18.6,720,680,1],[19.9,430,640,1],[25.0,430,640,0],[26.7,898,600,1]];
+function kv(K,t){let i=0;while(i+1<K.length&&K[i+1][0]<=t)i++;const k=K[i];if(i==0)return k.slice(1);const p=eIO(cl((t-k[0])/0.5)),q=K[i-1];return [1,2,3].map(j=>q[j]+(k[j]-q[j])*p)}
+const L=[[0,1.62,'วิตามินรวมทั้ง [b:2 สูตร]นี้'],[1.62,2.74,'[b:เหมาะกับใคร] ต่างกันยังไง'],[2.74,3.9,'ควร[r:เลือกสูตรไหน]'],[3.9,5.0,'สูตรแรก [b:กระปุกขาว]'],[5.0,6.6,'เหมาะกับ[b:วัยเรียน วัยทำงาน]'],[6.6,8.6,'วิตามินและแร่ธาตุ [b:22 ชนิด]'],[8.6,10.6,'สำหรับคนอายุ [b:18-49 ปี]'],[10.6,12.3,'ใช้ร่างกายเยอะ [b:ใช้สมองหนัก]'],[12.3,13.8,'สูตรขาว[g:ตอบโจทย์]'],[13.8,15.2,'ตัวต่อมา [s:สูตรสีเงิน]'],[15.2,17.1,'วิตามินและแร่ธาตุ [s:23 ชนิด]'],[17.1,18.6,'[s:อัปเกรด]จากสูตรสีขาว'],[18.6,19.9,'เหมาะสำหรับ[s:วัยกลางคน]'],[19.9,21.5,'อัปเดต[s:วิตามินและแร่ธาตุ]'],[21.5,23.2,'ปริมาณสารอาหารแต่ละชนิด'],[23.2,25.0,'ที่[s:วัย 50+] จำเป็นต้องใช้'],[25.0,26.6,'รวมจบใน[g:เม็ดเดียว]'],[26.6,28.6,'แต่ละสูตร[b:เหมาะกับวัย]ของตัวเอง'],[28.6,99,'กิน[g:ตามวัย]เลยครับ']];
+const capEl=document.getElementById('cap');let curCap=-1;
+function fmt(s){return s.replace(/\[(\w):([^\]]+)\]/g,'<span class="$1">$2</span>')}
+function txt(x,y,s,fs,fill,anc,w){return `<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" font-family="K" font-weight="${w||900}" font-size="${fs}" fill="${fill||'#fff'}">${s}</text>`}
+function pop(x,y,p,inner,sc){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k*(sc||1)})">${inner}</g>`}
+function chip(s,fs,bg,fg,w){const h=fs*1.55;w=w||s.length*fs*0.6+80;return `<rect x="${-w/2}" y="${-h/2+7}" width="${w}" height="${h}" rx="${h/2}" fill="${NV}" opacity=".14"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>${txt(0,fs*0.36,s,fs,fg)}`}
+function disc(r,inner,fill){return `<circle r="${r}" fill="${fill||'#fff'}" filter="url(#ds)"/>${inner}`}
+function check(r){return `<circle r="${r}" fill="${GR}" filter="url(#ds)"/><path d="M${-r*.45} ${r*.02} L${-r*.12} ${r*.34} L${r*.48} ${-r*.3}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round"/>`}
+const P=(t,a,d)=>(t-a)/(d||0.4);
+// icons (drawn around 0,0 inside r~130 disc)
+const IC={
+cap:`<path d="M-86 -18 L0 -58 L86 -18 L0 22 Z" fill="${NV}"/><path d="M-52 2 L-52 40 Q0 70 52 40 L52 2 L0 26 Z" fill="${NV}"/><path d="M72 -12 L72 40" stroke="#F3B21C" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="46" r="11" fill="#F3B21C"/>`,
+laptop:`<rect x="-70" y="-58" width="140" height="92" rx="10" fill="${NV}"/><rect x="-58" y="-47" width="116" height="70" rx="4" fill="#7FB6F5"/><path d="M-92 40 L92 40 L80 58 L-80 58 Z" fill="${NV}"/><rect x="-36" y="-30" width="58" height="9" rx="4" fill="#fff"/><rect x="-36" y="-12" width="80" height="9" rx="4" fill="#fff" opacity=".8"/><rect x="-36" y="6" width="44" height="9" rx="4" fill="#fff" opacity=".8"/>`,
+run:`<circle cx="20" cy="-66" r="18" fill="${BL}"/><path d="M8 -40 L-12 14 M-12 14 L18 40 L6 76 M-12 14 L-46 30 L-60 70 M2 -28 L-36 -10 L-58 -28 M2 -28 L40 -10 L62 -32" fill="none" stroke="${BL}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`,
+brain:`<path d="M-8 -72 C-50 -80 -84 -50 -78 -16 C-100 4 -88 46 -56 52 C-46 76 -16 78 -8 64 Z" fill="#F49AB4"/><path d="M8 -72 C50 -80 84 -50 78 -16 C100 4 88 46 56 52 C46 76 16 78 8 64 Z" fill="#F49AB4"/><path d="M-50 -40 Q-30 -30 -40 -8 M-60 18 Q-36 10 -26 30 M50 -40 Q30 -30 40 -8 M60 18 Q36 10 26 30" fill="none" stroke="#D86486" stroke-width="7" stroke-linecap="round"/><g transform="translate(64 50)"><circle r="30" fill="${NV}"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="-7" y="-40" width="14" height="16" rx="3" fill="${NV}" transform="rotate(${i*45})"/>`).join('')}<circle r="11" fill="#fff"/></g>`,
+};
+const fx=document.getElementById('fx'),back=document.getElementById('back');
+function setImg(id,sid,A,v,bump){const [cx,h0,a]=v,h=h0*(1+(bump||0)),w=h*A,e=document.getElementById(id);e.setAttribute('x',cx-w/2);e.setAttribute('y',BASE-h);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('opacity',a);const s=document.getElementById(sid);s.setAttribute('cx',cx);s.setAttribute('rx',w*0.52);s.setAttribute('opacity',0.22*a)}
+const bumpF=(t,a)=>{const x=(t-a)/0.45;return x<0||x>1?0:0.07*Math.sin(Math.PI*x)};
+window.render=function(t){
+ // intro scale
+ const ii=t<0.5?eOB(cl(t/0.45)):1;
+ const vw=kv(KW,t),vs=kv(KS,t);
+ if(t<0.5){vw[1]*=ii;vs[1]*=ii}
+ setImg('imW','shW',AW,vw,bumpF(t,2.8)+bumpF(t,12.35)+bumpF(t,28.65));
+ setImg('imS','shS',AS,vs,bumpF(t,3.35)+bumpF(t,28.65)+bumpF(t,18.65));
+ // photo card
+ const ph=document.getElementById('photo');let pa=0,psc=1;
+ if(t>=25.0&&t<26.9){const p=cl((t-25.0)/0.4);pa=Math.min(cl((t-25.0)/0.15),cl((26.9-t)/0.3));psc=0.85+0.15*eOB(p)+0.02*cl((t-25.4)/1.4)}
+ ph.setAttribute('opacity',pa);ph.setAttribute('transform',`translate(720 595) scale(${psc}) translate(-720 -595)`);
+ let s='';
+ // 0-2.74 question bubbles
+ if(t<3.9){
+  s+=pop(330,330,P(t,0.6,.45),disc(78,txt(0,40,'?',120,BL)),1);
+  s+=pop(1110,300,P(t,1.7,.45),disc(78,txt(0,40,'?',120,RD)),1);
+  if(t>=2.74)s+=pop(720,280,P(t,2.74,.45),txt(0,70,'?',230,RD),1);
+ }
+ // 3.9-6.6 white: icons
+ if(t>=5.0&&t<6.6){
+  s+=pop(270,520,P(t,5.0),disc(125,IC.cap)+`<g transform="translate(0 175)">${chip('วัยเรียน',50,BL,'#fff')}</g>`);
+  s+=pop(1170,520,P(t,5.75),disc(125,IC.laptop)+`<g transform="translate(0 175)">${chip('วัยทำงาน',50,BL,'#fff')}</g>`);
+ }
+ // 22 / 23 badges
+ const badge=(n,fill,tag)=>`<circle r="190" fill="${fill}" filter="url(#ds)"/><circle r="166" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>${txt(0,40,n,210,'#fff')}${txt(0,118,'ชนิด',66,'#fff')}<g transform="translate(0 -250)">${chip(tag,46,'#fff',NV)}</g>`;
+ if(t>=6.75&&t<8.6) s+=pop(1010,600,P(t,6.75,.45),badge('22','url(#blu)','วิตามิน + แร่ธาตุ'));
+ if(t>=15.35&&t<17.1) s+=pop(1010,600,P(t,15.35,.45),badge('23','url(#sil)','วิตามิน + แร่ธาตุ'));
+ // age bar 8.6-10.6
+ if(t>=8.75&&t<10.6){const p=eOC(cl((t-9.0)/0.7)),x0=760,x1=1300,a=815,b=1110;
+  let g=`<rect x="${x0}" y="560" width="${x1-x0}" height="56" rx="28" fill="#fff" filter="url(#ds)"/>`;
+  g+=`<rect x="${a}" y="566" width="${(b-a)*p}" height="44" rx="22" fill="${BL}"/>`;
+  if(p>0){g+=pop(a,500,cl((t-9.0)/0.35),chip('18',54,NV,'#fff',130));g+=pop(b,500,cl((t-9.5)/0.35),chip('49',54,NV,'#fff',130))}
+  g+=`<g transform="translate(1030 720)">${chip('อายุ 18-49 ปี',56,BL,'#fff')}</g>`;
+  s+=pop(1030,588,P(t,8.75,.4),`<g transform="translate(-1030 -588)">${g}</g>`);
+ }
+ // 10.6-12.3 run / brain
+ if(t>=10.6&&t<12.3){
+  s+=pop(1010,400,P(t,10.7),disc(140,IC.run));
+  s+=pop(1010,770,P(t,11.45),disc(140,IC.brain));
+ }
+ // 12.3 check
+ if(t>=12.45&&t<13.8) s+=pop(930,400,P(t,12.45,.4),check(78));
+ // 17.1 upgrade
+ if(t>=17.1&&t<18.6){
+  s+=pop(625,800,P(t,17.35,.4),`<path d="M-90 0 L70 0" stroke="${GR}" stroke-width="26" stroke-linecap="round"/><path d="M40 -46 L96 0 L40 46" fill="none" stroke="${GR}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);
+  s+=pop(625,680,P(t,17.5,.4),chip('อัปเกรด',54,GR,'#fff'));
+ }
+ // 18.6 วัยกลางคน
+ if(t>=18.75&&t<19.9) s+=pop(1150,560,P(t,18.75,.4),chip('วัยกลางคน',68,'url(#sil)','#fff',430));
+ // 19.9-25 equalizer panel
+ if(t>=19.9&&t<25.0){const cols=['#E5323B','#F39A1E','#F2C21C','#3DB54A','#2F7DE1','#7B4BC4'];
+  const h0=[150,220,120,250,170,200],h1=[230,170,240,190,260,150];let g=`<rect x="-250" y="-260" width="500" height="520" rx="40" fill="#fff" filter="url(#ds)"/>`;
+  const q=eIO(cl((t-21.6)/0.8));
+  cols.forEach((c,i)=>{const w=t-20.3-i*0.06,hh=(h0[i]*cl(w/0.4)*(1-q)+h1[i]*q)*(1+0.05*Math.sin(t*5+i*1.7)*(t>20.8?1:0));g+=`<rect x="${-195+i*66}" y="${200-hh}" width="48" height="${hh}" rx="14" fill="${c}"/>`});
+  g+=`<rect x="-210" y="206" width="420" height="8" rx="4" fill="#C9D7E4"/>`;
+  if(t>=23.25)g+=pop(0,-190,P(t,23.25,.4),chip('วัย 50+',58,'url(#sil)','#fff',300));
+  s+=pop(1010,560,P(t,20.0,.45),g);
+ }
+ // 25 one tablet
+ if(t>=25.3&&t<26.9) s+=pop(1130,520,P(t,25.4,.4),chip('1 เม็ด',62,GR,'#fff',250)+`<path d="M-60 60 Q-120 140 -170 190" fill="none" stroke="${GR}" stroke-width="12" stroke-linecap="round"/><path d="M-190 160 L-176 198 L-140 186" fill="none" stroke="${GR}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`);
+ // 26.7 labels + 28.6 checks
+ if(t>=26.9){
+  s+=pop(545,330,P(t,26.95,.4),chip('18-49 ปี',54,BL,'#fff',280));
+  s+=pop(898,330,P(t,27.35,.4),chip('50+',54,'url(#sil)','#fff',200));
+  if(t>=28.7){s+=pop(688,300,P(t,28.7,.35),check(40));s+=pop(1000,300,P(t,28.85,.35),check(40))}
+ }
+ fx.innerHTML=s;
+ // caption
+ let ci=L.findIndex(l=>t>=l[0]&&t<l[1]);
+ if(ci!==curCap){curCap=ci;capEl.innerHTML=ci<0?'':`<div class="box">${fmt(L[ci][2])}</div>`}
+ const bx=capEl.firstChild;if(bx){const k=eOB(cl((t-L[ci][0])/0.28));bx.style.transform=`scale(${0.8+0.2*k})`;bx.style.opacity=cl((t-L[ci][0])/0.08)}
+};
+render(0);
+</script></body></html>
