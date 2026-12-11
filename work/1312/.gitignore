@@ -1,0 +1,7 @@
+in/
+*.wav
+*.raw
+rf/
+video*.mp4
+fr/
+bottle_*.png
