@@ -66,10 +66,11 @@ function check(r){return `<circle r="${r}" fill="${GR}" filter="url(#ds)"/><path
 function card(src,s,rot,label,lbg,lw){const b=14;return `<g transform="rotate(${rot})"><rect x="${-s/2-b}" y="${-s/2-b}" width="${s+2*b}" height="${s+2*b}" rx="${s*0.05+b}" fill="#fff" filter="url(#ds)"/><image href="${src}" x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid slice"/></g>${label?`<g transform="translate(0 ${s/2+60})">${chip(label,48,lbg||BL,'#fff',lw)}</g>`:''}`}
 const P=(t,a,d)=>(t-a)/(d||0.4);
 const bumpF=(t,a)=>{const x=(t-a)/0.45;return x<0||x>1?0:0.06*Math.sin(Math.PI*x)};
-function bottle(I,v,bump){const [cx,H,a]=v;if(a<=0.01)return '';const h=H*I.k*(1+(bump||0)),w=h*I.ar,x=cx-w/2,y=BASE-h;
- return `<g opacity="${a.toFixed(3)}"><ellipse cx="${cx+w*0.22}" cy="${BASE-26}" rx="${w*0.74}" ry="36" fill="#5B4A3A" opacity=".17" filter="url(#b18)"/>
- <g mask="url(#rfm)" opacity=".14"><image href="${I.src}" x="${x}" y="${y}" width="${w}" height="${h}" transform="matrix(1 0 0 -1 0 ${2*BASE})" preserveAspectRatio="none"/></g>
- <ellipse cx="${cx}" cy="${y+h*I.bf}" rx="${w*0.44}" ry="11" fill="#3A2E24" opacity=".38" filter="url(#b6)"/><ellipse cx="${cx}" cy="${BASE-5}" rx="${w*0.46}" ry="12" fill="#3A2E24" opacity=".4" filter="url(#b6)"/>
+function bottle(I,v,bump){const [cx,H,a]=v;if(a<=0.01)return '';const h=H*I.k*(1+(bump||0)),w=h*I.ar,x=cx-w/2;
+ const bb=BASE-0.32*H*(1+(bump||0)),y=bb-h*I.bf,B=y+h;
+ return `<g opacity="${a.toFixed(3)}"><ellipse cx="${cx+w*0.22}" cy="${B-26}" rx="${w*0.74}" ry="36" fill="#5B4A3A" opacity=".17" filter="url(#b18)"/>
+ <g mask="url(#rfm)" opacity=".14"><image href="${I.src}" x="${x}" y="${y}" width="${w}" height="${h}" transform="matrix(1 0 0 -1 0 ${2*B})" preserveAspectRatio="none"/></g>
+ <ellipse cx="${cx}" cy="${bb}" rx="${w*0.44}" ry="11" fill="#3A2E24" opacity=".38" filter="url(#b6)"/><ellipse cx="${cx}" cy="${B-5}" rx="${w*0.46}" ry="12" fill="#3A2E24" opacity=".4" filter="url(#b6)"/>
  <image href="${I.src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/></g>`}
 const BK=[[230,230,150,'#BFDCF7'],[1250,180,190,'#F9D4E2'],[1100,470,110,'#FFF0B8'],[170,470,120,'#CDEFD9'],[760,120,110,'#E3D7FA']];
 const bokEl=document.getElementById('bok');
