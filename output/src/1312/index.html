@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#E6F5F3}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:0;width:1440px;top:1110px;text-align:center;font-family:K;font-weight:900;font-size:80px;line-height:1.25;color:#1B2A4A}
+#cap .box{display:inline-block;white-space:nowrap;background:#fff;border-radius:44px;padding:16px 46px 22px;box-shadow:0 10px 0 rgba(27,42,74,.12),0 18px 40px rgba(27,42,74,.16);transform-origin:50% 50%}
+#cap span{border-radius:22px;padding:0 14px;margin:0 2px}
+.b{background:#14958E;color:#fff}.g{background:#1FAE6A;color:#fff}.r{background:#E0263A;color:#fff}.o{background:#F29A1F;color:#fff}
+</style></head><body>
+<svg id="sv" width="1440" height="1440" viewBox="0 0 1440 1440">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6F1EE"/><stop offset=".6" stop-color="#EEF7F5"/><stop offset="1" stop-color="#F8F1E8"/></linearGradient>
+<linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE3D4"/><stop offset=".25" stop-color="#F5EBDF"/><stop offset="1" stop-color="#E9D9C6"/></linearGradient>
+<linearGradient id="wallsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB0AD" stop-opacity="0"/><stop offset="1" stop-color="#8FB0AD" stop-opacity=".28"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B2A4A" stop-opacity=".12"/></radialGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0384B"/><stop offset="1" stop-color="#C81E33"/></linearGradient>
+<linearGradient id="rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="rfm" maskUnits="userSpaceOnUse" x="0" y="1012" width="1440" height="200"><rect x="0" y="1012" width="1440" height="150" fill="url(#rfg)"/></mask>
+<filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="b6" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b18" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1B2A4A" flood-opacity=".22"/></filter>
+</defs>
+<rect width="1440" height="600" fill="url(#wall)"/>
+<g id="bok"></g>
+<path d="M120 0 L420 0 L740 600 L520 600 Z" fill="url(#beam)" opacity=".35"/>
+<path d="M500 0 L640 0 L1000 600 L890 600 Z" fill="url(#beam)" opacity=".22"/>
+<rect x="0" y="560" width="1440" height="40" fill="url(#wallsh)"/>
+<rect x="0" y="600" width="1440" height="840" fill="url(#table)"/>
+<rect x="0" y="600" width="1440" height="3" fill="#fff" opacity=".7"/>
+<rect x="0" y="603" width="1440" height="10" fill="#C9B59E" opacity=".22"/>
+<g opacity=".18" stroke="#C7AE92" stroke-width="2" fill="none"><path d="M0 660 Q720 654 1440 662"/><path d="M0 760 Q700 752 1440 766"/><path d="M0 900 Q760 890 1440 908"/><path d="M0 1080 Q700 1068 1440 1090"/><path d="M0 1300 Q700 1286 1440 1310"/></g>
+<g id="back"></g>
+<g id="bottles"></g>
+<g id="fx"></g>
+<rect width="1440" height="1440" fill="url(#vig)"/>
+</svg>
+<div id="cap"></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x));
+const eOB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOC=x=>1-Math.pow(1-x,3);
+const NV='#1B2A4A',TL='#14958E',GR='#1FAE6A',RD='#E0263A',OR='#F29A1F';
+const BASE=1012,AR=728/1114;
+// bottle keys [t,cx,H,alpha]
+const KA=[[0,380,520,0],[0.05,380,520,1],[4.32,380,520,0],[6.1,520,560,1],[7.18,300,520,1],[10.52,300,520,0],[17.2,900,440,1],[18.1,300,520,1],[19.6,400,520,1],[20.2,400,520,0],[28.4,400,520,1],[30.06,400,520,0],[32.5,300,520,1],[34.3,400,520,1]];
+const KB=[[0,720,520,0],[0.3,720,520,1],[4.32,720,520,0],[6.1,920,560,1],[7.18,630,520,1],[10.52,630,520,0],[17.3,1190,440,1],[18.1,630,520,1],[19.6,720,520,1],[20.2,720,520,0],[28.5,720,520,1],[30.06,720,520,0],[32.6,630,520,1],[34.3,720,520,1]];
+const KC=[[0,1060,520,0],[0.55,1060,520,1],[4.32,1060,520,0],[7.3,1100,520,1],[10.52,1100,520,0],[18.3,1100,520,1],[19.6,1040,520,1],[20.2,1040,520,0],[28.6,1040,520,1],[30.06,1040,520,0],[33.45,1100,520,1],[34.3,1040,520,1]];
+function kv(K,t){let i=0;while(i+1<K.length&&K[i+1][0]<=t)i++;const k=K[i];if(i==0)return k.slice(1);const q=K[i-1],p=eIO(cl((t-k[0])/0.5));
+ let src=q.slice(1),dst=k.slice(1);if(src[2]==0){src[0]=dst[0];src[1]=dst[1]}if(dst[2]==0){dst[0]=src[0];dst[1]=src[1]}
+ return [0,1,2].map(j=>src[j]+(dst[j]-src[j])*p)}
+const L=[[0,1.62,'โคคิวเท็น [r:3 กระปุก]'],[1.62,2.9,'ราคา [r:254 บาท]'],[2.9,3.64,'เป็นไปได้ด้วยเหรอ?'],[3.64,4.32,'[g:เป็นไปแล้วครับ]'],
+[4.32,5.88,'โปรโมชั่นใหม่ของ [b:Dr.PONG]'],[5.88,7.18,'ซื้อโคคิวเท็น [r:2 กระปุก]'],[7.18,8.3,'[g:แถมฟรี]อีก 1 กระปุก'],[8.3,10.52,'โปรถึง[r:14 ธันวาคม]นี้เท่านั้น'],
+[10.52,12.6,'แทนที่จะซื้อ 1 กระปุก [o:180 บาท]'],[12.6,14.08,'ซื้อ[g:2 กระปุก]ไปเลยดีกว่า'],[14.08,15.44,'เขามี[b:แพ็ก 2 กระปุก]ให้ด้วย'],[15.44,17.0,'แค่ซื้อ[b:แพ็กนี้แพ็กเดียว]'],[17.0,18.02,'ก็จะได้ [b:2 กระปุก]'],
+[18.02,19.3,'แล้ว[g:แถมฟรี]อีก 1 กระปุก'],[19.3,20.24,'รวมเป็น [r:3 กระปุก]'],[20.24,21.34,'เอาไป[g:กินยาวๆ]ได้เลย'],[21.34,22.8,'ราคานี้ โปรโมชั่นนี้'],[22.8,24.36,'ถึง[r:14 ธันวาคม]นี้เท่านั้น'],
+[24.36,25.8,'[r:หมดโปร] ราคาเปลี่ยน'],[25.8,27.46,'โปรหาย [r:ราคาดีดขึ้น]'],[27.46,28.45,'แบบว่า[r:ไม่ทันแล้ว]นะ'],[28.45,30.06,'ตุน[b:โคคิวเท็น]กินยาว'],[30.06,31.3,'ไม่ต้องไปซื้อ [o:180]'],[31.3,32.46,'ซื้อ[g:แพ็กนี้]ไปได้เลย'],
+[32.46,33.4,'ได้ [b:2 กระปุก]'],[33.4,34.3,'[g:แถม]อีก 1 กระปุก'],[34.3,36.06,'ราคาในตะกร้า[o:อาจมีการเปลี่ยนแปลง]'],[36.06,37.1,'โปรโมชั่น[g:สุดคุ้ม]'],[37.1,99,'ถึง[r:14 ธันวาคม]นี้เท่านั้นนะ']];
+const capEl=document.getElementById('cap');let curCap=-1;
+function fmt(s){return s.replace(/\[(\w):([^\]]+)\]/g,'<span class="$1">$2</span>')}
+function txt(x,y,s,fs,fill,anc){return `<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" font-family="K" font-weight="900" font-size="${fs}" fill="${fill||'#fff'}">${s}</text>`}
+function pop(x,y,p,inner,sc){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k*(sc||1)})">${inner}</g>`}
+function chip(s,fs,bg,fg,w){const h=fs*1.55;w=w||s.length*fs*0.6+80;return `<rect x="${-w/2}" y="${-h/2+7}" width="${w}" height="${h}" rx="${h/2}" fill="${NV}" opacity=".14"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>${txt(0,fs*0.36,s,fs,fg)}`}
+function check(r){return `<circle r="${r}" fill="${GR}" filter="url(#ds)"/><path d="M${-r*.45} ${r*.02} L${-r*.12} ${r*.34} L${r*.48} ${-r*.3}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function cross(r){return `<circle r="${r}" fill="${RD}" filter="url(#ds)"/><path d="M${-r*.36} ${-r*.36} L${r*.36} ${r*.36} M${r*.36} ${-r*.36} L${-r*.36} ${r*.36}" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round"/>`}
+// photo card w x h with white border; optional glow
+function card(src,w,h,rot,glow){const b=14,r=26;return `<g transform="rotate(${rot||0})">${glow?`<rect x="${-w/2-b-10}" y="${-h/2-b-10}" width="${w+2*b+20}" height="${h+2*b+20}" rx="${r+b+10}" fill="none" stroke="${glow}" stroke-width="10" opacity=".9"/>`:''}<rect x="${-w/2-b}" y="${-h/2-b}" width="${w+2*b}" height="${h+2*b}" rx="${r+b}" fill="#fff" filter="url(#ds)"/><clipPath id="c${w}x${h}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="${src}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" clip-path="url(#c${w}x${h})" preserveAspectRatio="xMidYMid slice"/></g>`}
+const P=(t,a,d)=>(t-a)/(d||0.4);
+// fade window helper: visible between a and b with pop-in and fade-out
+function win(t,a,b,inner){if(t<a||t>=b)return '';const o=cl((b-t)/0.25);return `<g opacity="${o.toFixed(3)}">${inner}</g>`}
+function plus(){return `<circle r="52" fill="#fff" filter="url(#ds)"/><path d="M-26 0 H26 M0 -26 V26" stroke="${RD}" stroke-width="15" stroke-linecap="round"/>`}
+function ribbon(){return `<g transform="rotate(14)"><rect x="-92" y="-40" width="184" height="80" rx="40" fill="url(#red)" filter="url(#ds)"/><rect x="-80" y="-30" width="160" height="60" rx="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>${txt(0,22,'ฟรี!',60,'#fff')}</g><g transform="translate(-86 -30) rotate(-20)"><path d="M0 0 C-30 -34 -52 -6 -26 8 Z M0 0 C30 -34 52 -6 26 8 Z" fill="#FFD23F" stroke="#E0A000" stroke-width="3"/><circle r="9" fill="#FFB800"/></g>`}
+function calendar(s){return `<g transform="scale(${s||1})"><rect x="-150" y="-150" width="300" height="320" rx="34" fill="#fff" filter="url(#ds)"/><path d="M-150 -116 Q-150 -150 -116 -150 H116 Q150 -150 150 -116 V-40 H-150 Z" fill="url(#red)"/>${txt(0,-72,'ธันวาคม',52,'#fff')}<rect x="-95" y="-172" width="22" height="56" rx="11" fill="${NV}"/><rect x="73" y="-172" width="22" height="56" rx="11" fill="${NV}"/>${txt(0,120,'14',170,NV)}</g>`}
+function priceTag(s,fs){return `<rect x="-280" y="-108" width="560" height="216" rx="54" fill="url(#red)" filter="url(#ds)"/><rect x="-262" y="-90" width="524" height="180" rx="42" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4"/>${txt(0,(fs||130)*0.36,s,fs||130,'#fff')}`}
+function clock(t){const sh=Math.sin(t*40)*6;return `<g transform="rotate(${sh})"><circle cx="-120" cy="-150" r="56" fill="url(#red)"/><circle cx="120" cy="-150" r="56" fill="url(#red)"/><circle r="200" fill="url(#red)" filter="url(#ds)"/><circle r="166" fill="#fff"/><path d="M0 0 V-118 M0 0 L76 40" stroke="${NV}" stroke-width="20" stroke-linecap="round"/><circle r="18" fill="${RD}"/><path d="M-150 175 L-118 140 M150 175 L118 140" stroke="${RD}" stroke-width="22" stroke-linecap="round"/></g>`}
+function cart(){return `<g fill="none" stroke="${TL}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M-70 -48 L-52 -48 L-30 40 L52 40 L66 -22 L-42 -22"/></g><circle cx="-20" cy="66" r="13" fill="${TL}"/><circle cx="42" cy="66" r="13" fill="${TL}"/>`}
+function burst(t){let d='';const n=16;for(let i=0;i<n*2;i++){const a=i*Math.PI/n+t*0.6,r=i%2?150:200;d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#FFC531" filter="url(#ds)"/><circle r="140" fill="url(#red)"/>${txt(0,30,'สุดคุ้ม',84,'#fff')}`}
+function bottle(v,free,t){let [cx,H,a]=v;if(a<=0.01)return '';const h=H*(0.55+0.45*eOB(cl(a))),w=h*AR,x=cx-w/2,y=BASE-h;
+ return `<g opacity="${cl(a*1.6).toFixed(3)}"><ellipse cx="${cx+w*0.22}" cy="${BASE-24}" rx="${w*0.72}" ry="34" fill="#5B4A3A" opacity=".17" filter="url(#b18)"/>
+ <g mask="url(#rfm)" opacity=".13"><image href="bottle.png" x="${x}" y="${y}" width="${w}" height="${h}" transform="matrix(1 0 0 -1 0 ${2*BASE})" preserveAspectRatio="none"/></g>
+ <ellipse cx="${cx}" cy="${BASE-5}" rx="${w*0.47}" ry="12" fill="#3A2E24" opacity=".42" filter="url(#b6)"/>
+ <image href="bottle.png" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>
+ ${free?`<g transform="translate(${cx+w*0.28} ${y+h*0.16}) scale(${h/520})">${ribbon()}</g>`:''}</g>`}
+const BK=[[230,230,150,'#BFEAE4'],[1250,180,190,'#F9D0D6'],[1100,470,110,'#FFF0B8'],[170,470,120,'#CDEFD9'],[760,120,110,'#FFE0E4']];
+const bokEl=document.getElementById('bok');
+window.render=function(t){
+ bokEl.innerHTML=BK.map(([x,y,r,c],i)=>`<circle cx="${x+18*Math.sin(t*0.35+i*1.3)}" cy="${y+12*Math.cos(t*0.3+i)}" r="${r}" fill="${c}" opacity=".55" filter="url(#b30)"/>`).join('');
+ const va=kv(KA,t),vb=kv(KB,t),vc=kv(KC,t);
+ document.getElementById('bottles').innerHTML=bottle(va,0,t)+bottle(vb,0,t)+bottle(vc,t>7.3,t);
+ let s='',bk='';
+ // S1 intro
+ if(t<4.32){const sh=t>2.92&&t<3.6?Math.sin(t*30)*4:0;
+  s+=win(t,1.62,4.32,pop(720,250,P(t,1.64,.4),`<g transform="rotate(${sh})">${priceTag('254 บาท',130)}</g>`));
+  if(t>=2.92&&t<3.66){s+=pop(240,300,P(t,2.92,.35),txt(0,70,'?',220,RD));s+=pop(1200,280,P(t,3.05,.35),txt(0,70,'?',220,TL))}
+  if(t>=3.66)s+=win(t,3.66,4.32,pop(1000,165,P(t,3.66,.35),check(62)));
+ }
+ // S2 banner
+ if(t>=4.32&&t<6.3){const o=cl((6.3-t)/0.25);s+=`<g opacity="${o}">`+pop(720,560,P(t,4.36,.45),card('ph/banner.jpg',680,680,-1.5))+`</g>`}
+ if(t>=6.6&&t<7.18) s+=win(t,6.6,7.18,pop(720,420,P(t,6.66,.35),chip('ซื้อ 2',64,TL,'#fff',260)));
+ // S3 free + calendar
+ if(t>=7.18&&t<10.52){
+  s+=win(t,7.3,10.52,pop(865,780,P(t,7.35,.35),plus()));
+  s+=win(t,7.2,8.85,pop(465,420,P(t,7.2,.3),chip('ซื้อ 2',58,TL,'#fff',240)));
+  s+=win(t,7.45,8.85,pop(1100,400,P(t,7.45,.35),chip('แถม 1',58,RD,'#fff',240)));
+  if(t>=8.9)s+=win(t,8.9,10.52,pop(720,250,P(t,9.12,.4),calendar(0.95)));
+ }
+ // S4 compare
+ if(t>=10.52&&t<14.08){
+  const dim=t>12.64?cl((t-12.64)/0.3):0;
+  s+=win(t,10.55,14.08,pop(720,330-0*dim,P(t,10.6,.4),`<g opacity="${1-0.45*dim}">${card('ph/p180.jpg',990,330,0)}</g>`+(t>=12.7?pop(470,-140,P(t,12.7,.3),cross(56)):'')));
+  if(t>=12.64)s+=win(t,12.64,14.08,pop(720,730,P(t,12.66,.4),card('ph/p254.jpg',1050,350,0,GR)+pop(500,-165,P(t,12.9,.3),check(62))));
+ }
+ // S5 pack
+ if(t>=14.08&&t<18.15){const m=eIO(cl((t-15.5)/0.5)),x=720-320*m,sc=1-0.2*m,o=cl((18.15-t)/0.25);
+  const pulse=t<15.5?1+0.02*Math.sin(t*8):1;
+  s+=`<g opacity="${o}">`+pop(x,560,P(t,14.12,.4),card('ph/pack.jpg',460,700,0,RD),sc*pulse)+`</g>`;
+  if(t>=15.6&&t<17.2)s+=win(t,15.6,17.2,pop(400,940,P(t,15.7,.3),chip('1 แพ็ก',58,TL,'#fff',240)));
+  if(t>=17.15)s+=win(t,17.15,18.1,pop(690,780,P(t,17.2,.3),txt(0,40,'=',140,NV))+pop(1045,500,P(t,17.4,.3),chip('2 กระปุก',58,TL,'#fff',310)));
+ }
+ // S6 free + 3 + pour
+ if(t>=18.1&&t<20.2){
+  s+=win(t,18.3,19.6,pop(865,780,P(t,18.32,.35),plus()));
+  s+=win(t,19.6,20.2,pop(720,340,P(t,19.66,.35),`<g>${priceTag('3 กระปุก',110)}</g>`,0.85));
+ }
+ if(t>=20.2&&t<21.4){const o=cl((21.4-t)/0.2);s+=`<g opacity="${o}">`+pop(720,560,P(t,20.22,.4),card('ph/pour.jpg',400,694,2))+pop(1090,420,P(t,20.5,.35),`<g transform="rotate(-6)">${chip('กินยาวๆ',62,GR,'#fff',300)}</g>`)+`</g>`}
+ // S7 price + calendar
+ if(t>=21.34&&t<24.36){
+  s+=win(t,21.4,24.36,pop(720,250,P(t,21.42,.4),card('ph/p254.jpg',1000,333,0)));
+  if(t>=22.85)s+=win(t,22.85,24.36,pop(720,720,P(t,22.88,.4),calendar(1.0)));
+  if(t>=23.95)s+=win(t,23.95,24.36,pop(720,935,P(t,23.98,.3),chip('เท่านั้น!',58,RD,'#fff',300)));
+ }
+ // S8 promo ends / price up
+ if(t>=24.36&&t<27.46){const o=cl((27.46-t)/0.2);
+  const up=cl((t-26.64)/0.55),val=Math.round(254+(349-254)*eOC(up));
+  const sh=t>26.64&&t<27.0?Math.sin(t*50)*6:0;
+  let g=`<rect x="-400" y="-200" width="800" height="400" rx="50" fill="#fff" filter="url(#ds)"/>`;
+  g+=txt(0,-110,up>0?'ราคาปกติ':'ราคาโปร',50,up>0?RD:GR);
+  g+=txt(-50,80,'฿'+val,210,up>0?RD:NV);
+  if(t>=25.8&&up<=0){const p=eOC(cl((t-25.8)/0.3));g+=`<path d="M-260 10 L${-260+520*p} 10" stroke="${RD}" stroke-width="18" stroke-linecap="round"/>`}
+  if(up>0)g+=pop(330,20,up*1.5,`<path d="M0 -90 L70 0 H30 V80 H-30 V0 H-70 Z" fill="${RD}"/>`);
+  s+=`<g opacity="${o}">`+pop(720,520,P(t,24.38,.4),`<g transform="rotate(${sh})">${g}</g>`);
+  if(t>=24.42&&t<26.64)s+=pop(720,215,P(t,24.45,.3),`<g transform="rotate(-8)"><rect x="-230" y="-70" width="460" height="140" rx="26" fill="#fff" stroke="${RD}" stroke-width="12"/>${txt(0,32,'หมดโปร',92,RD)}</g>`);
+  s+=`</g>`;
+ }
+ // S9 not in time
+ if(t>=27.46&&t<28.45){const o=cl((28.45-t)/0.2);s+=`<g opacity="${o}">`+pop(720,480,P(t,27.48,.4),clock(t),0.95)+pop(720,830,P(t,27.75,.3),chip('ไม่ทันแล้ว!',64,RD,'#fff',380))+`</g>`}
+ if(t>=28.6&&t<30.06)s+=win(t,28.6,30.06,pop(720,400,P(t,28.9,.35),chip('ตุนไว้กินยาว',62,TL,'#fff',420)));
+ // S10 don't buy 180 -> pack
+ if(t>=30.06&&t<31.32){const o=cl((31.32-t)/0.15);s+=`<g opacity="${o}">`+pop(720,540,P(t,30.08,.4),card('ph/p180.jpg',1050,350,0)+(t>=30.7?pop(470,-160,P(t,30.7,.3),cross(80)):''))+`</g>`}
+ if(t>=31.32&&t<32.5){const o=cl((32.5-t)/0.15);s+=`<g opacity="${o}">`+pop(720,560,P(t,31.34,.4),card('ph/pack.jpg',460,700,0,GR))+pop(990,250,P(t,31.6,.3),check(66))+`</g>`}
+ // S11 2 + 1
+ if(t>=32.5&&t<34.3){
+  s+=win(t,32.8,34.3,pop(465,420,P(t,32.82,.3),chip('ได้ 2',58,TL,'#fff',220)));
+  s+=win(t,33.45,34.3,pop(865,780,P(t,33.47,.35),plus())+pop(1100,400,P(t,33.6,.35),chip('แถม 1',58,RD,'#fff',240)));
+ }
+ // S12 basket note
+ if(t>=34.3&&t<36.06)s+=win(t,34.3,36.06,pop(720,300,P(t,34.36,.4),`<rect x="-330" y="-95" width="660" height="190" rx="40" fill="#fff" filter="url(#ds)"/><g transform="translate(-225 -8)">${cart()}</g><circle cx="-170" cy="-58" r="30" fill="${OR}"/>${txt(-170,-44,'!',44,'#fff')}${txt(-120,-8,'ราคาในตะกร้า',50,NV,'start')}${txt(-120,58,'อาจเปลี่ยนแปลง',50,OR,'start')}`));
+ // S13 end
+ if(t>=36.06&&t<37.15)s+=win(t,36.06,37.15,pop(720,270,P(t,36.1,.4),burst(t),0.95));
+ if(t>=37.15){s+=pop(720,265,P(t,37.18,.4),calendar(0.9));if(t>=37.9)s+=pop(1010,330,P(t,37.92,.3),`<g transform="rotate(-6)">${chip('เท่านั้น!',56,RD,'#fff',290)}</g>`)}
+ document.getElementById('fx').innerHTML=s;
+ let ci=L.findIndex(l=>t>=l[0]&&t<l[1]);
+ if(ci!==curCap){curCap=ci;capEl.innerHTML=ci<0?'':`<div class="box">${fmt(L[ci][2])}</div>`;const bx=capEl.firstChild;if(bx){bx.style.fontSize='80px';const w=bx.offsetWidth;if(w>1360)bx.style.fontSize=Math.floor(80*1360/w)+'px'}}
+ const bx=capEl.firstChild;if(bx){const k=eOB(cl((t-L[ci][0])/0.28));bx.style.transform=`scale(${0.8+0.2*k})`;bx.style.opacity=cl((t-L[ci][0])/0.08)}
+};
+render(0);
+</script></body></html>
