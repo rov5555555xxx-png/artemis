@@ -5,10 +5,10 @@
 @font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
 html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#EEF5FB}
 svg{position:absolute;left:0;top:0}
-#cap{position:absolute;left:0;width:1440px;top:1110px;text-align:center;font-family:K;font-weight:900;font-size:80px;line-height:1.25;color:#1B2A4A}
-#cap .box{display:inline-block;background:#fff;border-radius:44px;padding:16px 46px 22px;box-shadow:0 10px 0 rgba(27,42,74,.12),0 18px 40px rgba(27,42,74,.16);transform-origin:50% 50%}
-#cap span{border-radius:22px;padding:0 14px;margin:0 2px}
-.b{background:#2F7DE1;color:#fff}.s{background:linear-gradient(#A9B4C4,#7D8899);color:#fff}.g{background:#1FAE6A;color:#fff}.r{background:#E5484D;color:#fff}
+#cap{position:absolute;left:0;width:1440px;top:1100px;text-align:center;font-family:K;font-weight:900;font-size:100px;line-height:1.2;color:#fff}
+#cap .box{display:inline-block;white-space:nowrap;-webkit-text-stroke:11px #14213D;paint-order:stroke fill;letter-spacing:3px;text-shadow:0 8px 0 rgba(20,33,61,.35),0 14px 30px rgba(20,33,61,.35);transform-origin:50% 50%;padding:0 20px}
+#cap span{-webkit-text-stroke:11px #14213D;paint-order:stroke fill}
+.b,.s,.g{color:#FFD43B}.r{color:#FF6B6B}
 </style></head><body>
 <svg id="sv" width="1440" height="1440" viewBox="0 0 1440 1440">
 <defs>
@@ -143,7 +143,7 @@ window.render=function(t){
  }
  document.getElementById('fx').innerHTML=s;
  let ci=L.findIndex(l=>t>=l[0]&&t<l[1]);
- if(ci!==curCap){curCap=ci;capEl.innerHTML=ci<0?'':`<div class="box">${fmt(L[ci][2])}</div>`}
+ if(ci!==curCap){curCap=ci;capEl.innerHTML=ci<0?'':`<div class="box">${fmt(L[ci][2])}</div>`;const bx0=capEl.firstChild;if(bx0){bx0.style.fontSize='100px';const w=bx0.offsetWidth;if(w>1320)bx0.style.fontSize=Math.floor(100*1320/w)+'px'}}
  const bx=capEl.firstChild;if(bx){const k=eOB(cl((t-L[ci][0])/0.28));bx.style.transform=`scale(${0.8+0.2*k})`;bx.style.opacity=cl((t-L[ci][0])/0.08)}
 };
 render(0);
