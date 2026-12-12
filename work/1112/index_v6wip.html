@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#EEF5FB}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:0;width:1440px;top:1110px;text-align:center;font-family:K;font-weight:900;font-size:80px;line-height:1.25;color:#1B2A4A}
+#cap .box{display:inline-block;background:#fff;border-radius:44px;padding:16px 46px 22px;box-shadow:0 10px 0 rgba(27,42,74,.12),0 18px 40px rgba(27,42,74,.16);transform-origin:50% 50%}
+#cap span{border-radius:22px;padding:0 14px;margin:0 2px}
+.b{background:#2F7DE1;color:#fff}.s{background:linear-gradient(#A9B4C4,#7D8899);color:#fff}.g{background:#1FAE6A;color:#fff}.r{background:#E5484D;color:#fff}
+</style></head><body>
+<svg id="sv" width="1440" height="1440" viewBox="0 0 1440 1440">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F0FA"/><stop offset=".6" stop-color="#F3F5F6"/><stop offset="1" stop-color="#F8F1E8"/></linearGradient>
+<linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE3D4"/><stop offset=".25" stop-color="#F5EBDF"/><stop offset="1" stop-color="#E9D9C6"/></linearGradient>
+<linearGradient id="wallsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA9B8" stop-opacity="0"/><stop offset="1" stop-color="#9AA9B8" stop-opacity=".28"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B2A4A" stop-opacity=".12"/></radialGradient>
+<linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#E5323B"/><stop offset=".2" stop-color="#F39A1E"/><stop offset=".4" stop-color="#F7D21C"/><stop offset=".6" stop-color="#3DB54A"/><stop offset=".8" stop-color="#2F7DE1"/><stop offset="1" stop-color="#7B4BC4"/></linearGradient>
+<linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DAE3"/><stop offset=".5" stop-color="#A2AEBE"/><stop offset="1" stop-color="#7A8698"/></linearGradient>
+<linearGradient id="blu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E95EE"/><stop offset="1" stop-color="#2468C9"/></linearGradient>
+<linearGradient id="rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="rfm" maskUnits="userSpaceOnUse" x="0" y="1012" width="1440" height="200"><rect x="0" y="1012" width="1440" height="150" fill="url(#rfg)"/></mask>
+<filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="b6" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b18" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1B2A4A" flood-opacity=".22"/></filter>
+<clipPath id="rc" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".05"/></clipPath>
+</defs>
+<rect width="1440" height="600" fill="url(#wall)"/>
+<g id="bok"></g>
+<path d="M120 0 L420 0 L740 600 L520 600 Z" fill="url(#beam)" opacity=".35"/>
+<path d="M500 0 L640 0 L1000 600 L890 600 Z" fill="url(#beam)" opacity=".22"/>
+<rect x="0" y="560" width="1440" height="40" fill="url(#wallsh)"/>
+<rect x="0" y="600" width="1440" height="840" fill="url(#table)"/>
+<rect x="0" y="600" width="1440" height="3" fill="#fff" opacity=".7"/>
+<rect x="0" y="603" width="1440" height="10" fill="#C9B59E" opacity=".22"/>
+<g opacity=".18" stroke="#C7AE92" stroke-width="2" fill="none"><path d="M0 660 Q720 654 1440 662"/><path d="M0 760 Q700 752 1440 766"/><path d="M0 900 Q760 890 1440 908"/><path d="M0 1080 Q700 1068 1440 1090"/><path d="M0 1300 Q700 1286 1440 1310"/></g>
+<rect x="0" y="0" width="1440" height="14" fill="url(#rb)"/>
+<g id="bottles"></g>
+<g id="fx"></g>
+<rect width="1440" height="1440" fill="url(#vig)"/>
+</svg>
+<div id="cap"></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x));
+const eOB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOC=x=>1-Math.pow(1-x,3);
+const NV='#1B2A4A',BL='#2F7DE1',GR='#1FAE6A',RD='#E5484D';
+const BASE=1012;
+const IMG={w:{src:'whiteg.png',ar:418/990,k:1,bf:0.68},s:{src:'silverf.png',ar:434/1113,k:1.06,bf:0.64}};
+// keys: [t, cx, H(white-equivalent), alpha]
+const KW=[[0,554,600,1],[3.9,720,680,1],[6.6,420,660,1],[10.6,300,620,1],[12.3,720,680,1],[13.8,170,680,0],[17.1,330,420,1],[18.6,170,420,0],[26.7,540,600,1]];
+const KS=[[0,876,600,1],[3.9,1270,680,0],[13.8,720,640,1],[15.2,420,620,1],[17.1,960,620,1],[18.6,560,640,1],[19.9,330,600,1],[25.0,330,600,0],[26.7,900,600,1]];
+function kv(K,t){let i=0;while(i+1<K.length&&K[i+1][0]<=t)i++;const k=K[i];if(i==0)return k.slice(1);const p=eIO(cl((t-k[0])/0.5)),q=K[i-1];return [1,2,3].map(j=>q[j]+(k[j]-q[j])*p)}
+const L=[[0,1.62,'วิตามินรวมทั้ง [b:2 สูตร]นี้'],[1.62,2.74,'[b:เหมาะกับใคร] ต่างกันยังไง'],[2.74,3.9,'ควร[r:เลือกสูตรไหน]'],[3.9,5.0,'สูตรแรก [b:กระปุกขาว]'],[5.0,6.6,'เหมาะกับ[b:วัยเรียน วัยทำงาน]'],[6.6,8.6,'วิตามินและแร่ธาตุ [b:22 ชนิด]'],[8.6,10.6,'สำหรับคนอายุ [b:18-49 ปี]'],[10.6,12.3,'ใช้ร่างกายเยอะ [b:ใช้สมองหนัก]'],[12.3,13.8,'สูตรขาว[g:ตอบโจทย์]'],[13.8,15.2,'ตัวต่อมา [s:สูตรสีเงิน]'],[15.2,17.1,'วิตามินและแร่ธาตุ [s:23 ชนิด]'],[17.1,18.6,'[s:อัปเกรด]จากสูตรสีขาว'],[18.6,19.9,'เหมาะสำหรับ[s:วัยกลางคน]'],[19.9,21.5,'อัปเดต[s:วิตามินและแร่ธาตุ]'],[21.5,23.2,'ปริมาณสารอาหารแต่ละชนิด'],[23.2,25.0,'ที่[s:วัย 50+] จำเป็นต้องใช้'],[25.0,26.6,'รวมจบใน[g:เม็ดเดียว]'],[26.6,28.6,'แต่ละสูตร[b:เหมาะกับวัย]ของตัวเอง'],[28.6,99,'กิน[g:ตามวัย]เลยครับ']];
+const capEl=document.getElementById('cap');let curCap=-1;
+function fmt(s){return s.replace(/\[(\w):([^\]]+)\]/g,'<span class="$1">$2</span>')}
+function txt(x,y,s,fs,fill,anc){return `<text x="${x}" y="${y}" text-anchor="${anc||'middle'}" font-family="K" font-weight="900" font-size="${fs}" fill="${fill||'#fff'}">${s}</text>`}
+function pop(x,y,p,inner,sc){if(p<=0)return '';const k=eOB(cl(p));return `<g transform="translate(${x} ${y}) scale(${k*(sc||1)})">${inner}</g>`}
+function chip(s,fs,bg,fg,w){const h=fs*1.55;w=w||s.length*fs*0.6+80;return `<rect x="${-w/2}" y="${-h/2+7}" width="${w}" height="${h}" rx="${h/2}" fill="${NV}" opacity=".14"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>${txt(0,fs*0.36,s,fs,fg)}`}
+function disc(r,inner,fill){return `<circle r="${r}" fill="${fill||'#fff'}" filter="url(#ds)"/>${inner}`}
+function check(r){return `<circle r="${r}" fill="${GR}" filter="url(#ds)"/><path d="M${-r*.45} ${r*.02} L${-r*.12} ${r*.34} L${r*.48} ${-r*.3}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function card(src,s,rot,label,lbg,lw){const b=14;return `<g transform="rotate(${rot})"><rect x="${-s/2-b}" y="${-s/2-b}" width="${s+2*b}" height="${s+2*b}" rx="${s*0.05+b}" fill="#fff" filter="url(#ds)"/><image href="${src}" x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid slice"/></g>${label?`<g transform="translate(0 ${s/2+60})">${chip(label,48,lbg||BL,'#fff',lw)}</g>`:''}`}
+const P=(t,a,d)=>(t-a)/(d||0.4);
+const bumpF=(t,a)=>{const x=(t-a)/0.45;return x<0||x>1?0:0.06*Math.sin(Math.PI*x)};
+function bottle(I,v,bump){const [cx,H,a]=v;if(a<=0.01)return '';const h=H*I.k*(1+(bump||0)),w=h*I.ar,x=cx-w/2;
+ const bb=BASE-0.32*H*(1+(bump||0)),y=bb-h*I.bf,B=y+h;
+ return `<g opacity="${a.toFixed(3)}"><ellipse cx="${cx+w*0.22}" cy="${B-26}" rx="${w*0.74}" ry="36" fill="#5B4A3A" opacity=".17" filter="url(#b18)"/>
+ <g mask="url(#rfm)" opacity=".14"><image href="${I.src}" x="${x}" y="${y}" width="${w}" height="${h}" transform="matrix(1 0 0 -1 0 ${2*B})" preserveAspectRatio="none"/></g>
+ <ellipse cx="${cx}" cy="${bb}" rx="${w*0.44}" ry="11" fill="#3A2E24" opacity=".38" filter="url(#b6)"/><ellipse cx="${cx}" cy="${B-5}" rx="${w*0.46}" ry="12" fill="#3A2E24" opacity=".4" filter="url(#b6)"/>
+ <image href="${I.src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/></g>`}
+const BK=[[230,230,150,'#BFDCF7'],[1250,180,190,'#F9D4E2'],[1100,470,110,'#FFF0B8'],[170,470,120,'#CDEFD9'],[760,120,110,'#E3D7FA']];
+const bokEl=document.getElementById('bok');
+window.render=function(t){
+ bokEl.innerHTML=BK.map(([x,y,r,c],i)=>`<circle cx="${x+18*Math.sin(t*0.35+i*1.3)}" cy="${y+12*Math.cos(t*0.3+i)}" r="${r}" fill="${c}" opacity=".55" filter="url(#b30)"/>`).join('');
+ const ii=t<0.5?eOB(cl(t/0.45)):1;
+ const vw=kv(KW,t),vs=kv(KS,t);if(t<0.5){vw[1]*=ii;vs[1]*=ii}
+ const bw=bumpF(t,2.8)+bumpF(t,12.35)+bumpF(t,28.65),bs=bumpF(t,3.35)+bumpF(t,18.65)+bumpF(t,28.65);
+ const A=[[IMG.w,vw,bw],[IMG.s,vs,bs]].sort((p,q)=>p[1][0]-q[1][0]);
+ document.getElementById('bottles').innerHTML=A.map(a=>bottle(...a)).join('');
+ let s='';
+ if(t<3.9){
+  s+=pop(330,320,P(t,0.6,.45),disc(78,txt(0,40,'?',120,BL)));
+  s+=pop(1110,290,P(t,1.7,.45),disc(78,txt(0,40,'?',120,RD)));
+  if(t>=2.74)s+=pop(715,250,P(t,2.74,.45),txt(0,70,'?',230,RD));
+ }
+ if(t>=5.0&&t<6.6){
+  s+=pop(290,500,P(t,5.0,.45),card('ph/student.jpg',360,-4,'วัยเรียน'));
+  s+=pop(1150,500,P(t,5.75,.45),card('ph/office.jpg',360,4,'วัยทำงาน'));
+ }
+ const badge=(n,fill,tag)=>`<circle r="190" fill="${fill}" filter="url(#ds)"/><circle r="166" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>${txt(0,40,n,210,'#fff')}${txt(0,118,'ชนิด',66,'#fff')}<g transform="translate(0 -250)">${chip(tag,46,'#fff',NV,380)}</g>`;
+ if(t>=6.75&&t<8.6) s+=pop(1010,580,P(t,6.75,.45),badge('22','url(#blu)','วิตามิน + แร่ธาตุ'));
+ if(t>=15.35&&t<17.1) s+=pop(1010,580,P(t,15.35,.45),badge('23','url(#sil)','วิตามิน + แร่ธาตุ'));
+ if(t>=8.75&&t<10.6){const p=eOC(cl((t-9.0)/0.7)),x0=760,x1=1280,a=815,b=1100;
+  let g=`<rect x="${x0-40}" y="400" width="${x1-x0+80}" height="380" rx="40" fill="#fff" filter="url(#ds)"/>`;
+  g+=txt(1020,475,'ช่วงอายุ',50,NV);
+  g+=`<rect x="${x0}" y="600" width="${x1-x0}" height="50" rx="25" fill="#E3EBF3"/><rect x="${a}" y="600" width="${(b-a)*p}" height="50" rx="25" fill="${BL}"/>`;
+  if(p>0){g+=pop(a,548,cl((t-9.0)/0.35),chip('18',54,NV,'#fff',130));g+=pop(b,548,cl((t-9.5)/0.35),chip('49',54,NV,'#fff',130))}
+  g+=pop(1020,712,cl((t-9.8)/0.35),txt(0,22,'18-49 ปี',64,BL));
+  s+=pop(1020,590,P(t,8.75,.4),`<g transform="translate(-1020 -590)">${g}</g>`);
+ }
+ if(t>=10.6&&t<12.3){
+  s+=pop(700,500,P(t,10.7,.45),card('ph/run.jpg',340,-3,'ใช้ร่างกาย'));
+  s+=pop(1120,500,P(t,11.45,.45),`<g transform="rotate(3)"><rect x="-184" y="-184" width="368" height="368" rx="31" fill="#fff" filter="url(#ds)"/><rect x="-170" y="-170" width="340" height="340" rx="17" fill="#EAF2FC"/><circle r="${140+6*Math.sin(t*6)}" fill="#F7B6CF" opacity=".35"/><image href="ph/brain.png" x="-125" y="-133" width="250" height="267"/></g><g transform="translate(0 230)">${chip('ใช้สมอง',48,BL,'#fff')}</g>`);
+ }
+ if(t>=12.45&&t<13.8) s+=pop(920,380,P(t,12.45,.4),check(78));
+ if(t>=17.1&&t<18.6){
+  s+=pop(630,800,P(t,17.35,.4),`<path d="M-90 0 L70 0" stroke="${GR}" stroke-width="26" stroke-linecap="round"/><path d="M40 -46 L96 0 L40 46" fill="none" stroke="${GR}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`);
+  s+=pop(630,680,P(t,17.5,.4),chip('อัปเกรด',54,GR,'#fff'));
+ }
+ if(t>=18.75&&t<19.9){
+  s+=pop(1070,500,P(t,18.75,.45),`<circle r="200" fill="url(#sil)" filter="url(#ds)"/><circle r="176" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"/>${txt(0,66,'50+',190,'#fff')}`);
+  s+=pop(1070,790,P(t,19.0,.4),chip('วัยกลางคน',62,NV,'#fff',400));
+ }
+ if(t>=19.9&&t<25.0){
+  const cols=['#E5323B','#F39A1E','#F2C21C','#3DB54A','#2F7DE1'];
+  const h0=[300,240,330,210,270],h1=[360,200,390,280,240];
+  const q=eIO(cl((t-21.7)/0.9));
+  let g=`<rect x="-320" y="-330" width="640" height="700" rx="44" fill="#fff" filter="url(#ds)"/>`;
+  g+=`<image href="whiteg.png" x="-292" y="-312" width="${110*418/990}" height="110"/><image href="silverf.png" x="34" y="-318" width="${122*434/1113}" height="122"/>`;
+  g+=txt(-232,-240,'สูตรขาว',44,NV,'start')+txt(92,-240,'สูตรเงิน',44,'#6E7B8D','start');
+  g+=`<line x1="0" y1="-185" x2="0" y2="250" stroke="#E3EBF3" stroke-width="4"/>`;
+  cols.forEach((c,i)=>{const y=-150+i*88,gw=cl((t-20.25-i*0.07)/0.4);
+   g+=`<circle cx="0" cy="${y+18}" r="13" fill="${c}"/>`;
+   g+=`<rect x="${-26-h0[i]*0.8*gw}" y="${y}" width="${h0[i]*0.8*gw}" height="36" rx="18" fill="${c}" opacity=".45"/>`;
+   const hw=(h0[i]*(1-q)+h1[i]*q)*0.62*gw;
+   g+=`<rect x="26" y="${y}" width="${hw}" height="36" rx="18" fill="${c}"/>`;
+   if(q>0.6){const up=h1[i]>h0[i],pp=cl((t-22.4-i*0.08)/0.3);g+=pop(26+hw+28,y+18,pp,`<path d="${up?'M-15 9 L0 -13 L15 9 Z':'M-15 -9 L0 13 L15 -9 Z'}" fill="${up?GR:RD}"/>`)}
+  });
+  g+=txt(-160,320,'เดิม',40,'#8A97A8')+txt(150,320,'ปรับใหม่',40,GR);
+  if(t>=23.25)g+=pop(160,-358,P(t,23.25,.4),chip('วัย 50+',50,'url(#sil)','#fff',250));
+  s+=pop(1000,560,P(t,20.0,.45),g);
+ }
+ if(t>=25.0&&t<26.9){const p=cl((t-25.0)/0.4),a=Math.min(cl((t-25.0)/0.12),cl((26.9-t)/0.3));
+  s+=`<g opacity="${a.toFixed(3)}">`+pop(720,560,p,card('ph/tab.jpg',560,-2))+(t>=25.35?pop(1150,330,P(t,25.4,.4),chip('1 เม็ด',62,GR,'#fff',250)):'')+`</g>`;
+ }
+ if(t>=26.9){
+  s+=pop(215,540,P(t,26.95,.45),card('ph/office.jpg',300,-3,'18-49 ปี',BL,260));
+  s+=pop(1225,540,P(t,27.4,.45),card('ph/senior.jpg',300,3,'50+',"url(#sil)",200));
+  if(t>=28.7){s+=pop(385,750,P(t,28.7,.35),check(38));s+=pop(1362,750,P(t,28.85,.35),check(38))}
+ }
+ document.getElementById('fx').innerHTML=s;
+ let ci=L.findIndex(l=>t>=l[0]&&t<l[1]);
+ if(ci!==curCap){curCap=ci;capEl.innerHTML=ci<0?'':`<div class="box">${fmt(L[ci][2])}</div>`}
+ const bx=capEl.firstChild;if(bx){const k=eOB(cl((t-L[ci][0])/0.28));bx.style.transform=`scale(${0.8+0.2*k})`;bx.style.opacity=cl((t-L[ci][0])/0.08)}
+};
+render(0);
+</script></body></html>
