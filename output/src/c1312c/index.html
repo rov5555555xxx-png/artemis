@@ -1,0 +1,344 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+html,body{margin:0;background:#1e1f22;overflow:hidden}
+#st{position:relative;width:1080px;height:1080px;overflow:hidden;
+ background:radial-gradient(ellipse 75% 65% at 50% 42%,#45474b 0%,#303236 45%,#1d1e21 100%)}
+#sv{position:absolute;inset:0}
+#cap{position:absolute;left:0;right:0;top:880px;height:110px;display:flex;align-items:center;justify-content:center;
+ font:800 66px/1.15 K;color:#fff;text-shadow:0 4px 10px rgba(0,0,0,.55);white-space:nowrap}
+#cap .y{color:#ffd23f}
+#cap .rb{background:#e2332f;color:#fff;border-radius:14px;padding:0 22px 6px;text-shadow:none;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#cap span.w{display:inline-block}
+.safe #st::after{content:'';position:absolute;inset:70px;border:2px dashed #0f0;pointer-events:none}
+.ft{position:absolute;left:0;top:0;border-radius:26px;border:7px solid #f2efe6;box-shadow:0 10px 26px rgba(0,0,0,.55);display:none;object-fit:cover;transform-origin:50% 50%}
+</style></head><body>
+<div id="st"><svg id="sv" width="1080" height="1080" viewBox="0 0 1080 1080"></svg><img id="ft1" class="ft"><img id="ft2" class="ft"><div id="cap"></div></div>
+<svg width="0" height="0" style="position:absolute"><path id="meas" d="M0,0"/></svg>
+<script>
+if(location.hash=='#safe')document.body.classList.add('safe');
+const CH='#f2efe6',INK='#34363a',YEL='#ffd23f',RED='#e2332f',GRN='#2faa58',BLU='#7fa3d6';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,d)=>d<=0?(t>=a?1:0):cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const pop=(t,a,d=.35)=>eb(P(t,a,d));
+const lerp=(a,b,p)=>a+(b-a)*p;
+let UID=0;const uid=()=>'u'+(UID++);
+const meas=document.getElementById('meas');
+function ptAt(d,p){meas.setAttribute('d',d);const L=meas.getTotalLength();const q=meas.getPointAtLength(L*cl(p));return {x:q.x,y:q.y};}
+const cvs=document.createElement('canvas').getContext('2d');
+function tw(txt,size,wt=800){cvs.font=`${wt} ${size}px K`;return cvs.measureText(txt).width;}
+
+// ---------- primitives ----------
+function ch(d,p,w=7,c=CH,extra=''){if(p<=0)return '';return `<path d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#chf)" ${extra}/>`;}
+function g(inner,{x=0,y=0,s=1,r=0,o=1}={}){if(o<=0.001||!inner)return '';return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" opacity="${o}">${inner}</g>`;}
+function coin(x,y,r,lab,fill='#efe9da',tc=INK,fs){fs=fs||r*.72;return `<g><circle cx="${x}" cy="${y+4}" r="${r}" fill="rgba(0,0,0,.35)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#2a2b2e" stroke-width="3"/><text x="${x}" y="${y+fs*.36}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${tc}">${lab}</text></g>`;}
+function capsule(x,y,L,ang,kind='plain',o=1){const h=L*.42,r=h/2;let s=`<g transform="translate(${x},${y}) rotate(${ang})" opacity="${o}">`;
+ s+=`<rect x="${-L/2+3}" y="${-r+6}" width="${L}" height="${h}" rx="${r}" fill="rgba(0,0,0,.35)"/>`;
+ if(kind=='plain'){s+=`<path d="M0,${-r} H${L/2-r} A${r},${r} 0 0 1 ${L/2-r},${r} H0Z" fill="#9ca2aa" stroke="#2a2b2e" stroke-width="3"/><path d="M0,${-r} H${-L/2+r} A${r},${r} 0 0 0 ${-L/2+r},${r} H0Z" fill="#f2eee4" stroke="#2a2b2e" stroke-width="3"/>`;}
+ else if(kind=='white'){s+=`<rect x="${-L/2}" y="${-r}" width="${L}" height="${h}" rx="${r}" fill="#f4f2ec" stroke="#2a2b2e" stroke-width="3"/><line x1="0" y1="${-r}" x2="0" y2="${r}" stroke="#2a2b2e" stroke-width="2.5"/>`;}
+ else{ // icap: left clear packed with pellets, right cream Zn
+  s+=`<path d="M0,${-r} H${-L/2+r} A${r},${r} 0 0 0 ${-L/2+r},${r} H0Z" fill="rgba(220,230,238,.28)" stroke="#2a2b2e" stroke-width="3"/>`;
+  const pr=h*.11;for(let i=0;i<5;i++)for(let j=0;j<4;j++){const px=-L/2+r*.55+i*pr*2.15+(j%2)*pr*.9,py=-r+pr*1.5+j*pr*2.05;if(px>-pr*1.1)continue;const dx=px-(-L/2+r),dy=py;if(px<-L/2+r&&dx*dx+dy*dy>(r-pr*1.2)**2)continue;s+=`<circle cx="${px}" cy="${py}" r="${pr}" fill="#fbfaf6" stroke="#2a2b2e" stroke-width="1.6"/>`;}
+  s+=`<path d="M0,${-r} H${L/2-r} A${r},${r} 0 0 1 ${L/2-r},${r} H0Z" fill="#e9dcbc" stroke="#2a2b2e" stroke-width="3"/><text x="${L/4}" y="${h*.13}" font-family="K" font-weight="800" font-size="${h*.38}" text-anchor="middle" fill="${INK}">Zn</text>`;}
+ return s+'</g>';}
+function ticks(x,y,R,p,c=CH,n=6,a0=-90){if(p<=0||p>=1)return '';let s='';const k=Math.sin(p*Math.PI);for(let i=0;i<n;i++){const a=(a0+i*360/n)*Math.PI/180,r1=R+p*18,r2=r1+26*k;s+=`<line x1="${x+Math.cos(a)*r1}" y1="${y+Math.sin(a)*r1}" x2="${x+Math.cos(a)*r2}" y2="${y+Math.sin(a)*r2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;}return s;}
+function check(x,y,s,p,c=GRN,w=12){return ch(`M${x-s*.5},${y} L${x-s*.12},${y+s*.38} L${x+s*.55},${y-s*.45}`,p,w,c);}
+function cross(x,y,s,p,c=RED,w=11){return ch(`M${x-s/2},${y-s/2} L${x+s/2},${y+s/2}`,cl(p*2),w,c)+ch(`M${x+s/2},${y-s/2} L${x-s/2},${y+s/2}`,cl(p*2-1),w,c);}
+function male(x,y,r,p,c=CH,w=8){const a=Math.PI/4,ex=x+Math.cos(-a)*r,ey=y+Math.sin(-a)*r,L=r*.85;
+ return ch(`M${x+r},${y} A${r},${r} 0 1 1 ${x+r-.01},${y-.5}`,cl(p*1.4),w,c)+ch(`M${ex},${ey} L${ex+L*.7},${ey-L*.7}`,cl(p*3-1.6),w,c)+ch(`M${ex+L*.7-r*.5},${ey-L*.7} L${ex+L*.7},${ey-L*.7} L${ex+L*.7},${ey-L*.7+r*.5}`,cl(p*3-2),w,c);}
+function paper(x,y,w,h,r,inner,o=1,s=1){if(o<=0)return '';const id=uid();return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" opacity="${o}"><rect x="${-w/2+5}" y="${-h/2+9}" width="${w}" height="${h}" fill="rgba(0,0,0,.4)" rx="3"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="#efe8d6" rx="3"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="url(#pgrain)" rx="3" opacity=".5"/>${inner}<rect x="-42" y="${-h/2-16}" width="84" height="30" fill="rgba(226,221,196,.82)" transform="rotate(-3)"/></g>`;}
+function tag(x,y,txt,r=-3,fs=34,o=1,s=1,col=INK){fs=Math.round(fs*1.3);const w=tw(txt,fs,800)+40,h=fs*1.45;return paper(x,y,w,h,r,`<text x="0" y="${fs*.36}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${col}">${txt}</text>`,o,s);}
+function ctext(x,y,txt,fs,p,c=CH,anchor='middle',wt=800){if(p<=0)return '';const w=tw(txt,fs,wt),x0=anchor=='middle'?x-w/2:anchor=='end'?x-w:x;const id=uid();
+ return `<clipPath id="${id}"><rect x="${x0-10}" y="${y-fs*1.3}" width="${(w+20)*p}" height="${fs*1.9}"/></clipPath><text clip-path="url(#${id})" x="${x0}" y="${y}" font-family="K" font-weight="${wt}" font-size="${fs}" fill="${c}" filter="url(#chf)">${txt}</text>`;}
+function ctextRange(x,y,txt,fs,anchor='middle',wt=800){const w=tw(txt,fs,wt),x0=anchor=='middle'?x-w/2:anchor=='end'?x-w:x;return {d:`M${x0},${y-fs*.25} L${x0+w},${y-fs*.25}`,x0,w};}
+function jar(cx,bottom,h,o=1,r=0){const w=h*434/810;return `<g opacity="${o}" transform="rotate(${r} ${cx} ${bottom})"><ellipse cx="${cx}" cy="${bottom-4}" rx="${w*.48}" ry="${h*.025}" fill="rgba(0,0,0,.45)"/><image href="inzent_zinc_icap.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}"/></g>`;}
+function box(cx,bottom,h,o=1,r=0){const w=h*660/1048;return `<g opacity="${o}" transform="rotate(${r} ${cx} ${bottom})"><image href="inzent_zinc_icap_box30.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}"/></g>`;}
+function body(cx,cy,s){return {head:`M${cx+45*s},${cy-160*s} A${45*s},${45*s} 0 1 1 ${cx+45*s-.01},${cy-160.5*s}`,
+ torso:`M${cx-115*s},${cy+170*s} L${cx-115*s},${cy-40*s} Q${cx-115*s},${cy-95*s} ${cx-55*s},${cy-95*s} L${cx+55*s},${cy-95*s} Q${cx+115*s},${cy-95*s} ${cx+115*s},${cy-40*s} L${cx+115*s},${cy+170*s}`};}
+
+// ---------- hands ----------
+const HANDS={chalk:{src:'chalk.png',w:242,h:315,ax:2,ay:6,s:1.05,off:[480,620]},
+ marker:{src:'marker.png',w:302,h:561,ax:151,ay:548,s:.78,off:[120,-760]},
+ pinch:{src:'pinch2.png',w:415,h:845,ax:73,ay:760,s:.62,off:[160,-760]},
+ stamp:{src:'stamp.png',w:453,h:283,ax:4,ay:178,s:.7,off:[700,60]},
+ hold:{src:'hold.png',w:377,h:337,ax:6,ay:190,s:.85,off:[720,40]}};
+function handImg(k,x,y,rot=0){const H=HANDS[k],s=H.s;if(x<-600||x>1700||y<-1000||y>1700)return '';
+ return `<g transform="translate(${x},${y}) rotate(${rot})"><image href="${H.src}" x="${-H.ax*s}" y="${-H.ay*s}" width="${H.w*s}" height="${H.h*s}"/></g>`;}
+// a hand that draws a sequence of chalk segments: segs=[{d,a,dur}] -> {p:[..], hand}
+function drawSeq(t,k,segs,{enter=.3,exit=.4,wob=1}={}){const H=HANDS[k];const ps=segs.map(s=>P(t,s.a,s.dur));let tip;
+ const first=segs[0],last=segs[segs.length-1];
+ if(t<first.a){const q=ptAt(first.d,0),e=eo(P(t,first.a-enter,enter));tip={x:q.x+H.off[0]*(1-e),y:q.y+H.off[1]*(1-e)};}
+ else if(t>=last.a+last.dur){const q=ptAt(last.d,1),e=eio(P(t,last.a+last.dur,exit));tip={x:q.x+H.off[0]*e,y:q.y+H.off[1]*e};}
+ else{for(let i=0;i<segs.length;i++){const s=segs[i];if(t>=s.a&&t<s.a+s.dur){tip=ptAt(s.d,P(t,s.a,s.dur));break;}
+   const n=segs[i+1];if(n&&t>=s.a+s.dur&&t<n.a){const A=ptAt(s.d,1),B=ptAt(n.d,0),e=eio(P(t,s.a+s.dur,n.a-s.a-s.dur));tip={x:lerp(A.x,B.x,e),y:lerp(A.y,B.y,e)-Math.sin(e*Math.PI)*30};break;}}}
+ const rot=Math.sin(t*23)*1.2*wob;const idle=t<first.a-enter||t>last.a+last.dur+exit;return {p:ps,hand:idle?'':handImg(k,tip.x,tip.y,rot)};}
+// a hand that brings/places something at (x,y) by time a+dur, holds for hold s, leaves. returns {hand, held(0..1 arrival), placed}
+function placeHand(t,k,x,y,a,dur=.45,hold=.25,exit=.4){const H=HANDS[k];let px=x,py=y;
+ if(t<a+dur){const e=eo(P(t,a,dur));px=x+H.off[0]*(1-e);py=y+H.off[1]*(1-e);}
+ else if(t>a+dur+hold){const e=eio(P(t,a+dur+hold,exit));px=x+H.off[0]*e;py=y+H.off[1]*e;}
+ return {hand:(t<a-0.01||t>a+dur+hold+exit)?'':handImg(k,px,py),dx:px-x,dy:py-y,carry:t<a+dur+hold,arrived:t>=a+dur};}
+
+// ---------- captions ----------
+const CAPS=[
+ [0,'กินได้<span class="y">เกือบ 4 เดือน</span>'],
+ [3.5,'กินได้ถึง <span class="y">113 ครั้ง</span>'],
+ [5.0,'ครั้งละ <span class="rb">30 กรัม</span>'],
+ [7.4,'โปรตีนที่ให้<span class="y">เยอะที่สุด</span>'],
+ [8.9,'เท่าที่เคยเจอมา'],
+ [10.1,'ทั้งถัง <span class="y">10 ปอนด์</span>'],
+ [11.2,'หรือ <span class="y">4 กิโลครึ่ง</span>'],
+ [12.24,'ตกครั้งละ<span class="y">ไม่กี่บาท</span>'],
+ [13.2,'คนส่วนใหญ่<span class="y">ชอบสั่ง</span>'],
+ [14.8,'ช่วง<span class="rb">ต้นเดือน</span>'],
+ [15.5,'เพราะราคา<span class="y">ถูกกว่า</span>'],
+ [16.9,'ปกติต้องจ่าย<span class="rb">สองพันกว่า</span>'],
+ [19.1,'ต้นเดือนเหลือ<span class="y">พันสองนิดๆ</span>'],
+ [20.8,'ราคา<span class="y">ถูกลงเยอะมาก</span>'],
+ [22.0,'ตกครั้งละ<span class="y">10 กว่าบาท</span>'],
+ [23.4,'ได้โปรตีน <span class="rb">30 กรัม</span>'],
+ [24.5,'อยากได้โปรตีน<span class="y">คุ้มๆ</span>'],
+ [26.5,'ซื้อครั้งเดียว'],
+ [27.6,'กินยาว<span class="y">4 เดือน</span>'],
+ [28.5,'ไม่อยากจ่าย<span class="rb">ราคาเต็ม</span>'],
+ [29.98,'ลองกดดู<span class="y">ราคาด้านล่าง</span>'],
+ [31.5,'ราคาแต่ละช่วง<span class="y">ไม่เท่ากัน</span>'],
+ [33.16,'<span class="rb">ต้นเดือน</span>ลดเยอะหน่อย'],
+ [34.64,'ลองกดดู <span class="y">ไม่ต้องจ่ายเต็ม</span>'],
+];
+const capEl=document.getElementById('cap');let capIdx=-1;
+function setCap(t){let i=0;for(let k=0;k<CAPS.length;k++)if(t>=CAPS[k][0])i=k;
+ if(i!==capIdx){capEl.innerHTML=CAPS[i][1];capIdx=i;}
+ const lt=t-CAPS[i][0];const s=i==0?1:lerp(.86,1,eb(P(lt,0,.28)));const o=i==0?1:cl(lt/.08);
+ capEl.style.transform=`scale(${s})`;capEl.style.opacity=o;}
+
+// ---------- helpers ----------
+const IC={
+ protein:`<g stroke="#2a2b2e" stroke-width="3.5" stroke-linejoin="round">
+  <rect x="44" y="-6" width="46" height="16" rx="8" fill="#d9e1e8"/>
+  <path d="M-62,-6 L52,-6 Q50,44 -5,48 Q-60,44 -62,-6Z" fill="#eef3f6"/>
+  <path d="M-58,4 Q-50,40 -5,42" fill="none" stroke="#c3ced8" stroke-width="5"/>
+  <path d="M-66,-6 Q-58,-52 -6,-56 Q46,-52 56,-6Z" fill="#8a5a36"/></g>
+  <path d="M-40,-22 Q-24,-46 6,-46" fill="none" stroke="#b07a4f" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#6d4427">${[[-30,-14],[-6,-24],[18,-14],[30,-30],[-18,-36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g>
+  <g fill="#8a5a36">${[[66,-30],[74,-46],[-74,-24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`,
+
+ soy:`<g fill="#e6c98a" stroke="#2a2b2e" stroke-width="3"><circle cx="-14" cy="0" r="14"/><circle cx="14" cy="-4" r="14"/></g>`,
+
+};
+function soyTub(cx,bottom,h,o=1,s=1){const w=h*826/890;return `<g opacity="${o}" transform="translate(${cx},${bottom}) scale(${s}) translate(${-cx},${-bottom})"><ellipse cx="${cx}" cy="${bottom-6}" rx="${w*.48}" ry="${h*.035}" fill="rgba(0,0,0,.5)"/><image href="isosoy.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}" filter="url(#rim)"/></g>`;}
+function disc(x,y,r,inner,s=1,fill='#efe8d6'){return g(`<circle cx="0" cy="6" r="${r}" fill="rgba(0,0,0,.35)"/><circle r="${r}" fill="${fill}" stroke="#2a2b2e" stroke-width="4"/>${inner}`,{x,y,s});}
+function label(x,y,txt,fs=34,o=1,col=CH){return o>0?`<text x="${x}" y="${y}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${col}" opacity="${o}">${txt}</text>`:'';}
+// handwriting: one chalk hand writes a list of texts in sequence. items=[[x,y,txt,fs,a,dur,col,anchor]]
+function write(t,items,{exit=.4,pre=null}={}){const segs=items.map(([x,y,txt,fs,a,dur,col,an])=>({d:ctextRange(x,y,txt,fs,an||'middle',900).d,a,dur}));
+ const hs=drawSeq(t,'chalk',segs,{exit});let o='';items.forEach(([x,y,txt,fs,a,dur,col,an],i)=>{o+=ctext(x,y,txt,fs,hs.p[i],col||CH,an||'middle',900);});
+ return {o,h:hs.hand};}
+function underline(t,x0,x1,y,a,dur=.4,col=RED){const d=`M${x0},${y} Q${(x0+x1)/2},${y+12} ${x1},${y-4}`;const mh=drawSeq(t,'marker',[{d,a,dur}],{exit:.35});return {o:ch(d,mh.p[0],10,col),h:mh.hand};}
+function ring(t,cx,cy,rx,ry,a,dur=.6,col=RED){const d=`M${cx},${cy-ry} C${cx+rx*1.1},${cy-ry} ${cx+rx},${cy+ry} ${cx},${cy+ry} C${cx-rx},${cy+ry} ${cx-rx*1.1},${cy-ry} ${cx+rx*.1},${cy-ry*1.08}`;const mh=drawSeq(t,'marker',[{d,a,dur}],{exit:.35});return {o:ch(d,mh.p[0],10,col),h:mh.hand};}
+function stampMark(cx,cy,txt,t,a,col=RED,w=300,rot=-8){const sh=placeHand(t,'stamp',cx+w/2+10,cy,a,.4,.25,.4);let o='';if(sh.arrived)o+=`<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${lerp(1.25,1,eo(P(t,a+.4,.15)))})"><rect x="${-w/2}" y="-46" width="${w}" height="92" rx="14" fill="rgba(20,20,22,.4)" stroke="${col}" stroke-width="8"/><text y="17" font-family="K" font-weight="900" font-size="50" text-anchor="middle" fill="${col}">${txt}</text></g>`;return {o,h:sh.hand};}
+
+// ---------- scenes ----------
+function imgPanel(href,cx,cy,w,h,rot=0,o=1,sc_=1){if(o<=0||sc_<=0)return '';return `<g opacity="${o}" transform="translate(${cx},${cy}) rotate(${rot}) scale(${sc_})"><rect x="${-w/2-10}" y="${-h/2-10}" width="${w+20}" height="${h+20}" rx="14" fill="rgba(0,0,0,.4)" transform="translate(6,10)"/><rect x="${-w/2-10}" y="${-h/2-10}" width="${w+20}" height="${h+20}" rx="14" fill="#fbfaf6"/><image href="${href}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="none"/></g>`;}
+const S=[];const sc=(s,e,f)=>S.push({s,e,f});
+function bigT(x,y,txt,fs,col,s=1,r=0){return s>0?g(`<text font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${col}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="10">${txt}</text>`,{x,y,s,r}):'';}
+function pillC(x,y,txt,col,s=1,fs=46){if(s<=0)return '';const w=tw(txt,fs,900)+70;return g(`<rect x="${-w/2}" y="-42" width="${w}" height="84" rx="42" fill="${col}"/><text y="16" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y,s});}
+const PW=900,PH=PW*135/886; // price.png = real ฿1,183 bar
+function basket(s=1){return g(`<path d="M-55,-10 L55,-10 L42,45 L-42,45Z" fill="${YEL}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-35,-10 Q0,-60 35,-10" fill="none" stroke="${YEL}" stroke-width="8"/>`,{x:110,y:840,s:1.3*s});}
+function cake(x,y,s=1,t=0){let o=`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="118" rx="190" ry="22" fill="rgba(0,0,0,.4)"/>
+ <rect x="-170" y="10" width="340" height="110" rx="18" fill="#f7d9b0" stroke="${INK}" stroke-width="6"/><path d="M-170,40 Q-130,70 -90,40 Q-50,70 -10,40 Q30,70 70,40 Q110,70 150,40 L170,40 L170,20 L-170,20Z" fill="#ff8fb1"/>
+ <rect x="-120" y="-80" width="240" height="95" rx="16" fill="#fbe6c8" stroke="${INK}" stroke-width="6"/><path d="M-120,-55 Q-90,-30 -60,-55 Q-30,-30 0,-55 Q30,-30 60,-55 Q90,-30 120,-55 L120,-70 L-120,-70Z" fill="#ff8fb1"/>`;
+ [-70,0,70].forEach((cx,i)=>{const fl=Math.sin(t*14+i)*3;o+=`<rect x="${cx-8}" y="-140" width="16" height="62" rx="4" fill="${['#7fa3d6','#ffd23f','#2faa58'][i]}" stroke="${INK}" stroke-width="3"/><path d="M${cx},${-178+fl} Q${cx+14},${-158} ${cx},${-142} Q${cx-14},${-158} ${cx},${-178+fl}Z" fill="#ffb21e"/>`;});
+ return o+'</g>';}
+function confetti(cx,cy,p){if(p<=0||p>=1)return '';let o='';const cols=[YEL,RED,GRN,'#7fb3ff','#ff8fb1'];for(let i=0;i<30;i++){const a=(i*137.5)%360*Math.PI/180,sp=150+(i%7)*35;const x=cx+Math.cos(a)*sp*p,y=cy+Math.sin(a)*sp*p+280*p*p;o+=`<rect x="${x}" y="${y}" width="14" height="20" rx="3" fill="${cols[i%5]}" transform="rotate(${i*40+p*500} ${x} ${y})" opacity="${1-p*.8}"/>`;}return o;}
+function flames(x,y,s,t){let o='';for(let i=0;i<5;i++){const dx=(i-2)*40,h=60+((i*37)%30)+Math.sin(t*12+i)*10;o+=`<path d="M${dx-22},0 Q${dx-26},${-h*.6} ${dx},${-h} Q${dx+26},${-h*.6} ${dx+22},0Z" fill="${i%2?'#ff7a1a':'#ffb21e'}"/>`;}return `<g transform="translate(${x},${y}) scale(${s})">${o}</g>`;}
+
+
+function ptag(x,y,txt,col,s=1,r=0,tc='#fff'){if(s<=0)return '';const fs=58,w=tw(txt,fs,900)+70,h=100;
+ return g(`<path d="M${-w/2+6},${-h/2+8} H${w/2+6} V${h/2+8} H${-w/2+6} L${-w/2-34},8Z" fill="rgba(0,0,0,.4)"/><path d="M${-w/2},${-h/2} H${w/2} V${h/2} H${-w/2} L${-w/2-40},0Z" fill="${col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="${-w/2-8}" cy="0" r="9" fill="#2b2c30" stroke="#fff" stroke-width="3"/><text x="16" y="21" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${tc}">${txt}</text>`,{x,y,s,r});}
+function burst(x,y,R,txt,col,tc,s=1,r=0,fs=52){if(s<=0)return '';let pts='';for(let i=0;i<24;i++){const a=i*Math.PI/12,rr=i%2?R*.8:R;pts+=`${Math.cos(a)*rr},${Math.sin(a)*rr} `;}
+ return g(`<polygon points="${pts}" fill="rgba(0,0,0,.4)" transform="translate(5,8)"/><polygon points="${pts}" fill="${col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><text y="${fs*.36}" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${tc}">${txt}</text>`,{x,y,s,r});}
+const fmt=n=>'฿'+Math.round(n).toLocaleString('en-US');
+function grid(o=1){let s='';for(let i=0;i<5;i++){const y=300+i*90;s+=`<line x1="170" y1="${y}" x2="910" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-width="3"/>`;}return `<g opacity="${o}">${s}<path d="M170,280 L170,670 L910,670" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"/></g>`;}
+// ---------- 1312 extra helpers ----------
+function gtub(cx,bottom,h,col='#6b6e74',o=1){const w=h*.9;if(o<=0)return '';return `<g opacity="${o}"><ellipse cx="${cx}" cy="${bottom-4}" rx="${w*.5}" ry="${h*.04}" fill="rgba(0,0,0,.4)"/><path d="M${cx-w*.44},${bottom-h*.82} L${cx+w*.44},${bottom-h*.82} L${cx+w*.4},${bottom} L${cx-w*.4},${bottom}Z" fill="${col}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="${cx-w*.5}" y="${bottom-h}" width="${w}" height="${h*.2}" rx="10" fill="#4a4c51" stroke="${INK}" stroke-width="5"/><rect x="${cx-w*.3}" y="${bottom-h*.6}" width="${w*.6}" height="${h*.26}" rx="8" fill="rgba(255,255,255,.18)"/></g>`;}
+function shaker(cx,cy,s,lvl,lab='',labS=0){const id=uid();const body='M-95,-150 L95,-150 L78,190 Q78,205 62,205 L-62,205 Q-78,205 -78,190Z';
+ let o=`<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><ellipse cx="0" cy="210" rx="110" ry="16" fill="rgba(0,0,0,.4)"/>
+ <path d="${body}" fill="rgba(255,255,255,.13)"/>
+ <rect x="-120" y="${205-355*lvl}" width="240" height="400" fill="#9b6a43" clip-path="url(#${id})"/>
+ <rect x="-120" y="${205-355*lvl}" width="240" height="14" fill="#c08a5c" clip-path="url(#${id})"/>
+ <path d="${body}" fill="none" stroke="${CH}" stroke-width="8" stroke-linejoin="round"/>
+ <rect x="-105" y="-205" width="210" height="58" rx="14" fill="#2f3135" stroke="${CH}" stroke-width="7"/><rect x="-36" y="-238" width="72" height="36" rx="10" fill="#2f3135" stroke="${CH}" stroke-width="6"/>`;
+ for(let i=0;i<4;i++)o+=`<line x1="-60" y1="${130-i*70}" x2="-30" y2="${130-i*70}" stroke="${CH}" stroke-width="5" opacity=".6"/>`;
+ if(labS>0)o+=g(`<circle r="95" fill="${YEL}" opacity=".25"/><text y="30" font-family="K" font-weight="900" font-size="92" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="${INK}" stroke-width="12">${lab}</text>`,{x:0,y:40,s:labS});
+ return g(o,{x:cx,y:cy,s});}
+function crown(x,y,s){if(s<=0)return '';return g(`<path d="M-80,30 L-90,-40 L-45,-5 L0,-60 L45,-5 L90,-40 L80,30Z" fill="${YEL}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><rect x="-82" y="26" width="164" height="22" rx="6" fill="#f0b81f" stroke="${INK}" stroke-width="6"/><circle cx="0" cy="-62" r="10" fill="${RED}" stroke="${INK}" stroke-width="4"/><circle cx="-90" cy="-42" r="9" fill="${RED}" stroke="${INK}" stroke-width="4"/><circle cx="90" cy="-42" r="9" fill="${RED}" stroke="${INK}" stroke-width="4"/>`,{x,y,s});}
+function scissors(x,y,s,open,r=0){const a=open*22;const blade=`<path d="M0,-10 L-210,-4 Q-230,0 -210,6 L0,10Z" fill="#dfe3e8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="62" cy="0" r="34" fill="none" stroke="${RED}" stroke-width="16"/><line x1="0" y1="0" x2="34" y2="0" stroke="${RED}" stroke-width="16"/>`;
+ return g(`<g transform="rotate(${a})">${blade}</g><g transform="rotate(${-a})">${blade}</g><circle r="9" fill="${INK}"/>`,{x,y,s,r});}
+function phoneCard(x,y,s,o){if(s<=0)return '';return g(`<rect x="-150" y="-44" width="300" height="88" rx="16" fill="#f7f5ef" stroke="${INK}" stroke-width="4"/><image href="isosoy.png" x="-138" y="-36" width="67" height="72"/><text x="-60" y="-6" font-family="K" font-weight="800" font-size="27" fill="${INK}">คำสั่งซื้อใหม่</text><text x="-60" y="28" font-family="K" font-weight="600" font-size="22" fill="#6b6e74">ISO SOY 10 LB</text><circle cx="120" cy="0" r="17" fill="${GRN}"/><path d="M111,0 L118,8 L130,-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,{x,y,s,o});}
+function arcSeg(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0},${y0} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${x1},${y1}`;}
+
+// 1. 0-3.5 "กินได้เกือบ 4 เดือน": tub in the middle, calendar flips month by month while the tub's level drains slowly
+const MONS=['ธ.ค.','ม.ค.','ก.พ.','มี.ค.'],FLIP=[0,0.75,1.5,2.25];
+sc(0,3.5,t=>{let o='',h='';
+ const ph=placeHand(t,'hold',540+200,640-230,-0.45,.45,.3);o+=soyTub(540+(ph.arrived?0:ph.dx),640+(ph.arrived?0:ph.dy),330);h+=ph.hand;
+ // level gauge (left)
+ const lv=lerp(1,.08,eio(P(t,0.3,2.9)));
+ o+=`<rect x="150" y="300" width="74" height="320" rx="37" fill="rgba(255,255,255,.08)" stroke="${CH}" stroke-width="6"/><rect x="160" y="${310+300*(1-lv)}" width="54" height="${300*lv}" rx="27" fill="#c08a5c"/>`;
+ o+=label(187,670,'ในถัง',34,1,CH);
+ // calendar (right) flipping months
+ let k=0;FLIP.forEach((f,i)=>{if(t>=f)k=i;});const fl=k>0?P(t,FLIP[k],.25):1;const sy=k>0?lerp(.2,1,eo(fl)):1;
+ o+=g(`<rect x="-120" y="-115" width="240" height="230" rx="16" fill="#f7f5ef" stroke="${INK}" stroke-width="5"/><rect x="-120" y="-115" width="240" height="62" rx="16" fill="${RED}"/><rect x="-120" y="-75" width="240" height="22" fill="${RED}"/><text y="-70" font-family="K" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">เดือนที่ ${k+1}</text><text y="55" font-family="K" font-weight="900" font-size="86" text-anchor="middle" fill="${INK}">${MONS[k]}</text>`,{x:870,y:440,s:1}).replace('scale(1)',`scale(1,${sy})`);
+ o+=ticks(870,440,130,P(t,2.25,.5),YEL,8);
+ o+=bigT(540,800,'1 ถัง กินได้เกือบ 4 เดือน',64,YEL,1+.05*Math.sin(t*6)*Math.exp(-t*.6),-1);
+ return {o,h};});
+// 2. 3.5-5.0 "113 ครั้ง": 4 month-blocks of days fill with a shake each day (113 filled, 7 empty) = almost every day for 4 months
+sc(3.5,5.0,t=>{let o='',h='';
+ for(let b=0;b<4;b++){const bx=112+b*220;o+=g(`<text x="102" y="0" font-family="K" font-weight="900" font-size="34" text-anchor="middle" fill="${YEL}">เดือน ${b+1}</text>`,{x:bx,y:258,s:pop(t,3.52+b*.05,.3)});
+  for(let c=0;c<30;c++){const i=b*30+c,x=bx+(c%6)*34+17,y=300+Math.floor(c/6)*34;const on=i<113;
+   o+=`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>`;
+   const sp=on?pop(t,3.6+i*.0085,.2):0;if(sp>0)o+=`<g transform="translate(${x},${y}) scale(${sp})"><circle r="11" fill="#c08a5c" stroke="${CH}" stroke-width="2.5"/></g>`;}}
+ const n=Math.round(113*eo(P(t,3.6,.96)));o+=bigT(540,600,n+' ครั้ง',112,YEL,pop(t,3.55,.3)*(n==113?1+.1*Math.exp(-(t-4.6)*6)*Math.sin((t-4.6)*30):1),-2);
+ o+=pillC(540,720,'ชงได้แทบทุกวัน 4 เดือน',GRN,pop(t,4.55,.3),42);
+ return {o,h};});
+// 3. 5.0-7.35 "แต่ละครั้งได้โปรตีน 30 กรัม": scoop 1 + scoop 2 pour into the shaker, then 30 g held big
+function scoop(x,y,tilt,flip=1){return g(`<rect x="40" y="-10" width="130" height="20" rx="10" fill="#e9ecef" stroke="${INK}" stroke-width="4"/><path d="M-60,0 A60,52 0 0 0 60,0Z" fill="#f4f2ec" stroke="${INK}" stroke-width="5"/><ellipse cx="0" cy="0" rx="58" ry="12" fill="#c08a5c"/>`,{x,y,r:tilt*flip,s:1}).replace('<g ',`<g transform="scale(${flip},1)" `).replace('transform="scale','data-x="1" transform="scale');}
+sc(5.0,7.35,t=>{let o='',h='';
+ const l1=.31*eio(P(t,5.45,.4)),l2=.31*eio(P(t,5.95,.4));
+ const sc1=(x0,x1,a,dir,lbl,lx)=>{const inn=eo(P(t,a,.3)),out=eio(P(t,a+.75,.3));if(inn<=0||out>=1)return '';const x=lerp(x0,x1,inn)+(x0-x1)*out;const tl=lerp(0,-40,eio(P(t,a+.3,.25)))*(1-out);
+  let r=`<g transform="translate(${x},285) scale(${dir},1) rotate(${tl})"><rect x="40" y="-10" width="100" height="20" rx="10" fill="#e9ecef" stroke="${INK}" stroke-width="4"/><path d="M-60,0 A60,52 0 0 0 60,0Z" fill="#f4f2ec" stroke="${INK}" stroke-width="5"/><ellipse cx="0" cy="0" rx="58" ry="12" fill="#c08a5c"/></g>`;
+  if(t>a+.4&&t<a+.75)r+=`<rect x="${x-dir*40-9}" y="290" width="18" height="${50}" rx="9" fill="#c08a5c"/>`;
+  r+=pillC(lx,430,lbl,INK,inn*(1-out),44);return r;};
+ o+=shaker(540,540,.95*pop(t,5.02,.3),l1+l2,'30 g',0);
+ o+=sc1(-200,480,5.05,-1,'ช้อนที่ 1',235)+sc1(1280,600,5.55,1,'ช้อนที่ 2',845);
+ const gs=pop(t,6.2,.4)*(1+.05*Math.sin((t-6.2)*7));if(gs>0)o+=g(`<circle r="150" fill="${YEL}" opacity=".18"/><circle r="118" fill="${YEL}" opacity=".22"/><text y="45" font-family="K" font-weight="900" font-size="140" text-anchor="middle" fill="${YEL}" style="paint-order:stroke" stroke="${INK}" stroke-width="16">30 g</text>`,{x:540,y:560,s:gs});
+ o+=ticks(540,560,150,P(t,6.3,.6),YEL,8);
+ return {o,h};});
+// 4. 7.35-10.1 "โปรตีนที่ให้เยอะที่สุดเท่าที่เคยเจอ": an ordinary tub gives a short row of shakes, this tub a row across the whole board
+function miniCup(x,y,s=1){if(s<=0)return '';return g(`<path d="M-20,-30 L20,-30 L16,30 L-16,30Z" fill="#9b6a43" stroke="${CH}" stroke-width="4" stroke-linejoin="round"/><rect x="-23" y="-42" width="46" height="14" rx="5" fill="#2f3135" stroke="${CH}" stroke-width="3.5"/>`,{x,y,s});}
+sc(7.35,10.1,t=>{let o='',h='';
+ o+=gtub(165,430,150,'#6b6e74',cl(P(t,7.37,.25)));o+=pillC(165,245,'ทั่วไป',INK,pop(t,7.4,.3),38);
+ for(let i=0;i<4;i++)o+=miniCup(300+i*66,400,pop(t,7.6+i*.12,.25));
+ o+=soyTub(165,715,185,1,pop(t,7.95,.3));o+=pillC(165,478,'ตัวนี้',RED,pop(t,8.0,.3),38);
+ for(let i=0;i<10;i++)o+=miniCup(300+i*66,685,pop(t,8.15+i*.07,.22));
+ o+=burst(890,560,80,'เยอะสุด!',YEL,INK,pop(t,8.85,.35),-10,34);
+ return {o,h};});
+// 5. 10.1-12.24 "ทั้งถัง 10 ปอนด์ หรือ 4 กิโลครึ่ง": hand sets the tub on a scale, needle swings to 4.5
+sc(10.1,12.24,t=>{let o='',h='';
+ o+=g(`<rect x="-230" y="0" width="460" height="22" rx="10" fill="#cfd3da" stroke="${INK}" stroke-width="5"/><rect x="-200" y="22" width="400" height="150" rx="22" fill="#e9ecef" stroke="${INK}" stroke-width="5"/><circle cx="0" cy="97" r="62" fill="#fff" stroke="${INK}" stroke-width="5"/>`,{x:540,y:560,s:pop(t,10.12,.3)});
+ const ph=placeHand(t,'hold',540+200,560-230,10.15,.4,.3);o+=soyTub(540+(ph.arrived?0:ph.dx),560+(ph.arrived?0:ph.dy),300);
+ const na=lerp(-120,95,eb(P(t,10.6,.6)));o+=`<line x1="540" y1="657" x2="${540+48*Math.sin(na*Math.PI/180)}" y2="${657-48*Math.cos(na*Math.PI/180)}" stroke="${RED}" stroke-width="7" stroke-linecap="round"/><circle cx="540" cy="657" r="8" fill="${INK}"/>`;
+ h+=ph.hand;
+ o+=pillC(205,330,'10 ปอนด์',INK,pop(t,10.5,.35),44);
+ o+=pillC(870,330,'4.5 กิโล',RED,pop(t,11.25,.35),44);
+ return {o,h};});
+// 6. 12.24-13.2 "ตกครั้งละไม่กี่บาท": a few coins drop and bounce
+sc(12.24,13.2,t=>{let o='',h='';
+ o+=shaker(540,450,.7,.62,'',0);
+ [[380,-0],[700,.12],[560,.24]].forEach(([x,d],i)=>{const p=P(t,12.3+d,.4);const y=lerp(120,640-i*4,eb(p));if(p>0)o+=coin(x,y,58,'฿','#f2c84b',INK,60);});
+ o+=pillC(540,770,'ไม่กี่บาท',GRN,pop(t,12.6,.3),46);
+ return {o,h};});
+// 7. 13.2-15.5 "คนส่วนใหญ่ชอบสั่ง ในช่วงต้นเดือน": phone, order notifications stack up, then "ต้นเดือน"
+sc(13.2,15.5,t=>{let o='',h='';
+ const ps=pop(t,13.22,.3);o+=g(`<rect x="-180" y="-280" width="360" height="560" rx="40" fill="#18191c" stroke="${CH}" stroke-width="8"/><rect x="-158" y="-250" width="316" height="500" rx="24" fill="#2c2e33"/><rect x="-40" y="-270" width="80" height="12" rx="6" fill="#444"/>`,{x:540,y:460,s:ps});
+ for(let i=0;i<4;i++){const a=13.4+i*.28;const sl=eo(P(t,a,.3));if(sl>0)o+=phoneCard(540,300+i*100+40*(1-sl),1,cl(sl*2));}
+ const cq=pop(t,14.85,.35);o+=g(`<rect x="-120" y="-60" width="240" height="120" rx="16" fill="#f7f5ef" stroke="${INK}" stroke-width="5"/><rect x="-120" y="-60" width="240" height="40" rx="14" fill="${RED}"/><text y="-30" font-family="K" font-weight="900" font-size="26" text-anchor="middle" fill="#fff">ปฏิทิน</text><text y="44" font-family="K" font-weight="900" font-size="58" text-anchor="middle" fill="${INK}">1-12</text>`,{x:840,y:270,s:cq,r:6});
+ o+=pillC(540,790,'ช่วงต้นเดือน',RED,pop(t,14.9,.35),46);
+ return {o,h};});
+// 8. 15.5-22.0 normal price = tall red bar "2,XXX" -> scissors cut it down -> real ฿1,208 example
+sc(15.5,22.0,t=>{let o='',h='';
+ const gr=.25+.75*eio(P(t,15.5,.6));const cutY=500;const top=700-380*gr;
+ const cutP=P(t,19.6,.25),fallP=P(t,19.8,.7);
+ if(t<19.8){o+=`<rect x="440" y="${top}" width="200" height="${700-top}" rx="10" fill="${RED}" stroke="${CH}" stroke-width="6"/>`;}
+ else{const fy=lerp(0,520,fallP*fallP),fr=fallP*35;o+=g(`<rect x="-100" y="${top-cutY}" width="200" height="${cutY-top}" rx="10" fill="${RED}" stroke="${CH}" stroke-width="6"/>`,{x:540+fallP*220,y:cutY+fy,r:fr,o:1-fallP});
+  o+=`<rect x="440" y="${cutY}" width="200" height="200" rx="10" fill="${GRN}" stroke="${CH}" stroke-width="6"/>`;}
+ o+=`<line x1="380" y1="702" x2="700" y2="702" stroke="${CH}" stroke-width="7" stroke-linecap="round"/>`;
+ if(t<19.8){const q2=pop(t,17.3,.35);o+=imgPanel('price2188c.png',540,top-68,500,500*98/620,0,cl(q2*2),q2);o+=label(540,top+70,'ราคาปกติ',38,cl(P(t,16.0,.3)),'#fff');}
+ if(t>=19.0&&t<20.3){const sx=lerp(1000,640,eo(P(t,19.0,.5)))-(t>19.6?lerp(0,560,eio(P(t,19.6,.5))):0);o+=scissors(sx+210,cutY,1,Math.abs(Math.sin((t-19)*14)),0);}
+ if(t>=19.6&&t<19.9)o+=`<line x1="420" y1="${cutY}" x2="660" y2="${cutY}" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>`;
+ const q=pop(t,20.2,.35);o+=imgPanel('price1208.png',540,380,760,760*177/1080,0,cl(q*2),q);
+ o+=label(540,290,'ตัวอย่างราคา',34,cl(P(t,20.3,.25)),CH);
+ const ah=drawSeq(t,'chalk',[{d:'M800,500 L800,660',a:20.8,dur:.3},{d:'M765,625 L800,665 L835,625',a:21.15,dur:.2}],{exit:.35});o+=ch('M800,500 L800,660',ah.p[0],14,GRN)+ch('M765,625 L800,665 L835,625',ah.p[1],14,GRN);h+=ah.hand;
+ o+=bigT(800,760,'ถูกลงเยอะ!',58,GRN,pop(t,21.0,.3),-3);
+ return {o,h};});
+// 9. 22.0-24.5 "ตกครั้งละ 10 กว่าบาท ได้โปรตีน 30 กรัม": coin = shaker (chalk "=" written by hand)
+sc(22.0,24.5,t=>{let o='',h='';
+ const cs=pop(t,22.05,.35);if(cs>0)o+=g(coin(0,0,125,'10+','#f2c84b',INK,84)+`<text y="185" font-family="K" font-weight="900" font-size="44" text-anchor="middle" fill="${CH}">บาท/ครั้ง</text>`,{x:270,y:430,s:cs});
+ const hs=drawSeq(t,'chalk',[{d:'M490,410 L590,410',a:22.8,dur:.22},{d:'M490,460 L590,460',a:23.1,dur:.22}],{exit:.35});o+=ch('M490,410 L590,410',hs.p[0],12,CH)+ch('M490,460 L590,460',hs.p[1],12,CH);h+=hs.hand;
+ o+=shaker(810,450,.82*pop(t,23.4,.3),.62,'30 g',pop(t,23.9,.35));
+ return {o,h};});
+// 10. 24.5-26.5 "ใครอยากได้โปรตีนที่คุ้ม": tub centre + "คุ้ม!" stamp
+sc(24.5,26.5,t=>{let o='',h='';
+ o+=soyTub(540,660,420,1,pop(t,24.52,.3));
+ const sm=stampMark(540,450,'คุ้ม!',t,25.55,RED,260,-10);o+=sm.o;h+=sm.h;
+ return {o,h};});
+// 11. 26.5-28.5 "ซื้อครั้งเดียว แต่กินได้ยาว 4 เดือน": 1 tub on top, a long chalk arrow ticks off 4 months under it
+sc(26.5,28.5,t=>{let o='',h='';
+ o+=soyTub(540,480,270,1,pop(t,26.52,.3));o+=pillC(830,330,'ซื้อ 1 ครั้ง',INK,pop(t,26.6,.3),40);
+ const hs=drawSeq(t,'chalk',[{d:'M180,590 L900,590',a:27.15,dur:.75},{d:'M865,562 L905,590 L865,618',a:27.95,dur:.15}],{exit:.35});o+=ch('M180,590 L900,590',hs.p[0],12,YEL)+ch('M865,562 L905,590 L865,618',hs.p[1],12,YEL);h+=hs.hand;
+ for(let i=0;i<4;i++){const x=270+i*170;o+=g(`<circle r="46" fill="${INK}" stroke="${YEL}" stroke-width="6"/><text y="14" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="${YEL}">ด.${i+1}</text>`,{x,y:590,s:pop(t,27.25+i*.2,.3)});}
+ o+=bigT(540,750,'กินยาว 4 เดือน',76,YEL,pop(t,27.95,.3),-2);
+ return {o,h};});
+// 12. 28.5-29.98 "ไม่อยากกดในราคาเต็ม": "ราคาเต็ม" tag gets crossed
+sc(28.5,29.98,t=>{let o='',h='';
+ o+=ptag(560,460,'ราคาเต็ม',INK,1.5*pop(t,28.52,.3),-4);
+ const A='M370,270 L750,650',B='M750,270 L370,650';const xh=drawSeq(t,'marker',[{d:A,a:29.05,dur:.22},{d:B,a:29.35,dur:.22}],{exit:.35});o+=ch(A,xh.p[0],16,RED)+ch(B,xh.p[1],16,RED);h+=xh.hand;
+ return {o,h};});
+// 13. 29.98-31.5 "ลองกดดูราคาด้านล่าง": tub + arrow to the pulsing basket
+sc(29.98,31.5,t=>{let o='',h='';
+ o+=soyTub(580,640,400,1,pop(t,30.0,.3));
+ o+=basket(1+.12*Math.sin((t-30)*8));
+ const ah=drawSeq(t,'marker',[{d:'M380,700 Q250,690 195,760',a:30.3,dur:.35},{d:'M168,735 L193,765 L228,746',a:30.70,dur:.18}],{exit:.35});o+=ch('M380,700 Q250,690 195,760',ah.p[0],12,YEL)+ch('M168,735 L193,765 L228,746',ah.p[1],12,YEL);h+=ah.hand;
+ return {o,h};});
+// 14. 31.5-34.64 "ราคาแต่ละช่วงไม่เท่ากัน / ต้นเดือนลดเยอะ": a cursor walks the calendar and the price label changes; then days 1-12 turn green and get circled
+function priceAt(d){return d<=12?0:d<=21?1:2;}
+sc(31.5,34.64,t=>{let o='',h='';
+ const cx=540,cy=450,X=c=>cx-270+c*90,Y=r=>cy-95+r*62;
+ const q=pop(t,31.52,.3);let inner=`<rect x="-330" y="-215" width="660" height="430" rx="18" fill="#f7f5ef" stroke="${INK}" stroke-width="5"/><rect x="-330" y="-215" width="660" height="66" rx="18" fill="${RED}"/><rect x="-330" y="-170" width="660" height="21" fill="${RED}"/><text y="-168" font-family="K" font-weight="900" font-size="38" text-anchor="middle" fill="#fff">ราคาตลอดเดือน</text>`;
+ const gN=Math.floor(12*eo(P(t,33.2,.5)));
+ for(let d=1;d<=31;d++){const c=(d-1)%7,r=Math.floor((d-1)/7);const x=X(c)-cx,y=Y(r)-cy;
+  if(d<=gN)inner+=`<rect x="${x-38}" y="${y-28}" width="76" height="56" rx="10" fill="${GRN}"/>`;
+  inner+=`<text x="${x}" y="${y+12}" font-family="K" font-weight="800" font-size="34" text-anchor="middle" fill="${d<=gN?'#fff':INK}">${d}</text>`;}
+ o+=g(inner,{x:cx,y:cy,s:q});
+ let lab='',col=INK;
+ if(t<33.2){const d=1+Math.min(30,Math.floor(30*P(t,31.6,1.5)));const c=(d-1)%7,r=Math.floor((d-1)/7);
+  o+=`<rect x="${X(c)-42}" y="${Y(r)-32}" width="84" height="64" rx="12" fill="none" stroke="${YEL}" stroke-width="7"/>`;
+  const p=priceAt(d);lab=['ราคาถูก','ราคากลางๆ','ราคาแพง'][p];col=[GRN,'#d68a1c',RED][p];
+  o+=pillC(540,745,lab,col,pop(t,31.6,.3),48);}
+ else{const rg=ring(t,cx-40,(Y(0)+Y(1))/2,350,78,33.3,.5,GRN);o+=rg.o;h+=rg.h;
+  o+=pillC(540,745,'ต้นเดือน ถูกสุด ✓',GRN,pop(t,33.7,.35),48);}
+ o+=basket();
+ return {o,h};});
+// 15. 34.64-37.3 "ลองกดดู ไม่ต้องจ่ายราคาเต็ม": tub, crossed full-price tag, basket
+sc(34.64,37.3,t=>{let o='',h='';
+ o+=soyTub(540,640,420,1,pop(t,34.66,.3));
+ o+=pillC(540,760,'ไม่ต้องจ่ายราคาเต็ม!',RED,pop(t,35.4,.35),46);
+ const pul=1+.12*Math.sin((t-34.6)*8);o+=basket(pul);
+ const ah=drawSeq(t,'marker',[{d:'M380,700 Q250,690 195,760',a:35.0,dur:.35},{d:'M168,735 L193,765 L228,746',a:35.40,dur:.18}],{exit:.35});o+=ch('M380,700 Q250,690 195,760',ah.p[0],12,YEL)+ch('M168,735 L193,765 L228,746',ah.p[1],12,YEL);h+=ah.hand;
+ return {o,h};});
+// ---------- render ----------
+const sv=document.getElementById('sv');
+const DEFS=`<defs><filter id="chf" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+<filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#cfd3da" flood-opacity=".55"/><feComposite in2="d" operator="in" result="r"/><feGaussianBlur in="r" stdDeviation="3" result="rb"/><feMerge><feMergeNode in="rb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="pgrain" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e6dcc4"/><circle cx="2" cy="2" r=".8" fill="#d7ccb2"/></pattern></defs>`;
+let FTS=[];const FTEL={ft1:document.getElementById('ft1'),ft2:document.getElementById('ft2')};
+window.render=async function(t){UID=0;FTS=[];let o='',h='';
+ for(let i=0;i<S.length;i++){const s=S[i];const nx=S[i+1];const end=nx?nx.s:s.e;
+  if(t<s.s||t>=end)continue;let r=s.f(t);
+  if(t>=end){const q=eio(P(t,end,.32));o+=g(r.o+r.h,{x:-140*q,o:1-q});}else{o+=r.o;h+=r.h;}}
+ sv.innerHTML=DEFS+o+h;setCap(t);
+ const waits=[];for(const id in FTEL){const el=FTEL[id];const f=FTS.find(z=>z.id==id);
+  if(!f||f.o<=0){el.style.display='none';continue;}
+  el.style.display='block';el.style.width=el.style.height=f.size+'px';el.style.opacity=f.o;
+  el.style.transform=`translate(${f.x-f.size/2}px,${f.y-f.size/2}px) rotate(${f.r||0}deg) scale(${f.s})`;
+  const src='ft/'+String(f.frame).padStart(3,'0')+'.jpg';if(el.getAttribute('src')!==src){el.setAttribute('src',src);}
+  waits.push(el.decode().catch(()=>{}));}
+ await Promise.all(waits);};
+render(0);
+</script></body></html>
