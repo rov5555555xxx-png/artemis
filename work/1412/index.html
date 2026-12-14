@@ -34,7 +34,7 @@ svg{position:absolute;left:0;top:0}
 <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8243A"/><stop offset="1" stop-color="#8E1426"/></linearGradient>
 <radialGradient id="mgo" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#8F96A3"/></radialGradient>
 <radialGradient id="mgn" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#CFE2FF"/><stop offset="1" stop-color="#3D6FD8"/></radialGradient>
-<radialGradient id="tab" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9CFDA"/></radialGradient>
+<linearGradient id="tabf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF6"/><stop offset="1" stop-color="#E6E5DE"/></linearGradient><radialGradient id="tab" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9CFDA"/></radialGradient>
 <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1C29C"/><stop offset=".7" stop-color="#E7AE85"/><stop offset="1" stop-color="#D2946A"/></linearGradient>
 <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F7FC"/><stop offset=".65" stop-color="#E3E9F3"/><stop offset="1" stop-color="#C3CCDA"/></linearGradient>
 <linearGradient id="pants" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5C6478"/><stop offset="1" stop-color="#434A5C"/></linearGradient>
@@ -61,7 +61,8 @@ function mgDot(r,kind,o){const g=kind=='n'?'mgn':'mgo';let s=`<g opacity="${o??1
  s+=`<circle r="${r}" fill="url(#${g})" stroke="${kind=='n'?'#24489A':'#5D6370'}" stroke-width="2.5"/>`;
  if(kind=='n')s+=`<circle cx="${r*0.95}" cy="${-r*0.7}" r="${r*0.32}" fill="${YL}" stroke="#8A6400" stroke-width="2"/><circle cx="${-r*0.95}" cy="${r*0.7}" r="${r*0.32}" fill="${YL}" stroke="#8A6400" stroke-width="2"/>`;
  s+=txt(0,r*0.36,'Mg',r*0.9,kind=='n'?'#fff':'#2B2F38');return s+'</g>'}
-function tablet(w,h,rot,extra){return `<g transform="rotate(${rot||0})" ${extra||''}><rect x="${-w/2}" y="${-h/2+h*0.12}" width="${w}" height="${h}" rx="${h/2}" fill="#8E97A8" opacity=".55"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="url(#tab)" stroke="#AEB6C4" stroke-width="${Math.max(1.5,h*0.05)}"/><rect x="${-w/2+h*0.22}" y="${-h/2+h*0.2}" width="${w-h*0.44}" height="${h*0.6}" rx="${h*0.3}" fill="none" stroke="#fff" stroke-width="${Math.max(1.2,h*0.06)}" opacity=".9"/><path d="M${-w/2+h*0.5} ${-h*0.28} H${w/2-h*0.5}" stroke="#fff" stroke-width="${Math.max(1.5,h*0.09)}" stroke-linecap="round" opacity=".95"/></g>`}
+function tabPath(w,h){const a=w/2,b=h/2,n=2.35;let d='';for(let i=0;i<=72;i++){const th=i/72*Math.PI*2,c=Math.cos(th),si=Math.sin(th);const x=a*Math.sign(c)*Math.pow(Math.abs(c),2/n),y=b*Math.sign(si)*Math.pow(Math.abs(si),2/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d+'Z'}
+function tablet(w,h,rot,extra,faceOp){const d=tabPath(w,h),e=Math.max(2,h*0.09);return `<g transform="rotate(${rot||0})" ${extra||''}><path d="${d}" transform="translate(${h*0.06} ${e+h*0.1})" fill="#000" opacity=".22" filter="url(#b4)"/><path d="${d}" transform="translate(0 ${e})" fill="#C9C8C0"/><path d="${d}" fill="url(#tabf)" opacity="${faceOp??1}" stroke="#DAD9D2" stroke-width="${Math.max(1,h*0.02)}"/><path d="${tabPath(w*0.86,h*0.62)}" transform="translate(${-w*0.04} ${-h*0.1})" fill="#fff" opacity="${0.35*(faceOp??1)}" filter="url(#b4)"/></g>`}
 // ---------- character ----------
 function man(o){const {expr='idle',pose='idle',t=0}=o;const bob=Math.sin(t*3)*3;let s=`<ellipse cx="0" cy="4" rx="150" ry="22" fill="#000" opacity=".35" filter="url(#b8)"/>`;
  s+=`<rect x="-70" y="-270" width="62" height="262" rx="24" fill="url(#pants)"/><rect x="8" y="-270" width="62" height="262" rx="24" fill="url(#pants)"/>`;
@@ -77,6 +78,7 @@ function man(o){const {expr='idle',pose='idle',t=0}=o;const bob=Math.sin(t*3)*3;
  if(pose=='belly'){const w=Math.sin(t*9)*3;s+=arm(-104,`L-150 -330 L${-40+w} -310`)+arm(104,`L150 -330 L${40-w} -330`)+hand(-36+w,-312)+hand(36-w,-332)}
  else if(pose=='up'){const a=Math.sin(t*4)*6;s+=arm(-104,`L-140 -330 L-120 -250`)+hand(-120,-246)+arm(104,`L${180+a} -560 L${200+a} -650`)+`<g transform="translate(${204+a} -668)"><circle r="28" fill="url(#skin)" stroke="#B57B54" stroke-width="2"/><rect x="-8" y="-58" width="18" height="40" rx="9" fill="url(#skin)" stroke="#B57B54" stroke-width="2"/></g>`}
  else if(pose=='hold'){s+=arm(-104,`L-140 -330 L-120 -250`)+hand(-120,-246)+arm(104,`L170 -360 L120 -420`)+hand(118,-424)}
+ else if(pose=='eat'){s+=arm(-104,`L-140 -330 L-125 -250`)+hand(-125,-246)}
  else {s+=arm(-104,`L-140 -330 L-125 -250`)+hand(-125,-246)+arm(104,`L140 -330 L125 -250`)+hand(125,-246)}
  // neck & head
  s+=`<rect x="-24" y="-500" width="48" height="44" fill="#D9A07A"/>`;
@@ -87,7 +89,9 @@ function man(o){const {expr='idle',pose='idle',t=0}=o;const bob=Math.sin(t*3)*3;
   const dy=(t*60)%40;s+=`<path d="M92 ${-30+dy} q-14 22 0 30 q14 -8 0 -30z" fill="#8EC9FF" stroke="#4A90D9" stroke-width="2"/>`;
   s+=`<g opacity=".55"><path d="M-60 26 h26 M-60 36 h22" stroke="#9A5BD0" stroke-width="5" stroke-linecap="round"/><path d="M60 26 h-26 M60 36 h-22" stroke="#9A5BD0" stroke-width="5" stroke-linecap="round"/></g>`}
  else if(expr=='happy'){s+=`<path d="M-54 -2 Q-38 -20 -22 -2 M22 -2 Q38 -20 54 -2" fill="none" stroke="#2A2A35" stroke-width="7" stroke-linecap="round"/><path d="M-32 30 Q0 74 32 30 Z" fill="#8E2B2B"/><path d="M-22 44 Q0 62 22 44" fill="#F26D6D"/><ellipse cx="-52" cy="26" rx="16" ry="9" fill="#F28C8C" opacity=".55"/><ellipse cx="52" cy="26" rx="16" ry="9" fill="#F28C8C" opacity=".55"/><path d="M-58 -34 Q-38 -44 -22 -36 M22 -36 Q38 -44 58 -34" fill="none" stroke="#2A2A35" stroke-width="6" stroke-linecap="round"/>`}
+ else if(expr=='open'){s+=`<circle cx="-36" cy="-2" r="8" fill="#2A2A35"/><circle cx="36" cy="-2" r="8" fill="#2A2A35"/><path d="M-56 -34 Q-38 -42 -20 -34 M20 -34 Q38 -42 56 -34" fill="none" stroke="#2A2A35" stroke-width="6" stroke-linecap="round"/><ellipse cx="0" cy="46" rx="16" ry="14" fill="#6B2A24"/>`}
  else {s+=`<circle cx="-36" cy="-2" r="8" fill="#2A2A35"/><circle cx="36" cy="-2" r="8" fill="#2A2A35"/><path d="M-56 -30 Q-38 -38 -20 -30 M20 -30 Q38 -38 56 -30" fill="none" stroke="#2A2A35" stroke-width="6" stroke-linecap="round"/><path d="M-16 42 Q0 48 16 42" fill="none" stroke="#7A3B2A" stroke-width="6" stroke-linecap="round"/>`}
+ if(pose=='eat'){const e=o.e||0,ex=150+(170-150)*e,ey=-330+(-400+330)*e,hx=125+(30-125)*e,hy=-246+(-520+246)*e;s+=`<g transform="translate(0 580)">`+arm(104,`L${ex} ${ey} L${hx} ${hy}`)+(o.tab?`<g transform="translate(${hx-10} ${hy-14})">${tablet(70,28,-55)}</g>`:'')+hand(hx,hy)+`</g>`}
  s+=`</g></g>`;return s}
 // ---------- backgrounds ----------
 function roomNight(t){let s=`<rect width="1440" height="1440" fill="url(#night)"/>`;
@@ -124,42 +128,32 @@ function gutCard(t,label){let s=`<rect x="${GX-30}" y="${GTOP-60}" width="${GW+6
 const DOTS=(()=>{let a=[],r=11;const R=()=>{r=(r*16807)%2147483647;return (r-1)/2147483646};for(let i=0;i<14;i++)a.push([GX+90+R()*(GW-260),GTOP+90+R()*(WALL-GTOP-170),R()]);return a})();
 // ---------- captions (karaoke) ----------
 const C=[
- [0,2.2,[[0,'คุณเคยกิน'],[0.72,'แมกนีเซียม'],[1.28,'แล้ว'],[1.34,'ท้องเสีย','kr'],[1.86,'ไหมครับ']]],
- [2.2,3.18,[[2.2,'นั่นแหละ'],[2.6,'คือปัญหา','kr']]],
- [3.18,4.86,[[3.18,'เพราะส่วนที่'],[3.68,'ดูดซึมไม่ได้','kr'],[4.4,'มันมีเยอะ']]],
- [4.86,5.94,[[4.86,'ยิ่งมา'],[5.14,'ดูดซึมได้น้อย','kr']]],
- [5.94,8.6,[[5.94,'ส่วนที่เหลือ'],[6.84,'ก็จะถูก'],[7.28,'ขับออกมา','k'],[7.74,'ทางอุจจาระ']]],
- [8.6,9.54,[[8.6,'แก้ไข'],[8.96,'ด้วยนี่เลย','k']]],
- [9.54,11.78,[[9.54,'แมกนีเซียมที่'],[10.22,'กินยังไงก็'],[10.8,'ไม่ท้องเสีย','kg']]],
- [11.78,13.16,[[11.78,'เป็นฟอร์มที่'],[12.32,'ดูดซึมดีมากๆ','kg']]],
- [13.16,14.16,[[13.16,'แมกนีเซียม'],[13.4,'บิสไกลซิเนต','k']]],
- [14.16,15.14,[[14.16,'ดูดซึมได้'],[14.76,'หมดจด','kg']]],
- [15.14,16.38,[[15.14,'แบบ'],[15.42,'แทบไม่มีเหลือทิ้ง','kg']]],
- [16.38,17.84,[[16.38,'ดูดซึมดี'],[17.44,'ยังไม่พอ']]],
- [17.84,20.56,[[17.84,'ตัวนี้ยังให้'],[18.5,'ปริมาณสูง','k'],[19.18,'กว่าในท้องตลาด']]],
- [20.56,22.66,[[20.56,'เหมาะมากสำหรับ'],[21.84,'ดูแลสุขภาพ','kg']]],
- [22.66,24.64,[[22.66,'อย่างน้อยก็กิน'],[23.46,'1 เม็ด','k']]],
- [24.64,26.96,[[24.64,'คนที่กินไม่พอ'],[25.78,'ต้อง'],[25.98,'2 เม็ดต่อวัน','k']]],
- [26.96,28.28,[[26.96,'ไม่ต้องกลัวว่า'],[27.72,'จะหมดเร็ว']]],
- [28.28,29.4,[[28.28,'เพราะตัวนี้มี'],[28.86,'สองกระปุก','k']]],
- [29.4,31.12,[[29.4,'กินวันละสองเม็ด'],[30.42,'ได้เป็นเดือน','kg']]],
- [31.12,32.74,[[31.12,'มี'],[31.34,'อย.','kg'],[31.68,'และมี'],[31.98,'ผลแล็บยืนยัน','kg']]],
- [32.74,34.78,[[32.74,'ใครหาแมกนีเซียม'],[33.72,'คุณภาพดี','k'],[34.4,'แบบนี้']]],
- [34.78,35.74,[[34.78,'ผม'],[34.96,'แปะพิกัด','k'],[35.46,'ไว้แล้ว']]],
- [35.74,99,[[35.74,'สนใจก็'],[36.26,'กดสั่ง','kr'],[36.6,'ไปกินได้เลย']]]];
+ [0,[['คุณเคยกินแมกนีเซียม']]],[1.28,[['แล้ว'],['ท้องเสีย','kr'],['ไหมครับ']]],
+ [2.2,[['นั่นแหละ'],['คือปัญหา','kr']]],[3.18,[['เพราะส่วนที่'],['ดูดซึมไม่ได้','kr']]],[4.4,[['มันมีเยอะ']]],
+ [4.86,[['ยิ่งมา'],['ดูดซึมได้น้อย','kr']]],[5.94,[['ส่วนที่เหลือ']]],[6.84,[['ก็จะถูก'],['ขับออกมา','k']]],[7.74,[['ทางอุจจาระ']]],
+ [8.6,[['แก้ไข'],['ด้วยนี่เลย','k']]],[9.54,[['แมกนีเซียมที่']]],[10.22,[['กินยังไงก็'],['ไม่ท้องเสีย','kg']]],
+ [11.78,[['เป็นฟอร์มที่'],['ดูดซึมดีมากๆ','kg']]],[13.16,[['แมกนีเซียม'],['บิสไกลซิเนต','k']]],[14.16,[['ดูดซึมได้'],['หมดจด','kg']]],
+ [15.14,[['แทบไม่มี'],['เหลือทิ้ง','kg']]],[16.38,[['ดูดซึมดี'],['ยังไม่พอ']]],[17.84,[['ตัวนี้ยังให้'],['ปริมาณสูง','k']]],[19.18,[['กว่าในท้องตลาด']]],
+ [20.56,[['เหมาะมากสำหรับ'],['ดูแลสุขภาพ','kg']]],[22.66,[['อย่างน้อยก็กิน'],['1 เม็ด','k']]],[23.92,[['แต่คนทั่วไป']]],
+ [24.64,[['ที่กินแมกนีเซียมไม่พอ']]],[25.78,[['ต้อง'],['2 เม็ดต่อวัน','k']]],[26.96,[['ไม่ต้องกลัวว่า'],['จะหมดเร็ว']]],
+ [28.28,[['เพราะตัวนี้มี'],['สองกระปุก','k']]],[29.4,[['ถ้ากินสองเม็ด']]],[30.1,[['ก็กินได้'],['เป็นเดือน','kg']]],
+ [31.12,[['มี'],['อย.','kg']]],[31.68,[['และมี'],['ผลแล็บยืนยัน','kg']]],[32.74,[['ใครหาแมกนีเซียม']]],[33.72,[['คุณภาพดี','k'],['แบบนี้']]],
+ [34.78,[['ผม'],['แปะพิกัด','k'],['ไว้แล้ว']]],[35.74,[['สนใจก็'],['กดสั่ง','kr']]],[36.6,[['ไปกินได้เลย']]]];
 const capEl=document.getElementById('cap');let curCap=-1;
-function renderCap(t){const ci=C.findIndex(c=>t>=c[0]&&t<c[1]);if(ci!==curCap){curCap=ci;
-  capEl.innerHTML=ci<0?'':`<div class="box">`+C[ci][2].map(([wt,w,c])=>`<span class="w${c?' '+c:''}">${w}</span>`).join('')+`</div>`;
-  const b=capEl.firstChild;if(b){b.style.fontSize='66px';const W=b.offsetWidth;if(W>1340)b.style.fontSize=Math.floor(66*1340/W)+'px'}}
- if(ci<0)return;const sp=capEl.querySelectorAll('.w');C[ci][2].forEach(([wt],i)=>{const p=cl((t-wt)/0.14);sp[i].style.display=p>0?'inline-block':'none';sp[i].style.opacity=p;sp[i].style.transform=`translateY(${(1-eOC(p))*14}px) scale(${0.9+0.1*eOB(cl((t-wt)/0.22))})`});
- capEl.firstChild.style.opacity=cl((t-C[ci][0])/0.06)}
+function renderCap(t){let ci=-1;for(let i=0;i<C.length;i++)if(t>=C[i][0])ci=i;if(ci!==curCap){curCap=ci;
+  capEl.innerHTML=ci<0?'':`<div class="box">`+C[ci][1].map(([w,c])=>`<span class="w${c?' '+c:''}">${w}</span>`).join('')+`</div>`;
+  const b=capEl.firstChild;if(b){b.style.fontSize='70px';const W=b.offsetWidth;if(W>1080)b.style.fontSize=Math.floor(70*1080/W)+'px'}}
+ if(ci<0)return;const p=cl((t-C[ci][0])/0.16);const b=capEl.firstChild;b.style.opacity=p;b.style.transform=`translateY(${(1-eOC(p))*16}px) scale(${0.92+0.08*eOB(p)})`}
 // ---------- scenes ----------
 const SC=[[0,3.18],[3.18,8.6],[8.6,11.78],[11.78,16.38],[16.38,20.56],[20.56,26.96],[26.96,31.12],[31.12,32.74],[32.74,99]];
 function cam(t,a,b,inner,cx,cy){const p=cl((t-a)/Math.min(6,b-a));const k=1+0.06*p;cx=cx||720;cy=cy||620;return `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(4)}) translate(${-cx} ${-cy})">${inner}</g>`}
-function S0(t){let s=roomNight(t);s+=`<g transform="translate(720 1010)">${man({expr:t<1.0?'idle':'pain',pose:t<1.0?'idle':'belly',t})}</g>`;
- if(t>=1.3){const k=cl((t-1.3)/0.3);s+=`<g opacity="${k}" transform="translate(720 690)">${[0,1,2].map(i=>`<path d="M${-60+i*45} ${-10} l12 -16 l12 16 l12 -16" fill="none" stroke="${RD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 ${Math.sin(t*12+i)*4})"/>`).join('')}</g>`}
+function S0(t){let s=roomNight(t);const PT=1.2;
+ let man_;if(t<PT){const e=t<0.15?0:t<0.55?eIO((t-0.15)/0.4):t<0.8?1:1-eIO(cl((t-0.8)/0.35));man_=man({expr:(t>0.45&&t<0.8)?'open':'idle',pose:'eat',e,tab:t<0.68,t})}else man_=man({expr:'pain',pose:'belly',t});
+ s+=`<g transform="translate(720 1010)">${man_}</g>`;
+ if(t>=0.72&&t<1.15){const k=cl((t-0.72)/0.15)*(1-cl((t-0.95)/0.2));s+=`<g opacity="${k}" transform="translate(560 470) scale(-1 1)">${[0,1,2].map(i=>`<path d="M${i*22} ${-i*18} l18 -10" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>`+`<g opacity="${k}">${txt(500,452,'อึก!',56,'#fff')}</g>`}
+ if(t>=1.35){const k=cl((t-1.35)/0.3);s+=`<g opacity="${k}" transform="translate(720 690)">${[0,1,2].map(i=>`<path d="M${-60+i*45} ${-10} l12 -16 l12 16 l12 -16" fill="none" stroke="${RD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 ${Math.sin(t*12+i)*4})"/>`).join('')}</g>`}
  if(t>=2.3)s+=pop(990,330,P(t,2.3),`<circle r="70" fill="${RD}" filter="url(#ds)"/>${txt(0,34,'!',100,'#fff')}`);
- if(t>=0.5&&t<2.3)s+=pop(990,330,P(t,0.5),`<circle r="62" fill="#fff" filter="url(#ds)"/>${txt(0,34,'?',96,NV)}`);
+ if(t>=1.3&&t<2.3)s+=pop(990,330,P(t,1.3),`<circle r="62" fill="#fff" filter="url(#ds)"/>${txt(0,34,'?',96,NV)}`);
  return cam(t,0,3.18,s)}
 function S1(t){let s=darkBase()+gutCard(t);
  const absorb=[2,7,11];DOTS.forEach(([x,y,ph],i)=>{const sh=sm((t-3.3-i*0.03)/0.5);if(sh<=0)return;let xx=x+8*Math.sin(t*2+ph*6),yy=y+6*Math.cos(t*1.7+ph*5);
@@ -185,18 +179,21 @@ function S3(t){let s=darkBase()+gutCard(t);
  if(t>=14.2)s+=pop(GX+GW-90,BV0-10,P(t,14.25),check(42));
  if(t>=15.2)s+=pop(1250,640,P(t,15.2),toilet()+`<g transform="translate(70 -110)">${cross(30)}</g>`,1.1)+pop(1110,960,P(t,15.4),chip('แทบไม่เหลือทิ้ง',46,GR,'#0E2A1A',380));
  return cam(t,11.78,16.38,s)}
+const TABPTS=(()=>{const w=760,h=290,a=w/2-34,bb=h/2-30,n=2.35,pts=[];for(let r=-3;r<=3;r++)for(let c=-9;c<=9;c++){const x=c*46+(r&1)*23,y=r*40;if(Math.pow(Math.abs(x/a),n)+Math.pow(Math.abs(y/bb),n)<=1)pts.push([x,y])}
+ return pts})();
+function pickPts(k){const N=TABPTS.length,o=[];for(let i=0;i<k;i++)o.push(TABPTS[Math.floor((i+0.5)*N/k)]);let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};return o.map(p=>[R(),p]).sort((u,v)=>u[0]-v[0]).map(u=>u[1])}
 function S4(t){let s=darkBase();
- const tabC=(cx0,cy,n,kind,lab,col,t0)=>{const w=760,h=250;const cx=cx0+90;let r=`<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="${-h/2+16}" width="${w}" height="${h}" rx="${h/2}" fill="#000" opacity=".35" filter="url(#b8)"/><clipPath id="tc${kind}"><rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="${h/2-8}"/></clipPath><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#F4F6FA" opacity=".16" stroke="#E6EAF2" stroke-width="6"/><g clip-path="url(#tc${kind})">`;
-  let k=0;for(let row=0;row<4;row++)for(let c=0;c<13;c++){const id=row*13+c;const x=-w/2+75+c*50+(row%2)*25,y=h/2-40-row*46;if(id>=n)continue;const p=eOB(cl((t-t0-id*0.035)/0.25));if(p<=0)continue;r+=`<g transform="translate(${x} ${y}) scale(${p})">${mgDot(21,kind)}</g>`}
-  r+=`</g><rect x="${-w/2+h*0.25}" y="${-h/2+18}" width="${w-h*0.5}" height="16" rx="8" fill="#fff" opacity=".5"/></g>`+txt(cx-w/2-20,cy+18,lab,50,col,'end');return r};
- s+=tabC(720,330,11,'o','ทั่วไป','#B9C0CC',16.6)+tabC(720,760,50,'n','ตัวนี้',YL,17.9);
- if(t>=18.9)s+=pop(810,555,P(t,18.9),chip('ปริมาณสูงกว่า',50,YL,NV,380));
+ const tabC=(cy,n,kind,lab,col,t0)=>{const w=760,h=290,cx=790;let r=`<g transform="translate(${cx} ${cy})">`+tablet(w,h,0,'',0.30)+`<clipPath id="tc${kind}"><path d="${tabPath(w-20,h-20)}"/></clipPath><g clip-path="url(#tc${kind})">`;
+  pickPts(n).forEach(([x,y],id)=>{const p=eOB(cl((t-t0-id*0.03)/0.25));if(p<=0)return;r+=`<g transform="translate(${x} ${y}) scale(${p})">${mgDot(20,kind)}</g>`});
+  r+=`</g></g>`+txt(cx-w/2-24,cy+18,lab,50,col,'end');return r};
+ s+=tabC(330,28,'o','ทั่วไป','#B9C0CC',16.6)+tabC(770,44,'n','ตัวนี้',YL,17.9);
+ if(t>=18.9)s+=pop(790,552,P(t,18.9),chip('ปริมาณสูงกว่า',50,YL,NV,380));
  return cam(t,16.38,20.56,s)}
 function S5(t){let s=roomDay(t);s+=`<g transform="translate(560 1010)">${man({expr:'happy',pose:t<22.6?'up':'hold',t})}</g>`;
- if(t>=22.6&&t<24.6)s+=pop(678,586,P(t,22.6),tablet(84,28,-30));
- const card=(n,lab)=>{let r=`<rect x="-170" y="-140" width="340" height="280" rx="34" fill="#fff" filter="url(#ds)"/>`;for(let i=0;i<n;i++)r+=`<g transform="translate(${(i-(n-1)/2)*130} -30)">${tablet(120,40,-20)}</g>`;return r+txt(0,90,lab,54,NV)};
+ if(t>=22.6&&t<24.6)s+=pop(678,586,P(t,22.6),tablet(92,38,-30));
+ const card=(n,lab)=>{let r=`<rect x="-170" y="-170" width="340" height="320" rx="34" fill="#E8EDF5" filter="url(#ds)"/>`;for(let i=0;i<n;i++)r+=`<g transform="translate(${(i-(n-1)/2)*92} -52)">${tablet(170,66,-62)}</g>`;return r+txt(0,118,lab,54,NV)};
  if(t>=22.7&&t<24.64)s+=pop(1030,520,P(t,22.75),card(1,'1 เม็ด'));
- if(t>=24.64)s+=pop(1030,520,P(t,25.9),card(2,'2 เม็ด/วัน'));
+ if(t>=24.64)s+=pop(1030,520,P(t,24.68),card(2,'2 เม็ด/วัน'));
  if(t>=20.6&&t<22.6)s+=pop(1030,380,P(t,21.6),chip('ดูแลสุขภาพ',48,GR,'#0E2A1A',320));
  return cam(t,20.56,26.96,s)}
 function S6(t){let s=deskScene(t);const a=eOB(cl((t-27.0)/0.5)),b=eOB(cl((t-28.6)/0.5));
