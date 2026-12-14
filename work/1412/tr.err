@@ -1,0 +1,8 @@
+/usr/local/lib/python3.13/site-packages/faster_whisper/feature_extractor.py:171: RuntimeWarning: invalid value encountered in multiply
+  input_array = input_array * window_
+/usr/local/lib/python3.13/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: overflow encountered in cast
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/usr/local/lib/python3.13/site-packages/faster_whisper/feature_extractor.py:222: RuntimeWarning: overflow encountered in square
+  magnitudes = np.abs(stft[..., :-1]) ** 2
+/usr/local/lib/python3.13/site-packages/faster_whisper/feature_extractor.py:224: RuntimeWarning: invalid value encountered in matmul
+  mel_spec = self.mel_filters @ magnitudes
