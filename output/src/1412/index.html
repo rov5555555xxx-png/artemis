@@ -61,6 +61,7 @@ function mgDot(r,kind,o){const g=kind=='n'?'mgn':'mgo';let s=`<g opacity="${o??1
  s+=`<circle r="${r}" fill="url(#${g})" stroke="${kind=='n'?'#24489A':'#5D6370'}" stroke-width="2.5"/>`;
  if(kind=='n')s+=`<circle cx="${r*0.95}" cy="${-r*0.7}" r="${r*0.32}" fill="${YL}" stroke="#8A6400" stroke-width="2"/><circle cx="${-r*0.95}" cy="${r*0.7}" r="${r*0.32}" fill="${YL}" stroke="#8A6400" stroke-width="2"/>`;
  s+=txt(0,r*0.36,'Mg',r*0.9,kind=='n'?'#fff':'#2B2F38');return s+'</g>'}
+function tablet(w,h,rot,extra){return `<g transform="rotate(${rot||0})" ${extra||''}><rect x="${-w/2}" y="${-h/2+h*0.12}" width="${w}" height="${h}" rx="${h/2}" fill="#8E97A8" opacity=".55"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="url(#tab)" stroke="#AEB6C4" stroke-width="${Math.max(1.5,h*0.05)}"/><rect x="${-w/2+h*0.22}" y="${-h/2+h*0.2}" width="${w-h*0.44}" height="${h*0.6}" rx="${h*0.3}" fill="none" stroke="#fff" stroke-width="${Math.max(1.2,h*0.06)}" opacity=".9"/><path d="M${-w/2+h*0.5} ${-h*0.28} H${w/2-h*0.5}" stroke="#fff" stroke-width="${Math.max(1.5,h*0.09)}" stroke-linecap="round" opacity=".95"/></g>`}
 // ---------- character ----------
 function man(o){const {expr='idle',pose='idle',t=0}=o;const bob=Math.sin(t*3)*3;let s=`<ellipse cx="0" cy="4" rx="150" ry="22" fill="#000" opacity=".35" filter="url(#b8)"/>`;
  s+=`<rect x="-70" y="-270" width="62" height="262" rx="24" fill="url(#pants)"/><rect x="8" y="-270" width="62" height="262" rx="24" fill="url(#pants)"/>`;
@@ -178,21 +179,22 @@ function S2(t){const open=sm((t-8.7)/0.9);let s=stage(t,open);
  return cam(t,8.6,11.78,s,720,700)}
 function S3(t){let s=darkBase()+gutCard(t);
  DOTS.forEach(([x,y,ph],i)=>{const sh=sm((t-11.85-i*0.03)/0.5);if(sh<=0)return;let xx=x+8*Math.sin(t*2+ph*6),yy=y+6*Math.cos(t*1.7+ph*5);
-  const q=sm((t-13.0-(i%7)*0.18-(i>6?0.5:0))/0.7);yy=yy+(BV0+50+(i%3)*30-yy)*q;xx=xx+((t-13)*60*q);if(xx>GX+GW-40)xx=GX+40+((xx-GX-40)%(GW-80));
+  const stay=[1,5,9,12].includes(i);const q=stay?0:sm((t-13.0-(i%7)*0.18-(i>6?0.5:0))/0.7);yy=yy+(BV0+50+(i%3)*30-yy)*q;xx=xx+((t-13)*60*q);if(xx>GX+GW-40)xx=GX+40+((xx-GX-40)%(GW-80));
   s+=`<g transform="translate(${xx.toFixed(1)} ${yy.toFixed(1)}) scale(${sh})">${mgDot(28,'n')}</g>`});
  if(t>=13.2)s+=pop(720,GTOP-60,P(t,13.2),chip('บิสไกลซิเนต',46,YL,NV,360));
  if(t>=14.2)s+=pop(GX+GW-90,BV0-10,P(t,14.25),check(42));
  if(t>=15.2)s+=pop(1250,640,P(t,15.2),toilet()+`<g transform="translate(70 -110)">${cross(30)}</g>`,1.1)+pop(1110,960,P(t,15.4),chip('แทบไม่เหลือทิ้ง',46,GR,'#0E2A1A',380));
  return cam(t,11.78,16.38,s)}
-function S4(t){let s=darkBase();s+=`<rect x="250" y="250" width="940" height="700" rx="44" fill="#1E2230" stroke="#2F3550" stroke-width="3" filter="url(#ds)"/>`;
- const g1=sm((t-16.8)/0.6),g2=sm((t-17.9)/1.0);
- const stack=(cx,n,kind,lab,col)=>{let r='';for(let i=0;i<n;i++)r+=`<g transform="translate(${cx} ${860-i*40})"><ellipse rx="96" ry="24" fill="${kind=='n'?'#3D6FD8':'#8F96A3'}"/><ellipse cy="-10" rx="96" ry="24" fill="url(#${kind=='n'?'mgn':'mgo'})"/></g>`;return r+txt(cx,920,lab,44,col)};
- s+=stack(520,Math.round(4*g1),'o','ทั่วไป','#B9C0CC')+stack(920,Math.round(12*g2),'n','ตัวนี้',YL);
- if(t>=19.0)s+=pop(920,300,P(t,19.0),chip('ปริมาณสูงกว่า',44,YL,NV,340));
+function S4(t){let s=darkBase();
+ const tabC=(cx0,cy,n,kind,lab,col,t0)=>{const w=760,h=250;const cx=cx0+90;let r=`<g transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="${-h/2+16}" width="${w}" height="${h}" rx="${h/2}" fill="#000" opacity=".35" filter="url(#b8)"/><clipPath id="tc${kind}"><rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="${h/2-8}"/></clipPath><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#F4F6FA" opacity=".16" stroke="#E6EAF2" stroke-width="6"/><g clip-path="url(#tc${kind})">`;
+  let k=0;for(let row=0;row<4;row++)for(let c=0;c<13;c++){const id=row*13+c;const x=-w/2+75+c*50+(row%2)*25,y=h/2-40-row*46;if(id>=n)continue;const p=eOB(cl((t-t0-id*0.035)/0.25));if(p<=0)continue;r+=`<g transform="translate(${x} ${y}) scale(${p})">${mgDot(21,kind)}</g>`}
+  r+=`</g><rect x="${-w/2+h*0.25}" y="${-h/2+18}" width="${w-h*0.5}" height="16" rx="8" fill="#fff" opacity=".5"/></g>`+txt(cx-w/2-20,cy+18,lab,50,col,'end');return r};
+ s+=tabC(720,330,11,'o','ทั่วไป','#B9C0CC',16.6)+tabC(720,760,50,'n','ตัวนี้',YL,17.9);
+ if(t>=18.9)s+=pop(810,555,P(t,18.9),chip('ปริมาณสูงกว่า',50,YL,NV,380));
  return cam(t,16.38,20.56,s)}
 function S5(t){let s=roomDay(t);s+=`<g transform="translate(560 1010)">${man({expr:'happy',pose:t<22.6?'up':'hold',t})}</g>`;
- if(t>=22.6&&t<24.6)s+=pop(678,586,P(t,22.6),`<ellipse rx="34" ry="16" fill="url(#tab)" stroke="#9AA5B8" stroke-width="3" transform="rotate(-20)"/>`);
- const card=(n,lab)=>{let r=`<rect x="-170" y="-140" width="340" height="280" rx="34" fill="#fff" filter="url(#ds)"/>`;for(let i=0;i<n;i++)r+=`<ellipse cx="${(i-(n-1)/2)*110}" cy="-30" rx="46" ry="22" fill="url(#tab)" stroke="#9AA5B8" stroke-width="3" transform="rotate(-20 ${(i-(n-1)/2)*110} -30)"/>`;return r+txt(0,90,lab,54,NV)};
+ if(t>=22.6&&t<24.6)s+=pop(678,586,P(t,22.6),tablet(84,28,-30));
+ const card=(n,lab)=>{let r=`<rect x="-170" y="-140" width="340" height="280" rx="34" fill="#fff" filter="url(#ds)"/>`;for(let i=0;i<n;i++)r+=`<g transform="translate(${(i-(n-1)/2)*130} -30)">${tablet(120,40,-20)}</g>`;return r+txt(0,90,lab,54,NV)};
  if(t>=22.7&&t<24.64)s+=pop(1030,520,P(t,22.75),card(1,'1 เม็ด'));
  if(t>=24.64)s+=pop(1030,520,P(t,25.9),card(2,'2 เม็ด/วัน'));
  if(t>=20.6&&t<22.6)s+=pop(1030,380,P(t,21.6),chip('ดูแลสุขภาพ',48,GR,'#0E2A1A',320));
@@ -209,7 +211,9 @@ function S7(t){let s=darkBase();const a=cl((t-31.15)/0.35),b=cl((t-31.95)/0.35);
  return s}
 function S8(t){let s=deskScene(t);s+=`<ellipse cx="720" cy="600" rx="360" ry="360" fill="#FFD48A" opacity=".2" filter="url(#b40)"/>`+bottle(720,950,640);
  if(t>=33.7)s+=pop(1120,420,P(t,33.75),chip('คุณภาพดี',50,YL,NV,280));
- if(t>=34.8){const bob=Math.sin(t*6)*10;s+=pop(330,560,P(t,34.85),`<g transform="translate(0 ${bob})"><circle r="92" fill="#fff" filter="url(#ds)"/><path d="M-46 -6 H46 L36 44 Q34 52 26 52 H-26 Q-34 52 -36 44Z" fill="#FF7A2F" stroke="${NV}" stroke-width="5"/><path d="M-28 -6 Q-28 -46 0 -46 Q28 -46 28 -6" fill="none" stroke="${NV}" stroke-width="6"/></g>`);}
+ if(t>=34.8){const bob=Math.sin(t*6)*10;s+=pop(330,540,P(t,34.85),`<g transform="translate(0 ${bob})"><circle r="92" fill="#fff" filter="url(#ds)"/><path d="M-46 -6 H46 L36 44 Q34 52 26 52 H-26 Q-34 52 -36 44Z" fill="${YL}" stroke="${NV}" stroke-width="5"/><path d="M-28 -6 Q-28 -46 0 -46 Q28 -46 28 -6" fill="none" stroke="${NV}" stroke-width="6"/><path d="M-20 8 V40 M0 8 V40 M20 8 V40" stroke="${NV}" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>`);
+  const q=eOC(cl((t-35.1)/0.45)),ab=(Math.sin(t*7)+1)*14;if(q>0){const ax=300,ay=660,bx=ax+(120-ax)*q,by=ay+(970-ay)*q;const ux=-0.5,uy=0.866;
+   s+=`<g transform="translate(${-ab*0.5} ${ab*0.87})"><path d="M${ax} ${ay} L${bx} ${by}" stroke="#000" stroke-opacity=".35" stroke-width="34" stroke-linecap="round" transform="translate(4 8)"/><path d="M${ax} ${ay} L${bx} ${by}" stroke="${YL}" stroke-width="28" stroke-linecap="round"/>`+(q>0.6?(()=>{const L=70,an=0.6,ux=-0.499,uy=0.866;const p1=[bx-L*(ux*Math.cos(an)-uy*Math.sin(an)),by-L*(ux*Math.sin(an)+uy*Math.cos(an))],p2=[bx-L*(ux*Math.cos(-an)-uy*Math.sin(-an)),by-L*(ux*Math.sin(-an)+uy*Math.cos(-an))];return `<path d="M${p1[0]} ${p1[1]} L${bx} ${by} L${p2[0]} ${p2[1]}" fill="none" stroke="${YL}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`})():'')+`</g>`}}
  if(t>=36.2)s+=pop(720,1040,P(t,36.25),chip('กดสั่งได้เลย',54,RD,'#fff',380));
  return cam(t,32.74,38.9,s,720,640)}
 const FN=[S0,S1,S2,S3,S4,S5,S6,S7,S8];
@@ -218,6 +222,6 @@ function badge(t){return `<g transform="translate(34 34)" opacity="${cl(t/0.4)}"
 window.render=function(t){const i=SC.findIndex(s=>t>=s[0]&&t<s[1]);const a=SC[i][0];
  const lt=t-a;rfb.setAttribute('stdDeviation',(i==0&&lt<0.4)?0:(lt<0.32?(10*(1-sm(lt/0.32))).toFixed(2):0));
  scEl.innerHTML=FN[i](t);scEl.style.opacity=i==0?1:cl(lt/0.12);
- document.getElementById('badge').innerHTML=badge(t);renderCap(t)};
+ renderCap(t)};
 render(0);
 </script></body></html>
