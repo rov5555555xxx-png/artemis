@@ -2,15 +2,21 @@ function plainJar(){return `<ellipse cx="0" cy="4" rx="90" ry="14" fill="#000" o
 window.cover=function(){
  document.getElementById('cap').innerHTML='';document.getElementById('rfb').setAttribute('stdDeviation',0);
  let s=roomNight(2.6);
- s+=`<rect width="1440" height="1440" fill="#0A0D1E" opacity=".35"/>`;
- s+=`<ellipse cx="330" cy="1110" rx="330" ry="380" fill="#8FA8FF" opacity=".14" filter="url(#b40)"/>`;
- s+=`<g transform="translate(250 1410) scale(0.74)">${man({expr:'pain',pose:'belly',t:0.3})}</g>`;
- s+=`<g transform="translate(250 900)">${[0,1,2].map(i=>`<path d="M${-60+i*45} -10 l12 -16 l12 16 l12 -16" fill="none" stroke="${RD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>`;
- s+=`<g transform="translate(500 1400) scale(0.95)">${plainJar()}</g><g transform="translate(500 1240)">${cross(46)}</g>`;
- s+=`<g transform="translate(705 1130)"><path d="M-46 0 H40 M8 -36 L46 0 L8 36" fill="none" stroke="${GR}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>`;
- s+=`<ellipse cx="1080" cy="1120" rx="270" ry="330" fill="#FFE9B0" opacity=".26" filter="url(#b40)"/>`+bottle(1080,1410,560);
- s+=`<g transform="translate(1080 800) rotate(-3)">${chip('ทางแก้',54,GR,'#0E2A1A',260)}<g transform="translate(-130 -6)">${check(36)}</g></g>`;
+ s+=`<rect width="1440" height="1440" fill="#0A0D1E" opacity=".45"/>`;
+ // panels
+ s+=`<rect x="30" y="680" width="660" height="740" rx="40" fill="#151B36" opacity=".94"/><rect x="750" y="680" width="660" height="740" rx="40" fill="#151B36" opacity=".94"/><rect x="30" y="680" width="660" height="740" rx="40" fill="${RD}" opacity=".13"/><rect x="30" y="680" width="660" height="740" rx="40" fill="none" stroke="${RD}" stroke-width="5" opacity=".7"/>`;
+ s+=`<rect x="750" y="680" width="660" height="740" rx="40" fill="${GR}" opacity=".12"/><rect x="750" y="680" width="660" height="740" rx="40" fill="none" stroke="${GR}" stroke-width="5" opacity=".75"/>`;
+ // left: problem
+ s+=`<g transform="translate(225 1395) scale(0.8)">${man({expr:'pain',pose:'belly',t:0.3})}</g>`;
+ s+=`<g transform="translate(225 855)">${[0,1,2].map(i=>`<path d="M${-60+i*45} -10 l12 -16 l12 16 l12 -16" fill="none" stroke="${RD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>`;
+ s+=`<g transform="translate(525 1395) scale(1.3)">${plainJar()}</g><g transform="translate(525 1165)">${cross(62)}</g>`;
+ // right: solution
+ s+=`<ellipse cx="1080" cy="1090" rx="280" ry="330" fill="#B8FFD6" opacity=".16" filter="url(#b40)"/>`+bottle(1080,1400,620);
+ // arrow between panels
+ s+=`<g transform="translate(720 1060)"><circle r="44" fill="${GR}" filter="url(#ds)"/><path d="M-18 0 H16 M2 -16 L18 0 L2 16" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  document.getElementById('scene').innerHTML=s;
- const ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:360px;width:1440px;text-align:center;font-family:K;font-weight:900;line-height:1.05';
- ov.innerHTML=`<div style="font-size:112px;color:#fff;text-shadow:0 8px 0 #0A0D1E,0 0 30px rgba(0,0,0,.6)">กินแมกนีเซียมแล้ว</div><div style="display:inline-block;margin-top:18px;font-size:176px;color:#fff;background:${RD};border-radius:34px;padding:0 44px 18px;transform:rotate(-2deg);box-shadow:0 14px 0 #7A1420,0 20px 40px rgba(0,0,0,.5)">ท้องเสีย?</div>`;
+ const ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;width:1440px;height:1440px;font-family:K;font-weight:900;line-height:1.05';
+ const box=(cx,txt_,bg,sh,fg,rot,extra)=>`<div style="position:absolute;left:${cx}px;top:520px;transform:translate(-50%,0) rotate(${rot}deg);white-space:nowrap;display:flex;align-items:center;font-size:120px;color:${fg};background:${bg};border-radius:30px;padding:0 40px 14px;box-shadow:0 12px 0 ${sh},0 20px 40px rgba(0,0,0,.5)"><span>${txt_}</span>${extra?`<span style="display:inline-block;width:40px"></span>`+extra:''}</div>`;
+ ov.innerHTML=`<div style="position:absolute;left:0;top:350px;width:1440px;text-align:center;font-size:118px;color:#fff;text-shadow:0 8px 0 #0A0D1E,0 0 30px rgba(0,0,0,.6)">กินแมกนีเซียม<span style="color:${YL}">ทั่วไป</span></div>`
+  +box(360,'ท้องเสีย?',RD,'#7A1420','#fff',-2)+box(1080,'ทางแก้',GR,'#0F6B37','#fff',2,`<svg width="96" height="96" viewBox="-50 -50 100 100" style="position:static;flex:none;margin-top:12px"><circle r="46" fill="#0F6B37"/><path d="M-22 1 L-6 17 L24 -15" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
  document.body.appendChild(ov)}
