@@ -11,5 +11,6 @@ window.cover=function(){
  s+=`<g transform="translate(${cx} 810) rotate(-3)">${chip('อยู่ได้ 6 ชม.',50,GR,'#fff',340)}</g>`;
  document.getElementById('fx').innerHTML=s;
  const ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:340px;width:1440px;text-align:center;font-family:K;font-weight:900;line-height:1.05;color:#1B2A4A';
- ov.innerHTML=`<div style="font-size:118px;text-shadow:0 6px 0 #fff,0 0 30px rgba(255,255,255,.9)">ซิงค์ที่อยู่ได้นาน</div><div style="display:inline-block;margin-top:16px;font-size:180px;color:#fff;background:${BL};border-radius:34px;padding:0 48px 16px;transform:rotate(-2deg);box-shadow:0 14px 0 #1A4F99,0 20px 40px rgba(27,42,74,.3)">ดียังไง?</div>`;
+ const H=window.HL||['ซิงค์ที่อยู่ได้นาน','ดียังไง?',BL,'#1A4F99',180];
+ ov.innerHTML=`<div style="font-size:118px;text-shadow:0 6px 0 #fff,0 0 30px rgba(255,255,255,.9)">${H[0]}</div><div style="display:inline-block;margin-top:16px;font-size:${H[4]}px;color:#fff;background:${H[2]};border-radius:34px;padding:0 48px 16px;transform:rotate(-2deg);box-shadow:0 14px 0 ${H[3]},0 20px 40px rgba(27,42,74,.3)">${H[1]}</div>`;
  document.body.appendChild(ov)}
