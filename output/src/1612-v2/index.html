@@ -82,6 +82,7 @@ function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants
   s+=`<path d="M-30 -300q30 14 60 0M-14 -252q14 8 28 0" stroke="${INK}" stroke-width="4" fill="none" opacity=".35"/>`;
   s+=`<circle cx="0" cy="${-205+bel*6}" r="5" fill="${INK}" opacity=".6"/>`;
   s+=`<path d="M${-W-6} -190Q0 -170 ${W+6} -190L${W+2} -160L${-W-2} -160z" fill="${pa}" ${OL}/>`}
+ else if(g==='f'&&o.bust)s+=`<path d="M-70 -318Q-70 -340 -48 -340L48 -340Q70 -340 70 -318C98 -300 106 -258 82 -238C66 -226 62 -210 66 -190Q70 -168 66 -160L-66 -160Q-70 -168 -66 -190C-62 -210 -66 -226 -82 -238C-106 -258 -98 -300 -70 -318z" fill="${sh}" ${OL}/><path d="M-26 -340q26 26 52 0" fill="${sk}" ${OL}/>`;
  else s+=`<path d="M${-W} -318Q${-W} -340 ${-W+22} -340L${W-22} -340Q${W} -340 ${W} -318L${bw} -230Q${bw+6} -168 ${W-4} -160L${-W+4} -160Q${-bw-6} -168 ${-bw} -230z" fill="${sh}" ${OL}/><path d="M-26 -340q26 26 52 0" fill="${sk}" ${OL}/>`;
  // neck + head
  s+=`<rect x="-18" y="-372" width="36" height="40" fill="${sk}" ${OL}/>`;
@@ -244,16 +245,22 @@ const FLASH=[];
 function drawOn(g,k){g.querySelectorAll('.drw').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():500;p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L*(1-k))})}
 function wob(t,f){return Math.sin(t*(f||9))}
 
-function thinker(){return `<path d="M-140 190C-140 100 -88 74 0 74C88 74 140 100 140 190Z" fill="${TEAL}" ${OL}/>
-<rect x="-24" y="26" width="48" height="56" fill="${SKIN}" ${OL}/>
-<g transform="translate(0 -44)"><ellipse cx="-80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse cx="80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse rx="80" ry="92" fill="${SKIN}" ${OL}/>
-<path d="M-82 -8C-92 -92 -38 -112 0 -110C44 -112 96 -92 82 -8C74 -44 64 -56 50 -60L38 -44L22 -62L2 -46L-16 -64L-34 -46L-52 -62C-68 -52 -78 -38 -82 -8z" fill="#2E2620" ${OL}/>
-<path d="M-50 -26Q-34 -46 -14 -34" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M16 -30L50 -38" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
-<ellipse cx="-30" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="32" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="-26" cy="-9" r="6" fill="${INK}"/><circle cx="36" cy="-9" r="6" fill="${INK}"/>
-<path d="M-14 46Q0 38 18 46" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="-52" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/><ellipse cx="54" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/></g>
-<path d="M150 200L44 104" stroke="${INK}" stroke-width="62" stroke-linecap="round"/><path d="M150 200L44 104" stroke="${TEAL}" stroke-width="50" stroke-linecap="round"/>
-<rect x="8" y="76" width="72" height="56" rx="24" fill="${SKIN}" ${OL}/><path d="M24 94H62M24 112H62" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-<rect x="6" y="40" width="22" height="50" rx="11" fill="${SKIN}" ${OL}/>`}
+// thinker bust (🤔 pose): one brow up, one down, eyes up-side, pursed sideways mouth,
+// thumb under chin + index finger along the jaw, other arm across the chest holding the elbow
+function thinkerBody(){return `<path d="M-150 200C-150 108 -96 80 0 80C96 80 150 108 150 200Z" fill="${TEAL}" ${OL}/>
+<rect x="-24" y="30" width="54" height="56" fill="${SKIN}" ${OL}/>
+<g transform="translate(0 -44) rotate(-6)"><ellipse cx="-80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse cx="80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse rx="80" ry="92" fill="${SKIN}" ${OL}/>
+<path d="M-82 -8C-92 -92 -38 -112 0 -110C44 -112 96 -92 82 -8C74 -62 64 -74 50 -78L38 -64L22 -82L2 -66L-16 -84L-34 -66L-52 -80C-68 -70 -78 -52 -82 -8z" fill="#2E2620" ${OL}/>
+<path d="M-58 -40Q-38 -62 -12 -50" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M12 -30Q32 -38 54 -28" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="-32" cy="-4" rx="13" ry="15" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="32" cy="0" rx="13" ry="12" fill="#fff" stroke="${INK}" stroke-width="4"/>
+<circle class="pu" cx="-26" cy="-11" r="7" fill="${INK}"/><circle class="pu" cx="38" cy="-5" r="7" fill="${INK}"/>
+<path d="M-22 36Q2 28 30 44" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="-54" cy="26" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/></g>
+<path d="M118 172L-60 178" stroke="${INK}" stroke-width="62" stroke-linecap="round"/><path d="M118 172L-60 178" stroke="${TEAL}" stroke-width="50" stroke-linecap="round"/>`}
+function thinkerHand(){// 🤔 pose (own drawing after the emoji): thumb up the cheek, long index angled up-right just under the mouth, 3 small curled-finger bumps, round fist. 5 fingers, no crease lines.
+ const S=SKIN;return `<path d="M-78 192L-40 96" stroke="${INK}" stroke-width="58" stroke-linecap="round"/><path d="M-78 192L-40 96" stroke="${TEAL}" stroke-width="46" stroke-linecap="round"/>
+<path transform="translate(-14 26)" d="M-36.0 -40.3 C-27.3 -40.3 -19.8 -29.1 -20.5 -16.7 C-21.1 -6.8 -23.6 0.6 -17.4 5.0 L54.9 -12.4 C67.3 -14.8 71.0 2.0 59.3 5.0 L5.6 19.9 C12.4 21.1 14.3 34.1 5.0 36.0 C12.4 37.8 13.6 50.9 3.7 52.1 C10.5 54.6 9.9 67.0 -1.2 67.6 L-24.8 70.1 C-47.1 71.3 -60.8 54.0 -58.3 32.9 C-56.4 18.0 -47.1 9.3 -39.7 0.6 C-41.7 -6.8 -44.3 -16.7 -47.9 -25.4 C-51.9 -35.5 -44.4 -41.3 -36.0 -40.3Z" fill="${S}" ${OL}/>`}
 
 // ===== scenes: zinc & male hormone, paper-doodle style (voiceover lv_0_20261216091615) =====
 const hy=(t,c)=>`<span class="hy"${c?` style="--hc:${c}"`:''}>${t}</span>`;
@@ -263,15 +270,19 @@ const S1C=[300,482],S1J=[805,720];
 scene({s:0,e:3.8,cam:[[0,1,540,500],[1.7,1.1,540,490],[2.05,1.1,540,490],[2.45,1.55,S1C[0],S1C[1]],[2.95,1.55,S1C[0],S1C[1]],[3.4,1,540,500],[3.8,1,540,500]],
  caps:[{at:-1,out:1.75,html:`ซิงค์ตัวนี้ ${hy('ช่วยอะไร?')}`,cls:'big'},{at:1.8,html:`เกี่ยวกับ ${hy('ฮอร์โมนเพศชาย','#9CC2FF')}`}],
  build(sc){
-  const gl=A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:540,y:470,at:-1,pulse:3});
-  const jr=A(sc,jar(250),{x:540,y:720,at:-1,float:0.3});
-  const mv=(it,y0)=>it.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=540+(S1J[0]-540)*k};
-  mv(jr);gl.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=540+(S1J[0]-540)*k;it.Y=470+17*k};
+  const gl=A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:620,y:470,at:-1,pulse:3});
+  const jr=A(sc,jar(250),{x:620,y:720,at:-1,float:0.3});
+  const mv=(it,y0)=>it.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=620+(S1J[0]-620)*k};
+  mv(jr);gl.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=620+(S1J[0]-620)*k;it.Y=470+17*k};
   // thinker + big question mark (question part)
-  A(sc,thinker(),{x:190,y:600,s:.85,at:-1,out:1.95,bob:1});
-  const q=A(sc,`<text x="0" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="300" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`,{x:860,y:440,at:-1,out:1.95,r:10});
+  const TX=235,TY=560,TS=1.0;
+  const tb=A(sc,thinkerBody(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
+  tb.fn=(it,t)=>{it.R=-2*Math.sin(cl(t/0.5)*Math.PI/2)+1.2*Math.sin(t*2.4)*cl((t-0.6)/0.3)};
+  const th=A(sc,thinkerHand(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
+  th.fn=(it,t)=>{const k=eOB(cl((t-0.15)/0.4));it.Y=TY+(1-k)*170;it.O=cl((t-0.1)/0.15)};
+  [[330,330,12],[380,280,18],[445,225,24]].forEach(([x,y,r],i)=>A(sc,`<circle r="${r}" fill="#fff" ${OL}/>`,{x,y,at:0.6+i*0.15,an:'pop',out:1.95}));
+  const q=A(sc,`<text x="0" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="300" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`,{x:880,y:420,at:1.0,an:'stamp',out:1.95,r:10});
   q.fn=(it,t)=>{it.R=10+6*Math.sin(t*3.2);it.S=1+0.04*Math.sin(t*5)};
-  [[300,250,-14],[770,560,8]].forEach(([x,y,r],i)=>A(sc,`<circle r="34" fill="#fff" ${OL}/>`+label('?',48,RED).replace('<text','<text y="17"'),{x,y,r,at:0.4+i*0.25,an:'pop',out:1.95,float:i*2}));
   // answer part: hormone card left, jar right (equal side margins)
   A(sc,`<g transform="scale(1.3)"><rect x="-120" y="-125" width="240" height="250" rx="34" fill="#fff" ${OL}/><g transform="translate(0 -35) scale(1.3)">${male()}</g>${label('ฮอร์โมน',34).replace('<text','<text y="65"')}${label('เพศชาย',34,BLUE).replace('<text','<text y="103"')}</g>`,{x:S1C[0],y:S1C[1],at:2.15,an:'stamp',r:-3});
   [[S1C[0]-124,S1C[1]-208],[S1C[0]+124,S1C[1]-208],[S1C[0],S1C[1]+215]].forEach(([x,y],i)=>A(sc,tmol('#FFB020',.8),{x,y,at:2.45+i*.12,an:'pop',float:i}));
@@ -299,8 +310,7 @@ scene({s:3.8,e:6.9,tr:'slide',cam:[[3.8,1,540,520],[4.3,1.3,330,500],[5.5,1.3,33
 scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,700,450],[9.15,1.45,340,560],[10.86,1.5,350,580]],
  caps:[{at:7.46,out:8.9,html:`กล้ามเนื้อ ${hy('สร้างยากกว่า')}`},{at:8.94,html:`ไขมัน <span class="rd">สะสมง่ายกว่า</span>`}],
  build(sc){
-  A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hold'}),{x:300,y:780,s:.92,at:6.9});
-  A(sc,`<rect x="-60" y="-12" width="120" height="24" rx="10" fill="#8A93A6" ${OL}/><rect x="-80" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/><rect x="50" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/>`,{x:300-46,y:780-250*.92,at:6.95,an:'pop',bob:1});
+  A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hip',armR:'hip',bust:1}),{x:300,y:780,s:.92,at:6.9});
   // big muscle straining inside a slow progress ring
   A(sc,`<circle r="200" fill="#16171B" stroke="#D9B98A" stroke-width="6"/><circle r="222" fill="none" stroke="#3A3D44" stroke-width="20"/><circle id="pr3" r="222" fill="none" stroke="${TEAL}" stroke-width="20" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 2000"/>`,{x:720,y:420,at:6.95,an:'pop'});
   const m=A(sc,`<g transform="scale(1.45)">${arm()}</g>`,{x:720,y:420,at:7.05,an:'pop'});
@@ -312,12 +322,11 @@ scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,
    d.fn=(it,t)=>{const c=((t-7.6+i*0.37)%1.2);it.Y=250+c*160;it.X=600+i*55+Math.sin(i)*20;it.O=t<7.6?0:cl(1-c/1.2)}}
   sc.upd=t=>{const k=cl((t-7.3)/3.4);const p=0.05+0.17*(1-Math.pow(1-k,2));const L=2*Math.PI*222;$('pr3').setAttribute('stroke-dasharray',`${L*p} ${L}`);$('pc3').textContent=Math.round(p*100)+'%'};
   // original spots: chest, upper arm, hips-thighs
-  const WS=[[300,512,9.05,'หน้าอก',150,430,46,26],[368,526,9.6,'ต้นแขน',520,450,22,40],[300,652,10.15,'สะโพก-ต้นขา',520,700,62,40]];
-  let det='';WS.forEach(([x,y,t0,,,,rx,ry])=>{for(let i=0;i<6;i++)det+=`<g class="fd" data-t="${t0+i*0.06}" transform="translate(${x+(rnd()-.5)*rx*1.4} ${y+(rnd()-.5)*ry*1.3})"><g>${fat(9+rnd()*6)}</g></g>`});
-  const L=lens(sc,{at:8.95,out:10.5,r:120,k:2.0,path:[[8.95,300,512],[9.35,300,512],[9.5,368,526],[9.9,368,526],[10.05,300,652],[10.86,300,652]],detail:det});
-  L.fn=(L,t)=>L.det.querySelectorAll('.fd').forEach(g=>{const k=cl((t-+g.dataset.t)/0.3);g.firstChild.setAttribute('transform',`scale(${k?eOB(k):0})`)});
+  const WS=[[300,518,9.05,'หน้าอก',140,430,74,44],[384,522,9.6,'ต้นแขน',530,450,24,40],[240,660,10.15,'สะโพก-ต้นขา',175,750,22,46],[360,660,10.15,'',0,0,22,46]];
+  WS.forEach(([x,y,t0,,,,rx,ry],j)=>{const N=j==0?14:5;for(let i=0;i<N;i++)A(sc,fat(j==0?9+rnd()*7:7+rnd()*5),{x:x+(rnd()-.5)*rx*1.3,y:y+(rnd()-.5)*ry*1.1,at:t0+0.1+i*(j==0?0.04:0.07),an:'pop'})});
   WS.forEach(([x,y,t0,lab,lx,ly,rx,ry])=>{
    const r=A(sc,`<ellipse class="drw" rx="${rx}" ry="${ry}" fill="none" stroke="${RED}" stroke-width="7"/>`,{x,y,at:t0+0.15,an:'fade'});r.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-t0-0.15)/0.35)));
+   if(!lab)return;
    A(sc,`<line x1="${lx}" y1="${ly}" x2="${x+(lx<x?-rx:rx)*.8}" y2="${y}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`,{x:0,y:0,at:t0+0.25,an:'fade'});
    A(sc,chip(lab,RED,'#fff',28),{x:lx,y:ly,at:t0+0.25,an:'pop'})});
  }});
@@ -433,10 +442,17 @@ scene({s:26.9,e:31.18,tr:'slide',cam:[[26.9,1,540,500],[27.9,1,540,500],[28.6,1.
   znFly(sc,190,240,28.1,4);
   const [bx,by]=gpt(0.72,300);
   A(sc,`<g transform="rotate(${0.72*180-90})"><rect x="-14" y="-62" width="28" height="124" rx="10" fill="#fff" ${OL}/></g>`,{x:bx,y:by,at:27.5,an:'pop'});
-  A(sc,chip('STOP',RED,'#fff',30),{x:bx+40,y:by-90,at:28.9,an:'stamp'});
-  const [xx,xy]=gpt(0.86,300);A(sc,cross(),{x:xx,y:xy,at:29.9,an:'stamp',s:1.3});
-  sc.upd=t=>{let v=0.52;const p=cl((t-28.3)/0.8);v+=0.34*eOC(p);if(t>29.15){const b=cl((t-29.15)/0.55);v=0.86-0.34*eOB(b)+0.015*Math.sin((t-29.15)*22)*Math.exp(-(t-29.15)*4)};setNeedle(9,v)};
-  sc.shake=t=>(t>29.15&&t<29.4)?Math.sin(t*90)*6:0;
+  const [xx,xy]=gpt(0.86,300);A(sc,cross(),{x:xx,y:xy,at:29.62,an:'stamp',s:1.3});
+  // effort marks at the needle tip while it strains toward 'over-normal'
+  const ef=A(sc,`<path d="M0 -30L0 -54M22 -22L38 -40M-22 -22L-38 -40" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M48 -6C54 4 56 10 56 14A9 9 0 0 1 38 14C38 10 42 4 48 -6z" fill="#8FD3FF" stroke="${INK}" stroke-width="3"/>`,{x:0,y:0,at:28.75,an:'fade',out:29.6});
+  ef.fn=(it,t)=>{const v=sc.nv||0.52;const [px,py]=gpt(v,300);it.X=px;it.Y=py;it.S=1+0.12*Math.sin(t*30)};
+  sc.upd=t=>{let v=0.52;
+   v+=0.12*eOC(cl((t-28.3)/0.4));                                   // easy part: up to ~0.64
+   const g=cl((t-28.7)/0.9);v+=0.10*(g*g)*(t>28.7?1:0);               // straining: slow creep to ~0.74
+   if(t>28.7&&t<29.6)v+=0.012*Math.sin(t*46)*(0.4+g);                  // shaking with effort
+   if(t>29.62){const b=cl((t-29.75)/0.6);v=0.74-0.22*eOB(b)};            // ✕ -> falls back to where it was
+   sc.nv=v;setNeedle(9,v)};
+  sc.shake=t=>(t>28.9&&t<29.6)?Math.sin(t*70)*2.5*cl((t-28.9)/0.6):((t>29.62&&t<29.85)?Math.sin(t*90)*6:0);
  }});
 
 scene({s:31.18,e:37.84,tr:'iris',cam:[[31.18,1.5,330,520],[32.6,1.5,330,520],[33.4,1.5,420,420],[34.3,1.5,540,360],[35.3,1.5,540,360],[35.9,1.0,540,480],[37.84,1.04,540,480]],

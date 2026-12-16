@@ -52,6 +52,7 @@ function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants
   s+=`<path d="M-30 -300q30 14 60 0M-14 -252q14 8 28 0" stroke="${INK}" stroke-width="4" fill="none" opacity=".35"/>`;
   s+=`<circle cx="0" cy="${-205+bel*6}" r="5" fill="${INK}" opacity=".6"/>`;
   s+=`<path d="M${-W-6} -190Q0 -170 ${W+6} -190L${W+2} -160L${-W-2} -160z" fill="${pa}" ${OL}/>`}
+ else if(g==='f'&&o.bust)s+=`<path d="M-70 -318Q-70 -340 -48 -340L48 -340Q70 -340 70 -318C98 -300 106 -258 82 -238C66 -226 62 -210 66 -190Q70 -168 66 -160L-66 -160Q-70 -168 -66 -190C-62 -210 -66 -226 -82 -238C-106 -258 -98 -300 -70 -318z" fill="${sh}" ${OL}/><path d="M-26 -340q26 26 52 0" fill="${sk}" ${OL}/>`;
  else s+=`<path d="M${-W} -318Q${-W} -340 ${-W+22} -340L${W-22} -340Q${W} -340 ${W} -318L${bw} -230Q${bw+6} -168 ${W-4} -160L${-W+4} -160Q${-bw-6} -168 ${-bw} -230z" fill="${sh}" ${OL}/><path d="M-26 -340q26 26 52 0" fill="${sk}" ${OL}/>`;
  // neck + head
  s+=`<rect x="-18" y="-372" width="36" height="40" fill="${sk}" ${OL}/>`;
@@ -214,13 +215,19 @@ const FLASH=[];
 function drawOn(g,k){g.querySelectorAll('.drw').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():500;p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L*(1-k))})}
 function wob(t,f){return Math.sin(t*(f||9))}
 
-function thinker(){return `<path d="M-140 190C-140 100 -88 74 0 74C88 74 140 100 140 190Z" fill="${TEAL}" ${OL}/>
-<rect x="-24" y="26" width="48" height="56" fill="${SKIN}" ${OL}/>
-<g transform="translate(0 -44)"><ellipse cx="-80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse cx="80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse rx="80" ry="92" fill="${SKIN}" ${OL}/>
-<path d="M-82 -8C-92 -92 -38 -112 0 -110C44 -112 96 -92 82 -8C74 -44 64 -56 50 -60L38 -44L22 -62L2 -46L-16 -64L-34 -46L-52 -62C-68 -52 -78 -38 -82 -8z" fill="#2E2620" ${OL}/>
-<path d="M-50 -26Q-34 -46 -14 -34" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M16 -30L50 -38" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
-<ellipse cx="-30" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="32" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="-26" cy="-9" r="6" fill="${INK}"/><circle cx="36" cy="-9" r="6" fill="${INK}"/>
-<path d="M-14 46Q0 38 18 46" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="-52" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/><ellipse cx="54" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/></g>
-<path d="M150 200L44 104" stroke="${INK}" stroke-width="62" stroke-linecap="round"/><path d="M150 200L44 104" stroke="${TEAL}" stroke-width="50" stroke-linecap="round"/>
-<rect x="8" y="76" width="72" height="56" rx="24" fill="${SKIN}" ${OL}/><path d="M24 94H62M24 112H62" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-<rect x="6" y="40" width="22" height="50" rx="11" fill="${SKIN}" ${OL}/>`}
+// thinker bust (🤔 pose): one brow up, one down, eyes up-side, pursed sideways mouth,
+// thumb under chin + index finger along the jaw, other arm across the chest holding the elbow
+function thinkerBody(){return `<path d="M-150 200C-150 108 -96 80 0 80C96 80 150 108 150 200Z" fill="${TEAL}" ${OL}/>
+<rect x="-24" y="30" width="54" height="56" fill="${SKIN}" ${OL}/>
+<g transform="translate(0 -44) rotate(-6)"><ellipse cx="-80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse cx="80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse rx="80" ry="92" fill="${SKIN}" ${OL}/>
+<path d="M-82 -8C-92 -92 -38 -112 0 -110C44 -112 96 -92 82 -8C74 -62 64 -74 50 -78L38 -64L22 -82L2 -66L-16 -84L-34 -66L-52 -80C-68 -70 -78 -52 -82 -8z" fill="#2E2620" ${OL}/>
+<path d="M-58 -40Q-38 -62 -12 -50" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M12 -30Q32 -38 54 -28" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="-32" cy="-4" rx="13" ry="15" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="32" cy="0" rx="13" ry="12" fill="#fff" stroke="${INK}" stroke-width="4"/>
+<circle class="pu" cx="-26" cy="-11" r="7" fill="${INK}"/><circle class="pu" cx="38" cy="-5" r="7" fill="${INK}"/>
+<path d="M-22 36Q2 28 30 44" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="-54" cy="26" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/></g>
+<path d="M118 172L-60 178" stroke="${INK}" stroke-width="62" stroke-linecap="round"/><path d="M118 172L-60 178" stroke="${TEAL}" stroke-width="50" stroke-linecap="round"/>`}
+function thinkerHand(){// 🤔 pose (own drawing after the emoji): thumb up the cheek, long index angled up-right just under the mouth, 3 small curled-finger bumps, round fist. 5 fingers, no crease lines.
+ const S=SKIN;return `<path d="M-78 192L-40 96" stroke="${INK}" stroke-width="58" stroke-linecap="round"/><path d="M-78 192L-40 96" stroke="${TEAL}" stroke-width="46" stroke-linecap="round"/>
+<path transform="translate(-14 26)" d="M-36.0 -40.3 C-27.3 -40.3 -19.8 -29.1 -20.5 -16.7 C-21.1 -6.8 -23.6 0.6 -17.4 5.0 L54.9 -12.4 C67.3 -14.8 71.0 2.0 59.3 5.0 L5.6 19.9 C12.4 21.1 14.3 34.1 5.0 36.0 C12.4 37.8 13.6 50.9 3.7 52.1 C10.5 54.6 9.9 67.0 -1.2 67.6 L-24.8 70.1 C-47.1 71.3 -60.8 54.0 -58.3 32.9 C-56.4 18.0 -47.1 9.3 -39.7 0.6 C-41.7 -6.8 -44.3 -16.7 -47.9 -25.4 C-51.9 -35.5 -44.4 -41.3 -36.0 -40.3Z" fill="${S}" ${OL}/>`}

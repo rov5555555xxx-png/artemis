@@ -6,15 +6,19 @@ const S1C=[300,482],S1J=[805,720];
 scene({s:0,e:3.8,cam:[[0,1,540,500],[1.7,1.1,540,490],[2.05,1.1,540,490],[2.45,1.55,S1C[0],S1C[1]],[2.95,1.55,S1C[0],S1C[1]],[3.4,1,540,500],[3.8,1,540,500]],
  caps:[{at:-1,out:1.75,html:`ซิงค์ตัวนี้ ${hy('ช่วยอะไร?')}`,cls:'big'},{at:1.8,html:`เกี่ยวกับ ${hy('ฮอร์โมนเพศชาย','#9CC2FF')}`}],
  build(sc){
-  const gl=A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:540,y:470,at:-1,pulse:3});
-  const jr=A(sc,jar(250),{x:540,y:720,at:-1,float:0.3});
-  const mv=(it,y0)=>it.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=540+(S1J[0]-540)*k};
-  mv(jr);gl.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=540+(S1J[0]-540)*k;it.Y=470+17*k};
+  const gl=A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:620,y:470,at:-1,pulse:3});
+  const jr=A(sc,jar(250),{x:620,y:720,at:-1,float:0.3});
+  const mv=(it,y0)=>it.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=620+(S1J[0]-620)*k};
+  mv(jr);gl.fn=(it,t)=>{const k=eIO(cl((t-1.85)/0.5));it.X=620+(S1J[0]-620)*k;it.Y=470+17*k};
   // thinker + big question mark (question part)
-  A(sc,thinker(),{x:190,y:600,s:.85,at:-1,out:1.95,bob:1});
-  const q=A(sc,`<text x="0" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="300" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`,{x:860,y:440,at:-1,out:1.95,r:10});
+  const TX=235,TY=560,TS=1.0;
+  const tb=A(sc,thinkerBody(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
+  tb.fn=(it,t)=>{it.R=-2*Math.sin(cl(t/0.5)*Math.PI/2)+1.2*Math.sin(t*2.4)*cl((t-0.6)/0.3)};
+  const th=A(sc,thinkerHand(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
+  th.fn=(it,t)=>{const k=eOB(cl((t-0.15)/0.4));it.Y=TY+(1-k)*170;it.O=cl((t-0.1)/0.15)};
+  [[330,330,12],[380,280,18],[445,225,24]].forEach(([x,y,r],i)=>A(sc,`<circle r="${r}" fill="#fff" ${OL}/>`,{x,y,at:0.6+i*0.15,an:'pop',out:1.95}));
+  const q=A(sc,`<text x="0" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="300" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`,{x:880,y:420,at:1.0,an:'stamp',out:1.95,r:10});
   q.fn=(it,t)=>{it.R=10+6*Math.sin(t*3.2);it.S=1+0.04*Math.sin(t*5)};
-  [[300,250,-14],[770,560,8]].forEach(([x,y,r],i)=>A(sc,`<circle r="34" fill="#fff" ${OL}/>`+label('?',48,RED).replace('<text','<text y="17"'),{x,y,r,at:0.4+i*0.25,an:'pop',out:1.95,float:i*2}));
   // answer part: hormone card left, jar right (equal side margins)
   A(sc,`<g transform="scale(1.3)"><rect x="-120" y="-125" width="240" height="250" rx="34" fill="#fff" ${OL}/><g transform="translate(0 -35) scale(1.3)">${male()}</g>${label('ฮอร์โมน',34).replace('<text','<text y="65"')}${label('เพศชาย',34,BLUE).replace('<text','<text y="103"')}</g>`,{x:S1C[0],y:S1C[1],at:2.15,an:'stamp',r:-3});
   [[S1C[0]-124,S1C[1]-208],[S1C[0]+124,S1C[1]-208],[S1C[0],S1C[1]+215]].forEach(([x,y],i)=>A(sc,tmol('#FFB020',.8),{x,y,at:2.45+i*.12,an:'pop',float:i}));
@@ -42,8 +46,7 @@ scene({s:3.8,e:6.9,tr:'slide',cam:[[3.8,1,540,520],[4.3,1.3,330,500],[5.5,1.3,33
 scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,700,450],[9.15,1.45,340,560],[10.86,1.5,350,580]],
  caps:[{at:7.46,out:8.9,html:`กล้ามเนื้อ ${hy('สร้างยากกว่า')}`},{at:8.94,html:`ไขมัน <span class="rd">สะสมง่ายกว่า</span>`}],
  build(sc){
-  A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hold'}),{x:300,y:780,s:.92,at:6.9});
-  A(sc,`<rect x="-60" y="-12" width="120" height="24" rx="10" fill="#8A93A6" ${OL}/><rect x="-80" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/><rect x="50" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/>`,{x:300-46,y:780-250*.92,at:6.95,an:'pop',bob:1});
+  A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hip',armR:'hip',bust:1}),{x:300,y:780,s:.92,at:6.9});
   // big muscle straining inside a slow progress ring
   A(sc,`<circle r="200" fill="#16171B" stroke="#D9B98A" stroke-width="6"/><circle r="222" fill="none" stroke="#3A3D44" stroke-width="20"/><circle id="pr3" r="222" fill="none" stroke="${TEAL}" stroke-width="20" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 2000"/>`,{x:720,y:420,at:6.95,an:'pop'});
   const m=A(sc,`<g transform="scale(1.45)">${arm()}</g>`,{x:720,y:420,at:7.05,an:'pop'});
@@ -55,12 +58,11 @@ scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,
    d.fn=(it,t)=>{const c=((t-7.6+i*0.37)%1.2);it.Y=250+c*160;it.X=600+i*55+Math.sin(i)*20;it.O=t<7.6?0:cl(1-c/1.2)}}
   sc.upd=t=>{const k=cl((t-7.3)/3.4);const p=0.05+0.17*(1-Math.pow(1-k,2));const L=2*Math.PI*222;$('pr3').setAttribute('stroke-dasharray',`${L*p} ${L}`);$('pc3').textContent=Math.round(p*100)+'%'};
   // original spots: chest, upper arm, hips-thighs
-  const WS=[[300,512,9.05,'หน้าอก',150,430,46,26],[368,526,9.6,'ต้นแขน',520,450,22,40],[300,652,10.15,'สะโพก-ต้นขา',520,700,62,40]];
-  let det='';WS.forEach(([x,y,t0,,,,rx,ry])=>{for(let i=0;i<6;i++)det+=`<g class="fd" data-t="${t0+i*0.06}" transform="translate(${x+(rnd()-.5)*rx*1.4} ${y+(rnd()-.5)*ry*1.3})"><g>${fat(9+rnd()*6)}</g></g>`});
-  const L=lens(sc,{at:8.95,out:10.5,r:120,k:2.0,path:[[8.95,300,512],[9.35,300,512],[9.5,368,526],[9.9,368,526],[10.05,300,652],[10.86,300,652]],detail:det});
-  L.fn=(L,t)=>L.det.querySelectorAll('.fd').forEach(g=>{const k=cl((t-+g.dataset.t)/0.3);g.firstChild.setAttribute('transform',`scale(${k?eOB(k):0})`)});
+  const WS=[[300,518,9.05,'หน้าอก',140,430,74,44],[384,522,9.6,'ต้นแขน',530,450,24,40],[240,660,10.15,'สะโพก-ต้นขา',175,750,22,46],[360,660,10.15,'',0,0,22,46]];
+  WS.forEach(([x,y,t0,,,,rx,ry],j)=>{const N=j==0?14:5;for(let i=0;i<N;i++)A(sc,fat(j==0?9+rnd()*7:7+rnd()*5),{x:x+(rnd()-.5)*rx*1.3,y:y+(rnd()-.5)*ry*1.1,at:t0+0.1+i*(j==0?0.04:0.07),an:'pop'})});
   WS.forEach(([x,y,t0,lab,lx,ly,rx,ry])=>{
    const r=A(sc,`<ellipse class="drw" rx="${rx}" ry="${ry}" fill="none" stroke="${RED}" stroke-width="7"/>`,{x,y,at:t0+0.15,an:'fade'});r.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-t0-0.15)/0.35)));
+   if(!lab)return;
    A(sc,`<line x1="${lx}" y1="${ly}" x2="${x+(lx<x?-rx:rx)*.8}" y2="${y}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`,{x:0,y:0,at:t0+0.25,an:'fade'});
    A(sc,chip(lab,RED,'#fff',28),{x:lx,y:ly,at:t0+0.25,an:'pop'})});
  }});
@@ -176,10 +178,17 @@ scene({s:26.9,e:31.18,tr:'slide',cam:[[26.9,1,540,500],[27.9,1,540,500],[28.6,1.
   znFly(sc,190,240,28.1,4);
   const [bx,by]=gpt(0.72,300);
   A(sc,`<g transform="rotate(${0.72*180-90})"><rect x="-14" y="-62" width="28" height="124" rx="10" fill="#fff" ${OL}/></g>`,{x:bx,y:by,at:27.5,an:'pop'});
-  A(sc,chip('STOP',RED,'#fff',30),{x:bx+40,y:by-90,at:28.9,an:'stamp'});
-  const [xx,xy]=gpt(0.86,300);A(sc,cross(),{x:xx,y:xy,at:29.9,an:'stamp',s:1.3});
-  sc.upd=t=>{let v=0.52;const p=cl((t-28.3)/0.8);v+=0.34*eOC(p);if(t>29.15){const b=cl((t-29.15)/0.55);v=0.86-0.34*eOB(b)+0.015*Math.sin((t-29.15)*22)*Math.exp(-(t-29.15)*4)};setNeedle(9,v)};
-  sc.shake=t=>(t>29.15&&t<29.4)?Math.sin(t*90)*6:0;
+  const [xx,xy]=gpt(0.86,300);A(sc,cross(),{x:xx,y:xy,at:29.62,an:'stamp',s:1.3});
+  // effort marks at the needle tip while it strains toward 'over-normal'
+  const ef=A(sc,`<path d="M0 -30L0 -54M22 -22L38 -40M-22 -22L-38 -40" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M48 -6C54 4 56 10 56 14A9 9 0 0 1 38 14C38 10 42 4 48 -6z" fill="#8FD3FF" stroke="${INK}" stroke-width="3"/>`,{x:0,y:0,at:28.75,an:'fade',out:29.6});
+  ef.fn=(it,t)=>{const v=sc.nv||0.52;const [px,py]=gpt(v,300);it.X=px;it.Y=py;it.S=1+0.12*Math.sin(t*30)};
+  sc.upd=t=>{let v=0.52;
+   v+=0.12*eOC(cl((t-28.3)/0.4));                                   // easy part: up to ~0.64
+   const g=cl((t-28.7)/0.9);v+=0.10*(g*g)*(t>28.7?1:0);               // straining: slow creep to ~0.74
+   if(t>28.7&&t<29.6)v+=0.012*Math.sin(t*46)*(0.4+g);                  // shaking with effort
+   if(t>29.62){const b=cl((t-29.75)/0.6);v=0.74-0.22*eOB(b)};            // ✕ -> falls back to where it was
+   sc.nv=v;setNeedle(9,v)};
+  sc.shake=t=>(t>28.9&&t<29.6)?Math.sin(t*70)*2.5*cl((t-28.9)/0.6):((t>29.62&&t<29.85)?Math.sin(t*90)*6:0);
  }});
 
 scene({s:31.18,e:37.84,tr:'iris',cam:[[31.18,1.5,330,520],[32.6,1.5,330,520],[33.4,1.5,420,420],[34.3,1.5,540,360],[35.3,1.5,540,360],[35.9,1.0,540,480],[37.84,1.04,540,480]],
