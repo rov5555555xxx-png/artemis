@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12;font-family:K}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;white-space:nowrap}
+#h1{top:250px;font-size:118px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.6)}
+#h1 b{color:#F3D9A4;text-shadow:0 7px 0 #7A5B2E,0 16px 34px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.75) 80% 94%,transparent 94%);padding:0 6px}
+#pill{position:absolute;left:50%;top:918px;transform:translateX(-50%);white-space:nowrap;background:#E5483A;color:#fff;font-weight:900;font-size:58px;padding:4px 38px 10px;border-radius:60px;border:6px solid #23283B;box-shadow:0 10px 0 #6E1416,0 18px 30px rgba(0,0,0,.5)}
+#pill span{color:#FFE28A}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1080"></svg>
+<div class="t" id="h1">ซิงค์ <b>ช่วยอะไร?</b></div>
+<div id="pill">ขาดซิงค์ = ฮอร์โมนเพศชาย<span>ตก!</span></div>
+<script src="lib.js"></script>
+<script>
+let r7=7;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
+let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
+const TX=290,TY=606,TS=1.12,JX=790;
+document.getElementById('s').innerHTML=`<defs><radialGradient id="stu" gradientUnits="userSpaceOnUse" cx="540" cy="560" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>
+<pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".35"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#stu)"/><rect width="1080" height="1080" fill="url(#g)"/>${dust}
+<circle cx="${JX}" cy="660" r="235" fill="url(#glow)"/><circle cx="${JX}" cy="660" r="190" fill="rgba(243,217,164,.08)" stroke="rgba(243,217,164,.25)" stroke-width="4"/>
+<g transform="translate(${JX} 872)">${jar(228)}</g>
+<g transform="translate(${TX} ${TY}) scale(${TS})" style="filter:drop-shadow(0 0 2.5px rgba(255,240,210,.55)) drop-shadow(0 18px 18px rgba(0,0,0,.45))">${thinkerBody()}${thinkerHand()}</g>
+${[[405,515,10],[445,485,14],[492,455,19]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${OL}/>`).join('')}
+<text x="565" y="690" transform="rotate(10 565 610)" text-anchor="middle" font-family="K" font-weight="900" font-size="210" fill="${YEL}" stroke="${INK}" stroke-width="13" paint-order="stroke">?</text>`;
+</script></body></html>
