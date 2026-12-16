@@ -119,3 +119,6 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 - Mystery opening that worked: title on frame 0 + black silhouette of the real bottle (made from the clean cutout, so cap/neck/shoulders read as a jar, not a spray can) with a "?", revealed with rays on the "this one" line.
 
 - Cover safe zone for TikTok (user 21/11): the 4:3 cover sits at the top of a 9:16 post (face video below). The profile grid crops the post to 3:4, which cuts the top ~240 px of 1920 = the top ~30% of the cover (y < ~330 of 1080). Keep ALL text, product and icons at y 340–1050 (x 60–1380) of the 1440×1080 cover; the top band is background/rays only. Send a 9:16 + grid preview with the cover (see output/2111-cover-tiktok-preview.jpg).
+
+- กล้ามเนื้อ (16/12/26): ใช้แขนเบ่งด้านข้างแบบสมจริง — ไหล่/เดลทอยด์อยู่ปลายหนึ่ง ต้นแขนแนวนอนมีกล้ามไบเซ็ปส์นูนสูง ปลายแขนตั้งขึ้น กำปั้นอยู่บนสุดหันเข้าหาหัว มีแสงเงา (ดู arm() ใน output/src/1612-v2/lib.js) ห้ามใช้ทรงการ์ตูนเหลี่ยมๆ ที่ดูเหมือนไดโนเสาร์
+- จุดไขมัน: ใช้จุดจากต้นฉบับเสมอ — ผู้หญิง หน้าอก/ต้นแขน/สะโพก-ต้นขา, ผู้ชาย พุง/ข้างเอว 2 ข้าง/หน้าอก (วงแดง + ป้าย + เส้นชี้)

@@ -65,11 +65,39 @@ function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants
  s+='</g>';return s}
 function faceSwap(g,mood){const f=g.querySelector('.face');if(f&&f.dataset.m!==mood){f.dataset.m=mood;const ch=[...f.children];f.innerHTML=eyes(mood)+ch.filter(c=>c.tagName==='ellipse'&&c.getAttribute('fill')==='#F08C8C').map(c=>c.outerHTML).join('')+mouth(mood)}}
 function jar(w){const h=w*1.866;return `<image href="jar.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" style="filter:drop-shadow(10px 14px 0 rgba(35,40,59,.22))"/>`}
-function arm(c){c=c||SKIN;// flexed arm: upper arm + bicep, raised forearm, fist
- return `<g transform="translate(0 18) scale(.9)"><path d="M44 44L62 -54" stroke="${INK}" stroke-width="66" stroke-linecap="round"/><path d="M44 44L62 -54" stroke="${c}" stroke-width="54" stroke-linecap="round"/>
- <path d="M-112 72V24C-100 20 -92 10 -86 -4C-78 -56 -20 -64 4 -18C10 -4 16 8 32 12L54 20C72 30 76 58 60 70C52 76 40 76 24 74z" fill="${c}" ${OL}/><path d="M-112 72V24" stroke="${INK}" stroke-width="10"/>
- <path d="M-68 -26C-52 -46 -24 -48 -8 -32" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/><path d="M8 -6C14 14 30 22 44 22" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
- <rect x="22" y="-128" width="84" height="74" rx="26" fill="${c}" ${OL}/><path d="M24 -106H58M24 -88H60M26 -70H58" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M58 -118C76 -116 86 -104 84 -88" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`}
+let AID=0;
+function arm(c){c=c||'#F7C9A3';const id='ar'+(AID++);
+ const S='M0 226C22 200 62 190 98 202C122 212 138 226 150 238C162 214 190 198 218 200C246 204 260 228 262 250'+
+  'C266 206 262 162 256 132C254 118 252 108 250 102'+ // forearm inner up to wrist
+  'C236 110 206 112 186 104C170 106 160 96 162 86C154 80 154 66 162 60C156 52 158 38 170 34C178 20 196 14 216 16'+ // thumb + finger bumps
+  'C250 18 282 30 294 56C300 70 300 82 298 92'+ // back of hand to wrist
+  'C304 120 322 158 336 204C350 246 362 290 350 318C340 340 318 346 292 346'+ // forearm outer + elbow
+  'C246 356 196 360 150 350C112 344 92 336 70 336C46 336 22 338 4 342C-6 304 -6 262 0 226Z';
+ const sh='#B66C45',hl='#FFF4E8';
+ return `<g transform="scale(.56)"><g transform="translate(-178 -186)"><defs>
+<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#D3926A"/></linearGradient>
+<radialGradient id="${id}h"><stop offset="0" stop-color="${hl}" stop-opacity=".9"/><stop offset="1" stop-color="${hl}" stop-opacity="0"/></radialGradient>
+<radialGradient id="${id}s"><stop offset="0" stop-color="${sh}" stop-opacity=".6"/><stop offset="1" stop-color="${sh}" stop-opacity="0"/></radialGradient>
+<linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="-10" y="0" width="380" height="380"><rect x="-10" y="0" width="380" height="380" fill="url(#${id}f)"/></mask><clipPath id="${id}c"><path d="${S}"/></clipPath></defs><g>
+<path d="${S}" fill="url(#${id}g)"/>
+<g clip-path="url(#${id}c)">
+ <ellipse cx="190" cy="318" rx="120" ry="30" fill="url(#${id}s)"/>
+ <ellipse cx="40" cy="310" rx="70" ry="44" fill="url(#${id}s)"/>
+ <ellipse cx="150" cy="262" rx="18" ry="40" fill="url(#${id}s)" transform="rotate(30 150 262)"/>
+ <ellipse cx="334" cy="270" rx="30" ry="70" fill="url(#${id}s)"/>
+ <ellipse cx="210" cy="230" rx="50" ry="26" fill="url(#${id}h)"/>
+ <ellipse cx="66" cy="222" rx="44" ry="16" fill="url(#${id}h)"/>
+ <ellipse cx="296" cy="170" rx="13" ry="48" fill="url(#${id}h)" transform="rotate(-16 296 170)"/>
+ <ellipse cx="238" cy="34" rx="40" ry="11" fill="url(#${id}h)" transform="rotate(14 238 34)"/>
+</g>
+<g fill="none" stroke="${sh}" stroke-linecap="round" stroke-width="5" opacity=".8">
+ <path d="M148 244C138 270 122 292 100 310"/>
+ <path d="M258 258C230 286 188 298 150 288"/>
+ <path d="M306 124C310 172 300 218 274 254"/>
+ <path d="M170 38C182 36 196 40 208 46M166 62C178 60 194 62 206 68M164 86C176 84 190 86 200 90"/>
+ <path d="M186 104C196 90 222 84 248 92"/>
+</g>
+<path d="${S}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></g></g>`}
 function fat(r){return `<path d="M0 ${-r}C${r*.7} ${-r} ${r} ${-r*.4} ${r} 0C${r} ${r*.7} ${r*.55} ${r} 0 ${r}C${-r*.6} ${r} ${-r} ${r*.6} ${-r} 0C${-r} ${-r*.5} ${-r*.6} ${-r} 0 ${-r}z" fill="#FFD866" stroke="${INK}" stroke-width="${Math.max(3,r/7)}"/><ellipse cx="${-r*.35}" cy="${-r*.35}" rx="${r*.25}" ry="${r*.15}" fill="#fff" opacity=".8"/>`}
 function tmol(c,sz){c=c||BLUE;sz=sz||1;return `<g transform="scale(${sz})"><path d="M0 -30L26 -15V15L0 30L-26 15V-15z" fill="${c}" stroke="${INK}" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#fff">T</text></g>`}
 function male(c){c=c||BLUE;return `<circle cx="-8" cy="8" r="30" fill="none" stroke="${c}" stroke-width="12"/><path d="M14 -14L40 -40M18 -40H40V-18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}

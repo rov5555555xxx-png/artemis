@@ -32,7 +32,7 @@ scene({s:3.8,e:6.9,tr:'slide',cam:[[3.8,1,540,520],[4.3,1.3,330,500],[5.5,1.3,33
  }});
 
 // S3 6.90-10.86 muscle harder to build (muscle picture straining, slow progress ring); fat stores easily (lens)
-scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,700,450],[9.15,1.35,320,560],[10.86,1.4,320,560]],
+scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,700,450],[9.15,1.45,340,560],[10.86,1.5,350,580]],
  caps:[{at:7.46,out:8.9,html:`กล้ามเนื้อ ${hy('สร้างยากกว่า')}`},{at:8.94,html:`ไขมัน <span class="rd">สะสมง่ายกว่า</span>`}],
  build(sc){
   A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hold'}),{x:300,y:780,s:.92,at:6.9});
@@ -47,11 +47,15 @@ scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,
   for(let i=0;i<5;i++){const d=A(sc,`<path d="M0 -16C8 -4 12 4 12 10A12 12 0 0 1 -12 10C-12 4 -8 -4 0 -16z" fill="#8FD3FF" stroke="${INK}" stroke-width="3"/>`,{x:640+i*45,y:240,at:7.6,an:'fade'});
    d.fn=(it,t)=>{const c=((t-7.6+i*0.37)%1.2);it.Y=250+c*160;it.X=600+i*55+Math.sin(i)*20;it.O=t<7.6?0:cl(1-c/1.2)}}
   sc.upd=t=>{const k=cl((t-7.3)/3.4);const p=0.05+0.17*(1-Math.pow(1-k,2));const L=2*Math.PI*222;$('pr3').setAttribute('stroke-dasharray',`${L*p} ${L}`);$('pc3').textContent=Math.round(p*100)+'%'};
-  let det='';const FD=[[290,560,16],[340,600,20],[260,620,14],[320,640,18],[365,560,13],[280,520,12],[350,520,15],[300,600,11]];
-  FD.forEach(([x,y,r],i)=>det+=`<g class="fd" data-t="${9.1+i*0.18}" transform="translate(${x} ${y})"><g>${fat(r)}</g></g>`);
-  const L=lens(sc,{at:8.95,r:140,k:2.0,path:[[8.95,330,580],[10.86,330,580]],detail:det});
+  // original spots: chest, upper arm, hips-thighs
+  const WS=[[300,512,9.05,'หน้าอก',150,430,46,26],[368,526,9.6,'ต้นแขน',520,450,22,40],[300,652,10.15,'สะโพก-ต้นขา',520,700,62,40]];
+  let det='';WS.forEach(([x,y,t0,,,,rx,ry])=>{for(let i=0;i<6;i++)det+=`<g class="fd" data-t="${t0+i*0.06}" transform="translate(${x+(rnd()-.5)*rx*1.4} ${y+(rnd()-.5)*ry*1.3})"><g>${fat(9+rnd()*6)}</g></g>`});
+  const L=lens(sc,{at:8.95,out:10.5,r:120,k:2.0,path:[[8.95,300,512],[9.35,300,512],[9.5,368,526],[9.9,368,526],[10.05,300,652],[10.86,300,652]],detail:det});
   L.fn=(L,t)=>L.det.querySelectorAll('.fd').forEach(g=>{const k=cl((t-+g.dataset.t)/0.3);g.firstChild.setAttribute('transform',`scale(${k?eOB(k):0})`)});
-  A(sc,chip('ไขมัน +',YEL,INK,34),{x:470,y:430,at:9.6,an:'stamp',pulse:8});
+  WS.forEach(([x,y,t0,lab,lx,ly,rx,ry])=>{
+   const r=A(sc,`<ellipse class="drw" rx="${rx}" ry="${ry}" fill="none" stroke="${RED}" stroke-width="7"/>`,{x,y,at:t0+0.15,an:'fade'});r.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-t0-0.15)/0.35)));
+   A(sc,`<line x1="${lx}" y1="${ly}" x2="${x+(lx<x?-rx:rx)*.8}" y2="${y}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`,{x:0,y:0,at:t0+0.25,an:'fade'});
+   A(sc,chip(lab,RED,'#fff',28),{x:lx,y:ly,at:t0+0.25,an:'pop'})});
  }});
 
 // S4 10.86-13.42 at some age muscle breaks down fast (age tour 25 -> 45 -> 65)
@@ -63,7 +67,7 @@ scene({s:10.86,e:13.42,tr:'slide',cam:[[10.86,1.45,230,450],[11.45,1.45,230,450]
   P.forEach(([x,age,mood,armR,lab,ms],i)=>{
    A(sc,person({g:'m',shirt:[TEAL,BLUE,'#8A93A6'][i],mood,armR,age}),{x,y:705,s:.62,at:10.86});
    A(sc,chip(lab,YEL,INK,30),{x,y:372,at:10.9+i*.5,an:'pop'});
-   if(i<2)A(sc,`<circle r="78" fill="#fff" ${OL}/><g transform="scale(${ms*.72})">${arm()}</g>`,{x,y:262,at:11.0+i*.55,an:'pop',float:i});
+   if(i<2)A(sc,`<circle r="78" fill="#fff" ${OL}/><g transform="scale(${ms*.6})">${arm()}</g>`,{x,y:262,at:11.0+i*.55,an:'pop',float:i});
   });
   A(sc,`<circle r="78" fill="#fff" stroke="${RED}" stroke-width="7"/>`,{x:850,y:262,at:11.9,an:'pop'});
   // crumbling arm pieces
@@ -91,7 +95,7 @@ scene({s:13.42,e:16.62,tr:'iris',bg:'#EAF6F0',grid:'#CFE7DC',cam:[[13.42,1,540,5
  }});
 
 // S6 16.62-20.54 muscle builds slower; body stores fat in spots (lens hops belly / sides / chest)
-scene({s:16.62,e:20.54,tr:'slide',cam:[[16.62,1.3,300,470],[18.2,1.3,300,470],[18.7,1.5,760,590],[19.3,1.5,700,560],[19.8,1.5,790,440],[20.54,1.2,640,520]],
+scene({s:16.62,e:20.54,tr:'slide',cam:[[16.62,1.3,300,470],[18.2,1.3,300,470],[18.7,1.5,760,580],[20.0,1.5,760,560],[20.54,1.3,740,550]],
  caps:[{at:16.66,out:18.3,html:`สร้างกล้ามเนื้อ ${hy('ช้าลง')}`},{at:18.36,html:`ร่างกายเก็บไขมัน <span class="rd">เฉพาะจุด</span>`,size:60}],
  build(sc){
   // phone with slow loading bar
@@ -100,11 +104,16 @@ scene({s:16.62,e:20.54,tr:'slide',cam:[[16.62,1.3,300,470],[18.2,1.3,300,470],[1
   sc.upd=t=>{const k=cl((t-16.7)/3.6);const v=3+15*k;$('pb6').setAttribute('width',Math.max(10,188*v/100));$('pc6').textContent=Math.round(v)+'%';$('sp6').setAttribute('transform',`translate(96 -190) rotate(${t*360})`)};
   // man with belly
   A(sc,person({g:'m',tank:true,belly:1,mood:'sad',pants:'#3B4A6B'}),{x:760,y:800,s:1.0,at:16.62});
-  const spots=[[760,590,18.95,'พุง',100,70],[668,560,19.45,'ข้างเอว',40,90],[790,440,19.95,'หน้าอก',90,50]];
-  let det='';spots.forEach(([x,y],j)=>{for(let i=0;i<6;i++)det+=`<g transform="translate(${x+(rnd()-.5)*70} ${y+(rnd()-.5)*50})">${fat(8+rnd()*6)}</g>`});
-  lens(sc,{at:18.55,out:20.3,r:110,k:2.1,path:[[18.55,760,590],[19.1,760,590],[19.3,668,560],[19.6,668,560],[19.8,790,440],[20.3,790,440]],detail:det});
-  spots.forEach(([x,y,t0,lab,rx,ry],i)=>{const r=A(sc,`<ellipse class="drw" rx="${rx*.7}" ry="${ry*.7}" fill="none" stroke="${RED}" stroke-width="8" transform="rotate(-8)"/>`,{x,y,at:t0+0.2,an:'fade'});r.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-t0-0.2)/0.35)));
-   A(sc,chip(lab,RED,'#fff',28),{x:x+(i==1?-120:120),y:y-30,at:t0+0.3,an:'pop'})});
+  // original spots: belly, both waist sides, chest
+  const MS=[[760,574,18.85,'พุง',960,650,62,40],[650,556,19.25,'ข้างเอว',560,490,24,46],[870,556,19.55,'',0,0,24,46],[760,498,19.85,'หน้าอก',960,420,70,26]];
+  let det='';MS.forEach(([x,y,t0,,,,rx,ry])=>{for(let i=0;i<5;i++)det+=`<g class="fd" data-t="${t0+i*0.05}" transform="translate(${x+(rnd()-.5)*rx*1.3} ${y+(rnd()-.5)*ry*1.2})"><g>${fat(8+rnd()*5)}</g></g>`});
+  const L=lens(sc,{at:18.5,out:20.15,r:105,k:2.0,path:[[18.5,760,574],[19.05,760,574],[19.17,650,556],[19.37,650,556],[19.47,870,556],[19.67,870,556],[19.77,760,498],[20.15,760,498]],detail:det});
+  L.fn=(L,t)=>L.det.querySelectorAll('.fd').forEach(g=>{const k=cl((t-+g.dataset.t)/0.3);g.firstChild.setAttribute('transform',`scale(${k?eOB(k):0})`)});
+  MS.forEach(([x,y,t0,lab,lx,ly,rx,ry])=>{
+   const r=A(sc,`<ellipse class="drw" rx="${rx}" ry="${ry}" fill="none" stroke="${RED}" stroke-width="7"/>`,{x,y,at:t0+0.12,an:'fade'});r.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-t0-0.12)/0.3)));
+   if(!lab)return;
+   A(sc,`<line x1="${lx}" y1="${ly}" x2="${x+(lx<x?-rx:rx)*.8}" y2="${y}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`,{x:0,y:0,at:t0+0.2,an:'fade'});
+   A(sc,chip(lab,RED,'#fff',28),{x:lx,y:ly,at:t0+0.2,an:'pop'})});
  }});
 
 // S7 20.54-24.14 most important: in bed (tasteful)
