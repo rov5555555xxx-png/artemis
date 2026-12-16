@@ -66,38 +66,42 @@ function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants
 function faceSwap(g,mood){const f=g.querySelector('.face');if(f&&f.dataset.m!==mood){f.dataset.m=mood;const ch=[...f.children];f.innerHTML=eyes(mood)+ch.filter(c=>c.tagName==='ellipse'&&c.getAttribute('fill')==='#F08C8C').map(c=>c.outerHTML).join('')+mouth(mood)}}
 function jar(w){const h=w*1.866;return `<image href="jar.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" style="filter:drop-shadow(10px 14px 0 rgba(35,40,59,.22))"/>`}
 let AID=0;
-function arm(c){c=c||'#F7C9A3';const id='ar'+(AID++);
- const S='M0 226C22 200 62 190 98 202C122 212 138 226 150 238C162 214 190 198 218 200C246 204 260 228 262 250'+
-  'C266 206 262 162 256 132C254 118 252 108 250 102'+ // forearm inner up to wrist
-  'C236 110 206 112 186 104C170 106 160 96 162 86C154 80 154 66 162 60C156 52 158 38 170 34C178 20 196 14 216 16'+ // thumb + finger bumps
-  'C250 18 282 30 294 56C300 70 300 82 298 92'+ // back of hand to wrist
-  'C304 120 322 158 336 204C350 246 362 290 350 318C340 340 318 346 292 346'+ // forearm outer + elbow
-  'C246 356 196 360 150 350C112 344 92 336 70 336C46 336 22 338 4 342C-6 304 -6 262 0 226Z';
- const sh='#B66C45',hl='#FFF4E8';
- return `<g transform="scale(.56)"><g transform="translate(-178 -186)"><defs>
-<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#D3926A"/></linearGradient>
-<radialGradient id="${id}h"><stop offset="0" stop-color="${hl}" stop-opacity=".9"/><stop offset="1" stop-color="${hl}" stop-opacity="0"/></radialGradient>
-<radialGradient id="${id}s"><stop offset="0" stop-color="${sh}" stop-opacity=".6"/><stop offset="1" stop-color="${sh}" stop-opacity="0"/></radialGradient>
-<linearGradient id="${id}f" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="-10" y="0" width="380" height="380"><rect x="-10" y="0" width="380" height="380" fill="url(#${id}f)"/></mask><clipPath id="${id}c"><path d="${S}"/></clipPath></defs><g>
+function arm(c){c=c||'#FBE4D4';const id='ab'+(AID++);c=c==='#F1D4BC'?'#EBD3C4':c;
+ const S='M0.0 226.0C0.0 226.0 0.0 210.0 0.0 210.0C0.0 210.0 13.3 191.3 22.0 184.0C30.7 176.7 41.0 170.0 52.0 166.0C63.0 162.0 76.3 159.7 88.0 160.0C99.7 160.3 112.3 163.7 122.0 168.0C131.7 172.3 140.0 179.0 146.0 186.0C152.0 193.0 158.0 210.0 158.0 210.0C158.0 210.0 162.7 190.7 168.0 182.0C173.3 173.3 181.3 164.0 190.0 158.0C198.7 152.0 210.0 147.7 220.0 146.0C230.0 144.3 241.7 145.0 250.0 148.0C258.3 151.0 265.0 157.0 270.0 164.0C275.0 171.0 278.2 181.3 280.0 190.0C281.8 198.7 281.3 207.7 281.0 216.0C280.7 224.3 278.0 240.0 278.0 240.0C278.0 240.0 283.0 221.3 284.0 212.0C285.0 202.7 284.3 193.3 284.0 184.0C283.7 174.7 283.7 164.7 282.0 156.0C280.3 147.3 277.3 138.7 274.0 132.0C270.7 125.3 262.0 116.0 262.0 116.0C262.0 116.0 244.7 115.2 236.3 116.0C228.0 116.8 220.9 120.1 211.9 120.9C203.0 121.7 191.6 121.7 182.6 120.9C173.7 120.1 165.6 119.3 158.2 116.0C150.9 112.7 143.2 107.5 138.7 101.4C134.2 95.3 132.6 87.9 131.4 79.4C130.2 70.9 130.2 59.1 131.4 50.1C132.6 41.2 134.7 32.6 138.7 25.7C142.8 18.8 148.9 13.1 155.8 8.6C162.7 4.2 171.3 0.1 180.2 -1.1C189.1 -2.3 199.3 -1.5 209.5 1.3C219.6 4.2 231.0 10.7 241.2 16.0C251.4 21.2 262.3 27.3 270.5 33.0C278.6 38.7 284.7 43.2 290.0 50.1C295.3 57.0 299.4 66.0 302.2 74.5C305.0 83.1 303.1 91.8 307.1 101.4C311.0 110.9 319.5 121.9 326.0 132.0C332.5 142.1 339.7 151.0 346.0 162.0C352.3 173.0 359.3 185.0 364.0 198.0C368.7 211.0 372.0 226.0 374.0 240.0C376.0 254.0 377.0 270.0 376.0 282.0C375.0 294.0 372.7 303.3 368.0 312.0C363.3 320.7 356.3 328.0 348.0 334.0C339.7 340.0 330.0 343.3 318.0 348.0C306.0 352.7 291.3 358.0 276.0 362.0C260.7 366.0 242.7 370.3 226.0 372.0C209.3 373.7 191.7 373.7 176.0 372.0C160.3 370.3 145.3 365.0 132.0 362.0C118.7 359.0 108.7 355.7 96.0 354.0C83.3 352.3 68.7 352.0 56.0 352.0C43.3 352.0 29.3 353.3 20.0 354.0C10.7 354.7 0.0 356.0 0.0 356.0C0.0 356.0 0.0 338.0 0.0 338.0C0.0 338.0 0.0 226.0 0.0 226.0Z';
+ const sh='#D9A187',hl='#FFFFFF';
+ return `<g transform="scale(.54)"><g transform="translate(-188 -198)"><defs>
+<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="#EDBFA6"/></linearGradient>
+<radialGradient id="${id}h"><stop offset="0" stop-color="${hl}" stop-opacity=".95"/><stop offset="1" stop-color="${hl}" stop-opacity="0"/></radialGradient>
+<radialGradient id="${id}s"><stop offset="0" stop-color="${sh}" stop-opacity=".65"/><stop offset="1" stop-color="${sh}" stop-opacity="0"/></radialGradient>
+<clipPath id="${id}c"><path d="${S}"/></clipPath></defs>
 <path d="${S}" fill="url(#${id}g)"/>
 <g clip-path="url(#${id}c)">
- <ellipse cx="190" cy="318" rx="120" ry="30" fill="url(#${id}s)"/>
- <ellipse cx="40" cy="310" rx="70" ry="44" fill="url(#${id}s)"/>
- <ellipse cx="150" cy="262" rx="18" ry="40" fill="url(#${id}s)" transform="rotate(30 150 262)"/>
- <ellipse cx="334" cy="270" rx="30" ry="70" fill="url(#${id}s)"/>
- <ellipse cx="210" cy="230" rx="50" ry="26" fill="url(#${id}h)"/>
- <ellipse cx="66" cy="222" rx="44" ry="16" fill="url(#${id}h)"/>
- <ellipse cx="296" cy="170" rx="13" ry="48" fill="url(#${id}h)" transform="rotate(-16 296 170)"/>
- <ellipse cx="238" cy="34" rx="40" ry="11" fill="url(#${id}h)" transform="rotate(14 238 34)"/>
+ <ellipse cx="200" cy="364" rx="140" ry="26" fill="url(#${id}s)"/>
+ <ellipse cx="118" cy="300" rx="22" ry="64" fill="url(#${id}s)" transform="rotate(28 118 300)"/>
+ <ellipse cx="236" cy="300" rx="70" ry="20" fill="url(#${id}s)" transform="rotate(-14 236 300)"/>
+ <ellipse cx="362" cy="282" rx="26" ry="74" fill="url(#${id}s)"/>
+ <ellipse cx="286" cy="250" rx="14" ry="30" fill="url(#${id}s)"/>
+ <ellipse cx="228" cy="196" rx="54" ry="30" fill="url(#${id}h)"/>
+ <ellipse cx="82" cy="190" rx="50" ry="20" fill="url(#${id}h)"/>
+ <ellipse cx="330" cy="190" rx="14" ry="54" fill="url(#${id}h)" transform="rotate(-18 330 190)"/>
+ <ellipse cx="250" cy="332" rx="50" ry="10" fill="url(#${id}h)" opacity=".5"/>
 </g>
-<g fill="none" stroke="${sh}" stroke-linecap="round" stroke-width="5" opacity=".8">
- <path d="M148 244C138 270 122 292 100 310"/>
- <path d="M258 258C230 286 188 298 150 288"/>
- <path d="M306 124C310 172 300 218 274 254"/>
- <path d="M170 38C182 36 196 40 208 46M166 62C178 60 194 62 206 68M164 86C176 84 190 86 200 90"/>
- <path d="M186 104C196 90 222 84 248 92"/>
+<g fill="none" stroke="${sh}" stroke-linecap="round" stroke-width="4.5">
+ <path d="M158 216C146 250 128 296 104 332"/>
+ <path d="M278 248C252 286 208 302 168 296"/>
+ <path d="M330 142C340 192 330 240 304 274"/>
+ <path d="M226 340C256 328 296 326 326 334" opacity=".7"/>
 </g>
-<path d="${S}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g></g></g>`}
+<path d="${S}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(290 116) scale(1.22) translate(-290 -116)">
+<path d="M204 30C188 46 182 74 190 100" fill="none" stroke="${sh}" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M176 110C192 102 214 102 232 110M170 100C176 96 182 98 186 102" fill="none" stroke="${sh}" stroke-width="4" stroke-linecap="round"/>
+<path d="M252 112C238 92 212 76 192 72C174 70 170 92 186 96C204 100 224 106 240 118Z" fill="${c}"/>
+<path d="M252 110C238 92 212 76 192 72C174 70 170 92 186 96C204 100 222 106 238 116" fill="none" stroke="#C98B6E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 78C186 75 192 76 194 82C192 87 186 88 182 86Z" fill="#fff" stroke="#C98B6E" stroke-width="2.5"/>
+<path d="M168 52C176 48 184 50 188 56" fill="none" stroke="${sh}" stroke-width="4" stroke-linecap="round"/>
+<path d="M212 36C234 40 258 50 276 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</g></g></g>`}
 function fat(r){return `<path d="M0 ${-r}C${r*.7} ${-r} ${r} ${-r*.4} ${r} 0C${r} ${r*.7} ${r*.55} ${r} 0 ${r}C${-r*.6} ${r} ${-r} ${r*.6} ${-r} 0C${-r} ${-r*.5} ${-r*.6} ${-r} 0 ${-r}z" fill="#FFD866" stroke="${INK}" stroke-width="${Math.max(3,r/7)}"/><ellipse cx="${-r*.35}" cy="${-r*.35}" rx="${r*.25}" ry="${r*.15}" fill="#fff" opacity=".8"/>`}
 function tmol(c,sz){c=c||BLUE;sz=sz||1;return `<g transform="scale(${sz})"><path d="M0 -30L26 -15V15L0 30L-26 15V-15z" fill="${c}" stroke="${INK}" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#fff">T</text></g>`}
 function male(c){c=c||BLUE;return `<circle cx="-8" cy="8" r="30" fill="none" stroke="${c}" stroke-width="12"/><path d="M14 -14L40 -40M18 -40H40V-18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
@@ -117,7 +121,7 @@ function iconFace(kind){// round badge icons for benefit cards
  if(kind==='shield')return b+`<path d="M0 -44L36 -30V0C36 22 20 36 0 44C-20 36 -36 22 -36 0V-30z" fill="${TEAL}" ${OL}/><path d="M-14 0l10 10l18 -20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`;
  if(kind==='mood')return b+`<circle r="40" fill="#FFD866" ${OL}/><path d="M-18 -8q6-8 12 0M6 -8q6-8 12 0" stroke="${INK}" stroke-width="5" fill="none"/><path d="M-20 10Q0 32 20 10z" fill="${INK}"/>`;
  if(kind==='bed')return b+heart(RED,.62);
- if(kind==='muscle')return b+`<g transform="scale(.62)">${arm()}</g>`;
+ if(kind==='muscle')return b+`<g transform="scale(.5)">${arm()}</g>`;
  if(kind==='balance')return b+`<g transform="scale(.5)">${scaleSvg()}</g>`;
  return b}
 function scaleSvg(id){return `<path d="M0 -70V70M-50 74H50" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><g ${id?`id="${id}"`:''}><path d="M-110 -60H110" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M-110 -60L-140 0H-80zM110 -60L80 0H140z" fill="none" stroke="${INK}" stroke-width="5"/><path d="M-148 0Q-110 40 -72 0z" fill="${BLUE}" ${OL}/><path d="M72 0Q110 40 148 0z" fill="${PINK}" ${OL}/></g><circle cy="-70" r="14" fill="${YEL}" ${OL}/>`}
@@ -209,3 +213,14 @@ const FLASH=[];
 // helper: draw-on stroke for paths with class 'drw' inside an item, k 0..1
 function drawOn(g,k){g.querySelectorAll('.drw').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():500;p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L*(1-k))})}
 function wob(t,f){return Math.sin(t*(f||9))}
+
+function thinker(){return `<path d="M-140 190C-140 100 -88 74 0 74C88 74 140 100 140 190Z" fill="${TEAL}" ${OL}/>
+<rect x="-24" y="26" width="48" height="56" fill="${SKIN}" ${OL}/>
+<g transform="translate(0 -44)"><ellipse cx="-80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse cx="80" cy="6" rx="15" ry="21" fill="${SKIN}" ${OL}/><ellipse rx="80" ry="92" fill="${SKIN}" ${OL}/>
+<path d="M-82 -8C-92 -92 -38 -112 0 -110C44 -112 96 -92 82 -8C74 -44 64 -56 50 -60L38 -44L22 -62L2 -46L-16 -64L-34 -46L-52 -62C-68 -52 -78 -38 -82 -8z" fill="#2E2620" ${OL}/>
+<path d="M-50 -26Q-34 -46 -14 -34" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M16 -30L50 -38" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="-30" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="32" cy="-4" rx="11" ry="13" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="-26" cy="-9" r="6" fill="${INK}"/><circle cx="36" cy="-9" r="6" fill="${INK}"/>
+<path d="M-14 46Q0 38 18 46" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="-52" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/><ellipse cx="54" cy="24" rx="12" ry="7" fill="#F2A7A0" opacity=".6"/></g>
+<path d="M150 200L44 104" stroke="${INK}" stroke-width="62" stroke-linecap="round"/><path d="M150 200L44 104" stroke="${TEAL}" stroke-width="50" stroke-linecap="round"/>
+<rect x="8" y="76" width="72" height="56" rx="24" fill="${SKIN}" ${OL}/><path d="M24 94H62M24 112H62" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<rect x="6" y="40" width="22" height="50" rx="11" fill="${SKIN}" ${OL}/>`}
