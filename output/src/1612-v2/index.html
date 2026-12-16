@@ -279,7 +279,7 @@ scene({s:0,e:3.8,cam:[[0,1,540,500],[1.7,1.1,540,490],[2.05,1.1,540,490],[2.45,1
   const tb=A(sc,thinkerBody(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
   tb.fn=(it,t)=>{it.R=-2*Math.sin(cl(t/0.5)*Math.PI/2)+1.2*Math.sin(t*2.4)*cl((t-0.6)/0.3)};
   const th=A(sc,thinkerHand(),{x:TX,y:TY,s:TS,at:-1,out:1.95});
-  th.fn=(it,t)=>{const k=eOB(cl((t-0.15)/0.4));it.Y=TY+(1-k)*170;it.O=cl((t-0.1)/0.15)};
+  th.fn=(it,t)=>{it.Y=TY;it.O=1};
   [[330,330,12],[380,280,18],[445,225,24]].forEach(([x,y,r],i)=>A(sc,`<circle r="${r}" fill="#fff" ${OL}/>`,{x,y,at:0.6+i*0.15,an:'pop',out:1.95}));
   const q=A(sc,`<text x="0" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="300" fill="${YEL}" stroke="${INK}" stroke-width="14" paint-order="stroke">?</text>`,{x:880,y:420,at:1.0,an:'stamp',out:1.95,r:10});
   q.fn=(it,t)=>{it.R=10+6*Math.sin(t*3.2);it.S=1+0.04*Math.sin(t*5)};
