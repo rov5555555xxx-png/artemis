@@ -25,7 +25,8 @@ function eyes(m){const k=`stroke="${INK}" stroke-width="6" fill="none" stroke-li
  const br=m==='sad'||m==='tired'?`<path d="M-38 -24l20 -8M38 -24l-20 -8" ${k}/>`:m==='angry'?`<path d="M-38 -30l20 8M38 -30l-20 8" ${k}/>`:`<path d="M-38 -24q10-8 20 -4M38 -24q-10-8 -20 -4" ${k}/>`;
  return e+br}
 // person: origin at feet centre, ~460 tall. o:{g,shirt,pants,hair,mood,armL,armR,belly,tank,age,skin,id}
-function person(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants||'#3B4A6B',hr=o.age==2?'#D9D9DE':(o.hair||'#2E2620');
+function person(o){return `<g style="filter:drop-shadow(0 0 2.5px rgba(255,240,210,.55)) drop-shadow(0 18px 18px rgba(0,0,0,.45))">${person0(o)}</g>`}
+function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants||'#3B4A6B',hr=o.age==2?'#D9D9DE':(o.hair||'#2E2620');
  const W=g==='m'?84:70,bel=o.belly||0;let s='';
  // legs
  s+=`<path d="M-40 -175L-44 -12M40 -175L44 -12" stroke="${INK}" stroke-width="52" stroke-linecap="round"/><path d="M-40 -175L-44 -12M40 -175L44 -12" stroke="${pa}" stroke-width="40" stroke-linecap="round"/>`;
@@ -98,13 +99,15 @@ function buildAll(){const st=$('stage');
   const svg=el('svg',{viewBox:'0 0 1080 1080'},cam);sc.svg=svg;
   const defs=el('defs',{},svg);sc.defs=defs;
   // paper with grid that zooms with the camera
-  const pid='grid'+i;defs.innerHTML=`<pattern id="${pid}" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="${sc.grid||'#E7DCC8'}" stroke-width="2"/></pattern>
+  const pid='grid'+i;defs.innerHTML=`<pattern id="${pid}" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
    <radialGradient id="vig${i}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5A4630" stop-opacity=".16"/></radialGradient>`;
   sc.world=el('g',{id:'w'+i},svg);
-  el('rect',{x:-1200,y:-1200,width:3480,height:3480,fill:sc.bg||CREAM},sc.world);
+  defs.insertAdjacentHTML('beforeend',`<radialGradient id="stu${i}" gradientUnits="userSpaceOnUse" cx="540" cy="450" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>`);
+  el('rect',{x:-1200,y:-1200,width:3480,height:3480,fill:`url(#stu${i})`},sc.world);
   el('rect',{x:-1200,y:-1200,width:3480,height:3480,fill:`url(#${pid})`},sc.world);
+  sc.dust=[];for(let k=0;k<30;k++){const c=el('circle',{r:1.5+rnd()*3.5,fill:k%3?'#F3D9A4':'#fff'},sc.world);sc.dust.push({c,x:-100+rnd()*1280,y:rnd()*1080,v:8+rnd()*20,ph:rnd()*6.28})}
   sc.items=[];sc.lenses=[];sc.top=el('g',{},svg);
-  const v=document.createElement('div');v.style.cssText=`position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,0) 60%,rgba(90,70,48,.16) 100%)`;d.appendChild(v);
+  const v=document.createElement('div');v.style.cssText=`position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)`;d.appendChild(v);
   sc.caps=(sc.caps||[]).map(c=>mkCap(d,c));
   sc.build(sc);
  })}
@@ -129,7 +132,7 @@ let LID=0;
 function lens(sc,o){const id='L'+(LID++);const r=o.r||120,k=o.k||2.2;
  const outer=el('g',{},sc.top);const cp=el('clipPath',{id:id+'c'},sc.defs);const cc=el('circle',{r},cp);
  const glass=el('g',{'clip-path':`url(#${id}c)`},outer);
- el('rect',{x:-3000,y:-3000,width:6000,height:6000,fill:sc.bg||CREAM},glass);
+ el('rect',{x:-3000,y:-3000,width:6000,height:6000,fill:'#2A2D34'},glass);
  const zoom=el('g',{},glass);el('use',{href:'#w'+SC.indexOf(sc)},zoom);const det=G(zoom,o.detail||'');
  el('circle',{r,fill:'rgba(160,210,255,.12)'},glass);
  const rim=G(outer,`<path d="M${r*.72} ${r*.72}L${r*1.45} ${r*1.45}" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M${r*.78} ${r*.78}L${r*1.42} ${r*1.42}" stroke="#8B5A2B" stroke-width="26" stroke-linecap="round"/><circle r="${r}" fill="none" stroke="${INK}" stroke-width="16"/><circle r="${r}" fill="none" stroke="#C9D2DE" stroke-width="7"/><path d="M${-r*.62} ${-r*.3}A${r*.7} ${r*.7} 0 0 1 ${-r*.25} ${-r*.66}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>`);
@@ -167,8 +170,9 @@ window.render=function(t){
   const[s,fx,fy]=camAt(sc.cam,t);const sh=sc.shake?sc.shake(t):0;
   sc.camEl.style.transform=`translate(540px,540px) scale(${s}) translate(${-fx+sh}px,${-fy}px)`;
   if(sc.upd)sc.upd(t,sc);
+  for(const p of sc.dust){const y=((p.y-p.v*t)%1180+1180)%1180-50;p.c.setAttribute('cx',p.x+Math.sin(t*.7+p.ph)*20);p.c.setAttribute('cy',y);p.c.setAttribute('opacity',(.2+.45*Math.abs(Math.sin(t*1.3+p.ph))))}
   sc.items.forEach(it=>itemRender(it,t));sc.lenses.forEach(L=>lensRender(L,t));sc.caps.forEach(c=>capRender(c,t))});
- let f=0;for(const x of FLASH){const d=t-x;if(d>=0&&d<0.25)f=Math.max(f,.55*(1-d/0.25))}$('flash').style.opacity=f};
+ let f=0;for(const x of FLASH){const d=t-x;if(d>=0&&d<0.25)f=Math.max(f,.45*(1-d/0.25))}$('flash').style.opacity=f};
 const FLASH=[];
 // helper: draw-on stroke for paths with class 'drw' inside an item, k 0..1
 function drawOn(g,k){g.querySelectorAll('.drw').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():500;p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L*(1-k))})}
