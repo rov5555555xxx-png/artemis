@@ -95,7 +95,11 @@ function person0(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants
  s+='</g>';return s}
 function faceSwap(g,mood){const f=g.querySelector('.face');if(f&&f.dataset.m!==mood){f.dataset.m=mood;const ch=[...f.children];f.innerHTML=eyes(mood)+ch.filter(c=>c.tagName==='ellipse'&&c.getAttribute('fill')==='#F08C8C').map(c=>c.outerHTML).join('')+mouth(mood)}}
 function jar(w){const h=w*1.866;return `<image href="jar.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" style="filter:drop-shadow(10px 14px 0 rgba(35,40,59,.22))"/>`}
-function arm(c){c=c||SKIN;return `<path d="M-78 52L-78 4C-60 -26 -26 -40 10 -36C14 -60 14 -76 20 -86C30 -104 62 -104 70 -84C78 -64 66 -50 56 -44L58 30C58 46 46 52 30 52z" fill="${c}" ${OL}/><path d="M-50 -14q30 -18 52 -6" stroke="#fff" stroke-width="6" fill="none" opacity=".6" stroke-linecap="round"/>`}
+function arm(c){c=c||SKIN;// flexed arm: upper arm + bicep, raised forearm, fist
+ return `<g transform="translate(0 18) scale(.9)"><path d="M44 44L62 -54" stroke="${INK}" stroke-width="66" stroke-linecap="round"/><path d="M44 44L62 -54" stroke="${c}" stroke-width="54" stroke-linecap="round"/>
+ <path d="M-112 72V24C-100 20 -92 10 -86 -4C-78 -56 -20 -64 4 -18C10 -4 16 8 32 12L54 20C72 30 76 58 60 70C52 76 40 76 24 74z" fill="${c}" ${OL}/><path d="M-112 72V24" stroke="${INK}" stroke-width="10"/>
+ <path d="M-68 -26C-52 -46 -24 -48 -8 -32" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/><path d="M8 -6C14 14 30 22 44 22" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+ <rect x="22" y="-128" width="84" height="74" rx="26" fill="${c}" ${OL}/><path d="M24 -106H58M24 -88H60M26 -70H58" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M58 -118C76 -116 86 -104 84 -88" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`}
 function fat(r){return `<path d="M0 ${-r}C${r*.7} ${-r} ${r} ${-r*.4} ${r} 0C${r} ${r*.7} ${r*.55} ${r} 0 ${r}C${-r*.6} ${r} ${-r} ${r*.6} ${-r} 0C${-r} ${-r*.5} ${-r*.6} ${-r} 0 ${-r}z" fill="#FFD866" stroke="${INK}" stroke-width="${Math.max(3,r/7)}"/><ellipse cx="${-r*.35}" cy="${-r*.35}" rx="${r*.25}" ry="${r*.15}" fill="#fff" opacity=".8"/>`}
 function tmol(c,sz){c=c||BLUE;sz=sz||1;return `<g transform="scale(${sz})"><path d="M0 -30L26 -15V15L0 30L-26 15V-15z" fill="${c}" stroke="${INK}" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#fff">T</text></g>`}
 function male(c){c=c||BLUE;return `<circle cx="-8" cy="8" r="30" fill="none" stroke="${c}" stroke-width="12"/><path d="M14 -14L40 -40M18 -40H40V-18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
@@ -211,49 +215,52 @@ function wob(t,f){return Math.sin(t*(f||9))}
 // ===== scenes: zinc & male hormone, paper-doodle style (voiceover lv_0_20261216091615) =====
 const hy=(t,c)=>`<span class="hy"${c?` style="--hc:${c}"`:''}>${t}</span>`;
 
-// S1 0-3.80 what does this zinc help with? -> male hormone (magnifier on the label)
-scene({s:0,e:3.8,cam:[[0,1,540,500],[1.0,1.03,560,500],[1.5,1.32,690,470],[2.1,1.32,690,470],[2.7,1.15,440,470],[3.8,1.08,470,480]],
+// S1 0-3.80 what does this zinc help with? -> male hormone (jar centred, magnifier on the label)
+scene({s:0,e:3.8,cam:[[0,1,540,500],[1.0,1.02,540,500],[1.5,1.32,540,470],[2.1,1.32,540,470],[2.7,1.12,430,480],[3.8,1.06,450,490]],
  caps:[{at:-1,out:1.75,html:`ซิงค์ตัวนี้ ${hy('ช่วยอะไร?')}`,cls:'big'},{at:1.8,html:`เกี่ยวกับ ${hy('ฮอร์โมนเพศชาย','#9CC2FF')}`}],
  build(sc){
-  A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:690,y:470,at:-1,pulse:3});
-  A(sc,jar(250),{x:690,y:720,at:-1,float:0.3});
-  [[520,250,-14],[880,290,12],[900,620,8]].forEach(([x,y,r],i)=>A(sc,`<circle r="44" fill="#fff" ${OL}/>`+label('?',62,RED).replace('<text','<text y="22"'),{x,y,r,at:-1,float:i*2}));
-  const ar=A(sc,`<path class="drw" d="M560 470C500 400 450 420 410 450" stroke="#D9B98A" stroke-width="8" fill="none" stroke-dasharray="1" stroke-linecap="round"/>`,{at:2.0,an:'fade'});ar.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-2.0)/0.4)));
-  A(sc,`<rect x="-120" y="-120" width="240" height="250" rx="34" fill="#fff" ${OL}/><g transform="translate(0 -30) scale(1.3)">${male()}</g>${label('ฮอร์โมน',34).replace('<text','<text y="70"')}${label('เพศชาย',34,BLUE).replace('<text','<text y="108"')}`,{x:300,y:450,at:2.2,an:'stamp',r:-4});
-  [[200,330],[410,320],[380,590]].forEach(([x,y],i)=>A(sc,tmol(BLUE,.8),{x,y,at:2.5+i*.12,an:'pop',float:i}));
-  lens(sc,{at:0.95,out:2.3,r:120,k:1.9,path:[[0.95,860,330],[1.4,690,470],[2.3,690,470]],detail:''});
+  A(sc,`<circle r="230" fill="rgba(255,226,170,.14)"/><circle r="160" fill="rgba(255,226,170,.2)"/>`,{x:540,y:470,at:-1,pulse:3});
+  A(sc,jar(250),{x:540,y:720,at:-1,float:0.3});
+  [[350,270,-14],[735,255,12],[760,610,8]].forEach(([x,y,r],i)=>A(sc,`<circle r="44" fill="#fff" ${OL}/>`+label('?',62,RED).replace('<text','<text y="22"'),{x,y,r,at:-1,float:i*2}));
+  const ar=A(sc,`<path class="drw" d="M425 480C385 420 350 430 335 455" stroke="#D9B98A" stroke-width="8" fill="none" stroke-dasharray="1" stroke-linecap="round"/>`,{at:2.0,an:'fade'});ar.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-2.0)/0.4)));
+  A(sc,`<rect x="-120" y="-120" width="240" height="250" rx="34" fill="#fff" ${OL}/><g transform="translate(0 -30) scale(1.3)">${male()}</g>${label('ฮอร์โมน',34).replace('<text','<text y="70"')}${label('เพศชาย',34,BLUE).replace('<text','<text y="108"')}`,{x:205,y:460,at:2.2,an:'stamp',r:-4});
+  [[110,320],[305,315],[300,610]].forEach(([x,y],i)=>A(sc,tmol('#FFB020',.8),{x,y,at:2.5+i*.12,an:'pop',float:i}));
+  lens(sc,{at:0.95,out:2.3,r:120,k:1.9,path:[[0.95,720,320],[1.4,540,480],[2.3,540,480]],detail:''});
  }});
 
-// S2 3.80-6.90 women have less male hormone (lens scans man, then woman)
-scene({s:3.8,e:6.9,tr:'slide',bg:'#EEF3FB',grid:'#D9E2F0',cam:[[3.8,1,540,520],[4.3,1.25,360,540],[5.15,1.25,360,540],[5.7,1.25,720,540],[6.5,1.1,560,520],[6.9,1.08,560,520]],
+// S2 3.80-6.90 look at women first: few T; then men: many T (big, countable)
+scene({s:3.8,e:6.9,tr:'slide',cam:[[3.8,1,540,520],[4.3,1.3,330,500],[5.5,1.3,330,500],[6.0,1.3,750,500],[6.45,1.05,540,480],[6.9,1.05,540,480]],
  caps:[{at:4.42,out:5.38,html:`ลองสังเกต ${hy('ผู้หญิง','#FFB6CF')}`},{at:5.42,html:`ผู้หญิง มีฮอร์โมนเพศชาย <span class="rd">น้อยกว่า</span>`,size:60}],
  build(sc){
-  A(sc,person({g:'m',shirt:BLUE,mood:'happy',armR:'hip'}),{x:330,y:780,s:.92,at:3.8});
-  A(sc,person({g:'f',shirt:PINK,pants:'#5B4A7A',hair:'#5A3A26',mood:'neutral',armL:'hip'}),{x:750,y:780,s:.9,at:3.8});
-  A(sc,`<g transform="scale(.8)">${male()}</g>`,{x:200,y:330,at:3.9,an:'pop'});
-  A(sc,`<circle cx="0" cy="-8" r="26" fill="none" stroke="${PINK}" stroke-width="11"/><path d="M0 18V54M-18 38H18" stroke="${PINK}" stroke-width="11" stroke-linecap="round"/>`,{x:880,y:320,at:3.9,an:'pop'});
-  A(sc,chip('T เยอะ',BLUE,'#fff',38),{x:330,y:300,at:4.9,an:'stamp'});
-  A(sc,chip('T น้อย',RED,'#fff',38),{x:750,y:300,at:6.42,an:'stamp',pulse:9});
-  let det='';[[280,480],[340,470],[385,500],[270,540],[330,535],[390,560],[285,600],[345,605],[300,650],[370,640]].forEach(([x,y])=>det+=`<g transform="translate(${x} ${y})">${tmol('#FF9F1C',.42)}</g>`);
-  det+=`<g transform="translate(720 520)">${tmol('#FF9F1C',.42)}</g><g transform="translate(785 585)">${tmol('#FF9F1C',.42)}</g>`;
-  lens(sc,{at:4.2,out:6.75,r:135,k:2.1,path:[[4.2,330,540],[5.15,330,540],[5.7,750,540],[6.75,750,540]],detail:det});
+  A(sc,person({g:'f',shirt:PINK,pants:'#5B4A7A',hair:'#5A3A26',mood:'neutral',armL:'hip'}),{x:330,y:780,s:.9,at:3.8});
+  A(sc,person({g:'m',shirt:BLUE,mood:'happy',armR:'hip'}),{x:750,y:780,s:.92,at:3.8});
+  const TT=c=>`<g transform="scale(1.15)">${tmol(c||'#FFB020')}</g>`;
+  // countable rows above heads
+  [0,1].forEach(i=>A(sc,TT(),{x:300+i*64,y:300,at:4.9+i*0.15,an:'stamp'}));
+  A(sc,chip('น้อย',RED,'#fff',34),{x:330,y:225,at:5.3,an:'pop',pulse:8});
+  for(let i=0;i<6;i++)A(sc,TT(),{x:590+i*64,y:300,at:5.95+i*0.07,an:'stamp'});
+  A(sc,chip('เยอะ',BLUE,'#fff',34),{x:750,y:225,at:6.4,an:'pop',pulse:8});
+  let det='';[[-28,-18],[30,28]].forEach(([x,y])=>det+=`<g transform="translate(${330+x} ${540+y})">${tmol('#FFB020',.5)}</g>`);
+  [[-44,-42],[0,-50],[44,-42],[-52,4],[0,0],[52,4],[-26,46],[26,46]].forEach(([x,y])=>det+=`<g transform="translate(${760+x} ${550+y})">${tmol('#FFB020',.45)}</g>`);
+  lens(sc,{at:4.1,out:6.75,r:140,k:2.0,path:[[4.1,330,540],[5.55,330,540],[5.95,760,550],[6.75,760,550]],detail:det});
  }});
 
-// S3 6.90-10.86 muscle harder to build; fat stores more easily (woman)
-scene({s:6.9,e:10.86,tr:'iris',bg:'#FCEDEA',grid:'#F1D9D3',cam:[[6.9,1,540,520],[7.4,1.3,720,460],[8.75,1.3,720,460],[9.15,1.35,320,560],[10.86,1.4,320,560]],
+// S3 6.90-10.86 muscle harder to build (muscle picture straining, slow progress ring); fat stores easily (lens)
+scene({s:6.9,e:10.86,tr:'iris',cam:[[6.9,1,540,520],[7.4,1.3,700,450],[8.75,1.3,700,450],[9.15,1.35,320,560],[10.86,1.4,320,560]],
  caps:[{at:7.46,out:8.9,html:`กล้ามเนื้อ ${hy('สร้างยากกว่า')}`},{at:8.94,html:`ไขมัน <span class="rd">สะสมง่ายกว่า</span>`}],
  build(sc){
-  const w=A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hold'}),{x:300,y:780,s:.92,at:6.9});
-  A(sc,`<rect x="-60" y="-12" width="120" height="24" rx="10" fill="#8A93A6" ${OL}/><rect x="-80" y="-34" width="30" height="68" rx="8" fill="${INK}"/><rect x="50" y="-34" width="30" height="68" rx="8" fill="${INK}"/>`,{x:300-46,y:780-250*.92,at:6.95,an:'pop',bob:1});
-  // crane
-  A(sc,`<path d="M900 700V250M900 250H560M900 250L840 310M900 320L850 250" stroke="${YEL}" stroke-width="22" stroke-linecap="square"/><path d="M900 700V250H560" stroke="${INK}" stroke-width="5" fill="none"/><rect x="860" y="680" width="80" height="30" fill="${INK}"/><path d="M560 700H960" stroke="#D9B98A" stroke-width="6" stroke-linecap="round"/>`,{at:6.95,an:'fade'});
-  const brick=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-70" y="-28" width="140" height="56" rx="12" fill="#F27D6E" ${OL}/><path d="M-50 -10h100M-50 8h100" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/></g>`;
-  A(sc,brick(650,672)+brick(650,616),{at:6.95,an:'up'});
-  A(sc,chip('กล้ามเนื้อ','#fff',INK,30),{x:650,y:735,at:7.0,an:'pop'});
-  const hook=A(sc,`<line id="rope3" x1="650" y1="250" x2="650" y2="330" stroke="${INK}" stroke-width="5"/><g id="hb3">${brick(650,0)}</g>`,{at:7.1,an:'fade'});
-  hook.fn=(it,t)=>{const k=cl((t-7.3)/3.4);const y=330+(560-330)*k*0.6;$('rope3').setAttribute('y2',y-28);$('hb3').setAttribute('transform',`translate(0 ${y}) rotate(${Math.sin(t*2)*4} 650 0)`)};
-  const dots=A(sc,`<text id="ld3" x="0" y="0" font-family="K" font-weight="900" font-size="46" fill="#fff">ช้า...</text>`,{x:720,y:420,at:7.6,an:'pop'});
-  dots.fn=(it,t)=>{$('ld3').textContent='ช้า'+'.'.repeat(1+Math.floor(t*3)%3)};
+  A(sc,person({g:'f',shirt:YEL,pants:'#5B4A7A',hair:'#5A3A26',mood:'tired',armL:'hold'}),{x:300,y:780,s:.92,at:6.9});
+  A(sc,`<rect x="-60" y="-12" width="120" height="24" rx="10" fill="#8A93A6" ${OL}/><rect x="-80" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/><rect x="50" y="-34" width="30" height="68" rx="8" fill="#5A5E68" ${OL}/>`,{x:300-46,y:780-250*.92,at:6.95,an:'pop',bob:1});
+  // big muscle straining inside a slow progress ring
+  A(sc,`<circle r="200" fill="#16171B" stroke="#D9B98A" stroke-width="6"/><circle r="222" fill="none" stroke="#3A3D44" stroke-width="20"/><circle id="pr3" r="222" fill="none" stroke="${TEAL}" stroke-width="20" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 2000"/>`,{x:720,y:420,at:6.95,an:'pop'});
+  const m=A(sc,`<g transform="scale(1.45)">${arm()}</g>`,{x:720,y:420,at:7.05,an:'pop'});
+  m.fn=(it,t)=>{const e=Math.max(0,t-7.4);it.S=1+0.04*Math.sin(e*3.2)+0.02*e/3;it.R=Math.sin(t*38)*1.2*(e>0?1:0)};
+  A(sc,`<text id="pc3" y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="42" fill="#fff">5%</text>`,{x:720,y:598,at:7.2,an:'pop'});
+  A(sc,chip('สร้างกล้ามเนื้อ','#fff',INK,30),{x:720,y:190,at:7.1,an:'pop'});
+  A(sc,chip('ยาก!',RED,'#fff',40),{x:930,y:250,at:7.95,an:'stamp',pulse:9});
+  for(let i=0;i<5;i++){const d=A(sc,`<path d="M0 -16C8 -4 12 4 12 10A12 12 0 0 1 -12 10C-12 4 -8 -4 0 -16z" fill="#8FD3FF" stroke="${INK}" stroke-width="3"/>`,{x:640+i*45,y:240,at:7.6,an:'fade'});
+   d.fn=(it,t)=>{const c=((t-7.6+i*0.37)%1.2);it.Y=250+c*160;it.X=600+i*55+Math.sin(i)*20;it.O=t<7.6?0:cl(1-c/1.2)}}
+  sc.upd=t=>{const k=cl((t-7.3)/3.4);const p=0.05+0.17*(1-Math.pow(1-k,2));const L=2*Math.PI*222;$('pr3').setAttribute('stroke-dasharray',`${L*p} ${L}`);$('pc3').textContent=Math.round(p*100)+'%'};
   let det='';const FD=[[290,560,16],[340,600,20],[260,620,14],[320,640,18],[365,560,13],[280,520,12],[350,520,15],[300,600,11]];
   FD.forEach(([x,y,r],i)=>det+=`<g class="fd" data-t="${9.1+i*0.18}" transform="translate(${x} ${y})"><g>${fat(r)}</g></g>`);
   const L=lens(sc,{at:8.95,r:140,k:2.0,path:[[8.95,330,580],[10.86,330,580]],detail:det});
@@ -270,13 +277,13 @@ scene({s:10.86,e:13.42,tr:'slide',cam:[[10.86,1.45,230,450],[11.45,1.45,230,450]
   P.forEach(([x,age,mood,armR,lab,ms],i)=>{
    A(sc,person({g:'m',shirt:[TEAL,BLUE,'#8A93A6'][i],mood,armR,age}),{x,y:705,s:.62,at:10.86});
    A(sc,chip(lab,YEL,INK,30),{x,y:372,at:10.9+i*.5,an:'pop'});
-   if(i<2)A(sc,`<circle r="78" fill="#fff" ${OL}/><g transform="translate(4 18) scale(${ms*.7})">${arm()}</g>`,{x,y:262,at:11.0+i*.55,an:'pop',float:i});
+   if(i<2)A(sc,`<circle r="78" fill="#fff" ${OL}/><g transform="scale(${ms*.72})">${arm()}</g>`,{x,y:262,at:11.0+i*.55,an:'pop',float:i});
   });
   A(sc,`<circle r="78" fill="#fff" stroke="${RED}" stroke-width="7"/>`,{x:850,y:262,at:11.9,an:'pop'});
   // crumbling arm pieces
   const pcs=[];for(let i=0;i<7;i++)pcs.push(A(sc,`<path d="M-16 -14L14 -18L20 10L-6 18L-20 4z" fill="${SKIN}" stroke="${INK}" stroke-width="4"/>`,{x:850+(i%3-1)*26,y:252+Math.floor(i/3)*24,at:11.9,an:'pop'}));
   pcs.forEach((p,i)=>{const vx=(rnd()-.5)*160,vy=-60-rnd()*80;p.fn=(it,t)=>{const d=Math.max(0,t-12.45);it.X=it.x+vx*d;it.Y=it.y+vy*d+600*d*d;it.R=d*300*(i%2?1:-1);it.O=d>0?cl(1-(it.Y-380)/200):1}});
-  A(sc,`<g transform="translate(4 18) scale(.5)">${arm('#F1D4BC')}</g>`,{x:850,y:262,at:11.9,an:'pop',out:12.42});
+  A(sc,`<g transform="scale(.52)">${arm('#F1D4BC')}</g>`,{x:850,y:262,at:11.9,an:'pop',out:12.42});
   A(sc,chip('สลาย!',RED,'#fff',40),{x:960,y:180,at:12.5,an:'stamp',pulse:10});
   FLASH.push(12.45);
  }});
@@ -343,51 +350,49 @@ scene({s:24.14,e:26.9,tr:'zoom',bg:'#FFF4D6',grid:'#F2E2B6',cam:[[24.14,1,560,50
   FLASH.push(25.85);
  }});
 
-// S9/S10 beaker: hormone level (normal band, ceiling)
-function beaker(sc,o){// o.id
- A(sc,`<rect x="-120" y="-300" width="240" height="600" rx="30" fill="#fff" ${OL}/>
-  <rect x="-108" y="-288" width="216" height="140" fill="url(#hatch${o.id})"/>
-  <rect id="lq${o.id}" x="-108" y="0" width="216" height="0" fill="${BLUE}" opacity=".85"/>
-  <path id="ws${o.id}" d="" fill="${BLUE}"/>
-  <rect x="-108" y="-148" width="216" height="140" fill="${TEAL}" opacity=".18"/>
-  <path d="M-130 -148H130" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M-130 -8H130" stroke="${TEAL}" stroke-width="6" stroke-dasharray="14 10"/>
-  <path d="M-120 -300V270a30 30 0 0 0 30 30H90a30 30 0 0 0 30 -30V-300" fill="none" stroke="${INK}" stroke-width="10"/>
-  <g font-family="K" font-weight="900" font-size="34">
-   <text x="150" y="-210" fill="#8A93A6">เกินปกติ</text><text x="150" y="-66" fill="${TEAL}">ปกติ</text><text x="150" y="160" fill="${RED}">ต่ำ</text></g>
-  <g transform="translate(-180 120) scale(.8)">${male()}</g>`,{x:500,y:470,at:sc.s,an:'none'});
- sc.defs.insertAdjacentHTML('beforeend',`<pattern id="hatch${o.id}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#F1F1F4"/><path d="M0 0V24" stroke="#D5D7DE" stroke-width="10"/></pattern>`);
- return (lvl,t)=>{// lvl 0..1 of 600px tube (bottom at y=300 local)
-  const h=lvl*588,y=300-12-h+470;$('lq'+o.id).setAttribute('y',y-470+0);$('lq'+o.id).setAttribute('height',h);
-  let d=`M-108 ${y-470}`;for(let x=-108;x<=108;x+=12)d+=`L${x} ${y-470+Math.sin(x/18+t*6)*5}`;d+=`L108 ${y-470+8}L-108 ${y-470+8}z`;$('ws'+o.id).setAttribute('d',d)}}
-function pellets(sc,x0,t0,n,col){for(let i=0;i<n;i++){const it=A(sc,`<ellipse rx="14" ry="10" fill="${col||'#C9CED8'}" stroke="${INK}" stroke-width="4"/>`,{x:x0+(i%3-1)*30,y:60,at:t0+i*0.16,an:'fade'});
- it.fn=(it,t)=>{const d=Math.max(0,t-it.at);it.Y=60+900*d*d;it.R=d*400;it.O=it.Y>380?0:1}}}
+// S9/S10 the original gauge (low / normal / over-normal), with zooms
+function gaugeSvg(id,lowLab){const cx=0,cy=0,R=300;
+ const arc=(a0,a1,col,w)=>{const p0=[cx-R*Math.cos(Math.PI*a0),cy-R*Math.sin(Math.PI*a0)],p1=[cx-R*Math.cos(Math.PI*a1),cy-R*Math.sin(Math.PI*a1)];return `<path d="M${p0[0]} ${p0[1]} A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}" stroke="${col}" stroke-width="${w}" fill="none"/>`};
+ let s=`<defs><pattern id="gh${id}" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#3A3D44"/><rect width="8" height="18" fill="#5A5E68"/></pattern></defs>`;
+ s+=arc(0,1,INK,84)+arc(0,0.33,'#E5484D',70)+arc(0.33,0.72,'#D9B98A',70)+arc(0.72,1,`url(#gh${id})`,70);
+ const lab=(a,txt,col)=>{const r=R+(a>0.9?120:86);return `<text x="${cx-r*Math.cos(Math.PI*a)}" y="${cy-r*Math.sin(Math.PI*a)+14}" text-anchor="middle" font-family="K" font-weight="900" font-size="40" fill="${col}">${txt}</text>`};
+ s+=lab(0.13,lowLab||'ต่ำ','#FF7B7F')+lab(0.525,'ปกติ','#F3D9A4')+lab(0.93,'สูงเกิน','#9AA0AC');
+ s+=`<g id="nd${id}"><path d="M0 0L${-(R-20)} 0" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><circle r="30" fill="#16171B" stroke="#fff" stroke-width="8"/>`;
+ return s}
+const GX=540,GY=610;
+function setNeedle(id,v){$('nd'+id).setAttribute('transform',`rotate(${v*180})`)}
+function gpt(a,r){return [GX-r*Math.cos(Math.PI*a),GY-r*Math.sin(Math.PI*a)]}
+function znFly(sc,x0,y0,t0,n){for(let i=0;i<n;i++){const it=A(sc,`<circle r="24" fill="#E6C68A" stroke="#7A5B2E" stroke-width="4"/><text y="9" text-anchor="middle" font-family="K" font-weight="900" font-size="22" fill="#4A3A1E">Zn</text>`,{x:x0,y:y0,at:t0+i*0.2,an:'pop'});
+ it.fn=(it,t)=>{const k=eIO(cl((t-it.at-0.15)/0.55));it.X=x0+(GX-x0)*k;it.Y=y0+(GY-y0)*k-Math.sin(k*Math.PI)*120;it.S=1-0.6*k;it.O=k>=1?0:1}}}
 
-scene({s:26.9,e:31.18,tr:'slide',cam:[[26.9,1,540,500],[27.9,1,540,500],[28.5,1.5,560,320],[30.3,1.5,560,320],[31.18,1.2,540,420]],
+scene({s:26.9,e:31.18,tr:'slide',cam:[[26.9,1,540,500],[27.9,1,540,500],[28.6,1.5,750,450],[30.3,1.5,750,450],[31.18,1.12,540,480]],
  caps:[{at:26.94,out:27.9,html:`${hy('ต้องบอกก่อน!')}`},{at:27.94,html:`ซิงค์<span class="rd">ไม่ได้</span>ดันเกินปกติ`}],
  build(sc){
-  const lv=beaker(sc,{id:9});
-  A(sc,jar(150),{x:210,y:380,at:27.3,an:'left',r:24});
-  pellets(sc,520,28.3,9);
-  const lid=A(sc,`<rect x="-140" y="-12" width="280" height="24" rx="12" fill="${INK}"/>${label('STOP',30,'#fff').replace('<text','<text y="11"')}`,{x:500,y:470-148,at:29.2,an:'stamp'});
-  A(sc,cross(),{x:500,y:470-220,at:29.9,an:'stamp'});
-  A(sc,chip('คนปกติ',TEAL,'#fff',30),{x:290,y:690,at:27.0,an:'pop'});
-  sc.upd=t=>{const bump=cl((t-29.0)/0.3)*(1-cl((t-29.5)/0.4));lv(0.6+0.05*bump+0.02*Math.sin(t*7)*cl(t-28.5),t)};
+  A(sc,gaugeSvg(9),{x:GX,y:GY,at:26.9});
+  A(sc,chip('คนปกติ',TEAL,'#fff',32),{x:330,y:250,at:27.0,an:'pop'});
+  A(sc,jar(140),{x:150,y:340,at:27.3,an:'left',r:-14});
+  znFly(sc,190,240,28.1,4);
+  const [bx,by]=gpt(0.72,300);
+  A(sc,`<g transform="rotate(${0.72*180-90})"><rect x="-14" y="-62" width="28" height="124" rx="10" fill="#fff" ${OL}/></g>`,{x:bx,y:by,at:27.5,an:'pop'});
+  A(sc,chip('STOP',RED,'#fff',30),{x:bx+40,y:by-90,at:28.9,an:'stamp'});
+  const [xx,xy]=gpt(0.86,300);A(sc,cross(),{x:xx,y:xy,at:29.9,an:'stamp',s:1.3});
+  sc.upd=t=>{let v=0.52;const p=cl((t-28.3)/0.9);v+=0.18*eOC(p);const b=cl((t-29.2)/0.5);if(t>29.2)v=0.70-0.14*eOB(b)+0.02*Math.sin((t-29.2)*20)*Math.exp(-(t-29.2)*4);setNeedle(9,v)};
   sc.shake=t=>(t>29.2&&t<29.45)?Math.sin(t*90)*6:0;
  }});
 
-scene({s:31.18,e:37.84,tr:'iris',bg:'#EAF6F0',grid:'#CFE7DC',cam:[[31.18,1.45,540,640],[32.6,1.45,540,640],[34.0,1.45,540,390],[35.2,1.45,540,390],[35.9,1,540,500],[37.84,1.05,540,500]],
+scene({s:31.18,e:37.84,tr:'iris',cam:[[31.18,1.5,330,520],[32.6,1.5,330,520],[33.4,1.5,420,420],[34.3,1.5,540,360],[35.3,1.5,540,360],[35.9,1.0,540,480],[37.84,1.04,540,480]],
  caps:[{at:31.22,out:32.15,html:`แต่ใน<span class="rd">คนที่ขาด</span>`},{at:32.18,out:34.4,html:`ช่วยยก${hy('กลับขึ้นมา')}`},{at:34.46,html:`อยู่ใน<span class="tl">จุดที่ควรเป็น</span>`}],
  build(sc){
-  const lv=beaker(sc,{id:10});
-  A(sc,chip('คนที่ขาด',RED,'#fff',32),{x:300,y:690,at:31.3,an:'stamp',out:35.4});
-  pellets(sc,520,32.2,10,'#E8EAEF');
-  A(sc,jar(150),{x:210,y:420,at:31.9,an:'left',r:24});
-  const up=A(sc,`<path d="M0 50V-40M-30 -10L0 -44L30 -10" stroke="${TEAL}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:690,y:560,at:32.7,an:'pop',out:34.2});up.fn=(it,t)=>{it.Y=560-260*eIO(cl((t-32.7)/1.3))};
-  A(sc,check(),{x:500,y:470-78,at:34.5,an:'stamp'});
-  [[400,330],[610,350],[480,260]].forEach(([x,y],i)=>A(sc,star(18,YEL),{x,y,at:34.6+i*.1,an:'pop',spin:90}));
-  A(sc,person({g:'m',shirt:TEAL,mood:'happy',armL:'thumb'}),{x:200,y:800,s:.75,at:35.6,an:'left'});
-  A(sc,chip('ปกติแล้ว!',TEAL,'#fff',30),{x:850,y:620,at:35.8,an:'pop',pulse:6});
-  sc.upd=t=>lv(0.16+0.46*eIO(cl((t-32.7)/1.3))+0.015*Math.sin(t*5),t);
+  A(sc,gaugeSvg(10,'ขาด'),{x:GX,y:GY,at:31.18});
+  A(sc,chip('คนที่ขาด',RED,'#fff',32),{x:250,y:360,at:31.3,an:'stamp',out:35.4});
+  A(sc,jar(140),{x:920,y:340,at:31.9,an:'right',r:14});
+  znFly(sc,880,250,32.2,5);
+  const up=A(sc,`<path d="M0 50V-40M-30 -10L0 -44L30 -10" stroke="${TEAL}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:300,y:560,at:32.7,an:'pop',out:34.3});up.fn=(it,t)=>{const k=eIO(cl((t-32.7)/1.4));const [x,y]=gpt(0.2+0.38*k,170);it.X=x;it.Y=y};
+  A(sc,check(),{x:GX+120,y:GY-450,at:34.4,an:'stamp',s:1.2});
+  [[420,250],[660,250],[540,170]].forEach(([x,y],i)=>A(sc,star(18,YEL),{x,y,at:34.5+i*.1,an:'pop',spin:90}));
+  A(sc,person({g:'m',shirt:TEAL,mood:'happy',armL:'thumb'}),{x:170,y:830,s:.7,at:35.6,an:'left'});
+  A(sc,chip('ปกติแล้ว!',TEAL,'#fff',32),{x:880,y:700,at:35.8,an:'pop',pulse:6});
+  sc.upd=t=>{const k=eIO(cl((t-32.7)/1.4));setNeedle(10,0.12+0.38*k+0.01*Math.sin(t*6)*cl(t-34.1))};
  }});
 
 // S11 37.84-43.50 low zinc -> low hormone; this one boosts it back (battery charge)
