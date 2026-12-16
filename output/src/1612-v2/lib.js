@@ -1,0 +1,175 @@
+// ===== engine: paper-doodle 1:1 (16/12/26) =====
+const INK='#23283B',RED='#E5483A',YEL='#F6B83C',TEAL='#2BB3A3',BLUE='#4A7BE0',PINK='#F28DB2',SKIN='#F7C9A3',CREAM='#FBF5EA';
+const NS='http://www.w3.org/2000/svg';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eOC=p=>1-Math.pow(1-p,3);
+const eOB=p=>{const c1=2.0,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBn=p=>{const n=7.5625,d=2.75;if(p<1/d)return n*p*p;if(p<2/d)return n*(p-=1.5/d)*p+.75;if(p<2.5/d)return n*(p-=2.25/d)*p+.9375;return n*(p-=2.625/d)*p+.984375};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const $=id=>document.getElementById(id);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function G(parent,html,id){const g=el('g',id?{id}:{},parent);g.innerHTML=html||'';return g}
+
+// ---------- drawing ----------
+const OL=`stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`;
+function mouth(m){const k=`stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"`;
+ if(m==='happy')return `<path d="M-22 26Q0 50 22 26z" fill="${INK}"/><path d="M-11 38q11 8 22 0" fill="#F07C7C"/>`;
+ if(m==='sad')return `<path d="M-18 40q18-16 36 0" ${k}/>`;
+ if(m==='wow')return `<ellipse cx="0" cy="34" rx="10" ry="13" fill="${INK}"/>`;
+ if(m==='tired')return `<path d="M-16 36q8-5 16 0t16 0" ${k}/>`;
+ if(m==='grin')return `<path d="M-26 24Q0 56 26 24z" fill="#fff" ${OL}/>`;
+ return `<path d="M-15 34q15 7 30 0" ${k}/>`}
+function eyes(m){const k=`stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"`;
+ let e=m==='happy'||m==='grin'?`<path d="M-34 -2q10-12 20 0M14 -2q10-12 20 0" ${k}/>`:m==='tired'?`<path d="M-34 0h20M14 0h20" ${k}/>`:`<ellipse cx="-24" cy="-2" rx="7" ry="9" fill="${INK}"/><ellipse cx="24" cy="-2" rx="7" ry="9" fill="${INK}"/>`;
+ const br=m==='sad'||m==='tired'?`<path d="M-38 -24l20 -8M38 -24l-20 -8" ${k}/>`:m==='angry'?`<path d="M-38 -30l20 8M38 -30l-20 8" ${k}/>`:`<path d="M-38 -24q10-8 20 -4M38 -24q-10-8 -20 -4" ${k}/>`;
+ return e+br}
+// person: origin at feet centre, ~460 tall. o:{g,shirt,pants,hair,mood,armL,armR,belly,tank,age,skin,id}
+function person(o){const g=o.g||'m',sk=o.skin||SKIN,sh=o.shirt||TEAL,pa=o.pants||'#3B4A6B',hr=o.age==2?'#D9D9DE':(o.hair||'#2E2620');
+ const W=g==='m'?84:70,bel=o.belly||0;let s='';
+ // legs
+ s+=`<path d="M-40 -175L-44 -12M40 -175L44 -12" stroke="${INK}" stroke-width="52" stroke-linecap="round"/><path d="M-40 -175L-44 -12M40 -175L44 -12" stroke="${pa}" stroke-width="40" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="-50" cy="-6" rx="34" ry="16" fill="${INK}"/><ellipse cx="50" cy="-6" rx="34" ry="16" fill="${INK}"/>`;
+ // long hair back (f)
+ if(g==='f')s+=`<path d="M-66 -430C-80 -350 -78 -300 -60 -268L60 -268C78 -300 80 -350 66 -430z" fill="${hr}" ${OL}/>`;
+ // arms (behind torso for 'down', drawn twice: sleeve + skin)
+ const SH=[[-W+10,-318],[W-10,-318]];
+ const pose={down:[[-W-14,-235],[-W-18,-150]],up:[[-W-30,-395],[-W-10,-475]],flex:[[-W-70,-300],[-W-58,-392]],hip:[[-W-50,-248],[-W+6,-205]],hold:[[-W-30,-235],[-W+30,-250]],thumb:[[-W-40,-250],[-W-34,-330]],wave:[[-W-60,-360],[-W-50,-450]],point:[[-W-70,-320],[-W-150,-345]]};
+ const arm=(sd,k)=>{const P=pose[k||'down'];const [sx,sy]=sd<0?SH[0]:SH[1];const ex=sd<0?P[0][0]:-P[0][0],ey=P[0][1],hx=sd<0?P[1][0]:-P[1][0],hy=P[1][1];
+  let h=`<path d="M${sx} ${sy}L${ex} ${ey}L${hx} ${hy}" stroke="${INK}" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  h+=`<path d="M${sx} ${sy}L${ex} ${ey}L${hx} ${hy}" stroke="${sk}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(!o.tank)h+=`<path d="M${sx} ${sy}L${sx+(ex-sx)*.45} ${sy+(ey-sy)*.45}" stroke="${sh}" stroke-width="30" stroke-linecap="round"/>`;
+  if(k==='flex')h+=`<ellipse cx="${(sx+ex)/2}" cy="${(sy+ey)/2-14}" rx="26" ry="18" fill="${sk}" stroke="${INK}" stroke-width="5"/>`;
+  h+=`<circle cx="${hx}" cy="${hy}" r="21" fill="${sk}" stroke="${INK}" stroke-width="6"/>`;
+  if(k==='thumb')h+=`<rect x="${hx-9}" y="${hy-50}" width="18" height="38" rx="9" fill="${sk}" stroke="${INK}" stroke-width="5"/>`;
+  return h};
+ s+=arm(-1,o.armL)+arm(1,o.armR);
+ // torso
+ const bw=W+bel*34;
+ if(o.tank){s+=`<path d="M${-W} -320Q${-W-4} -330 ${-W+16} -338L${W-16} -338Q${W+4} -330 ${W} -320L${bw} -230Q${bw+6} -170 ${W-6} -160L${-W+6} -160Q${-bw-6} -170 ${-bw} -230z" fill="${sk}" ${OL}/>`;
+  s+=`<path d="M${-W+18} -336L${-W+30} -250Q0 ${-236+bel*20} ${W-30} -250L${W-18} -336" fill="none" stroke="${INK}" stroke-width="4" opacity=".0"/>`;
+  s+=`<path d="M-30 -300q30 14 60 0M-14 -252q14 8 28 0" stroke="${INK}" stroke-width="4" fill="none" opacity=".35"/>`;
+  s+=`<circle cx="0" cy="${-205+bel*6}" r="5" fill="${INK}" opacity=".6"/>`;
+  s+=`<path d="M${-W-6} -190Q0 -170 ${W+6} -190L${W+2} -160L${-W-2} -160z" fill="${pa}" ${OL}/>`}
+ else s+=`<path d="M${-W} -318Q${-W} -340 ${-W+22} -340L${W-22} -340Q${W} -340 ${W} -318L${bw} -230Q${bw+6} -168 ${W-4} -160L${-W+4} -160Q${-bw-6} -168 ${-bw} -230z" fill="${sh}" ${OL}/><path d="M-26 -340q26 26 52 0" fill="${sk}" ${OL}/>`;
+ // neck + head
+ s+=`<rect x="-18" y="-372" width="36" height="40" fill="${sk}" ${OL}/>`;
+ s+=`<g transform="translate(0 -430)"><ellipse cx="-62" cy="4" rx="13" ry="18" fill="${sk}" ${OL}/><ellipse cx="62" cy="4" rx="13" ry="18" fill="${sk}" ${OL}/><ellipse rx="62" ry="70" fill="${sk}" ${OL}/>`;
+ if(g==='m')s+=`<path d="M-64 -6C-72 -70 -30 -86 0 -84C34 -86 74 -70 64 -6C58 -34 50 -42 40 -46L30 -34L18 -48L2 -36L-12 -50L-26 -36L-40 -48C-52 -40 -60 -30 -64 -6z" fill="${hr}" ${OL}/>`;
+ else s+=`<path d="M-64 0C-74 -78 74 -78 64 0C58 -30 30 -50 4 -44C-14 -30 -40 -24 -64 0z" fill="${hr}" ${OL}/>`;
+ if(o.age==1)s+=`<path d="M-62 -8q4-14 10-20M62 -8q-4-14 -10-20" stroke="#D9D9DE" stroke-width="8" stroke-linecap="round"/>`;
+ if(o.age==2)s+=`<path d="M-30 -34q30-8 60 0" stroke="${INK}" stroke-width="3" fill="none" opacity=".4"/><g fill="none" stroke="${INK}" stroke-width="5"><circle cx="-24" cy="-2" r="18"/><circle cx="24" cy="-2" r="18"/><path d="M-6 -2h12"/></g>`;
+ s+=`<g class="face">${eyes(o.mood)}<ellipse cx="-40" cy="22" rx="12" ry="7" fill="#F08C8C" opacity=".55"/><ellipse cx="40" cy="22" rx="12" ry="7" fill="#F08C8C" opacity=".55"/>${mouth(o.mood)}</g>`;
+ if(o.age==2)s+=`<path d="M-50 30q6 6 4 14M50 30q-6 6 -4 14" stroke="${INK}" stroke-width="3" fill="none" opacity=".4"/>`;
+ s+='</g>';return s}
+function faceSwap(g,mood){const f=g.querySelector('.face');if(f&&f.dataset.m!==mood){f.dataset.m=mood;const ch=[...f.children];f.innerHTML=eyes(mood)+ch.filter(c=>c.tagName==='ellipse'&&c.getAttribute('fill')==='#F08C8C').map(c=>c.outerHTML).join('')+mouth(mood)}}
+function jar(w){const h=w*1.866;return `<image href="jar.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}" style="filter:drop-shadow(10px 14px 0 rgba(35,40,59,.22))"/>`}
+function arm(c){c=c||SKIN;return `<path d="M-78 52L-78 4C-60 -26 -26 -40 10 -36C14 -60 14 -76 20 -86C30 -104 62 -104 70 -84C78 -64 66 -50 56 -44L58 30C58 46 46 52 30 52z" fill="${c}" ${OL}/><path d="M-50 -14q30 -18 52 -6" stroke="#fff" stroke-width="6" fill="none" opacity=".6" stroke-linecap="round"/>`}
+function fat(r){return `<path d="M0 ${-r}C${r*.7} ${-r} ${r} ${-r*.4} ${r} 0C${r} ${r*.7} ${r*.55} ${r} 0 ${r}C${-r*.6} ${r} ${-r} ${r*.6} ${-r} 0C${-r} ${-r*.5} ${-r*.6} ${-r} 0 ${-r}z" fill="#FFD866" stroke="${INK}" stroke-width="${Math.max(3,r/7)}"/><ellipse cx="${-r*.35}" cy="${-r*.35}" rx="${r*.25}" ry="${r*.15}" fill="#fff" opacity=".8"/>`}
+function tmol(c,sz){c=c||BLUE;sz=sz||1;return `<g transform="scale(${sz})"><path d="M0 -30L26 -15V15L0 30L-26 15V-15z" fill="${c}" stroke="${INK}" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#fff">T</text></g>`}
+function male(c){c=c||BLUE;return `<circle cx="-8" cy="8" r="30" fill="none" stroke="${c}" stroke-width="12"/><path d="M14 -14L40 -40M18 -40H40V-18" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+function heart(c,r){c=c||RED;r=r||1;return `<path transform="scale(${r})" d="M0 34C-40 6 -60 -12 -60 -34C-60 -54 -44 -66 -28 -66C-14 -66 -4 -58 0 -48C4 -58 14 -66 28 -66C44 -66 60 -54 60 -34C60 -12 40 6 0 34z" fill="${c}" ${OL}/><path transform="scale(${r})" d="M-40 -40q6-12 18-12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>`}
+function battery(id){return `<rect x="-80" y="-40" width="150" height="80" rx="16" fill="#fff" ${OL}/><rect x="72" y="-16" width="16" height="32" rx="5" fill="${INK}"/><rect id="${id}" x="-68" y="-28" width="126" height="56" rx="8" fill="${TEAL}"/>`}
+function check(c){return `<circle r="40" fill="${c||TEAL}" ${OL}/><path d="M-18 0l12 13l24 -26" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+function cross(){return `<circle r="40" fill="${RED}" ${OL}/><path d="M-15 -15l30 30M15 -15l-30 30" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`}
+function chip(t,bg,fg,fs){fs=fs||34;const w=t.length*fs*0.55+50;return `<rect x="${-w/2}" y="${-fs*0.8}" width="${w}" height="${fs*1.6}" rx="${fs*0.8}" fill="${bg||YEL}" ${OL}/><text x="0" y="${fs*0.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fg||INK}">${t}</text>`}
+function label(t,fs,fill,stroke){return `<text text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||40}" fill="${fill||INK}" ${stroke?`stroke="${stroke}" stroke-width="10" paint-order="stroke fill"`:''}>${t}</text>`}
+function star(r,c){r=r||16;return `<path d="M0 ${-r}C${r*.12} ${-r*.3} ${r*.3} ${-r*.12} ${r} 0C${r*.3} ${r*.12} ${r*.12} ${r*.3} 0 ${r}C${-r*.12} ${r*.3} ${-r*.3} ${r*.12} ${-r} 0C${-r*.3} ${-r*.12} ${-r*.12} ${-r*.3} 0 ${-r}z" fill="${c||YEL}" stroke="${INK}" stroke-width="3"/>`}
+function iconFace(kind){// round badge icons for benefit cards
+ const b=`<circle r="62" fill="#FFF3E3" ${OL}/>`;
+ if(kind==='acne')return b+`<circle r="40" fill="${SKIN}" ${OL}/><circle cx="-14" cy="-6" r="5" fill="${INK}"/><circle cx="14" cy="-6" r="5" fill="${INK}"/><path d="M-10 16q10 -6 20 0" stroke="${INK}" stroke-width="4" fill="none"/><circle cx="-22" cy="10" r="5" fill="${RED}"/><circle cx="24" cy="6" r="4" fill="${RED}"/><circle cx="4" cy="-22" r="4" fill="${RED}"/>`;
+ if(kind==='skin')return b+`<circle r="40" fill="${SKIN}" ${OL}/><path d="M-18 -4q6-8 12 0M6 -4q6-8 12 0" stroke="${INK}" stroke-width="4" fill="none"/><path d="M-12 14q12 10 24 0" stroke="${INK}" stroke-width="4" fill="none"/>${star(10,'#fff').replace('<path','<path transform="translate(26 -26)"')}`;
+ if(kind==='hair')return b+`<path d="M-40 40C-50 -10 -36 -44 0 -46C36 -44 50 -10 40 40L28 40C30 0 20 -18 0 -20C-20 -18 -30 0 -28 40z" fill="#3A2A20" ${OL}/><ellipse cx="0" cy="4" rx="26" ry="32" fill="${SKIN}" ${OL}/>`;
+ if(kind==='nail')return b+`<rect x="-22" y="-40" width="44" height="84" rx="22" fill="${SKIN}" ${OL}/><rect x="-14" y="-32" width="28" height="34" rx="12" fill="#FFB6C8" ${OL}/>`;
+ if(kind==='shield')return b+`<path d="M0 -44L36 -30V0C36 22 20 36 0 44C-20 36 -36 22 -36 0V-30z" fill="${TEAL}" ${OL}/><path d="M-14 0l10 10l18 -20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ if(kind==='mood')return b+`<circle r="40" fill="#FFD866" ${OL}/><path d="M-18 -8q6-8 12 0M6 -8q6-8 12 0" stroke="${INK}" stroke-width="5" fill="none"/><path d="M-20 10Q0 32 20 10z" fill="${INK}"/>`;
+ if(kind==='bed')return b+heart(RED,.62);
+ if(kind==='muscle')return b+`<g transform="scale(.62)">${arm()}</g>`;
+ if(kind==='balance')return b+`<g transform="scale(.5)">${scaleSvg()}</g>`;
+ return b}
+function scaleSvg(id){return `<path d="M0 -70V70M-50 74H50" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><g ${id?`id="${id}"`:''}><path d="M-110 -60H110" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M-110 -60L-140 0H-80zM110 -60L80 0H140z" fill="none" stroke="${INK}" stroke-width="5"/><path d="M-148 0Q-110 40 -72 0z" fill="${BLUE}" ${OL}/><path d="M72 0Q110 40 148 0z" fill="${PINK}" ${OL}/></g><circle cy="-70" r="14" fill="${YEL}" ${OL}/>`}
+
+// ---------- scene framework ----------
+const SC=[];
+function scene(o){SC.push(o);return o}
+function buildAll(){const st=$('stage');
+ SC.forEach((sc,i)=>{const d=document.createElement('div');d.className='scene';st.appendChild(d);sc.el=d;
+  const cam=document.createElement('div');cam.className='cam';d.appendChild(cam);sc.camEl=cam;
+  const svg=el('svg',{viewBox:'0 0 1080 1080'},cam);sc.svg=svg;
+  const defs=el('defs',{},svg);sc.defs=defs;
+  // paper with grid that zooms with the camera
+  const pid='grid'+i;defs.innerHTML=`<pattern id="${pid}" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="${sc.grid||'#E7DCC8'}" stroke-width="2"/></pattern>
+   <radialGradient id="vig${i}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5A4630" stop-opacity=".16"/></radialGradient>`;
+  sc.world=el('g',{id:'w'+i},svg);
+  el('rect',{x:-1200,y:-1200,width:3480,height:3480,fill:sc.bg||CREAM},sc.world);
+  el('rect',{x:-1200,y:-1200,width:3480,height:3480,fill:`url(#${pid})`},sc.world);
+  sc.items=[];sc.lenses=[];sc.top=el('g',{},svg);
+  const v=document.createElement('div');v.style.cssText=`position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,0) 60%,rgba(90,70,48,.16) 100%)`;d.appendChild(v);
+  sc.caps=(sc.caps||[]).map(c=>mkCap(d,c));
+  sc.build(sc);
+ })}
+// animated item in world coords. o:{at,an,out,x,y,s,r,float,bob,spin,pulse,layer}
+function A(sc,html,o){const outer=el('g',{},o.layer||sc.world);const inner=G(outer,html);const it={g:outer,inner,...o};it.x=o.x||0;it.y=o.y||0;it.s=o.s||1;it.r=o.r||0;sc.items.push(it);return it}
+const DUR={fade:.35,pop:.42,stamp:.36,up:.45,down:.45,left:.5,right:.5,drop:.7,grow:.5,none:0.01};
+function animT(an,p){switch(an){case'fade':return[eOC(p),0,0,1,0];case'pop':return[cl(p*4),0,0,p<=0?0:eOB(p),0];
+ case'stamp':{const e=eOB(p);return[cl(p*5),0,0,1.8-0.8*e,-10*(1-e)]}case'up':{const e=eOB(p);return[cl(p*3),0,140*(1-e),1,0]}case'down':{const e=eOB(p);return[cl(p*3),0,-140*(1-e),1,0]}
+ case'left':{const e=eOB(p);return[cl(p*3),-360*(1-e),0,1,0]}case'right':{const e=eOB(p);return[cl(p*3),360*(1-e),0,1,0]}case'drop':return[cl(p*5),0,-700*(1-eBn(p)),1,0];
+ case'grow':return[cl(p*3),0,0,eOC(p),0]}return[1,0,0,1,0]}
+function itemRender(it,t){const at=it.at??-9;const an=it.an||'none';const p=cl((t-at)/(DUR[an]||.4));let[o,dx,dy,s,r]=t<at?[0,0,0,1,0]:animT(an,p);
+ if(it.out!=null){const k=cl((t-it.out)/0.28);if(k>0){o*=1-k;s*=1-.25*k;dy-=30*eIO(k)}}
+ if(it.float!=null){dy+=Math.sin(t*2.2+it.float)*9;r+=Math.sin(t*1.7+it.float)*2.5}
+ if(it.bob!=null){dy+=-Math.abs(Math.sin(t*3.6+it.bob))*12}
+ if(it.spin)r+=t*it.spin;
+ if(it.pulse&&t>at+0.4)s*=1+0.05*Math.sin((t-at)*it.pulse);
+ if(it.fn)it.fn(it,t);
+ const X=(it.X??it.x)+dx,Y=(it.Y??it.y)+dy,S=s*(it.S??it.s),R=r+(it.R??it.r);
+ it.g.setAttribute('transform',`translate(${X} ${Y}) rotate(${R}) scale(${S})`);it.g.setAttribute('opacity',o*(it.O??1))}
+// magnifier lens: shows world zoomed + a hidden detail layer. o:{at,out,k,r,path:[[t,x,y]],detail}
+let LID=0;
+function lens(sc,o){const id='L'+(LID++);const r=o.r||120,k=o.k||2.2;
+ const outer=el('g',{},sc.top);const cp=el('clipPath',{id:id+'c'},sc.defs);const cc=el('circle',{r},cp);
+ const glass=el('g',{'clip-path':`url(#${id}c)`},outer);
+ el('rect',{x:-3000,y:-3000,width:6000,height:6000,fill:sc.bg||CREAM},glass);
+ const zoom=el('g',{},glass);el('use',{href:'#w'+SC.indexOf(sc)},zoom);const det=G(zoom,o.detail||'');
+ el('circle',{r,fill:'rgba(160,210,255,.12)'},glass);
+ const rim=G(outer,`<path d="M${r*.72} ${r*.72}L${r*1.45} ${r*1.45}" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M${r*.78} ${r*.78}L${r*1.42} ${r*1.42}" stroke="#8B5A2B" stroke-width="26" stroke-linecap="round"/><circle r="${r}" fill="none" stroke="${INK}" stroke-width="16"/><circle r="${r}" fill="none" stroke="#C9D2DE" stroke-width="7"/><path d="M${-r*.62} ${-r*.3}A${r*.7} ${r*.7} 0 0 1 ${-r*.25} ${-r*.66}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>`);
+ const L={outer,cc,zoom,det,rim,k,r,...o};sc.lenses.push(L);return L}
+function lensRender(L,t){const at=L.at??-9;let o=cl((t-at)/0.3);if(L.out!=null)o*=1-cl((t-L.out)/0.3);
+ if(o<=0){L.outer.setAttribute('opacity',0);return}
+ const P=L.path;let x=P[0][1],y=P[0][2];for(let i=0;i<P.length;i++){if(t>=P[i][0]){x=P[i][1];y=P[i][2];if(i+1<P.length){const q=eIO(cl((t-P[i][0])/Math.max(.01,(P[i+1][0]-P[i][0])*.6)));x+= (P[i+1][1]-x)*0*q;}}}
+ // smooth path: ease between keyframes
+ for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(t>=a[0]&&t<b[0]){const q=eIO(cl((t-a[0])/(b[0]-a[0])));x=a[1]+(b[1]-a[1])*q;y=a[2]+(b[2]-a[2])*q}}
+ if(t>=P[P.length-1][0]){x=P[P.length-1][1];y=P[P.length-1][2]}
+ const s=eOB(cl((t-at)/0.4))*(1-.2*(L.out!=null?cl((t-L.out)/0.3):0));
+ L.outer.setAttribute('opacity',o);L.outer.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+ L.zoom.setAttribute('transform',`scale(${L.k}) translate(${-x} ${-y})`);L.x=x;L.y=y;if(L.fn)L.fn(L,t)}
+// captions: {at,out,html,cls,y,rot,size}
+const seg=new Intl.Segmenter('th',{granularity:'grapheme'});
+function mkCap(parent,c){const d=document.createElement('div');d.className='cap '+(c.cls||'');d.innerHTML=c.html;if(c.y)d.style.top=c.y+'px';if(c.size)d.style.fontSize=c.size+'px';
+ const gs=[];const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();for(const {segment} of seg.segment(ch.textContent)){const s=document.createElement('span');s.className='g';s.textContent=segment===' '?'\u00A0':segment;f.appendChild(s);gs.push(s)}ch.replaceWith(f)}else walk(ch)})};walk(d);
+ parent.appendChild(d);return{d,gs,hy:[...d.querySelectorAll('.hy')],...c}}
+function capRender(c,t){const vis=t>=c.at;const ok=c.out!=null?cl((t-c.out)/0.22):0;if(!vis||ok>=1){c.d.style.opacity=0;return}
+ const p=cl((t-c.at)/0.32);const sc=(p<=0?0:eOB(p))*(1-.15*ok);const rot=(c.rot??-1.5)+Math.sin(t*2)*0.4;
+ c.d.style.opacity=1-ok;c.d.style.transform=`translate(-50%,${-30*ok}px) rotate(${rot}deg) scale(${sc})`;
+ const st=Math.min(0.035,0.5/Math.max(1,c.gs.length));c.gs.forEach((g,i)=>{const q=cl((t-c.at-0.05-i*st)/0.18);g.style.opacity=q;g.style.transform=`translateY(${(1-eOB(q))*24}px)`});
+ c.hy.forEach((h,i)=>{const q=eIO(cl((t-c.at-0.3-i*0.15)/0.35));h.style.backgroundSize=`${q*100}% 100%`})}
+function camAt(keys,t){if(!keys||!keys.length)return[1,540,540];if(t<=keys[0][0])return keys[0].slice(1);for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t<=b[0]){const p=eIO(cl((t-a[0])/(b[0]-a[0])));return[1,2,3].map(j=>a[j]+(b[j]-a[j])*p)}}return keys[keys.length-1].slice(1)}
+const TR=0.45;
+window.render=function(t){
+ SC.forEach((sc,i)=>{const nx=SC[i+1];const tail=nx&&nx.tr?TR:0;const on=t>=sc.s-0.001&&t<sc.e+tail;sc.el.style.display=on?'block':'none';if(!on)return;
+  const q=cl((t-sc.s)/TR);let tf='',clip='none';
+  if(sc.tr==='slide')tf=`translateX(${(1-eOC(q))*1080}px) rotate(${(1-eOC(q))*4}deg)`;
+  else if(sc.tr==='iris')clip=`circle(${eIO(q)*75}% at ${sc.irisX||50}% ${sc.irisY||45}%)`;
+  else if(sc.tr==='zoom')tf=`scale(${1.35-0.35*eOC(q)})`;
+  else if(sc.tr==='up')tf=`translateY(${(1-eOC(q))*1080}px)`;
+  sc.el.style.transform=tf;sc.el.style.clipPath=q<1?clip:'none';sc.el.style.opacity=sc.tr==='zoom'?q:1;sc.el.style.zIndex=i;
+  sc.el.style.boxShadow=q<1&&sc.tr==='slide'?'-30px 0 40px rgba(0,0,0,.25)':'none';
+  const[s,fx,fy]=camAt(sc.cam,t);const sh=sc.shake?sc.shake(t):0;
+  sc.camEl.style.transform=`translate(540px,540px) scale(${s}) translate(${-fx+sh}px,${-fy}px)`;
+  if(sc.upd)sc.upd(t,sc);
+  sc.items.forEach(it=>itemRender(it,t));sc.lenses.forEach(L=>lensRender(L,t));sc.caps.forEach(c=>capRender(c,t))});
+ let f=0;for(const x of FLASH){const d=t-x;if(d>=0&&d<0.25)f=Math.max(f,.55*(1-d/0.25))}$('flash').style.opacity=f};
+const FLASH=[];
+// helper: draw-on stroke for paths with class 'drw' inside an item, k 0..1
+function drawOn(g,k){g.querySelectorAll('.drw').forEach(p=>{const L=p.getTotalLength?p.getTotalLength():500;p.setAttribute('stroke-dasharray',L);p.setAttribute('stroke-dashoffset',L*(1-k))})}
+function wob(t,f){return Math.sin(t*(f||9))}
