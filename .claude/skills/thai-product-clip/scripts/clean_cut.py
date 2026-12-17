@@ -1,5 +1,5 @@
 # Clean product cutout: smooth straight vector edges, no halo, smooth surface, 2x upscale.
-# usage: python3 -I clean_cut.py <src image> <out.png> [scale=2] [eps=2.0]
+# usage: python3 -I clean_cut.py <src image> <out.png> [scale=2] [eps=2.0] [corner_radius_px=8]
 import sys, numpy as np, cv2
 from PIL import Image
 from rembg import remove, new_session
@@ -15,6 +15,9 @@ P=poly.copy();
 for _ in range(1):P=(np.roll(P,1,0)+2*P+np.roll(P,-1,0))/4*0.5+poly*0.5
 H,W=b.shape;SS=4*S
 m=np.zeros((H*SS,W*SS),np.uint8);cv2.fillPoly(m,[np.round(P*SS+SS/2-0.5).astype(np.int32)],255,lineType=cv2.LINE_AA)
+RC=float(sys.argv[5]) if len(sys.argv)>5 else 8.0  # corner radius in source px: rounds every convex corner the same
+if RC>0:
+  k=int(RC*SS)*2+1;m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))
 m=cv2.resize(m,(W*S,H*S),interpolation=cv2.INTER_AREA).astype(np.float32)/255
 # pull the edge in ~1.5 source px to drop background halo
 er=cv2.erode((m>0.5).astype(np.uint8),np.ones((3,3),np.uint8),iterations=max(1,int(1.5*S/1.5)))

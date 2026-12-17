@@ -32,7 +32,7 @@ function phone(w){const h=w*1.9;return `<rect x="${-w/2}" y="${-h/2}" width="${w
 function ray(len){let d=`M${-len} 0`;for(let i=0;i<8;i++){const x0=-len+i*len/8;d+=`Q${x0+len/32} ${i%2?14:-14} ${x0+len/16} 0T${x0+len/8} 0`}
  return `<path d="${d}" stroke="${CY}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/><circle r="22" fill="${CY}" ${OL}/><path d="M-11 -6l7 3M11 -6l-7 3" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="-6" cy="1" r="3.5" fill="${INK}"/><circle cx="6" cy="1" r="3.5" fill="${INK}"/><path d="M-7 10Q0 6 7 10" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`}
 function sparkle(r){r=r||22;return `<path d="M0 ${-r}L${r*.22} ${-r*.22}L${r} 0L${r*.22} ${r*.22}L0 ${r}L${-r*.22} ${r*.22}L${-r} 0L${-r*.22} ${-r*.22}z" fill="#FFF3C4" stroke="${GOLD}" stroke-width="3"/>`}
-function pouch(w){const h=w*1816/1151;return `<image href="pouch2.png" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" style="filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))"/>`}
+function pouch(w){const h=w*1816/1151;return `<image href="pouch3.png" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" style="filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))"/>`}
 function marigold(r){let s='';for(let k=0;k<3;k++){const rr=r*(1-k*.25);for(let i=0;i<14;i++){const a=i/14*6.283+k*.2;s+=`<ellipse cx="${Math.cos(a)*rr*.6}" cy="${Math.sin(a)*rr*.6}" rx="${rr*.32}" ry="${rr*.2}" transform="rotate(${a*57.3} ${Math.cos(a)*rr*.6} ${Math.sin(a)*rr*.6})" fill="${['#F39A1E','#F7B22C','#FBCB45'][k]}" stroke="#B5650C" stroke-width="2"/>`}}return s+`<circle r="${r*.16}" fill="#C46A10"/>`}
 function bodyLine(){// glowing gold line-art body, front view
  return `<g fill="none" stroke="${GOLD2}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(246,195,67,.55))">
@@ -167,19 +167,24 @@ scene({s:26.22,e:31.08,tr:'zoom',cam:[[26.22,1,540,470],[28.7,1.02,540,470],[29.
   A(sc,sparkle(20),{x:900,y:560,at:30.2,an:'pop'});A(sc,sparkle(14),{x:640,y:600,at:30.35,an:'pop'});
  }});
 
-// ---------- S7 31.08-36.90: search "eye care vitamin" -> these two on page one ----------
-scene({s:31.08,e:36.9,tr:'up',cam:[[31.08,1,540,470],[34.8,1,540,470],[35.6,1.12,540,560],[36.9,1.12,540,560]],
+// ---------- S7 31.08-36.90: real search (user's screen recording): typing -> AI overview shows Lutein & Zeaxanthin ----------
+const SW=700; // panel width on screen
+function screenCard(href,w,h){return `<rect x="${-w/2-14}" y="${-h/2-14}" width="${w+28}" height="${h+28}" rx="30" fill="#1B1D22" ${OL}/><clipPath id="scc${href.replace(/\W/g,'')}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18"/></clipPath><image class="scr" href="${href}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" clip-path="url(#scc${href.replace(/\W/g,'')})" preserveAspectRatio="none"/>`}
+const TYH=SW*600/1080,RSH=SW*1010/1080;
+scene({s:31.08,e:36.9,tr:'up',cam:[[31.08,1,540,470],[35.4,1,540,470],[36.0,1.3,540,690],[36.9,1.32,540,690]],
  caps:[{at:31.1,out:32.7,html:`ยังไม่รู้ว่า ${hy('คืออะไร?')}`},{at:32.8,out:34.95,html:`ลองค้นว่า ${hy('วิตามินดูแลดวงตา')}`,size:64},{at:35.0,html:`เจอ ${hy('2 สารนี้')} หน้าแรก!`}],
  build(sc){
   A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="170" fill="${YEL}" stroke="${INK}" stroke-width="11" paint-order="stroke">?</text>`,{x:540,y:330,at:31.1,an:'stamp',out:32.6,float:1});
-  A(sc,searchBar(),{x:540,y:300,at:32.7,an:'down'});
-  const txt='วิตามินดูแลดวงตา';const segs=[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(txt)].map(s=>s.segment);
-  const ty=A(sc,`<text x="-280" y="14" font-family="K" font-weight="800" font-size="42" fill="${INK}"></text><rect class="cur" x="0" y="-26" width="4" height="50" fill="${INK}"/>`,{x:540,y:300,at:32.75});
-  ty.fn=(it,t)=>{const n=Math.round(segs.length*cl((t-32.9)/1.2));const te=it.inner.querySelector('text');const s=segs.slice(0,n).join('');if(te.textContent!==s)te.textContent=s;const c=it.inner.querySelector('.cur');c.setAttribute('x',-280+(te.getComputedTextLength?te.getComputedTextLength():0)+6);c.setAttribute('opacity',Math.sin(t*12)>0?1:0)};
-  A(sc,resultCard('Lutein (ลูทีน)','อันดับ 1',720,1),{x:540,y:440,at:35.0,an:'up'});
-  A(sc,resultCard('Zeaxanthin (ซีแซนทีน)','อันดับ 2',720,1),{x:540,y:560,at:35.12,an:'up'});
-  A(sc,resultCard('วิตามินบำรุงสายตา คืออะไร?','',720,0),{x:540,y:680,at:35.24,an:'up'});
-  A(sc,chip('1',RED,'#fff',30),{x:180,y:440,at:35.5,an:'stamp'});A(sc,chip('2',RED,'#fff',30),{x:180,y:560,at:35.65,an:'stamp'});
+  // typing (real frames from the recording)
+  const ty=A(sc,screenCard('srch/ty01.jpg',SW,TYH),{x:540,y:380,at:32.7,an:'down',out:34.62});
+  ty.fn=(it,t)=>{const n=1+Math.max(0,Math.min(15,Math.floor((t-33.2)/1.2*15)));const im=it.inner.querySelector('.scr');const h=`srch/ty${String(n).padStart(2,'0')}.jpg`;if(im.getAttribute('href')!==h)im.setAttribute('href',h)};
+  // results page (Watsons source chip removed)
+  A(sc,screenCard('srch/res.jpg',SW,RSH),{x:540,y:410,at:34.7,an:'up'});
+  // gold marker around the Lutein / Zeaxanthin bullet
+  const k=SW/1080,x0=540-SW/2+20*k,y0=410-RSH/2+780*k,w=1040*k,h=220*k;
+  const hl=A(sc,`<rect class="drw" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="18" fill="rgba(246,195,67,.12)" stroke="${GOLD}" stroke-width="7"/>`,{at:35.35,an:'fade'});
+  hl.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-35.35)/0.5)));
+  A(sc,chip('ลูทีน + ซีแซนทีน',GOLD,INK,30),{x:540+SW/2-150,y:y0-26,at:35.8,an:'stamp'});
  }});
 
 // ---------- S8 36.90-40.22: widely used abroad ----------
