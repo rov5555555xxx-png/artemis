@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12;font-family:K}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;white-space:nowrap}
+#h1{top:255px;font-size:96px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.6)}
+#h1 b{color:#F3D9A4;text-shadow:0 7px 0 #7A5B2E,0 16px 34px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.75) 80% 94%,transparent 94%);padding:0 6px}
+#pill{position:absolute;left:50%;top:930px;transform:translateX(-50%);white-space:nowrap;background:#E5483A;color:#fff;font-weight:900;font-size:56px;padding:4px 40px 10px;border-radius:60px;border:6px solid #23283B;box-shadow:0 10px 0 #7A1E16,0 18px 30px rgba(0,0,0,.5)}
+#pill span{color:#FFE28A}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1080"></svg>
+<div class="t" id="h1">ผู้ชายสาย<b>เล่นน้ำ</b>?</div>
+<div id="pill">เสี่ยง<span>ขาดซิงค์</span> มากกว่าคนทั่วไป!</div>
+<script src="lib.js"></script><script src="scenes.js"></script>
+<script>
+let r7=5;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
+let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
+let sp='';[[-60,-100,13],[0,-125,10],[62,-98,12],[-92,-40,8],[95,-36,9]].forEach(([x,y,r])=>sp+=`<g transform="translate(${x} ${y})">${drop(r)}</g>`);
+document.getElementById('s').innerHTML=`<defs><radialGradient id="stu" gradientUnits="userSpaceOnUse" cx="540" cy="580" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>
+<pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".32"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#stu)"/><rect width="1080" height="1080" fill="url(#g)"/>${dust}
+<g transform="translate(300 905) scale(.86)">${person({g:'m',shirt:BLUE,mood:'wow',armR:'thumb'})}</g>
+<g transform="translate(300 432) scale(.8)">${battery('bx')}<g transform="translate(-128 0)">${coin(30)}</g></g>
+<circle cx="505" cy="600" r="90" fill="rgba(240,236,226,.12)"/>
+<g transform="translate(505 625)">${drop(50)}${sp}</g>
+<circle cx="815" cy="690" r="230" fill="url(#glow)"/>
+<g transform="translate(815 905)">${jar(215)}</g>
+<g transform="translate(948 520)"><circle r="76" fill="#F3D9A4" stroke="#7A5B2E" stroke-width="8"/><circle r="62" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 9"/>${label('15',60,'#4A3A1E').replace('<text','<text y="14"')}${label('มก.',26,'#4A3A1E').replace('<text','<text y="46"')}</g>
+<g transform="translate(400 432)"><circle r="22" fill="${RED}" stroke="${INK}" stroke-width="5"/><text y="12" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#fff">!</text></g>`;
+document.getElementById('bx').setAttribute('width',22);document.getElementById('bx').setAttribute('fill',RED);
+</script></body></html>
