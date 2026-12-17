@@ -1,18 +1,18 @@
 // ===== scenes: zinc for men who "play with water" (voiceover lv_0_20261218004952, 35.6 s) =====
 const hy=(t,c)=>`<span class="hy"${c?` style="--hc:${c}"`:''}>${t}</span>`;
-const WAT='#8FD3FF',GOLDC='#E6C68A';
-function drop(r,c){r=r||20;return `<path d="M0 ${-r*1.55}C${r*.55} ${-r*.6} ${r} ${-r*.1} ${r} ${r*.35}A${r} ${r} 0 0 1 ${-r} ${r*.35}C${-r} ${-r*.1} ${-r*.55} ${-r*.6} 0 ${-r*1.55}z" fill="${c||WAT}" stroke="${INK}" stroke-width="${Math.max(3,r/6)}" stroke-linejoin="round"/><ellipse cx="${-r*.4}" cy="${r*.15}" rx="${r*.16}" ry="${r*.3}" fill="#fff" opacity=".75"/>`}
+const WAT='#ECE8DF',GOLDC='#E6C68A';
+function drop(r,c){r=r||20;const P=`M0 ${-r*1.55}C${r*.55} ${-r*.6} ${r} ${-r*.1} ${r} ${r*.35}A${r} ${r} 0 0 1 ${-r} ${r*.35}C${-r} ${-r*.1} ${-r*.55} ${-r*.6} 0 ${-r*1.55}z`;return `<path d="${P}" fill="${c||WAT}" stroke="${INK}" stroke-width="${Math.max(3,r/6)}" stroke-linejoin="round"/><ellipse cx="${r*.15}" cy="${r*.6}" rx="${r*.7}" ry="${r*.42}" fill="#CFC8BA" opacity=".55"/><ellipse cx="${-r*.1}" cy="${-r*.05}" rx="${r*.5}" ry="${r*.45}" fill="#fff" opacity=".6"/><ellipse cx="${-r*.42}" cy="${r*.1}" rx="${r*.15}" ry="${r*.28}" fill="#fff" opacity=".95"/>`}
 function coin(r){r=r||24;return `<circle r="${r}" fill="${GOLDC}" stroke="#7A5B2E" stroke-width="${Math.max(3,r/6)}"/><text y="${r*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r*.9}" fill="#4A3A1E">Zn</text>`}
 function zbat(id,s){return `<g transform="scale(${s||1})">${battery(id)}<g transform="translate(-128 0)">${coin(30)}</g></g>`}
 let PEL='';{let sd=3;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<26;i++){const x=-68+r()*62,y=-24+r()*48;if(x<-48&&Math.hypot(x+48,y)>26)continue;PEL+=`<circle cx="${x}" cy="${y}" r="${4+r()*2}" fill="#fff" stroke="#C9C2B4" stroke-width="1.5"/>`}}
 function capsule(s){return `<g transform="scale(${s||1})" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))"><path d="M0 -32H-44A32 32 0 0 0 -44 32H0z" fill="#EAF4FF" fill-opacity=".35"/>${PEL}<path d="M0 -32H-44A32 32 0 0 0 -44 32H0z" fill="none" stroke="${INK}" stroke-width="5"/><path d="M0 -32H44A32 32 0 0 1 44 32H0z" fill="#F3E3C3" stroke="${INK}" stroke-width="5"/><text x="34" y="11" text-anchor="middle" font-family="K" font-weight="900" font-size="28" fill="#7A5B2E">Zn</text><path d="M-60 -18q8-8 20-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g>`}
 function factory(id){return `<path d="M-150 -40L-150 -120L-90 -80L-90 -120L-30 -80L-30 -120L30 -80V-150H80V-80H150V120H-150z" fill="#3A4258" ${OL}/><rect x="-128" y="-26" width="256" height="128" rx="10" fill="#2A3044" stroke="${INK}" stroke-width="5"/>
 <g id="${id}g" transform="translate(-60 38)"><circle r="40" fill="${GOLDC}" stroke="#7A5B2E" stroke-width="6"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect transform="rotate(${i*45})" x="-9" y="-54" width="18" height="18" rx="3" fill="${GOLDC}" stroke="#7A5B2E" stroke-width="4"/>`).join('')}<circle r="14" fill="#2A3044" stroke="#7A5B2E" stroke-width="5"/></g>
-<rect x="10" y="0" width="96" height="76" rx="10" fill="#8FD3FF" stroke="${INK}" stroke-width="5"/><g transform="translate(58 44)">${drop(16)}</g>
+<rect x="10" y="0" width="96" height="76" rx="10" fill="#4A5268" stroke="${INK}" stroke-width="5"/><g transform="translate(58 44)">${drop(16)}</g>
 <path d="M150 -10H200V20H150" fill="#8A93A6" ${OL}/><path d="M-200 30H-150V60H-200" fill="#8A93A6" ${OL}/>
 <g id="${id}s"><circle cx="58" cy="-180" r="16" fill="#fff" opacity=".35"/><circle cx="80" cy="-214" r="22" fill="#fff" opacity=".25"/></g>`}
 function tankSvg(id){return `<rect x="-78" y="-160" width="156" height="320" rx="30" fill="#16171B" ${OL}/><clipPath id="${id}c"><rect x="-64" y="-146" width="128" height="292" rx="20"/></clipPath><g clip-path="url(#${id}c)"><rect id="${id}" x="-64" y="-146" width="128" height="292" fill="${GOLDC}"/><g id="${id}cs" opacity=".55">${[[-30,100],[20,120],[0,60],[-34,10],[28,-30],[-8,-80],[30,-110],[-30,-130]].map(([x,y])=>`<g transform="translate(${x} ${y})">${coin(16)}</g>`).join('')}</g></g><rect x="-50" y="-140" width="14" height="270" rx="7" fill="#fff" opacity=".18"/><text id="${id}t" y="214" text-anchor="middle" font-family="K" font-weight="900" font-size="46" fill="#fff">100%</text>`}
-function iconX(kind){if(kind==='water')return `<circle r="62" fill="#E8F6FF" ${OL}/><g transform="translate(-14 8)">${drop(22)}</g><g transform="translate(20 -8)">${drop(15)}</g><g transform="translate(18 30)">${drop(10)}</g>`;return iconFace(kind)}
+function iconX(kind){if(kind==='water')return `<circle r="62" fill="#3A4258" ${OL}/><g transform="translate(-14 8)">${drop(22)}</g><g transform="translate(20 -8)">${drop(15)}</g><g transform="translate(18 30)">${drop(10)}</g>`;return iconFace(kind)}
 function pulseDrops(sc,x,y,t0,n,spread){for(let i=0;i<n;i++){const ang=-Math.PI/2+(i/(n-1)-.5)*spread;const it=A(sc,drop(9+(i%3)*3),{x,y,at:t0,an:'fade'});
  it.fn=(it,t)=>{const c=((t-t0+i*0.23)%1.1+1.1)%1.1/1.1;it.X=x+Math.cos(ang)*170*c;it.Y=y+Math.sin(ang)*150*c+160*c*c;it.O=t<t0?0:cl(1-c)*cl(c*6);it.S=.6+.6*c}}}
 
@@ -21,7 +21,7 @@ scene({s:0,e:4.12,cam:[[0,1.18,420,500],[2.2,1.18,420,500],[3.2,1,540,500],[4.12
  caps:[{at:-1,out:1.98,html:`ผู้ชายสาย${hy('เล่นน้ำ','#8FD3FF')}`,cls:'big'},{at:2.02,out:3.32,html:`มีโอกาส<span class="rd">ขาดซิงค์</span>`},{at:3.36,html:`<span class="rd">มากกว่า</span> ผู้ชายทั่วไป`}],
  build(sc){
   const m=A(sc,person({g:'m',shirt:BLUE,mood:'grin',armR:'thumb'}),{x:330,y:790,s:.92,at:-1});m.fn=(it,t)=>faceSwap(it.inner,t>2.3?'wow':'grin');
-  A(sc,`<circle r="96" fill="rgba(143,211,255,.16)"/>`,{x:560,y:420,at:-1,pulse:5});
+  A(sc,`<circle r="96" fill="rgba(240,236,226,.14)"/>`,{x:560,y:420,at:-1,pulse:5});
   const bd=A(sc,drop(54),{x:560,y:430,at:-1,float:.5});bd.fn=(it,t)=>{it.S=1+0.06*Math.sin(t*7)};
   pulseDrops(sc,560,370,0,7,2.2);
   A(sc,zbat('b1L',.95),{x:350,y:250,at:-1});
@@ -147,7 +147,7 @@ scene({s:23.8,e:28.04,tr:'zoom',cam:[[23.8,1.04,540,440],[26.5,1.04,540,440],[27
  caps:[{at:23.84,out:25.25,html:`ทั้ง สิว ผิว ผม เล็บ`,size:70},{at:25.28,out:26.32,html:`ฮอร์โมน ${hy('ภูมิคุ้มกัน')}`},{at:26.36,html:`จนถึง${hy('เล่นน้ำ เสียน้ำ','#8FD3FF')}`,size:68}],
  build(sc){
   CARDS8.forEach(([k,lab,t0],i)=>{const [x,y]=C8XY[i];const r=[-4,3,-2,2,-3,4,-2][i];const big=k==='water'?1.1:.86;
-   A(sc,`<g transform="scale(${big})"><rect x="-108" y="-104" width="216" height="214" rx="12" fill="#fff" stroke="${k==='water'?'#4FC3F7':INK}" stroke-width="${k==='water'?9:5}" style="filter:drop-shadow(6px 8px 0 rgba(0,0,0,.35))"/><g transform="translate(0 -18) scale(.95)">${iconX(k)}</g>${label(lab,lab.length>8?24:32).replace('<text','<text y="84"')}</g>`,{x,y,r,at:t0-0.2,an:'stamp'});
+   A(sc,`<g transform="scale(${big})"><rect x="-108" y="-104" width="216" height="214" rx="12" fill="#fff" stroke="${k==='water'?'#D9B98A':INK}" stroke-width="${k==='water'?9:5}" style="filter:drop-shadow(6px 8px 0 rgba(0,0,0,.35))"/><g transform="translate(0 -18) scale(.95)">${iconX(k)}</g>${label(lab,lab.length>8?24:32).replace('<text','<text y="84"')}</g>`,{x,y,r,at:t0-0.2,an:'stamp'});
    A(sc,`<g transform="scale(.5)">${check()}</g>`,{x:x+80*big,y:y-80*big,at:t0+0.12,an:'stamp'})});
   pulseDrops(sc,780,470,27.1,5,1.6);
  }});
