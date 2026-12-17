@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12;font-family:K}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;white-space:nowrap}
+#h1{top:262px;font-size:88px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.6)}
+#h1 b{color:#F3D9A4;text-shadow:0 7px 0 #7A5B2E,0 16px 34px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.75) 80% 94%,transparent 94%);padding:0 6px}
+#pill{position:absolute;left:50%;top:928px;transform:translateX(-50%);white-space:nowrap;background:#1E88E5;color:#fff;font-weight:900;font-size:54px;padding:4px 38px 10px;border-radius:60px;border:6px solid #23283B;box-shadow:0 10px 0 #0D3F73,0 18px 30px rgba(0,0,0,.5)}
+#pill span{color:#FFE28A}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1080"></svg>
+<div class="t" id="h1">ลูทีน <b>ดูแลดวงตา</b> ยังไง?</div>
+<div id="pill">ช่วย<span>ดูดซับแสงสีฟ้า</span> ที่เข้าดวงตา</div>
+<script src="lib.js"></script><script src="scenes.js"></script>
+<script>
+let r7=11;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
+let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
+const PX=290,EX=770,EY=690;
+const SH='M0 -200Q85 -172 170 -176L170 -20C170 100 92 170 0 206C-92 170 -170 100 -170 -20L-170 -176Q-85 -172 0 -200Z';
+// incoming rays (head at the impact point) and bounced-away rays
+const IN=[[662,518,78],[770,492,90],[878,518,102]];
+const OUT=[[548,478,-165],[992,478,-15]];
+let rays='',hits='',bounce='';
+IN.forEach(([x,y,a])=>{rays+=`<g transform="translate(${x} ${y}) rotate(${a}) translate(-40 0) scale(.85)">${ray(110)}</g>`;
+ hits+=`<g transform="translate(${x} ${y})"><circle r="34" fill="url(#flash)"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5z" fill="#fff"/></g>`});
+OUT.forEach(([x,y,a])=>{bounce+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(.62)" opacity=".9">${ray(110)}</g>`});
+// little "bounce" arcs from impact to the bounced rays
+let arcs=`<path d="M640 510Q610 488 572 482" stroke="${CY}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/><path d="M900 510Q930 488 968 482" stroke="${CY}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>`;
+let sp='';[[1010,640,22],[540,640,16],[965,870,16]].forEach(([x,y,r])=>sp+=`<g transform="translate(${x} ${y})">${sparkle(r)}</g>`);
+document.getElementById('s').innerHTML=`<defs><radialGradient id="stu" gradientUnits="userSpaceOnUse" cx="540" cy="580" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>
+<pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".32"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>
+<radialGradient id="eg"><stop offset="0" stop-color="#4FC3F7" stop-opacity=".35"/><stop offset="1" stop-color="#4FC3F7" stop-opacity="0"/></radialGradient>
+<radialGradient id="flash"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#4FC3F7" stop-opacity=".7"/><stop offset="1" stop-color="#4FC3F7" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="-200" x2="0" y2="206" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".35" stop-color="#F6C343"/><stop offset=".7" stop-color="#B8862B"/><stop offset="1" stop-color="#F6C343"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="-200" x2="0" y2="206" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7FD6FF" stop-opacity=".75"/><stop offset=".45" stop-color="#1E88E5" stop-opacity=".55"/><stop offset="1" stop-color="#0B3A6E" stop-opacity=".85"/></linearGradient>
+<clipPath id="sc"><path d="${SH}"/></clipPath></defs>
+<rect width="1080" height="1080" fill="url(#stu)"/><rect width="1080" height="1080" fill="url(#g)"/>${dust}
+<circle cx="${PX}" cy="668" r="250" fill="url(#glow)"/>
+<g transform="translate(${PX} 668)">${pouch(270)}</g>
+<circle cx="${EX}" cy="${EY}" r="290" fill="url(#eg)"/>
+<g transform="translate(${EX} ${EY})">
+ <path d="${SH}" fill="#0B1E33" style="filter:drop-shadow(0 0 28px rgba(79,195,247,.85)) drop-shadow(0 18px 24px rgba(0,0,0,.6))"/>
+ <g clip-path="url(#sc)"><g transform="translate(0 18)">${eyeFront(230)}</g></g>
+ <path d="${SH}" fill="url(#glass)"/>
+ <g clip-path="url(#sc)">
+  <path d="M-200 -60L-60 -220L-10 -220L-150 -60z" fill="#fff" opacity=".35"/>
+  <path d="M-130 20L40 -220L70 -220L-100 20z" fill="#fff" opacity=".18"/>
+  <ellipse cx="0" cy="-185" rx="150" ry="22" fill="#fff" opacity=".25"/>
+ </g>
+ <path d="${SH}" fill="none" stroke="#23283B" stroke-width="34"/>
+ <path d="${SH}" fill="none" stroke="url(#rim)" stroke-width="22" stroke-linejoin="round"/>
+ <path d="${SH}" fill="none" stroke="#FFF6D8" stroke-width="3" opacity=".7" transform="scale(.9)"/>
+</g>
+${arcs}${rays}${bounce}${hits}${sp}`;
+</script></body></html>
