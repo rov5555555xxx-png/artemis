@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12;font-family:K}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;white-space:nowrap}
+#h1{top:262px;font-size:88px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.6)}
+#h1 b{color:#F3D9A4;text-shadow:0 7px 0 #7A5B2E,0 16px 34px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.75) 80% 94%,transparent 94%);padding:0 6px}
+#pill{position:absolute;left:50%;top:928px;transform:translateX(-50%);white-space:nowrap;background:#1E88E5;color:#fff;font-weight:900;font-size:54px;padding:4px 38px 10px;border-radius:60px;border:6px solid #23283B;box-shadow:0 10px 0 #0D3F73,0 18px 30px rgba(0,0,0,.5)}
+#pill span{color:#FFE28A}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1080"></svg>
+<div class="t" id="h1">ลูทีน <b>ดูแลดวงตา</b> ยังไง?</div>
+<div id="pill">ช่วย<span>ดูดซับแสงสีฟ้า</span> ที่เข้าดวงตา</div>
+<script src="lib.js"></script><script src="scenes.js"></script>
+<script>
+let r7=11;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
+let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
+const PX=235,EX=900,EY=690;
+
+const O={"wi": 38, "wo": 24, "angs": [-40, 0, 40], "fan": [60, 24, -35], "lo": 125, "aw": 26, "arrows": false, "glow": 20, "fr": 56, "sp": 30, "mir": 1, "dev": "real"};const rad=x=>x*Math.PI/180;let beams='',defs='',fl='',cone='';
+const M=O.mir?-1:1,AX=O.mir?900:570,AY=690,AR=150,PHX=O.mir?(O.phx||475):(O.dev=='mon'?945:975),PHY=690,SX=O.mir?PHX+70:(O.dev=='mon'?PHX-120:PHX-58);
+function beam(i,P,d,r,L1,L2){const S=[P[0]-d[0]*L1,P[1]-d[1]*L1],E=[P[0]+r[0]*L2,P[1]+r[1]*L2];
+ defs+=`<linearGradient id="bi${i}" gradientUnits="userSpaceOnUse" x1="${S[0]}" y1="${S[1]}" x2="${P[0]}" y2="${P[1]}"><stop offset="0" stop-color="#4FC3F7" stop-opacity=".6"/><stop offset=".6" stop-color="#4FC3F7" stop-opacity=".95"/><stop offset="1" stop-color="#E1F5FE"/></linearGradient>
+ <linearGradient id="bo${i}" gradientUnits="userSpaceOnUse" x1="${P[0]}" y1="${P[1]}" x2="${E[0]}" y2="${E[1]}"><stop offset="0" stop-color="#E1F5FE"/><stop offset=".45" stop-color="#4FC3F7" stop-opacity=".85"/><stop offset="1" stop-color="#4FC3F7" stop-opacity="0"/></linearGradient>`;
+ const ln=(A,B,st,w,op)=>`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity="${op||1}"/>`;
+ beams+=`<g style="filter:drop-shadow(0 0 ${O.glow||12}px rgba(79,195,247,.95))">${ln(S,P,`url(#bi${i})`,O.wi)}${O.splash?'':ln(P,E,`url(#bo${i})`,O.wo)}</g>${O.splash?[-65,-30,0,30,65].map((g,k)=>{const c=Math.cos(rad(g)),z=Math.sin(rad(g)),a0=O.wi*.9,a1=a0+(k%2?26:40);return ln([P[0]+c*a0,P[1]+z*a0],[P[0]+c*a1,P[1]+z*a1],'#BFEBFF',7)}).join(''):''}${ln([S[0]*.5+P[0]*.5,S[1]*.5+P[1]*.5],P,'#fff',O.wi*.35,.75)}`;
+ if(O.arrows!==false){const ah=(M,dd,sc)=>`<path d="M-13 -13L4 0L-13 13" transform="translate(${M[0]} ${M[1]}) rotate(${Math.atan2(dd[1],dd[0])*180/Math.PI}) scale(${sc})" stroke="#DFF5FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ beams+=ah([S[0]*.5+P[0]*.5,S[1]*.5+P[1]*.5],d,O.wi/18)+(O.ao?ah([P[0]+r[0]*L2*.62,P[1]+r[1]*L2*.62],r,O.wo/11):'');}
+ fl+=`<g transform="translate(${P[0]} ${P[1]})"><circle r="${O.fr||48}" fill="url(#flash)"/>${sparkle(O.sp||26)}</g>`;}
+const angs=O.angs;
+if(O.cone){const t=angs[0],bt=angs[angs.length-1];const P1=[AX+AR*Math.cos(rad(t)),AY+AR*Math.sin(rad(t))],P2=[AX+AR*Math.cos(rad(bt)),AY+AR*Math.sin(rad(bt))];
+ cone=`<path d="M${SX} ${PHY-95}L${P1[0]} ${P1[1]-30}L${P2[0]} ${P2[1]+30}L${SX} ${PHY+95}z" fill="url(#cg)"/>`;
+ defs+=`<linearGradient id="cg" x1="1" x2="0"><stop offset="0" stop-color="#4FC3F7" stop-opacity=".45"/><stop offset="1" stop-color="#4FC3F7" stop-opacity=".12"/></linearGradient>`;}
+angs.forEach((ph,i)=>{const P=[AX+M*AR*Math.cos(rad(ph)),AY+AR*Math.sin(rad(ph))];
+ const ro=O.fan?rad(O.fan[i]):rad(35);const r=[M*Math.cos(ro),-Math.sin(ro)];beam(i,P,[-M,0],r,M*(SX-P[0]),O.lo||100)});
+
+function realPhone(){const w=136,h=286,rx=30;return `<defs><linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="#8A8F99"/><stop offset=".12" stop-color="#3A3E46"/><stop offset=".5" stop-color="#23262C"/><stop offset=".88" stop-color="#3A3E46"/><stop offset="1" stop-color="#9AA0AA"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#7FD6FF"/><stop offset=".5" stop-color="#2F9BEF"/><stop offset="1" stop-color="#1565C0"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="scl"><rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="${rx-7}"/></clipPath></defs>
+<rect x="${w/2-1}" y="${-h/2+70}" width="5" height="42" rx="2" fill="#5A5F68"/><rect x="${-w/2-4}" y="${-h/2+58}" width="5" height="26" rx="2" fill="#5A5F68"/><rect x="${-w/2-4}" y="${-h/2+92}" width="5" height="26" rx="2" fill="#5A5F68"/>
+<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rx}" fill="url(#fr)" stroke="#0E0F12" stroke-width="4"/>
+<rect x="${-w/2+5}" y="${-h/2+5}" width="${w-10}" height="${h-10}" rx="${rx-4}" fill="#07080A"/>
+<g clip-path="url(#scl)"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="url(#scr)"/>
+<circle cx="30" cy="-60" r="90" fill="#B3E5FC" opacity=".35"/><circle cx="-40" cy="80" r="70" fill="#0D47A1" opacity=".35"/>
+<text x="0" y="-78" text-anchor="middle" font-family="K" font-weight="900" font-size="36" fill="#fff" opacity=".95">21:30</text>
+${[0,1,2,3].map(c=>[0,1,2].map(rw=>`<rect x="${-50+c*26}" y="${-30+rw*30}" width="20" height="20" rx="6" fill="#fff" opacity="${.55+((c+rw)%3)*.12}"/>`).join('')).join('')}
+<rect x="-52" y="${h/2-58}" width="104" height="30" rx="15" fill="#fff" opacity=".28"/>
+<circle cx="0" cy="${-h/2+22}" r="7" fill="#07080A"/><circle cx="0" cy="${-h/2+22}" r="2.5" fill="#2A3550"/>
+<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="url(#gl)"/></g>
+<rect x="-26" y="${h/2-18}" width="52" height="4" rx="2" fill="#fff" opacity=".7"/>`}
+const dev=O.dev=='real'?`<g transform="translate(${PHX} ${PHY}) rotate(${O.mir?6:-6})" style="filter:drop-shadow(0 20px 24px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(79,195,247,.55))">${realPhone()}</g>`:O.dev=='mon'?`<g transform="translate(${PHX} ${PHY})"><rect x="-120" y="-95" width="240" height="160" rx="16" fill="#1B1D22" ${OL}/><rect x="-108" y="-83" width="216" height="136" rx="8" fill="${CY}"/><rect x="-92" y="-68" width="120" height="30" rx="6" fill="#fff" opacity=".55"/><rect x="-92" y="-28" width="180" height="22" rx="6" fill="#fff" opacity=".35"/><rect x="-92" y="4" width="140" height="22" rx="6" fill="#fff" opacity=".35"/><path d="M-30 65L-40 110H40L30 65z" fill="#1B1D22" ${OL}/><rect x="-70" y="106" width="140" height="16" rx="8" fill="#1B1D22" ${OL}/></g>`
+ :`<g transform="translate(${PHX} ${PHY}) rotate(-6)">${phone(125)}</g>`;
+document.getElementById('s').innerHTML=`<defs><radialGradient id="stu" gradientUnits="userSpaceOnUse" cx="540" cy="580" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>
+<pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".32"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>
+<radialGradient id="flash"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#4FC3F7" stop-opacity=".6"/><stop offset="1" stop-color="#4FC3F7" stop-opacity="0"/></radialGradient>${defs}<radialGradient id="eg"><stop offset="0" stop-color="#4FC3F7" stop-opacity=".25"/><stop offset="1" stop-color="#4FC3F7" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#stu)"/><rect width="1080" height="1080" fill="url(#g)"/>${dust}
+<circle cx="${PX}" cy="680" r="250" fill="url(#glow)"/>
+<g transform="translate(${PX} 680)">${pouch(235)}</g>
+<circle cx="${EX}" cy="${EY}" r="200" fill="url(#eg)"/>
+<g transform="translate(${EX} ${EY})">${eyeFront(215)}</g>
+<path d="M${AX+M*AR*Math.cos(rad(-75))} ${AY+AR*Math.sin(rad(-75))}A${AR} ${AR} 0 0 ${O.mir?0:1} ${AX+M*AR*Math.cos(rad(75))} ${AY+AR*Math.sin(rad(75))}" fill="none" stroke="${GOLD}" stroke-width="${O.aw||20}" stroke-linecap="round" style="filter:drop-shadow(0 0 18px rgba(246,195,67,.95))"/><circle cx="${PHX}" cy="${PHY}" r="180" fill="url(#eg)"/>${cone}
+${beams}${dev}${fl}`;
+</script></body></html>
