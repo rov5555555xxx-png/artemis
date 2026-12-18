@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:400;src:url(kanit-thai-400-normal.woff2);unicode-range:U+0E01-0E5B}
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E01-0E5B}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B}
+@font-face{font-family:K;font-weight:400;src:url(kanit-latin-400-normal.woff2)}
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:1080px;overflow:hidden;font-family:K;position:relative}
+.f{position:absolute;inset:0;display:none;overflow:hidden}
+.jar{position:absolute;background:url(jar.png) center/contain no-repeat}
+/* A clean brand */
+.A{background:#FBF8F4}
+.A .wave{position:absolute;right:-200px;top:-380px;width:1200px;height:900px;border-radius:50%;background:linear-gradient(135deg,#FF9A3C,#FF6A1A)}
+.A .net{position:absolute;inset:0}
+.A h1{position:absolute;left:150px;font-weight:800;color:#1E2A3B;line-height:1.15}
+.A .hl{color:#FF6A1A}
+.A .tag{position:absolute;left:150px;font-weight:600;font-size:40px;color:#fff;background:#1FA3B5;border-radius:16px;padding:6px 26px 10px}
+.A .shadow{position:absolute;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),rgba(0,0,0,0) 70%)}
+/* B fruit bokeh, single focus */
+.B{background:radial-gradient(circle at 50% 42%,#FFF7EE 0%,#FFD9B8 45%,#FFB48A 100%)}
+.B .bk{position:absolute;border-radius:50%;filter:blur(18px);opacity:.55}
+.B .pod{position:absolute;left:520px;width:400px;height:90px;border-radius:50%;background:linear-gradient(#fff,#F1E4D8);box-shadow:0 18px 30px rgba(150,80,30,.25)}
+.B .cap{position:absolute;left:0;right:0;text-align:center}
+.B .cap>span{display:inline-block;background:#fff;border-radius:28px;padding:14px 48px 22px;font-weight:800;color:#2A2A2A;box-shadow:0 14px 30px rgba(150,80,30,.2)}
+.B .r{color:#E8231F}.B .o{color:#FF7A1A}
+.B .sub{position:absolute;left:0;right:0;text-align:center;font-weight:600;color:#7A4A2A}
+/* C dark premium */
+.C{background:radial-gradient(circle at 50% 40%,#3A2A1E 0%,#16110D 55%,#0A0807 100%)}
+.C .glow{position:absolute;left:420px;width:600px;height:600px;border-radius:50%;background:radial-gradient(rgba(255,140,40,.55),rgba(255,140,40,0) 65%)}
+.C .floor{position:absolute;left:470px;width:500px;height:70px;border-radius:50%;background:radial-gradient(rgba(255,170,90,.35),rgba(0,0,0,0) 70%)}
+.C h1{position:absolute;left:0;right:0;text-align:center;font-weight:800;color:#fff}
+.C .o{color:#FF8A2A}
+.C .sub{position:absolute;left:0;right:0;text-align:center;font-weight:400;color:#E9D6C2;letter-spacing:1px}
+.C .line{position:absolute;left:620px;width:200px;height:4px;background:linear-gradient(90deg,transparent,#FF8A2A,transparent)}
+.badge{position:absolute;display:flex;align-items:center;gap:14px;font-weight:600}
+</style></head><body>
+
+<!-- A1 opening -->
+<div class="f A" id="A1"><div class="wave"></div><svg class="net" viewBox="0 0 1440 1080"><g stroke="#FFD9B5" stroke-width="2" fill="#FFE7CF"><path d="M900 40L1080 160L1260 90L1380 230M1080 160L1150 330L1320 380" fill="none"/><circle cx="1080" cy="160" r="9"/><circle cx="1260" cy="90" r="7"/><circle cx="1150" cy="330" r="8"/><circle cx="1320" cy="380" r="7"/></g></svg>
+ <div class="shadow" style="left:880px;top:880px;width:420px;height:60px"></div>
+ <div class="jar" style="left:900px;top:250px;width:380px;height:650px"></div>
+ <h1 style="top:300px;font-size:84px">ไม่ใช่<span style="text-decoration:line-through;text-decoration-color:#E8231F;text-decoration-thickness:10px">ผงผัก</span></h1>
+ <h1 style="top:420px;font-size:116px">แต่คือ<br><span class="hl">ผงวิตามินรวม</span></h1>
+ <div class="tag" style="top:740px">A · D · E · K · C · B รวม</div>
+</div>
+<!-- A2 ending -->
+<div class="f A" id="A2"><div class="wave"></div>
+ <div class="shadow" style="left:880px;top:880px;width:420px;height:60px"></div>
+ <div class="jar" style="left:900px;top:250px;width:380px;height:650px"></div>
+ <h1 style="top:250px;font-size:104px">ไว้ใจใน<br><span class="hl">คุณภาพ</span><br>ได้เลย</h1>
+ <div class="badge" style="left:150px;top:640px;font-size:38px;color:#1E2A3B"><svg width="56" height="56" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1FA3B5"/><path d="M28 52l15 15 30-32" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>โรงงานมาตรฐาน CEO Factory</div>
+ <div class="badge" style="left:150px;top:730px;font-size:38px;color:#1E2A3B"><svg width="56" height="56" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1FA3B5"/><path d="M28 52l15 15 30-32" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>อย. 90-1-00465-5-0080</div>
+</div>
+
+<!-- B1 opening -->
+<div class="f B" id="B1"><div class="bk" style="left:120px;top:160px;width:220px;height:220px;background:#FF8A3D"></div><div class="bk" style="left:1120px;top:220px;width:180px;height:180px;background:#FF5E7E"></div><div class="bk" style="left:200px;top:640px;width:160px;height:160px;background:#9BE15D"></div><div class="bk" style="left:1080px;top:620px;width:200px;height:200px;background:#FFC93C"></div>
+ <div class="pod" style="top:600px"></div>
+ <div class="jar" style="left:560px;top:150px;width:320px;height:500px"></div>
+ <div class="cap" style="top:720px"><span style="font-size:76px">ไม่ใช่ผงผัก แต่คือ <span class="o">ผงวิตามินรวม</span></span></div>
+</div>
+<!-- B2 ending -->
+<div class="f B" id="B2"><div class="bk" style="left:120px;top:160px;width:220px;height:220px;background:#FF8A3D"></div><div class="bk" style="left:1120px;top:220px;width:180px;height:180px;background:#FF5E7E"></div><div class="bk" style="left:1080px;top:620px;width:200px;height:200px;background:#FFC93C"></div>
+ <div class="pod" style="top:600px"></div>
+ <div class="jar" style="left:560px;top:150px;width:320px;height:500px"></div>
+ <div class="cap" style="top:720px"><span style="font-size:80px">ไว้ใจใน<span class="o">คุณภาพ</span>ได้เลย</span></div>
+ <div class="sub" style="top:870px;font-size:34px">โรงงาน CEO Factory · อย. 90-1-00465-5-0080</div>
+</div>
+
+<!-- C1 opening -->
+<div class="f C" id="C1"><div class="glow" style="top:60px"></div><div class="floor" style="top:630px"></div>
+ <div class="jar" style="left:580px;top:150px;width:280px;height:500px"></div>
+ <div class="sub" style="top:690px;font-size:44px">ไม่ใช่ผงผัก แต่คือ</div>
+ <h1 style="top:750px;font-size:112px"><span class="o">ผงวิตามินรวม</span></h1>
+</div>
+<!-- C2 ending -->
+<div class="f C" id="C2"><div class="glow" style="top:60px"></div><div class="floor" style="top:630px"></div>
+ <div class="jar" style="left:580px;top:150px;width:280px;height:500px"></div>
+ <h1 style="top:690px;font-size:100px">ไว้ใจใน<span class="o">คุณภาพ</span>ได้เลย</h1>
+ <div class="line" style="top:840px"></div>
+ <div class="sub" style="top:860px;font-size:32px">โรงงาน CEO Factory · อย. 90-1-00465-5-0080</div>
+</div>
+<script>window.render=t=>{document.querySelectorAll('.f').forEach(f=>f.style.display='none');document.getElementById(['A1','A2','B1','B2','C1','C2'][t]).style.display='block'}</script>
+</body></html>
