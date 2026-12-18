@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:K,sans-serif;color:#1B2A4A}
+#stage{position:relative;width:1440px;height:1080px;overflow:hidden;background:#FFF6E9}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.sbg{position:absolute;inset:-60px}
+.peach{background:radial-gradient(circle at 50% 35%,#FFF4EA 0%,#FFE0CC 55%,#FFC3A1 100%)}
+.sky{background:linear-gradient(180deg,#BFE8FF 0%,#E6F7FF 70%,#FFF6DA 100%)}
+.mint{background:radial-gradient(circle at 50% 40%,#F2FFF9 0%,#C9F7E3 55%,#8EE6C2 100%)}
+.sun{background:radial-gradient(circle at 50% 40%,#FFFCEB 0%,#FFEFA8 55%,#FFD45E 100%)}
+.lilac{background:radial-gradient(circle at 50% 40%,#F8F3FF 0%,#E3D6FF 55%,#C3A9FF 100%)}
+.pink{background:radial-gradient(circle at 50% 40%,#FFF5F8 0%,#FFD9E4 55%,#FFADC4 100%)}
+.blurbg{background:#333}
+.cam{position:absolute;inset:0;will-change:transform}
+.a{position:absolute;opacity:0;will-change:transform}
+.img{background-position:center;background-size:contain;background-repeat:no-repeat}
+.jarp{background-image:url(jar.png);filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 22px 26px rgba(40,50,90,.35))}
+.kt{position:absolute;left:130px;width:1180px;text-align:center;font-weight:900;white-space:nowrap;line-height:1.25;color:#FFD23F;-webkit-text-stroke:14px #1B2A4A;paint-order:stroke fill;text-shadow:0 12px 0 #1B2A4A}
+.kt .g{display:inline-block;transform-origin:50% 80%;opacity:0}
+.stk{display:inline-block;padding:8px 36px 14px;border-radius:999px;font-weight:900;white-space:nowrap;line-height:1.2;border:7px solid #1B2A4A;box-shadow:0 10px 0 #1B2A4A}
+.dot{position:absolute;border-radius:50%}
+.flash{position:absolute;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;border:16px solid #fff;opacity:0}
+.conf{position:absolute;width:20px;height:30px;border-radius:6px}
+.rays{position:absolute;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.75) 0 9deg,rgba(255,255,255,0) 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%)}
+#stripe{position:absolute;top:-200px;width:3000px;height:1500px;transform:translateX(-3600px) skewX(-14deg)}
+#stripe div{position:absolute;top:0;bottom:0;width:160px}
+svg{overflow:visible}
+.kid svg{overflow:visible}
+.jar svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 10px rgba(40,50,90,.25))}
+.photo{position:absolute;border-radius:30px;overflow:hidden;border:9px solid #fff;box-shadow:0 0 0 7px #1B2A4A,0 22px 40px rgba(27,42,74,.35)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ann path,.ann ellipse,.ann rect{fill:none;stroke:#E8231F;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div id="stage">
+
+<!-- S1 0-4.08 not veggie powder, it's a multivitamin powder -->
+<div class="scene" data-s="0" data-e="4.08" data-bg="sun" data-cam="0:1.04:720:520;4.08:1:720:540">
+ <div class="cam">
+  <div class="a rays" data-at="-1" data-an="pop" data-spin="14" style="left:420px;top:60px;width:600px;height:600px"></div>
+  <div class="a img jarp" data-at="-1" data-an="drop" data-float="0" style="left:586px;top:170px;width:268px;height:470px"></div>
+  <div class="a" data-at="-1" data-an="pop" data-bob="0.5" style="left:170px;top:300px;width:300px;height:260px"><svg width="300" height="260" viewBox="0 0 300 260"><use href="#veg"/></svg></div>
+  <div class="a ann" data-at="0.5" data-an="fade" data-draw="0.5" style="left:170px;top:280px"><svg width="300" height="300" viewBox="0 0 300 300"><path pathLength="1" d="M40 40L260 260" stroke-width="26"/><path pathLength="1" d="M260 40L40 260" stroke-width="26"/></svg></div>
+  <div class="a" data-at="0.3" data-an="pop" style="left:180px;top:200px"><span class="stk" style="font-size:44px;background:#9BE15D">ผงผัก</span></div>
+  <div class="a vb" data-l="A" data-c="#FF8A3D" data-at="2.4" data-an="pop" data-bob="0" style="left:930px;top:180px;width:120px;height:120px"></div>
+  <div class="a vb" data-l="B" data-c="#7FA2FF" data-at="2.55" data-an="pop" data-bob="1" style="left:1080px;top:300px;width:120px;height:120px"></div>
+  <div class="a vb" data-l="C" data-c="#FF6B6B" data-at="2.7" data-an="pop" data-bob="2" style="left:940px;top:430px;width:120px;height:120px"></div>
+  <div class="a vb" data-l="D" data-c="#FFC93C" data-at="2.85" data-an="pop" data-bob="3" style="left:1090px;top:540px;width:110px;height:110px"></div>
+  <div class="a vb" data-l="E" data-c="#3DDC97" data-at="3.0" data-an="pop" data-bob="4" style="left:1150px;top:170px;width:100px;height:100px"></div>
+  <div class="a vb" data-l="K" data-c="#C38BFF" data-at="3.15" data-an="pop" data-bob="5" style="left:950px;top:590px;width:100px;height:100px"></div>
+ </div>
+ <div class="a" data-at="-1" data-an="pop" data-out="1.3" data-pulse="1" style="left:330px;top:640px;width:780px;height:300px"><svg width="780" height="300" viewBox="0 0 780 300"><use href="#burst"/></svg></div>
+ <div class="kt" data-at="-1" data-st="0" data-fx="bounce" data-out="1.3" data-pulse="1" style="top:700px;font-size:130px;color:#E8231F">ไม่ใช่ผงผัก!</div>
+ <div class="kt" data-at="1.42" data-st="0.05" data-fx="jelly" style="top:700px;font-size:130px;color:#FFD23F">ผงวิตามินรวม!</div>
+</div>
+
+<!-- S2 4.08-7.42 vitamins A D E K C B complex, all in here -->
+<div class="scene" data-s="4.08" data-e="7.42" data-bg="sky" data-tr="stripe" data-cam="4.08:1:720:540;5.9:1.02:720:520;7.42:1.04:720:470">
+ <div class="cam">
+  <div class="a rays" data-at="6.9" data-an="pop" data-spin="16" style="left:420px;top:150px;width:600px;height:600px"></div>
+  <div class="a img jarp" data-at="5.9" data-an="drop" style="left:606px;top:250px;width:228px;height:400px"></div>
+  <div class="a vb" id="vb0" data-l="A" data-c="#FF8A3D" data-at="4.44" data-an="pop" style="left:150px;top:200px;width:160px;height:160px"></div>
+  <div class="a vb" id="vb1" data-l="D" data-c="#FFC93C" data-at="4.62" data-an="pop" style="left:346px;top:200px;width:160px;height:160px"></div>
+  <div class="a vb" id="vb2" data-l="E" data-c="#3DDC97" data-at="4.76" data-an="pop" style="left:542px;top:200px;width:160px;height:160px"></div>
+  <div class="a vb" id="vb3" data-l="K" data-c="#C38BFF" data-at="4.9" data-an="pop" style="left:738px;top:200px;width:160px;height:160px"></div>
+  <div class="a vb" id="vb4" data-l="C" data-c="#FF6B6B" data-at="5.26" data-an="pop" style="left:934px;top:200px;width:160px;height:160px"></div>
+  <div class="a vb" id="vb5" data-l="B" data-c="#7FA2FF" data-sub="รวม" data-at="5.4" data-an="pop" style="left:1130px;top:200px;width:160px;height:160px"></div>
+ </div>
+ <div class="kt" data-at="4.12" data-st="0.05" data-fx="bounce" data-out="5.9" style="top:700px;font-size:130px;color:#fff">วิตามินครบ!</div>
+ <div class="kt" data-at="6.36" data-st="0.05" data-fx="jelly" style="top:720px;font-size:130px;color:#FFD23F">รวมอยู่ในนี้!</div>
+</div>
+
+<!-- S3 7.42-10.22 don't overthink, one sachet, any meal -->
+<div class="scene" data-s="7.42" data-e="10.22" data-bg="lilac" data-tr="iris" data-cam="7.42:1:720:540;8.3:1:720:540;8.7:1.03:800:500;9.4:1.03:800:500;9.9:1:720:540">
+ <div class="cam">
+  <div class="a kid" data-at="7.44" data-an="up" style="left:150px;top:260px;width:300px;height:430px"><svg width="300" height="430" viewBox="-180 -500 360 520"><g data-kid='{"shirt":"#FF8FB1","hair":"#3A2A1E","hairStyle":"bun","faces":[{"e":"wow","vis":"0,8.34"},{"e":"happy","vis":"8.34,99"}],"armL":"down","armR":"thumb"}'></g></svg></div>
+  <div class="a" data-at="7.5" data-an="pop" data-out="8.3" style="left:420px;top:140px;width:400px;height:330px"><svg width="400" height="330" viewBox="0 0 400 330"><circle cx="20" cy="300" r="14" fill="#fff" stroke="#1B2A4A" stroke-width="6"/><circle cx="52" cy="262" r="22" fill="#fff" stroke="#1B2A4A" stroke-width="6"/><ellipse cx="225" cy="140" rx="175" ry="125" fill="#fff" stroke="#1B2A4A" stroke-width="8"/>
+   <g transform="translate(95 60) scale(.42)"><use href="#jarL"/></g><g transform="translate(170 50) scale(.48)"><use href="#jarL"/></g><g transform="translate(255 64) scale(.42)"><use href="#jarL"/></g></svg>
+   <div class="ann" id="xThink" style="position:absolute;left:80px;top:10px"><svg width="300" height="250" viewBox="0 0 300 250"><path pathLength="1" d="M30 30L270 220" stroke-width="22"/><path pathLength="1" d="M270 30L30 220" stroke-width="22"/></svg></div></div>
+  <div class="a" data-at="8.3" data-an="drop" style="left:880px;top:290px;width:240px;height:340px"><svg width="240" height="340" viewBox="0 0 240 340"><defs><clipPath id="gclip"><path d="M30 20h180l-18 290a20 20 0 01-20 18H68a20 20 0 01-20-18z"/></clipPath></defs>
+   <g clip-path="url(#gclip)"><rect id="liq" x="0" y="100" width="240" height="260" fill="#9FD8FF"/><g id="bubs"></g></g>
+   <path d="M30 20h180l-18 290a20 20 0 01-20 18H68a20 20 0 01-20-18z" fill="rgba(255,255,255,.25)" stroke="#1B2A4A" stroke-width="8" stroke-linejoin="round"/><path d="M58 50l12 230" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/></svg></div>
+  <div class="a" id="sachet3" data-at="8.34" data-an="right" style="left:1010px;top:110px;width:120px;height:250px"><svg width="120" height="250" viewBox="0 0 140 290"><use href="#sachet"/></svg></div>
+  <div class="a" id="powder" data-at="8.5" data-an="fade" style="left:880px;top:250px;width:240px;height:160px"><svg width="240" height="160" viewBox="0 0 240 160"><g id="pdots"></g></svg></div>
+  <div class="a" data-at="8.72" data-an="stamp" data-out="9.4" style="left:1150px;top:430px"><span class="stk" style="font-size:52px;background:#FFD23F">1 ซอง</span></div>
+  <div class="a" data-at="9.46" data-an="stamp" style="left:470px;top:170px"><span class="stk" style="font-size:50px;background:#FFE08A">เช้า</span></div>
+  <div class="a" data-at="9.62" data-an="stamp" style="left:520px;top:290px"><span class="stk" style="font-size:50px;background:#7FD3FF">กลางวัน</span></div>
+  <div class="a" data-at="9.78" data-an="stamp" style="left:470px;top:410px"><span class="stk" style="font-size:50px;background:#FF8FB1">เย็น</span></div>
+ </div>
+ <div class="kt" data-at="7.46" data-st="0.05" data-fx="bounce" data-out="8.28" style="top:720px;font-size:120px;color:#fff">ไม่ต้องคิดเยอะ</div>
+ <div class="kt" data-at="8.36" data-st="0.05" data-fx="jelly" data-out="9.38" style="top:720px;font-size:120px;color:#FFD23F">ชงซองเดียวจบ!</div>
+ <div class="kt" data-at="9.46" data-st="0.05" data-fx="drop" style="top:720px;font-size:120px;color:#3DDC97">มื้อไหนก็ได้!</div>
+</div>
+
+<!-- S4 10.22-13.76 chicken rice, kaprao, meals with few vitamins -->
+<div class="scene" data-s="10.22" data-e="13.76" data-bg="peach" data-tr="stripe" data-cam="10.22:1:720:540;11.9:1.02:720:520;13.76:1.04:720:560">
+ <div class="cam">
+  <div class="a photo" data-at="10.62" data-an="left" style="left:160px;top:150px;width:540px;height:330px"><img src="chicken.jpg" data-kbi="10.62" style="object-position:50% 55%"></div>
+  <div class="a photo" data-at="11.28" data-an="right" style="left:740px;top:150px;width:540px;height:330px"><img src="kaprao.jpg" data-kbi="11.28" style="object-position:50% 45%"></div>
+  <div class="a" data-at="10.7" data-an="stamp" style="left:200px;top:120px"><span class="stk" style="font-size:42px;background:#fff">ข้าวมันไก่</span></div>
+  <div class="a" data-at="11.36" data-an="stamp" style="left:780px;top:120px"><span class="stk" style="font-size:42px;background:#9BE15D">ข้าวกะเพรา</span></div>
+  <div class="a" data-at="12.0" data-an="up" style="left:220px;top:520px;width:1000px;height:130px"><svg width="1000" height="130" viewBox="0 0 1000 130"><rect x="0" y="10" width="1000" height="110" rx="55" fill="#fff" stroke="#1B2A4A" stroke-width="8"/>
+   <rect id="m4" x="14" y="24" width="500" height="82" rx="41" fill="#3DDC97"/><text x="40" y="88" font-family="K" font-weight="900" font-size="54" fill="#1B2A4A">วิตามิน</text><text id="m4t" x="960" y="88" text-anchor="end" font-family="K" font-weight="900" font-size="56" fill="#1B2A4A">50%</text></svg></div>
+  <div class="a ann" data-at="12.9" data-an="fade" data-draw="12.9" style="left:170px;top:490px"><svg width="400" height="190" viewBox="0 0 400 190"><ellipse pathLength="1" cx="200" cy="95" rx="190" ry="85" stroke-width="12"/></svg></div>
+ </div>
+ <div class="kt" data-at="10.3" data-st="0.05" data-fx="bounce" data-out="11.22" style="top:720px;font-size:110px;color:#fff">กินข้าวมันไก่</div>
+ <div class="kt" data-at="11.3" data-st="0.05" data-fx="bounce" data-out="12.0" style="top:720px;font-size:110px;color:#9BE15D">ข้าวกะเพรา</div>
+ <div class="kt" data-at="12.9" data-st="0.05" data-fx="shake" style="top:720px;font-size:120px;color:#FF6B6B">วิตามินน้อย!</div>
+</div>
+
+<!-- S5 13.76-17.42 add this powder, one sachet; all vitamins calculated -->
+<div class="scene" data-s="13.76" data-e="17.42" data-bg="mint" data-tr="iris" data-cam="13.76:1.03:720:520;15.6:1:720:540;17.42:1.03:760:520">
+ <div class="cam">
+  <div class="a rays" data-at="14.1" data-an="pop" data-spin="14" style="left:120px;top:120px;width:500px;height:500px"></div>
+  <div class="a img jarp" data-at="14.1" data-an="drop" data-float="0.3" style="left:240px;top:180px;width:257px;height:450px"></div>
+  <div class="a" data-at="14.3" data-an="right" data-out="15.66" style="left:600px;top:260px;width:680px;height:260px"><svg width="680" height="260" viewBox="0 0 680 260"><rect x="0" y="80" width="680" height="110" rx="55" fill="#fff" stroke="#1B2A4A" stroke-width="8"/>
+   <rect id="m5" x="14" y="94" width="80" height="82" rx="41" fill="#FF6B6B"/><text x="40" y="158" font-family="K" font-weight="900" font-size="50" fill="#1B2A4A">วิตามิน</text><text id="m5t" x="640" y="158" text-anchor="end" font-family="K" font-weight="900" font-size="56" fill="#1B2A4A">12%</text>
+   <text x="340" y="60" text-anchor="middle" font-family="K" font-weight="900" font-size="52" fill="#1B2A4A">+ 1 ซอง</text></svg></div>
+  <div class="a ann" data-at="15.5" data-an="fade" data-draw="15.5" data-out="15.66" style="left:1080px;top:310px"><svg width="220" height="160" viewBox="0 0 220 160"><ellipse pathLength="1" cx="110" cy="80" rx="100" ry="66" stroke-width="12"/></svg></div>
+  <div class="a" data-at="15.72" data-an="right" style="left:620px;top:160px;width:640px;height:500px;border-radius:40px;background:#fff;border:8px solid #1B2A4A;box-shadow:0 12px 0 #1B2A4A"></div>
+  <div class="a" data-at="15.8" data-an="pop" style="left:660px;top:190px"><svg width="120" height="150" viewBox="0 0 100 125"><use href="#calc"/></svg></div>
+  <div class="a" data-at="15.8" data-an="pop" style="left:800px;top:210px"><span class="stk" style="font-size:44px;background:#FFD23F">คำนวณมาแล้ว</span></div>
+  <div id="grid5" class="a" data-at="15.85" data-an="fade" style="left:660px;top:360px;width:560px;height:280px"></div>
+ </div>
+ <div class="kt" data-at="13.8" data-st="0.05" data-fx="bounce" data-out="15.66" style="top:720px;font-size:120px;color:#fff">ซองเดียวจบ!</div>
+ <div class="kt" data-at="15.74" data-st="0.05" data-fx="jelly" style="top:720px;font-size:110px;color:#FFD23F">ครบทุกอย่าง!</div>
+</div>
+
+<!-- S6 17.42-19.08 more energy, skin not dull -->
+<div class="scene" data-s="17.42" data-e="19.08" data-bg="sun" data-tr="stripe" data-cam="17.42:1:720:540;18.2:1:720:540;18.6:1.03:860:500;19.08:1.03:860:500">
+ <div class="cam">
+  <div class="a" data-at="17.44" data-an="left" style="left:170px;top:230px;width:460px;height:260px"><svg width="460" height="260" viewBox="0 0 460 260"><rect x="10" y="20" width="400" height="220" rx="40" fill="#fff" stroke="#1B2A4A" stroke-width="12"/><rect x="410" y="85" width="40" height="90" rx="14" fill="#1B2A4A"/>
+   <rect id="bat" x="30" y="40" width="60" height="180" rx="24" fill="#FF6B6B"/><path id="bolt" d="M230 50l-60 90h46l-22 80 66-100h-48z" fill="#FFD23F" stroke="#1B2A4A" stroke-width="8" stroke-linejoin="round"/></svg></div>
+  <div class="a" data-at="17.6" data-an="pop" style="left:260px;top:520px"><span class="stk" style="font-size:52px;background:#3DDC97" id="batpct">100%</span></div>
+  <div class="a kid" data-at="17.46" data-an="right" style="left:840px;top:220px;width:300px;height:430px"><svg width="300" height="430" viewBox="-180 -500 360 520"><g data-kid='{"shirt":"#7FD3FF","hair":"#2B1B12","hairStyle":"bun","faces":[{"e":"happy"}],"armL":"up","armR":"up"}'></g></svg></div>
+  <div class="a" data-at="18.3" data-an="pop" data-spin="40" style="left:820px;top:190px;width:80px;height:80px"><svg width="80" height="80" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+  <div class="a" data-at="18.4" data-an="pop" data-spin="-50" style="left:1110px;top:250px;width:70px;height:70px"><svg width="70" height="70" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+  <div class="a" data-at="18.5" data-an="pop" data-spin="35" style="left:1090px;top:400px;width:60px;height:60px"><svg width="60" height="60" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+  <div class="a" data-at="18.55" data-an="pop" data-spin="-30" style="left:850px;top:390px;width:56px;height:56px"><svg width="56" height="56" viewBox="0 0 100 100"><use href="#spark"/></svg></div>
+  <div class="a" data-at="18.32" data-an="fade" style="left:880px;top:200px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)"></div>
+ </div>
+ <div class="kt" data-at="17.44" data-st="0.045" data-fx="bounce" data-out="18.24" style="top:720px;font-size:116px;color:#3DDC97">พลังงานเยอะขึ้น</div>
+ <div class="kt" data-at="18.3" data-st="0.05" data-fx="jelly" style="top:720px;font-size:120px;color:#FF8FB1">ผิวไม่โทรม</div>
+</div>
+
+<!-- S7 19.08-20.36 get this one, one sachet a day -->
+<div class="scene" data-s="19.08" data-e="20.36" data-bg="pink" data-tr="zoom" data-cam="19.08:1.06:720:470;19.7:1:720:520;20.36:1.03:720:500">
+ <div class="cam">
+  <div class="a rays" data-at="19.1" data-an="pop" data-spin="18" style="left:300px;top:60px;width:600px;height:600px"></div>
+  <div class="a img jarp" data-at="19.1" data-an="drop" data-float="0.2" style="left:466px;top:160px;width:268px;height:470px"></div>
+  <div class="a" data-at="19.2" data-an="stamp" style="left:250px;top:150px"><span class="stk" style="font-size:48px;background:#FFD23F">ต้องจัด!</span></div>
+  <div class="a" data-at="19.7" data-an="right" data-bob="0" style="left:860px;top:240px;width:150px;height:310px"><svg width="150" height="310" viewBox="0 0 140 290"><use href="#sachet"/></svg></div>
+  <div class="a ann" data-at="19.8" data-an="fade" data-draw="19.8" style="left:810px;top:200px"><svg width="300" height="400" viewBox="0 0 300 400"><rect pathLength="1" x="20" y="20" width="250" height="360" rx="40" stroke-width="12" stroke-dasharray="1"/><path pathLength="1" d="M290 0l-30 30" stroke-width="0"/></svg></div>
+ </div>
+ <div class="kt" data-at="19.7" data-st="0.05" data-fx="jelly" style="top:700px;font-size:140px;color:#FF6B6B">วันละ 1 ซอง</div>
+</div>
+
+<!-- S8 20.36-22.74 standard factory, CEO Factory itself -->
+<div class="scene" data-s="20.36" data-e="22.74" data-bg="blurbg" data-tr="iris" data-cam="20.36:1:720:540;21.4:1:720:540;21.9:1.05:640:420;22.74:1.05:640:420">
+ <div style="position:absolute;inset:-60px;background:url(factory.jpg) center/cover;filter:blur(26px) brightness(.8)"></div>
+ <div class="cam">
+  <div class="a photo" data-at="20.4" data-an="pop" style="left:290px;top:130px;width:860px;height:560px"><img src="factory.jpg" data-kbi="20.4"></div>
+  <div class="a ann" data-at="21.52" data-an="fade" data-draw="21.52" style="left:520px;top:90px"><svg width="400" height="330" viewBox="0 0 400 330"><ellipse pathLength="1" cx="200" cy="170" rx="180" ry="140" stroke-width="12"/></svg></div>
+ </div>
+ <div class="a" data-at="20.5" data-an="up" style="left:130px;top:740px;width:1180px;text-align:center"><span class="stk" style="font-size:80px;background:#FFD23F">โรงงานมาตรฐาน</span></div>
+ <div class="a" data-at="21.52" data-an="stamp" style="left:960px;top:150px"><span class="stk" style="font-size:44px;background:#fff">CEO FACTORY</span></div>
+</div>
+
+<!-- S9 22.74-end trust the quality -->
+<div class="scene" data-s="22.74" data-e="99" data-bg="sun" data-tr="zoom" data-cam="22.74:1.05:720:480;23.6:1:720:540;25.1:1.03:720:520">
+ <div id="confetti"></div>
+ <div class="cam">
+  <div class="a rays" data-at="22.76" data-an="pop" data-spin="14" style="left:200px;top:60px;width:600px;height:600px"></div>
+  <div class="a img jarp" data-at="22.78" data-an="drop" data-float="0" style="left:366px;top:160px;width:268px;height:470px"></div>
+  <div class="a" data-at="23.3" data-an="stamp" style="left:770px;top:170px;width:260px;height:290px"><svg width="260" height="290" viewBox="0 0 100 112"><path d="M50 4l40 14v30c0 28-18 50-40 60C28 98 10 76 10 48V18z" fill="#3DDC97" stroke="#1B2A4A" stroke-width="6" stroke-linejoin="round"/><path d="M30 56l14 14 28-30" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="a" data-at="23.7" data-an="up" style="left:720px;top:500px"><span class="stk" style="font-size:38px;background:#fff">อย. 90-1-00465-5-0080</span></div>
+ </div>
+ <div class="kt" data-at="23.0" data-st="0.05" data-fx="jelly" style="top:700px;font-size:130px;color:#3DDC97">ไว้ใจได้เลย!</div>
+</div>
+
+<div id="flashes"></div>
+<div id="stripe"><div style="left:0;background:#FFD23F"></div><div style="left:160px;background:#FF8FB1"></div><div style="left:320px;background:#7FD3FF"></div><div style="left:480px;width:2520px;background:#3DDC97"></div></div>
+<div id="safe" style="display:none;position:absolute;left:130px;top:130px;width:1180px;height:820px;border:3px dashed #f0f"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="burst" viewBox="0 0 780 300"><path d="M390 6l46 56 70-38 6 64 86-14-34 58 96 20-80 40 70 52-96 4 24 64-82-28-30 62-58-48-58 48-30-62-82 28 24-64-96-4 70-52-80-40 96-20-34-58 86 14 6-64 70 38z" fill="#FFE14D" stroke="#1B2A4A" stroke-width="9" stroke-linejoin="round"/></symbol>
+ <symbol id="veg" viewBox="0 0 300 260"><path d="M70 120c10-50 60-70 80-60 20-30 70-20 80 20" fill="#7BC74D" stroke="#1B2A4A" stroke-width="7"/><path d="M60 110q90-60 180 0z" fill="#5FAE3A" stroke="#1B2A4A" stroke-width="7" stroke-linejoin="round"/><path d="M150 60q-10-40 30-56q6 40-30 56z" fill="#9BE15D" stroke="#1B2A4A" stroke-width="6"/><path d="M30 110h240a10 10 0 0110 12c-10 70-60 110-130 110S30 192 20 122a10 10 0 0110-12z" fill="#fff" stroke="#1B2A4A" stroke-width="8"/><path d="M40 140h220" stroke="#9BE15D" stroke-width="14"/></symbol>
+ <symbol id="spark" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2z" fill="#fff" stroke="#1B2A4A" stroke-width="5" stroke-linejoin="round"/><path d="M50 22C52 40 60 48 78 50C60 52 52 60 50 78C48 60 40 52 22 50C40 48 48 40 50 22z" fill="#FFD23F"/></symbol>
+ <symbol id="calc" viewBox="0 0 100 125"><rect x="6" y="4" width="88" height="116" rx="14" fill="#7FA2FF" stroke="#1B2A4A" stroke-width="6"/><rect x="18" y="16" width="64" height="26" rx="6" fill="#E9FFF4" stroke="#1B2A4A" stroke-width="4"/><g fill="#fff" stroke="#1B2A4A" stroke-width="3.5"><rect x="18" y="52" width="16" height="14" rx="3"/><rect x="42" y="52" width="16" height="14" rx="3"/><rect x="66" y="52" width="16" height="14" rx="3"/><rect x="18" y="74" width="16" height="14" rx="3"/><rect x="42" y="74" width="16" height="14" rx="3"/><rect x="66" y="74" width="16" height="36" rx="3" fill="#FFD23F"/><rect x="18" y="96" width="40" height="14" rx="3"/></g></symbol>
+ <symbol id="sachet" viewBox="0 0 140 290"><path d="M10 14l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10V276l-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10z" fill="#fff" stroke="#1B2A4A" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M16 30h108v40H16z" fill="#FF6B6B" opacity=".9"/><circle cx="34" cy="50" r="9" fill="#fff"/><circle cx="70" cy="50" r="9" fill="#fff"/><circle cx="106" cy="50" r="9" fill="#fff"/>
+  <rect x="24" y="86" width="92" height="52" rx="14" fill="#1FA3B5" stroke="#1B2A4A" stroke-width="4"/><text x="70" y="122" text-anchor="middle" font-family="K" font-weight="900" font-size="30" fill="#fff">MULTI</text>
+  <text x="70" y="166" text-anchor="middle" font-family="K" font-weight="900" font-size="21" fill="#1B2A4A">VITAMIN</text><text x="70" y="192" text-anchor="middle" font-family="K" font-weight="900" font-size="23" fill="#F39C12">PLUS</text>
+  <path d="M16 230h108v34H16z" fill="#FF6B6B" opacity=".9"/><circle cx="52" cy="247" r="8" fill="#fff"/><circle cx="88" cy="247" r="8" fill="#fff"/></symbol>
+ <symbol id="jarL" viewBox="0 0 200 330"><rect x="16" y="72" width="168" height="250" rx="38" fill="#F2F4F8" stroke="#1B2A4A" stroke-width="8"/><rect x="42" y="8" width="116" height="60" rx="12" fill="#DDE2EA" stroke="#1B2A4A" stroke-width="8"/><rect x="16" y="150" width="168" height="100" fill="#C9CFDA" stroke="#1B2A4A" stroke-width="6"/></symbol>
+</defs></svg>
+</div>
+<script>
+const W=1440,H=1080,INK='#1B2A4A';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eOC=p=>1-Math.pow(1-p,3);
+const eOB=p=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const eIO=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const eBn=p=>{const n=7.5625,d=2.75;if(p<1/d)return n*p*p;if(p<2/d)return n*(p-=1.5/d)*p+.75;if(p<2.5/d)return n*(p-=2.25/d)*p+.9375;return n*(p-=2.625/d)*p+.984375};
+const lerp=(a,b,p)=>a+(b-a)*p;
+const mix=(c1,c2,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const a=h(c1),b=h(c2);return 'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],p))).join(',')+')'};
+let seed=31;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+if(location.hash==='#safe')document.getElementById('safe').style.display='block';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function face(e){const k=`stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"`;let s='';
+ if(e==='happy')s=`<path d="M-48 -8q16-18 32 0M16 -8q16-18 32 0" ${k}/><path d="M-30 22Q0 62 30 22z" fill="${INK}"/><path d="M-16 40q16 12 32 0" fill="#FF6B6B"/>`;
+ else if(e==='wow')s=`<ellipse cx="-30" cy="-6" rx="15" ry="19" fill="${INK}"/><ellipse cx="30" cy="-6" rx="15" ry="19" fill="${INK}"/><circle cx="-25" cy="-13" r="6" fill="#fff"/><circle cx="35" cy="-13" r="6" fill="#fff"/><ellipse cx="0" cy="38" rx="13" ry="17" fill="${INK}"/>`;
+ else s=`<circle cx="-30" cy="-6" r="9" fill="${INK}"/><circle cx="30" cy="-6" r="9" fill="${INK}"/><path d="M-18 34q18-10 36 0" ${k}/>`;
+ return s+`<ellipse cx="-58" cy="20" rx="16" ry="10" fill="#FF8FA3" opacity=".7"/><ellipse cx="58" cy="20" rx="16" ry="10" fill="#FF8FA3" opacity=".7"/>`}
+function hair(st,c){if(st==='bun')return `<circle cx="0" cy="-118" r="34" fill="${c}" stroke="${INK}" stroke-width="6"/><path d="M-104 0C-114 -150 114 -150 104 0C92 -44 44 -66 0 -60C-44 -66 -92 -44 -104 0z" fill="${c}" stroke="${INK}" stroke-width="6"/>`;
+ return `<path d="M-104 4C-114 -150 114 -150 104 4C96 -40 50 -64 6 -50C-20 -70 -70 -58 -104 4z" fill="${c}" stroke="${INK}" stroke-width="6"/>`}
+function kid(o){const sk='#FFD7B5',sh=o.shirt||'#FF8FB1',hr=o.hair||'#2B1B12';let s='';
+ const arm=(sd,k)=>{const sx=sd*70,sy=-170;let ex,ey;if(k==='up'){ex=sd*130;ey=-330}else if(k==='hold'){ex=sd*120;ey=-200}else if(k==='thumb'){ex=sd*125;ey=-250}else{ex=sd*95;ey=-40}
+  let h=`<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M${sx} ${sy}L${ex} ${ey}" stroke="${sh}" stroke-width="32" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="24" fill="${sk}" stroke="${INK}" stroke-width="6"/>`;
+  if(k==='thumb')h+=`<rect x="${ex-10}" y="${ey-62}" width="20" height="46" rx="10" fill="${sk}" stroke="${INK}" stroke-width="6"/>`;return h};
+ s+=arm(-1,o.armL||'down')+arm(1,o.armR||'down');
+ s+=`<path d="M-100 20V-130a50 50 0 0150-50h100a50 50 0 0150 50V20z" fill="${sh}" stroke="${INK}" stroke-width="7"/><path d="M-34 -180q34 40 68 0" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+ s+=`<g transform="translate(0 -290)"><circle cx="-104" cy="6" r="22" fill="${sk}" stroke="${INK}" stroke-width="6"/><circle cx="104" cy="6" r="22" fill="${sk}" stroke="${INK}" stroke-width="6"/><circle r="104" fill="${sk}" stroke="${INK}" stroke-width="7"/>${hair(o.hairStyle,hr)}`;
+ (o.faces||[{e:'happy'}]).forEach(f=>{s+=`<g ${f.vis?`data-vis="${f.vis}"`:''}>${face(f.e)}</g>`});s+='</g>';return s}
+document.querySelectorAll('[data-kid]').forEach(g=>g.innerHTML=kid(JSON.parse(g.dataset.kid)));
+// vitamin balls
+let vbi=0;function vball(l,c,sub){const id='vb'+(vbi++)+'g';return `<svg viewBox="-60 -60 120 120" width="100%" height="100%"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,'#1B2A4A',.25)}"/></radialGradient></defs>
+ <circle r="54" fill="url(#${id})" stroke="${INK}" stroke-width="5"/><ellipse cx="-18" cy="-28" rx="16" ry="9" fill="#fff" opacity=".8"/>
+ <text x="0" y="${sub?14:21}" text-anchor="middle" font-family="K" font-weight="900" font-size="${sub?52:62}" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke fill">${l}</text>${sub?`<text x="0" y="40" text-anchor="middle" font-family="K" font-weight="900" font-size="20" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke fill">${sub}</text>`:''}</svg>`}
+document.querySelectorAll('.vb').forEach(e=>e.innerHTML=vball(e.dataset.l,e.dataset.c,e.dataset.sub));
+// grid of vitamins with ticks (S5)
+const G5=[];{const g=$('grid5');const L=[['A','#FF8A3D'],['B','#7FA2FF'],['C','#FF6B6B'],['D','#FFC93C'],['E','#3DDC97'],['K','#C38BFF']];
+ L.forEach(([l,c],i)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;left:${(i%3)*190+20}px;top:${Math.floor(i/3)*140}px;width:120px;height:120px`;d.innerHTML=vball(l,c)+`<svg viewBox="0 0 100 100" style="position:absolute;left:70px;top:60px;width:70px;height:70px"><circle cx="50" cy="50" r="44" fill="#3DDC97" stroke="${INK}" stroke-width="7"/><path d="M28 52l15 15 30-32" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;g.appendChild(d);G5.push({b:d.firstElementChild,k:d.lastElementChild,t:15.9+i*0.17})})}
+// powder + bubbles (S3)
+const PD=[];{const g=$('pdots');for(let i=0;i<26;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',4+rnd()*5);c.setAttribute('fill',['#FF8A3D','#FFC93C','#FF6B6B'][i%3]);g.appendChild(c);PD.push({c,x:150+rnd()*30,ph:rnd(),sp:0.5+rnd()*0.4})}}
+const BB=[];{const g=$('bubs');for(let i=0;i<10;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',5+rnd()*7);c.setAttribute('fill','rgba(255,255,255,.7)');g.appendChild(c);BB.push({c,x:60+rnd()*120,ph:rnd(),v:60+rnd()*60})}}
+// kinetic text
+const seg=new Intl.Segmenter('th',{granularity:'grapheme'});
+const kts=[...document.querySelectorAll('.kt')].map(el=>{const txt=el.textContent;el.textContent='';const gs=[];for(const {segment} of seg.segment(txt)){const s=document.createElement('span');s.className='g';s.textContent=segment===' '?' ':segment;el.appendChild(s);gs.push(s)}
+ return{el,gs,at:+el.dataset.at,st:+el.dataset.st,fx:el.dataset.fx,out:el.dataset.out?+el.dataset.out:null,pulse:!!el.dataset.pulse}});
+function ktRender(t){for(const k of kts){const vis=t>=k.at-0.05;const outk=k.out!==null?cl((t-k.out)/0.25):0;k.el.style.opacity=vis?1-outk:0;if(!vis||outk>=1)continue;
+ let et=outk>0?`translateY(${-60*eIO(outk)}px) scale(${1-.2*outk})`:'';if(k.pulse)et+=` scale(${1+0.05*Math.abs(Math.sin(t*5))})`;k.el.style.transform=et;
+ k.gs.forEach((g,i)=>{const lt=t-k.at-i*k.st;if(lt<0){g.style.opacity=0;return}g.style.opacity=1;let tr='';
+  if(k.fx==='bounce'){const p=cl(lt/0.38);tr=`translateY(${-90*(1-eOB(p))}px) scale(${p<=0?0:eOB(p)}) rotate(${(1-p)*-18}deg)`}
+  else if(k.fx==='drop'){const p=cl(lt/0.45);tr=`translateY(${-260*(1-eBn(p))}px)`;g.style.opacity=cl(p*4)}
+  else if(k.fx==='jelly'){const p=cl(lt/0.3);const w=lt>0.3?Math.sin((lt-.3)*20)*Math.exp(-(lt-.3)*5):0;tr=`scale(${(p<=0?0:eOB(p))*(1+0.22*w)},${(p<=0?0:eOB(p))*(1-0.22*w)})`}
+  else if(k.fx==='shake'){const p=cl(lt/0.3);tr=`scale(${p<=0?0:eOB(p)}) rotate(${Math.sin(lt*30)*8*Math.exp(-lt*2.5)}deg) translateX(${Math.sin(lt*45)*10*Math.exp(-lt*3)}px)`}
+  if(lt>0.6)tr+=` translateY(${Math.sin(t*5+i*.7)*5}px)`;g.style.transform=tr})}}
+// scenes
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const bg=document.createElement('div');bg.className='sbg '+el.dataset.bg;el.insertBefore(bg,el.firstChild);
+ const pl=document.createElement('div');pl.style.cssText='position:absolute;inset:0;pointer-events:none';el.insertBefore(pl,bg.nextSibling);const parts=[];
+ if(el.dataset.bg!=='blurbg'){const cols=['#FFD23F','#FF8FB1','#7FA2FF','#3DDC97','#fff'];for(let k=0;k<14;k++){const d=document.createElement('div');d.className='dot';const s=10+rnd()*20;d.style.width=d.style.height=s+'px';d.style.background=cols[k%5];pl.appendChild(d);parts.push({d,x:160+rnd()*1120,y:rnd()*H,v:14+rnd()*24,ph:rnd()*6.28})}}
+ const cam=(el.dataset.cam||'').split(';').filter(Boolean).map(k=>k.split(':').map(Number));
+ return{el,s:+el.dataset.s,e:+el.dataset.e,tr:el.dataset.tr||'',parts,cam,camEl:el.querySelector('.cam'),items:[...el.querySelectorAll('.a')]}});
+function camAt(keys,t){if(!keys.length)return[1,720,540];if(t<=keys[0][0])return keys[0].slice(1);for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t<=b[0]){const p=eIO(cl((t-a[0])/(b[0]-a[0])));return[1,2,3].map(j=>a[j]+(b[j]-a[j])*p)}}return keys[keys.length-1].slice(1)}
+const conf=[];const cw=$('confetti');const cc=['#FFD23F','#FF8FB1','#7FD3FF','#3DDC97','#FF6B6B'];const CONF_T=23.0;
+for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.background=cc[i%5];cw.appendChild(d);conf.push({d,x:200+rnd()*1040,vy:240+rnd()*300,vx:(rnd()-.5)*180,r:rnd()*360,vr:(rnd()-.5)*720,dl:rnd()*0.5,sw:rnd()*6})}
+const flashDefs=[[1.42,720,790],[6.95,720,450],[8.36,1000,480],[12.9,720,790],[15.55,1180,390],[18.3,990,330],[19.7,720,790],[21.52,720,260],[23.3,900,320]];
+const fw=$('flashes');const flashes=flashDefs.map(([t,x,y])=>{const d=document.createElement('div');d.className='flash';d.style.left=x+'px';d.style.top=y+'px';fw.appendChild(d);return{d,t}});
+function animT(an,p){switch(an){case'fade':return[eOC(p),''];case'pop':return[cl(p*4),`scale(${p<=0?0:eOB(p)})`];
+ case'stamp':{const e=eOB(p);return[cl(p*5),`scale(${1.7-0.7*e}) rotate(${-8*(1-e)}deg)`]}
+ case'up':{const e=eOB(p);return[cl(p*3),`translateY(${120*(1-e)}px)`]}case'left':{const e=eOB(p);return[cl(p*3),`translateX(${-360*(1-e)}px)`]}
+ case'right':{const e=eOB(p);return[cl(p*3),`translateX(${360*(1-e)}px)`]}case'drop':return[cl(p*5),`translateY(${-700*(1-eBn(p))}px)`]}return[1,'']}
+const DUR={fade:.2,pop:.45,stamp:.38,up:.45,left:.5,right:.5,drop:.7};const TR=0.4;
+const anns=[...document.querySelectorAll('[data-draw]')].map(e=>({e,t:+e.dataset.draw,ps:[...e.querySelectorAll('path,ellipse,rect')]}));
+anns.forEach(a=>a.ps.forEach(p=>{p.setAttribute('stroke-dasharray','1 1')}));
+const xThink=$('xThink');const xps=[...xThink.querySelectorAll('path')];xps.forEach(p=>p.setAttribute('stroke-dasharray','1 1'));
+window.render=function(t){
+ scenes.forEach((sc,i)=>{const nx=scenes[i+1];const tail=(nx&&(nx.tr==='iris'||nx.tr==='zoom'||nx.tr==='slideup'))?TR:0;
+  const on=t>=sc.s&&t<sc.e+tail;sc.el.style.display=on?'block':'none';if(!on)return;
+  const lt=t-sc.s,q=cl(lt/TR);let tf='',clip='none',op=1;
+  if(sc.s>0){if(sc.tr==='iris')clip=`circle(${eIO(q)*110}% at 50% 50%)`;else if(sc.tr==='zoom'){tf=`scale(${1.3-0.3*eOC(q)})`;op=q}}
+  sc.el.style.transform=tf;sc.el.style.clipPath=q<1?clip:'none';sc.el.style.opacity=op;sc.el.style.zIndex=i;
+  const[s,fx,fy]=camAt(sc.cam,t);if(sc.camEl)sc.camEl.style.transform=`translate(720px,540px) scale(${s}) translate(${-fx}px,${-fy}px)`;
+  for(const p of sc.parts){const y=((p.y-p.v*t)%(H+100)+H+100)%(H+100)-50;p.d.style.transform=`translate(${p.x+Math.sin(t*.8+p.ph)*24}px,${y}px)`;p.d.style.opacity=.55*cl((y-140)/80)*cl((940-y)/80)}
+  for(const el of sc.items){const at=+el.dataset.at,an=el.dataset.an,p=cl((t-at)/DUR[an]);let[o,tr]=t<at?[0,'']:animT(an,p);const live=t-at;
+   if(el.dataset.out){const k=cl((t-+el.dataset.out)/0.28);if(k>0){o*=1-k;tr+=` translateY(${-eIO(k)*50}px) scale(${1-.2*k})`}}
+   if(el.dataset.float){const ph=+el.dataset.float;tr+=` translateY(${Math.sin(t*2.4+ph)*12}px) rotate(${Math.sin(t*1.8+ph)*3}deg)`}
+   if(el.dataset.bob){const ph=+el.dataset.bob;tr+=` translateY(${Math.sin(t*3.4+ph)*9}px) rotate(${Math.sin(t*2.6+ph)*4}deg)`}
+   if(el.dataset.pulse)tr+=` scale(${1+0.05*Math.abs(Math.sin(t*5))})`;
+   if(el.dataset.spin)tr+=` rotate(${t*el.dataset.spin}deg)`;
+   if(el.classList.contains('kid')&&live>0.45)tr+=` translateY(${Math.abs(Math.sin(t*3.2))*-8}px)`;
+   el.style.opacity=o;el.style.transform=tr}});
+ ktRender(t);
+ let sx=-3200;for(const sc of scenes){if(sc.tr==='stripe'){const d=t-sc.s;if(d>-0.25&&d<0.25)sx=-3000+eIO((d+0.25)/0.5)*4600}}$('stripe').style.transform=`translateX(${sx}px) skewX(-14deg)`;
+ document.querySelectorAll('[data-vis]').forEach(g=>{const[a,b]=g.dataset.vis.split(',').map(Number);g.style.opacity=(t>=a&&t<b)?1:0});
+ document.querySelectorAll('[data-kbi]').forEach(g=>{const d=Math.max(0,t-+g.dataset.kbi);g.style.transform=`scale(${1.02+0.03*d})`});
+ // red annotations draw-on with a little wobble
+ for(const a of anns){const p=cl((t-a.t)/0.3);a.ps.forEach(e=>e.setAttribute('stroke-dashoffset',1-eOC(p)));if(t>a.t+0.3)a.e.style.transform+=` rotate(${Math.sin(t*6)*1.2}deg)`}
+ {const p1=cl((t-8.0)/0.15),p2=cl((t-8.12)/0.15);xps[0].setAttribute('stroke-dashoffset',1-p1);xps[1].setAttribute('stroke-dashoffset',1-p2)}
+ // S2 balls fly into the jar
+ for(let i=0;i<6;i++){const e=$('vb'+i);if(t<6.0||t>7.6)continue;const p=eIO(cl((t-6.0-i*0.08)/0.5));const cx=230+i*196,cy=280;
+  e.style.transform=`translate(${(720-cx)*p}px,${(470-cy)*p}px) scale(${1-0.8*p})`;e.style.opacity=1-cl((p-0.85)/0.15)}
+ // S3 sachet pour, powder, glass turns orange
+ if(t>=7.4&&t<10.7){const tilt=eIO(cl((t-8.45)/0.3))*(1-eIO(cl((t-9.3)/0.3)));const s=$('sachet3');s.style.transform+=` rotate(${-tilt*55}deg)`;
+  const pp=t>8.55&&t<9.4;PD.forEach(d=>{const y=((t*d.sp*3+d.ph)%1)*150;d.c.setAttribute('cx',d.x+Math.sin(y*.1+d.ph*6)*8);d.c.setAttribute('cy',y);d.c.style.opacity=pp?1:0});
+  const lv=lerp(0.55,0.8,cl((t-8.6)/0.8)),col=mix('#9FD8FF','#FF8A3D',eIO(cl((t-8.7)/0.7)));$('liq').setAttribute('y',330-lv*310);$('liq').setAttribute('fill',col);
+  BB.forEach(b=>{const y=330-((t*b.v/300+b.ph)%1)*lv*300;b.c.setAttribute('cx',b.x+Math.sin(t*4+b.ph*9)*6);b.c.setAttribute('cy',y)})}
+ // S4 vitamin meter dropping
+ if(t>=10.2&&t<14.2){const p=eIO(cl((t-12.1)/0.8));const v=lerp(0.5,0.12,p);$('m4').setAttribute('width',14+v*958);$('m4').setAttribute('fill',mix('#3DDC97','#FF6B6B',p));$('m4t').textContent=Math.round(v*100)+'%'}
+ // S5 meter filling to 100%
+ if(t>=13.7&&t<16.2){const p=eIO(cl((t-15.0)/0.6));const v=lerp(0.12,1,p);$('m5').setAttribute('width',Math.max(82,v*652));$('m5').setAttribute('fill',mix('#FF6B6B','#3DDC97',p));$('m5t').textContent=Math.round(v*100)+'%';$('m5t').setAttribute('fill',p>0.85?'#fff':'#1B2A4A')}
+ G5.forEach(g=>{const k=cl((t-g.t)/0.3);g.k.style.transform=`scale(${k?eOB(k):0})`;g.k.style.transformOrigin='50% 50%';g.b.style.transform=`translateY(${-Math.max(0,Math.sin(cl((t-g.t)/0.3)*Math.PI))*14}px)`});
+ // S6 battery
+ if(t>=17.4&&t<19.5){const p=eIO(cl((t-17.55)/0.65));$('bat').setAttribute('width',lerp(60,360,p));$('bat').setAttribute('fill',mix('#FF6B6B','#3DDC97',p));$('batpct').textContent=Math.round(lerp(15,100,p))+'%';$('bolt').setAttribute('transform',`translate(0 ${Math.sin(t*12)*3})`)}
+ for(const r of flashes){const d=t-r.t;if(d<0||d>0.6){r.d.style.opacity=0;continue}const p=d/0.6;r.d.style.opacity=.9*(1-p);r.d.style.transform=`scale(${0.2+eOC(p)*1.4})`;r.d.style.borderWidth=(16*(1-p)+2)+'px'}
+ for(const c of conf){const d=t-CONF_T-c.dl;if(d<0){c.d.style.opacity=0;continue}const cy=140+c.vy*d;c.d.style.opacity=cl((cy-140)/60)*cl((940-cy)/120);c.d.style.transform=`translate(${c.x+c.vx*d*.5+Math.sin(d*4+c.sw)*20}px,${cy}px) rotate(${c.r+c.vr*d}deg) rotateX(${d*400+c.sw*50}deg)`}
+};
+window.render(0);
+</script></body></html>
