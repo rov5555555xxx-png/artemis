@@ -116,3 +116,6 @@ live_screenshot*.png
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Clip scratch (downloads, renders); sources live in output/src
+work/
