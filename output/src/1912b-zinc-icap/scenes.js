@@ -21,12 +21,15 @@ function arrowDn(sc,x,y,t0,r){return A(sc,`<path d="M0 -64V14M-28 -14L0 18L28 -1
 // ---------- release chart ----------
 const CX0=170,CX1=930,CY0=640,CYH=420;
 const hx=h=>CX0+(CX1-CX0)*h/8, vy=v=>CY0-CYH*v;
-const vBlue=h=>h<=2?Math.pow(Math.sin(h/2*Math.PI/2),1.2):Math.max(0.05,1-0.95*Math.pow((h-2)/6,0.85));
-const vGold=h=>h<=1.6?0.86*Math.sin(h/1.6*Math.PI/2):h<=6?0.86+0.03*Math.sin((h-1.6)*1.4):0.89-0.36*Math.pow((h-6)/2,1.3);
+// matches the user's own graph: near-straight rise to 100% at 2 h (sharp peak), then a smooth decay to ~0 by 8 h
+const vBlue=h=>h<=2?h/2*(1-0.12*Math.sin(h/2*Math.PI)):Math.exp(-Math.pow((h-2)/3,1.5));
+// iCAP: rises to ~95% a little slower, stays flat to 6 h, then eases down
+const vGold=h=>h<=2.2?0.95*Math.sin(h/2.2*Math.PI/2):h<=6?0.95-0.02*(h-2.2)/3.8:0.93-0.38*Math.pow((h-6)/2,1.4);
 function pathTo(f,h1){let d='';for(let h=0;h<=h1+1e-6;h+=0.05)d+=(d?'L':'M')+hx(h).toFixed(1)+' '+vy(f(h)).toFixed(1);return d}
-function chartAxes(){let s=`<rect x="${CX0-90}" y="${CY0-CYH-70}" width="${CX1-CX0+140}" height="${CYH+160}" rx="26" fill="#16171B" stroke="#3A3D44" stroke-width="4"/>`;
- for(let h=0;h<=8;h++){s+=`<line x1="${hx(h)}" y1="${CY0}" x2="${hx(h)}" y2="${CY0-CYH}" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><text x="${hx(h)}" y="${CY0+44}" text-anchor="middle" font-family="K" font-weight="900" font-size="28" fill="#9AA0AC">${h}</text>`}
- s+=`<path d="M${CX0} ${CY0-CYH-20}V${CY0}H${CX1+20}" stroke="#D9B98A" stroke-width="6" fill="none" stroke-linecap="round"/><text x="${CX1+10}" y="${CY0+44}" font-family="K" font-weight="900" font-size="26" fill="#9AA0AC">ชม.</text><text x="${CX0-30}" y="${CY0-CYH-34}" font-family="K" font-weight="900" font-size="28" fill="#D9B98A">ระดับซิงค์ในเลือด</text>`;return s}
+function chartAxes(){let s=`<rect x="${CX0-110}" y="${CY0-CYH-70}" width="${CX1-CX0+160}" height="${CYH+160}" rx="26" fill="#16171B" stroke="#3A3D44" stroke-width="4"/>`;
+ [0.5,1].forEach(v=>{s+=`<line x1="${CX0}" y1="${vy(v)}" x2="${CX1}" y2="${vy(v)}" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="10 10"/><text x="${CX0-16}" y="${vy(v)+10}" text-anchor="end" font-family="K" font-weight="900" font-size="26" fill="#9AA0AC">${v*100}%</text>`});
+ for(let h=0;h<=8;h+=2){s+=`<text x="${hx(h)}" y="${CY0+44}" text-anchor="middle" font-family="K" font-weight="900" font-size="28" fill="#9AA0AC">${h} ชม.</text>`}
+ s+=`<path d="M${CX0} ${CY0-CYH-20}V${CY0}H${CX1+10}" stroke="#D9B98A" stroke-width="6" fill="none" stroke-linecap="round"/><text x="${CX0-30}" y="${CY0-CYH-34}" font-family="K" font-weight="900" font-size="28" fill="#D9B98A">ระดับซิงค์ในเลือด</text>`;return s}
 
 // S1 0-4.40 what is this one? -> X-ray scan reveals the capsule
 scene({s:0,e:4.4,cam:[[0,1.06,540,520],[2.0,1.06,540,520],[3.6,1,540,500],[4.4,1,540,500]],
@@ -83,6 +86,7 @@ scene({s:10.38,e:17.18,tr:'slide',cam:[[10.38,1,540,470],[12.7,1,540,470],[13.3,
   A(sc,chip('บิสไกลซิเนตทั่วไป',BLU,'#fff',28),{x:760,y:180,at:10.5,an:'pop'});
   // rush: speed lines + crowd of mascots running into the chart start
   for(let i=0;i<6;i++){const t0=10.6+i*0.12;const m=A(sc,zmas('wow',22),{at:t0,an:'fade'});m.fn=(it,t)=>{const k=cl((t-t0)/0.9);it.X=hx(0)-140+150*k+i*6;it.Y=vy(0)-20-i*14-Math.abs(Math.sin(t*20))*8;it.O=t<t0?0:(k>=1?0:1)}}
+  A(sc,`<path id="cf4" d="M0 0" fill="${BLU}" fill-opacity=".16"/>`,{at:10.38});
   const cv=A(sc,`<path id="cb4" d="M0 0" stroke="${BLU}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(90,169,255,.7))"/>`,{at:10.38});
   const rid=A(sc,zmas('happy',28),{at:11.4,an:'pop'});
   rid.fn=(it,t)=>{const h=sc.h||0;it.X=hx(h);it.Y=vy(vBlue(h))-40;faceSwap2(it,h>3.5?'sad':'happy')};
@@ -91,7 +95,7 @@ scene({s:10.38,e:17.18,tr:'slide',cam:[[10.38,1,540,470],[12.7,1,540,470],[13.3,
   A(sc,chip('2 ชม. สูงสุด',RED,'#fff',28),{x:hx(2)+150,y:vy(1)-10,at:14.4,an:'pop'});
   A(sc,`<path d="M0 0L-6 70M-6 70l-12 -22M-6 70l18 -18" stroke="${RED}" stroke-width="9" fill="none" stroke-linecap="round"/>`,{x:hx(5),y:vy(vBlue(5))-120,at:15.3,an:'pop',out:16.3});
   A(sc,chip('8 ชม.',YEL,INK,30),{x:hx(8)-20,y:vy(0.05)-70,at:16.3,an:'stamp'});
-  sc.upd=t=>{const h=t<12.86?0:t<14.3?2*eOC(cl((t-12.86)/1.3)):2+6*eIO(cl((t-14.6)/1.9));sc.h=h;$('cb4').setAttribute('d',h>0?pathTo(vBlue,h):'M0 0')};
+  sc.upd=t=>{const h=t<12.86?0:t<14.3?2*eOC(cl((t-12.86)/1.3)):2+6*eIO(cl((t-14.6)/1.9));sc.h=h;$('cb4').setAttribute('d',h>0?pathTo(vBlue,h):'M0 0');$('cf4').setAttribute('d',h>0?pathTo(vBlue,h)+`L${hx(h)} ${CY0}L${CX0} ${CY0}Z`:'M0 0')};
  }});
 function faceSwap2(it,mood){if(it._m===mood)return;it._m=mood;it.inner.innerHTML=zmas(mood,28)}
 
@@ -123,15 +127,15 @@ scene({s:24.7,e:31.02,tr:'slide',cam:[[24.7,1,540,470],[28.2,1,540,470],[28.8,1.
  build(sc){
   A(sc,chartAxes(),{at:24.7});
   const bl=A(sc,`<path d="${pathTo(vBlue,8)}" stroke="${BLU}" stroke-width="10" fill="none" stroke-linecap="round"/>`,{at:24.7});bl.fn=(it,t)=>{it.O=1-0.65*cl((t-26.3)/0.4)};
-  A(sc,chip('ทั่วไป',BLU,'#fff',26),{x:hx(2)+70,y:vy(1)-30,at:24.75,an:'pop'});
+  A(sc,chip('ทั่วไป',BLU,'#fff',26),{x:hx(3.6),y:vy(vBlue(3.6))+40,at:24.75,an:'pop'});
   const cv=A(sc,`<path id="cg6" d="M0 0" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 12px rgba(246,195,67,.8))"/>`,{at:24.7});
   const rid=A(sc,zmas('happy',30),{at:26.3,an:'pop'});rid.fn=(it,t)=>{const h=sc.h||0;it.X=hx(h);it.Y=vy(vGold(h))-42-Math.abs(Math.sin(t*8))*6};
-  A(sc,chip('iCAP',GLD,INK,28),{x:hx(3.2),y:vy(0.89)-100,at:26.6,an:'pop'});
+  A(sc,chip('iCAP',GLD,INK,28),{x:hx(4.6),y:vy(0.94)+62,at:26.6,an:'pop'});
   const vl=A(sc,`<path d="M${hx(6)} ${CY0}V${CY0-CYH-10}" stroke="#F3D9A4" stroke-width="5" stroke-dasharray="12 10"/>`,{at:27.6,an:'fade'});
   A(sc,chip('6 ชม.',YEL,INK,32),{x:hx(6),y:CY0+90,at:27.6,an:'stamp',pulse:7});
   // highlight the 0-6 h plateau
-  const bx=A(sc,`<rect class="drw" x="${hx(1.5)}" y="${vy(0.89)-34}" width="${hx(6)-hx(1.5)}" height="68" rx="30" fill="none" stroke="${RED}" stroke-width="8"/>`,{at:29.0,an:'fade'});bx.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-29.0)/0.4)));
-  arrowDn(sc,hx(3.8),vy(0.89)-80,29.3);
+  const bx=A(sc,`<rect class="drw" x="${hx(1.5)}" y="${vy(0.94)-34}" width="${hx(6)-hx(1.5)}" height="68" rx="30" fill="none" stroke="${RED}" stroke-width="8"/>`,{at:29.0,an:'fade'});bx.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-29.0)/0.4)));
+  arrowDn(sc,hx(3.8),vy(0.94)-80,29.3);
   sc.upd=t=>{const h=t<26.3?0:6*eIO(cl((t-26.3)/1.6))+2*eIO(cl((t-28.0)/0.8));sc.h=h;$('cg6').setAttribute('d',h>0?pathTo(vGold,h):'M0 0')};
  }});
 
