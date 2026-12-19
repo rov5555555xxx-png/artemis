@@ -15,7 +15,7 @@ subprocess.run(f'rm -rf sbr sb && VW=1080 VH=1080 NODE_PATH=$(npm root -g) node 
 os.makedirs('sb');fs=sorted(glob.glob('sbr/*'));assert len(fs)==len(T),len(fs)
 for i,f in enumerate(fs):Image.open(f).convert('RGB').resize((548,548)).save(f'sb/s{i:02d}.jpg',quality=86)
 head=open('../1812/n/sb.html').read().split('<body>')[0]
-h=head+'<body><h1>สตอรี่บอร์ด ซิงค์ iCAP · แบบใหม่ (วาดใหม่ทั้งหมด) — ยังไม่ได้ทำคลิปจริง</h1><div class="n" style="font-size:22px;max-width:1700px;line-height:1.5">สไตล์เดียวกับคลิป 16/12, 18/12 (พื้นดำเทา-ทอง, ตัวการ์ตูน, ภาพตรงตามคำพูด, วงแดง, ซูมกล้อง) แต่ตัวละคร/ผลึก Zn/อุปกรณ์/กราฟวาดใหม่หมด · ใช้ของจริงแค่ กระปุก, รูปเม็ดจริง, ภาพโรงงานในคลิป · 1:1 · 48.5 วิ</div>'
+h=head+'<body><h1>สตอรี่บอร์ด ซิงค์ iCAP · แบบใหม่ v2 — เคลือบสีขาว + กราฟเตี้ยลง (ยังไม่ได้ทำคลิปจริง)</h1><div class="n" style="font-size:22px;max-width:1700px;line-height:1.5">สไตล์เดียวกับคลิป 16/12, 18/12 (พื้นดำเทา-ทอง, ตัวการ์ตูน, ภาพตรงตามคำพูด, วงแดง, ซูมกล้อง) แต่ตัวละคร/ผลึก Zn/อุปกรณ์/กราฟวาดใหม่หมด · ใช้ของจริงแค่ กระปุก, รูปเม็ดจริง, ภาพโรงงานในคลิป · 1:1 · 48.5 วิ</div>'
 k=0
 for t1,v,fr in S:
   h+=f'<h2>{t1}</h2><div class="n" style="margin-bottom:8px;color:#bbb">เสียงพากย์: {v}</div><div class="r">'

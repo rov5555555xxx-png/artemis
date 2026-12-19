@@ -52,8 +52,8 @@ function gem(r,c){r=r||30;c=c||SLV;const P=[...Array(6)].map((_,i)=>{const a=Mat
  return `<polygon points="${P}" fill="${c}" stroke="${INK}" stroke-width="${Math.max(3,r/8)}" stroke-linejoin="round"/><polygon points="${Q}" fill="#fff" fill-opacity=".35"/><path d="M${(-r*.5).toFixed(1)} ${(-r*.62).toFixed(1)}L${(-r*.15).toFixed(1)} ${(-r*.8).toFixed(1)}" stroke="#fff" stroke-width="${r/7}" stroke-linecap="round" opacity=".8"/><text y="${r*.3}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r*.78}" fill="${INK}">Zn</text>`}
 
 // ---------- NEW cutaway pellet: sphere with a quarter cut showing the coats ----------
-const COAT=['#7E5E30','#B38A4E','#D9B577','#F1D9A6'];
-function cutaway(id,R){R=R||170;let s=`<g ${SH}><circle r="${R}" fill="${COAT[0]}" stroke="${INK}" stroke-width="7"/><ellipse cx="${-R*.35}" cy="${-R*.42}" rx="${R*.28}" ry="${R*.14}" fill="#fff" opacity=".18" transform="rotate(-30)"/>`;
+const COAT=['#E4E7EB','#FFFFFF','#D3D7DD','#F6F7F9'];
+function cutaway(id,R){R=R||170;let s=`<g ${SH}><circle r="${R}" fill="${COAT[0]}" stroke="${INK}" stroke-width="7"/><ellipse cx="${-R*.35}" cy="${-R*.42}" rx="${R*.28}" ry="${R*.14}" fill="#fff" opacity=".9" transform="rotate(-30)"/>`;
  const sec=(r,c,i)=>`<path id="${id}${i}" d="M0 0L${r} 0A${r} ${r} 0 0 0 0 ${-r}Z" fill="${c}" stroke="${INK}" stroke-width="4"/>`;
  COAT.forEach((c,i)=>{s+=sec(R*(1-i*.2),c,i)});
  s+=`<g transform="translate(${R*.16} ${-R*.16})">${gem(R*.22,SLV)}</g></g>`;return s}
@@ -76,7 +76,7 @@ function phone(){return `<g ${SH}><rect x="-150" y="-290" width="300" height="58
 function tapFinger(){return `<path d="M0 0C-4 -30 -2 -60 0 -74C4 -88 24 -88 26 -72V-24C32 -30 48 -28 50 -16C58 -22 72 -18 74 -6C84 -10 96 -2 96 12C96 56 78 84 42 90C14 94 -16 78 -24 50C-30 32 -22 14 0 0z" fill="#F5C6A0" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`}
 
 // ---------- release chart, drawn as a glowing monitor (same curve shapes the user picked) ----------
-const CX0=200,CX1=900,CY0=620,CYH=380;
+const CX0=200,CX1=900,CY0=620,CYH=300;
 const hx=h=>CX0+(CX1-CX0)*h/8, vy=v=>CY0-CYH*v;
 const vBlue=h=>0.9*Math.pow(h/2,2)*Math.exp(2*(1-h/2));
 const vGold=h=>0.82*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*0.3));
@@ -145,7 +145,7 @@ scene({s:10.38,e:17.18,tr:'iris',cam:[[10.38,1,540,480],[12.7,1,540,480],[13.3,1
   A(sc,`<path id="cb4f" d="M0 0" fill="${BLU}" fill-opacity=".14"/><path id="cb4" d="M0 0" stroke="${BLU}" stroke-width="10" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(90,169,255,.9))"/>`,{at:12.75});
   const dot=A(sc,`<circle r="14" fill="#fff" stroke="${BLU}" stroke-width="6" style="filter:drop-shadow(0 0 10px rgba(90,169,255,1))"/>`,{at:12.9});
   dot.fn=(it,t)=>{const h=sc.h||0;it.X=hx(h);it.Y=vy(vBlue(h))};
-  A(sc,chip('บิสไกลซิเนตทั่วไป',BLU,'#fff',26),{x:760,y:200,at:12.9,an:'pop'});
+  A(sc,chip('บิสไกลซิเนตทั่วไป',BLU,'#fff',26),{x:760,y:CY0-CYH-46,at:12.9,an:'pop'});
   ring(sc,hx(2),vy(0.9)+2,64,44,14.3);
   A(sc,chip('2 ชม. สูงสุด',RED,'#fff',28),{x:hx(2)+150,y:vy(0.9)-14,at:14.4,an:'pop'});
   A(sc,`<path d="M0 0L150 120" stroke="${RED}" stroke-width="9" stroke-dasharray="14 12" stroke-linecap="round"/><path d="M150 120l-34 -4M150 120l-6 -32" stroke="${RED}" stroke-width="9" stroke-linecap="round"/>`,{x:hx(3.2),y:vy(vBlue(3.2))-30,at:15.1,an:'fade'});
