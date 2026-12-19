@@ -188,3 +188,5 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
   - ห้ามมีภาพโป๊
 - **ผู้ใช้พิมพ์ว่า "ซิงค์อันเดิม"** หมายถึงทำคลิปของซิงค์ iCAP ตัวเดิม สไตล์เดียวกับคลิปซิงค์ × ฮอร์โมน (ดูชุดเครื่องมือใน `output/src/1812-zinc-water`)
   - iCAP 1 เม็ด = 15 มก. (จากเสียงพากย์ 18/12/26)
+
+- 19/12/26: when asked "which graph do I like", compare old clips on the ccr-* branches (git show origin/<branch>:output/...). The dark-gold release chart (1911/2211/2311/2411/3011: blue smooth peak at 2 h with long tail, gold filled plateau to 6 h then clear decline, dashed 6 h line, red box on plateau, axis 0-8 "ชั่วโมง", no % labels) is the one used most; reused in `output/src/1912b-zinc-icap/scenes.js` (vBlue/vGold/chartAxes). The bright 1311-2 version (red line + 2 h vs 6 h pill bars) is what the user re-posted on 19/12/69/2.
