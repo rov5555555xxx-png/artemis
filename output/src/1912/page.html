@@ -39,27 +39,38 @@ svg{overflow:visible}
 .photo{position:absolute;border-radius:30px;overflow:hidden;border:9px solid #fff;box-shadow:0 0 0 7px #1B2A4A,0 22px 40px rgba(27,42,74,.35)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ann path,.ann ellipse,.ann rect{fill:none;stroke:#E8231F;stroke-linecap:round;stroke-linejoin:round}
+.cream{background:#FBF8F4}
+.wave{position:absolute;border-radius:50%;background:linear-gradient(135deg,#FFA048,#FF6A1A)}
+.net{position:absolute;inset:0;pointer-events:none}
+.jarA{background-image:url(jar.png);filter:drop-shadow(0 26px 24px rgba(60,40,20,.22))}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(rgba(60,40,20,.22),rgba(60,40,20,0) 70%)}
+.ln{position:absolute;overflow:hidden;white-space:nowrap;font-weight:800;line-height:1.3;padding:0 6px;color:#1E2A3B}
+.ln>span{display:inline-block}
+.o{color:#FF6A1A}
+.sub{font-weight:600;color:#5B6678}
+.chip{display:inline-flex;align-items:center;gap:12px;font-weight:600;border-radius:999px;padding:8px 28px 12px;white-space:nowrap;box-shadow:0 10px 24px rgba(30,42,59,.12)}
+.ann2 path{fill:none;stroke:#E8231F;stroke-linecap:round}
 </style></head><body>
 <div id="stage">
 
-<!-- S1 0-4.08 not veggie powder, it's a multivitamin powder -->
-<div class="scene" data-s="0" data-e="4.08" data-bg="sun" data-cam="0:1.04:720:520;4.08:1:720:540">
+<!-- S1 0-4.08 -->
+<div class="scene" data-s="0" data-e="4.08" data-bg="cream" data-cam="0:1.03:720:520;4.08:1:720:540">
  <div class="cam">
-  <div class="a rays" data-at="-1" data-an="pop" data-spin="14" style="left:420px;top:60px;width:600px;height:600px"></div>
-  <div class="a img jarp" data-at="-1" data-an="drop" data-float="0" style="left:586px;top:170px;width:268px;height:470px"></div>
-  <div class="a" data-at="-1" data-an="pop" data-bob="0.5" style="left:170px;top:300px;width:300px;height:260px"><svg width="300" height="260" viewBox="0 0 300 260"><use href="#veg"/></svg></div>
-  <div class="a ann" data-at="0.5" data-an="fade" data-draw="0.5" style="left:170px;top:280px"><svg width="300" height="300" viewBox="0 0 300 300"><path pathLength="1" d="M40 40L260 260" stroke-width="26"/><path pathLength="1" d="M260 40L40 260" stroke-width="26"/></svg></div>
-  <div class="a" data-at="0.3" data-an="pop" style="left:180px;top:200px"><span class="stk" style="font-size:44px;background:#9BE15D">ผงผัก</span></div>
-  <div class="a vb" data-l="A" data-c="#FF8A3D" data-at="2.4" data-an="pop" data-bob="0" style="left:930px;top:180px;width:120px;height:120px"></div>
-  <div class="a vb" data-l="B" data-c="#7FA2FF" data-at="2.55" data-an="pop" data-bob="1" style="left:1080px;top:300px;width:120px;height:120px"></div>
-  <div class="a vb" data-l="C" data-c="#FF6B6B" data-at="2.7" data-an="pop" data-bob="2" style="left:940px;top:430px;width:120px;height:120px"></div>
-  <div class="a vb" data-l="D" data-c="#FFC93C" data-at="2.85" data-an="pop" data-bob="3" style="left:1090px;top:540px;width:110px;height:110px"></div>
-  <div class="a vb" data-l="E" data-c="#3DDC97" data-at="3.0" data-an="pop" data-bob="4" style="left:1150px;top:170px;width:100px;height:100px"></div>
-  <div class="a vb" data-l="K" data-c="#C38BFF" data-at="3.15" data-an="pop" data-bob="5" style="left:950px;top:590px;width:100px;height:100px"></div>
+  <div class="wave" data-breath="0" style="right:-200px;top:-380px;width:1200px;height:900px"></div>
+  <svg class="net" data-net="1" viewBox="0 0 1440 1080"></svg>
+  <div class="shadow a" data-at="-1" data-an="fade" style="left:880px;top:880px;width:420px;height:60px"></div>
+  <div class="a img jarA" data-at="-1" data-an="fade" data-float="0" style="left:900px;top:250px;width:380px;height:650px"></div>
+  <div class="ln" data-at="-1" style="left:144px;top:220px;font-size:92px"><span>ไม่ใช่<span style="position:relative">ผงผัก<svg class="ann2" data-draw2="0.5" style="position:absolute;left:-6px;top:45%;width:calc(100% + 12px);height:20px" viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" d="M2 12Q50 4 98 10" stroke-width="9" vector-effect="non-scaling-stroke" style="stroke-width:12px"/></svg></span></span></div>
+  <div class="ln" data-at="1.3" style="left:144px;top:345px;font-size:104px"><span>แต่คือ</span></div>
+  <div class="ln" data-at="1.44" style="left:144px;top:470px;font-size:120px"><span class="o">ผงวิตามินรวม</span></div>
+  <div class="a" data-at="2.3" data-an="up" style="left:150px;top:690px"><span class="chip sub" style="background:#fff;font-size:34px">รวมวิตามินทุกอย่างไว้ให้แล้ว</span></div>
+  <div class="a vc" data-l="A" data-c="#FF8A3D" data-at="2.6" data-an="pop" style="left:150px;top:790px;width:84px;height:84px"></div>
+  <div class="a vc" data-l="D" data-c="#F5B400" data-at="2.72" data-an="pop" style="left:250px;top:790px;width:84px;height:84px"></div>
+  <div class="a vc" data-l="E" data-c="#2DBE7E" data-at="2.84" data-an="pop" style="left:350px;top:790px;width:84px;height:84px"></div>
+  <div class="a vc" data-l="K" data-c="#9B6BFF" data-at="2.96" data-an="pop" style="left:450px;top:790px;width:84px;height:84px"></div>
+  <div class="a vc" data-l="C" data-c="#F2545B" data-at="3.08" data-an="pop" style="left:550px;top:790px;width:84px;height:84px"></div>
+  <div class="a vc" data-l="B" data-c="#4D8DFF" data-at="3.2" data-an="pop" style="left:650px;top:790px;width:84px;height:84px"></div>
  </div>
- <div class="a" data-at="-1" data-an="pop" data-out="1.3" data-pulse="1" style="left:330px;top:640px;width:780px;height:300px"><svg width="780" height="300" viewBox="0 0 780 300"><use href="#burst"/></svg></div>
- <div class="kt" data-at="-1" data-st="0" data-fx="bounce" data-out="1.3" data-pulse="1" style="top:700px;font-size:130px;color:#E8231F">ไม่ใช่ผงผัก!</div>
- <div class="kt" data-at="1.42" data-st="0.05" data-fx="jelly" style="top:700px;font-size:130px;color:#FFD23F">ผงวิตามินรวม!</div>
 </div>
 
 <!-- S2 4.08-7.42 vitamins A D E K C B complex, all in here -->
@@ -174,16 +185,20 @@ svg{overflow:visible}
  <div class="a" data-at="21.52" data-an="stamp" style="left:960px;top:150px"><span class="stk" style="font-size:44px;background:#fff">CEO FACTORY</span></div>
 </div>
 
-<!-- S9 22.74-end trust the quality -->
-<div class="scene" data-s="22.74" data-e="99" data-bg="sun" data-tr="zoom" data-cam="22.74:1.05:720:480;23.6:1:720:540;25.1:1.03:720:520">
- <div id="confetti"></div>
+<!-- S9 22.74-end trust the quality (clean style) -->
+<div class="scene" data-s="22.74" data-e="99" data-bg="cream" data-tr="zoom" data-cam="22.74:1.03:720:520;25.1:1:720:540">
+ <div id="confetti" style="display:none"></div>
  <div class="cam">
-  <div class="a rays" data-at="22.76" data-an="pop" data-spin="14" style="left:200px;top:60px;width:600px;height:600px"></div>
-  <div class="a img jarp" data-at="22.78" data-an="drop" data-float="0" style="left:366px;top:160px;width:268px;height:470px"></div>
-  <div class="a" data-at="23.3" data-an="stamp" style="left:770px;top:170px;width:260px;height:290px"><svg width="260" height="290" viewBox="0 0 100 112"><path d="M50 4l40 14v30c0 28-18 50-40 60C28 98 10 76 10 48V18z" fill="#3DDC97" stroke="#1B2A4A" stroke-width="6" stroke-linejoin="round"/><path d="M30 56l14 14 28-30" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="a" data-at="23.7" data-an="up" style="left:720px;top:500px"><span class="stk" style="font-size:38px;background:#fff">อย. 90-1-00465-5-0080</span></div>
+
+   <div class="wave" data-breath="0" style="left:390px;top:40px;width:660px;height:660px"></div>
+   <div class="a" data-at="22.9" data-an="up" data-float="2" style="left:300px;top:380px;width:130px;height:270px"><svg width="130" height="270" viewBox="0 0 140 290" style="transform:rotate(-14deg)"><use href="#sachetA"/></svg></div>
+   <div class="a" data-at="23.0" data-an="up" data-float="3" style="left:1010px;top:380px;width:130px;height:270px"><svg width="130" height="270" viewBox="0 0 140 290" style="transform:rotate(14deg)"><use href="#sachetA"/></svg></div>
+   <div class="shadow a" data-at="22.8" data-an="fade" style="left:530px;top:660px;width:380px;height:56px"></div>
+   <div class="a img jarA" data-at="22.8" data-an="up" style="left:575px;top:150px;width:290px;height:520px"></div>
+   <div class="ln" data-at="23.0" style="left:130px;width:1180px;text-align:center;top:740px;font-size:92px"><span>ไว้ใจใน<span class="o">คุณภาพ</span>ได้เลย</span></div>
+   <div class="a" data-at="23.4" data-an="up" style="left:130px;width:1180px;text-align:center;top:860px"><span class="sub" style="font-size:32px">โรงงาน CEO Factory · อย. 90-1-00465-5-0080</span></div>
+  
  </div>
- <div class="kt" data-at="23.0" data-st="0.05" data-fx="jelly" style="top:700px;font-size:130px;color:#3DDC97">ไว้ใจได้เลย!</div>
 </div>
 
 <div id="flashes"></div>
@@ -194,6 +209,11 @@ svg{overflow:visible}
  <symbol id="veg" viewBox="0 0 300 260"><path d="M70 120c10-50 60-70 80-60 20-30 70-20 80 20" fill="#7BC74D" stroke="#1B2A4A" stroke-width="7"/><path d="M60 110q90-60 180 0z" fill="#5FAE3A" stroke="#1B2A4A" stroke-width="7" stroke-linejoin="round"/><path d="M150 60q-10-40 30-56q6 40-30 56z" fill="#9BE15D" stroke="#1B2A4A" stroke-width="6"/><path d="M30 110h240a10 10 0 0110 12c-10 70-60 110-130 110S30 192 20 122a10 10 0 0110-12z" fill="#fff" stroke="#1B2A4A" stroke-width="8"/><path d="M40 140h220" stroke="#9BE15D" stroke-width="14"/></symbol>
  <symbol id="spark" viewBox="0 0 100 100"><path d="M50 2C54 34 66 46 98 50C66 54 54 66 50 98C46 66 34 54 2 50C34 46 46 34 50 2z" fill="#fff" stroke="#1B2A4A" stroke-width="5" stroke-linejoin="round"/><path d="M50 22C52 40 60 48 78 50C60 52 52 60 50 78C48 60 40 52 22 50C40 48 48 40 50 22z" fill="#FFD23F"/></symbol>
  <symbol id="calc" viewBox="0 0 100 125"><rect x="6" y="4" width="88" height="116" rx="14" fill="#7FA2FF" stroke="#1B2A4A" stroke-width="6"/><rect x="18" y="16" width="64" height="26" rx="6" fill="#E9FFF4" stroke="#1B2A4A" stroke-width="4"/><g fill="#fff" stroke="#1B2A4A" stroke-width="3.5"><rect x="18" y="52" width="16" height="14" rx="3"/><rect x="42" y="52" width="16" height="14" rx="3"/><rect x="66" y="52" width="16" height="14" rx="3"/><rect x="18" y="74" width="16" height="14" rx="3"/><rect x="42" y="74" width="16" height="14" rx="3"/><rect x="66" y="74" width="16" height="36" rx="3" fill="#FFD23F"/><rect x="18" y="96" width="40" height="14" rx="3"/></g></symbol>
+ <symbol id="sachetA" viewBox="0 0 140 290"><path d="M10 14l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10V276l-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10z" fill="#fff" stroke="#D5DBE3" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M13 28h114v34H13z" fill="#F2545B"/><circle cx="34" cy="45" r="8" fill="#fff"/><circle cx="70" cy="45" r="8" fill="#fff"/><circle cx="106" cy="45" r="8" fill="#fff"/>
+  <rect x="24" y="80" width="92" height="50" rx="14" fill="#1FA3B5"/><text x="70" y="115" text-anchor="middle" font-family="K" font-weight="800" font-size="28" fill="#fff">MULTI</text>
+  <text x="70" y="160" text-anchor="middle" font-family="K" font-weight="800" font-size="20" fill="#1E2A3B">VITAMIN</text><text x="70" y="186" text-anchor="middle" font-family="K" font-weight="800" font-size="22" fill="#F39C12">PLUS</text>
+  <path d="M13 230h114v32H13z" fill="#F2545B"/><circle cx="52" cy="246" r="7" fill="#fff"/><circle cx="88" cy="246" r="7" fill="#fff"/></symbol>
  <symbol id="sachet" viewBox="0 0 140 290"><path d="M10 14l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10V276l-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10z" fill="#fff" stroke="#1B2A4A" stroke-width="6" stroke-linejoin="round"/>
   <path d="M16 30h108v40H16z" fill="#FF6B6B" opacity=".9"/><circle cx="34" cy="50" r="9" fill="#fff"/><circle cx="70" cy="50" r="9" fill="#fff"/><circle cx="106" cy="50" r="9" fill="#fff"/>
   <rect x="24" y="86" width="92" height="52" rx="14" fill="#1FA3B5" stroke="#1B2A4A" stroke-width="4"/><text x="70" y="122" text-anchor="middle" font-family="K" font-weight="900" font-size="30" fill="#fff">MULTI</text>
@@ -257,13 +277,13 @@ function ktRender(t){for(const k of kts){const vis=t>=k.at-0.05;const outk=k.out
 // scenes
 const scenes=[...document.querySelectorAll('.scene')].map(el=>{const bg=document.createElement('div');bg.className='sbg '+el.dataset.bg;el.insertBefore(bg,el.firstChild);
  const pl=document.createElement('div');pl.style.cssText='position:absolute;inset:0;pointer-events:none';el.insertBefore(pl,bg.nextSibling);const parts=[];
- if(el.dataset.bg!=='blurbg'){const cols=['#FFD23F','#FF8FB1','#7FA2FF','#3DDC97','#fff'];for(let k=0;k<14;k++){const d=document.createElement('div');d.className='dot';const s=10+rnd()*20;d.style.width=d.style.height=s+'px';d.style.background=cols[k%5];pl.appendChild(d);parts.push({d,x:160+rnd()*1120,y:rnd()*H,v:14+rnd()*24,ph:rnd()*6.28})}}
+ if(el.dataset.bg!=='blurbg'){const cols=['#FFD23F','#FF8FB1','#7FA2FF','#3DDC97','#fff'];if(el.dataset.bg!=='cream')for(let k=0;k<14;k++){const d=document.createElement('div');d.className='dot';const s=10+rnd()*20;d.style.width=d.style.height=s+'px';d.style.background=cols[k%5];pl.appendChild(d);parts.push({d,x:160+rnd()*1120,y:rnd()*H,v:14+rnd()*24,ph:rnd()*6.28})}}
  const cam=(el.dataset.cam||'').split(';').filter(Boolean).map(k=>k.split(':').map(Number));
  return{el,s:+el.dataset.s,e:+el.dataset.e,tr:el.dataset.tr||'',parts,cam,camEl:el.querySelector('.cam'),items:[...el.querySelectorAll('.a')]}});
 function camAt(keys,t){if(!keys.length)return[1,720,540];if(t<=keys[0][0])return keys[0].slice(1);for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t<=b[0]){const p=eIO(cl((t-a[0])/(b[0]-a[0])));return[1,2,3].map(j=>a[j]+(b[j]-a[j])*p)}}return keys[keys.length-1].slice(1)}
 const conf=[];const cw=$('confetti');const cc=['#FFD23F','#FF8FB1','#7FD3FF','#3DDC97','#FF6B6B'];const CONF_T=23.0;
 for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.background=cc[i%5];cw.appendChild(d);conf.push({d,x:200+rnd()*1040,vy:240+rnd()*300,vx:(rnd()-.5)*180,r:rnd()*360,vr:(rnd()-.5)*720,dl:rnd()*0.5,sw:rnd()*6})}
-const flashDefs=[[1.42,720,790],[6.95,720,450],[8.36,1000,480],[12.9,720,790],[15.55,1180,390],[18.3,990,330],[19.7,720,790],[21.52,720,260],[23.3,900,320]];
+const flashDefs=[[6.95,720,450],[8.36,1000,480],[12.9,720,790],[15.55,1180,390],[18.3,990,330],[19.7,720,790],[21.52,720,260]];
 const fw=$('flashes');const flashes=flashDefs.map(([t,x,y])=>{const d=document.createElement('div');d.className='flash';d.style.left=x+'px';d.style.top=y+'px';fw.appendChild(d);return{d,t}});
 function animT(an,p){switch(an){case'fade':return[eOC(p),''];case'pop':return[cl(p*4),`scale(${p<=0?0:eOB(p)})`];
  case'stamp':{const e=eOB(p);return[cl(p*5),`scale(${1.7-0.7*e}) rotate(${-8*(1-e)}deg)`]}
@@ -273,6 +293,17 @@ const DUR={fade:.2,pop:.45,stamp:.38,up:.45,left:.5,right:.5,drop:.7};const TR=0
 const anns=[...document.querySelectorAll('[data-draw]')].map(e=>({e,t:+e.dataset.draw,ps:[...e.querySelectorAll('path,ellipse,rect')]}));
 anns.forEach(a=>a.ps.forEach(p=>{p.setAttribute('stroke-dasharray','1 1')}));
 const xThink=$('xThink');const xps=[...xThink.querySelectorAll('path')];xps.forEach(p=>p.setAttribute('stroke-dasharray','1 1'));
+
+function vc(l,c){const id='v'+Math.floor(rnd()*1e7);const m=(a,b,p)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),B=h(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*p)).join(',')+')'};return `<svg viewBox="-60 -60 120 120" width="100%" height="100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m(c,'#FFFFFF',.18)}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><circle r="56" fill="url(#${id})"/><path d="M-40 -26a50 50 0 0 1 50 -30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5"/><text x="0" y="20" text-anchor="middle" font-family="K" font-weight="800" font-size="58" fill="#fff">${l}</text></svg>`}
+document.querySelectorAll('.vc').forEach(e=>{e.innerHTML=vc(e.dataset.l,e.dataset.c);e.style.filter='drop-shadow(0 12px 14px rgba(30,42,59,.18))'});
+const NETS=[];document.querySelectorAll('.net').forEach(sv=>{const k=+sv.dataset.net;let sd=k*97+5;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};const nodes=[];for(let i=0;i<7;i++)nodes.push({x:820+r()*560,y:40+r()*360,ph:r()*6});const g=document.createElementNS(NS,'g');sv.appendChild(g);NETS.push({g,nodes})});
+function netRender(t){for(const n of NETS){let h='';const P=n.nodes.map(o=>[o.x+Math.sin(t*.6+o.ph)*14,o.y+Math.cos(t*.5+o.ph)*10]);const col='rgba(255,214,180,.9)';for(let i=0;i<P.length-1;i++)h+=`<path d="M${P[i][0]} ${P[i][1]}L${P[i+1][0]} ${P[i+1][1]}" stroke="${col}" stroke-width="2"/>`;h+=`<path d="M${P[1][0]} ${P[1][1]}L${P[4][0]} ${P[4][1]}" stroke="${col}" stroke-width="2"/>`;P.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?6:9}" fill="#FFE3C8"/>`);n.g.innerHTML=h}}
+const eOQ=p=>1-Math.pow(1-p,4);
+const LNS=[...document.querySelectorAll('.ln')].map(el=>({el,sp:el.firstElementChild,at:+el.dataset.at,out:el.dataset.out?+el.dataset.out:null}));
+const ANN2=[...document.querySelectorAll('[data-draw2]')].map(e=>({t:+e.dataset.draw2,ps:[...e.querySelectorAll('path')]}));ANN2.forEach(a=>a.ps.forEach(p=>p.setAttribute('stroke-dasharray','1 1')));
+function cleanRender(t){for(const L of LNS){const p=cl((t-L.at)/0.5),e=eOQ(p);let y=(1-e)*105;if(L.out!==null){const k=cl((t-L.out)/0.28);if(k>0)y=-eIO(k)*105}L.sp.style.transform=`translateY(${y}%)`;L.el.style.opacity=(t>=L.at)?1:0}
+ netRender(t);document.querySelectorAll('[data-breath]').forEach(w=>{const ph=+w.dataset.breath;w.style.transform=`scale(${1+0.025*Math.sin(t*1.2+ph)}) rotate(${Math.sin(t*.5+ph)*3}deg)`});
+ for(const a of ANN2){const p=cl((t-a.t)/0.35);a.ps.forEach(e=>e.setAttribute('stroke-dashoffset',1-eOC(p)))}}
 window.render=function(t){
  scenes.forEach((sc,i)=>{const nx=scenes[i+1];const tail=(nx&&(nx.tr==='iris'||nx.tr==='zoom'||nx.tr==='slideup'))?TR:0;
   const on=t>=sc.s&&t<sc.e+tail;sc.el.style.display=on?'block':'none';if(!on)return;
@@ -289,7 +320,7 @@ window.render=function(t){
    if(el.dataset.spin)tr+=` rotate(${t*el.dataset.spin}deg)`;
    if(el.classList.contains('kid')&&live>0.45)tr+=` translateY(${Math.abs(Math.sin(t*3.2))*-8}px)`;
    el.style.opacity=o;el.style.transform=tr}});
- ktRender(t);
+ ktRender(t);cleanRender(t);
  let sx=-3200;for(const sc of scenes){if(sc.tr==='stripe'){const d=t-sc.s;if(d>-0.25&&d<0.25)sx=-3000+eIO((d+0.25)/0.5)*4600}}$('stripe').style.transform=`translateX(${sx}px) skewX(-14deg)`;
  document.querySelectorAll('[data-vis]').forEach(g=>{const[a,b]=g.dataset.vis.split(',').map(Number);g.style.opacity=(t>=a&&t<b)?1:0});
  document.querySelectorAll('[data-kbi]').forEach(g=>{const d=Math.max(0,t-+g.dataset.kbi);g.style.transform=`scale(${1.02+0.03*d})`});

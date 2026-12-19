@@ -85,9 +85,9 @@ def snap():
     t=T(0.05); return bp(rng.standard_normal(len(t)),2500,8000)*np.exp(-t*150)
 
 cues=[
- (0.02, thump(120), .4, 0), (0.5, buzzer(), .18, -.4),
+ (0.02, thump(120), .4, 0), (0.5, zip_sweep(False,0.3), .2, -.4),
  (1.42, tri_gliss([79,83,86],0.05), .26, 0),
- *[(2.4+i*0.15, pop(700+i*90,0.07), .2, .3) for i in range(6)],
+ (2.3, zip_sweep(True,0.25), .18, -.3), *[(2.6+i*0.12, plink(76+i*2), .18, -.3) for i in range(6)],
  (4.06, zip_sweep(True), .3, 0),
  *[(t, plink(m), .26, -.6+i*.24) for i,(t,m) in enumerate(((4.44,72),(4.62,74),(4.76,76),(4.9,79),(5.26,81),(5.4,84)))],
  (5.9, thump(130), .36, 0), (6.0, slide_whistle(500,1400,0.7), .18, 0),
@@ -104,7 +104,7 @@ cues=[
  (18.3, tri_gliss([84,88,91,96],0.05), .24, .3),
  (19.06, wobble_bubble(0.4), .26, 0), (19.2, clap1(), .3, -.3), (19.7, boing(260,0.4), .22, .3),
  (20.34, zip_sweep(False,0.28), .26, 0), (21.52, snap(), .3, .2), (21.55, cuckoo(), .16, .2),
- (22.72, drum_roll(0.5), .16, 0), (23.0, tada(), .32, 0), (23.02, crackle(0.9), .22, 0), (23.3, party_horn(0.6), .2, .3),
+ (22.8, thump(120), .34, 0), (23.0, tri_gliss([79,83,86,91],0.06), .24, 0), (23.4, plink(91), .2, 0), (23.42, bike_bell(), .16, 0),
 ]
 voice_path, music_path, out_full, out_novo = sys.argv[1:5]
 def rd(p):
