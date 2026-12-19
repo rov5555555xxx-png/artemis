@@ -97,9 +97,9 @@ scene({s:0,e:4.4,cam:[[0,1,540,490],[2.0,1,540,490],[2.6,1.1,470,470],[4.4,1.1,4
   A(sc,jar(190),{x:840,y:780,at:-1,float:.6});
   const q=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="210" fill="${GLD}" stroke="${INK}" stroke-width="12" paint-order="stroke">?</text>`,{x:850,y:330,at:-1,r:12,out:2.1});q.fn=(it,t)=>{it.R=12+7*Math.sin(t*3.4);it.S=1+0.05*Math.sin(t*6)};
   // zoom into the pellets: ring + label
-  { const cx=395,cy=428,rx=200,ry=78,rot=-20*Math.PI/180;let d='';
-    for(let k=0;k<=1;k+=0.01){const th=-0.5+k*(2*Math.PI+0.75),gr=1+0.07*k;const x=Math.cos(th)*rx*gr,y=Math.sin(th)*ry*gr;d+=(d?'L':'M')+(cx+x*Math.cos(rot)-y*Math.sin(rot)).toFixed(1)+' '+(cy+x*Math.sin(rot)+y*Math.cos(rot)).toFixed(1)}
-    const rg=A(sc,`<path class="drw" d="${d}" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>`,{x:0,y:0,at:2.2,an:'fade'});rg.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-2.2)/0.45))); }
+  { const cx=404,cy=446,rx=205,ry=78,rot=-28*Math.PI/180;let d='';
+    for(let k=0;k<=1.0001;k+=0.01){const th=-Math.PI*0.75+k*2*Math.PI;const x=Math.cos(th)*rx,y=Math.sin(th)*ry;d+=(d?'L':'M')+(cx+x*Math.cos(rot)-y*Math.sin(rot)).toFixed(1)+' '+(cy+x*Math.sin(rot)+y*Math.cos(rot)).toFixed(1)}
+    const rg=A(sc,`<path class="drw" d="${d}Z" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>`,{x:0,y:0,at:2.2,an:'fade'});rg.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-2.2)/0.45))); }
   A(sc,chip('เม็ดเล็กๆ ข้างใน',GLD,INK,28),{x:350,y:175,at:2.45,an:'pop'});
   A(sc,chip('ดูดซึมดี',TEAL,'#fff',30),{x:560,y:660,at:2.8,an:'stamp'});
  }});
@@ -116,7 +116,7 @@ scene({s:4.4,e:7.74,tr:'iris',cam:[[4.4,1,540,490],[6.4,1,540,490],[6.8,1.06,540
   [[120,'#E58C3A','#7A4A22'],[960,'#6C5CE7','#E8C26A']].forEach(([x,c,h],i)=>A(sc,guy({c,hair:h,mood:'happy',pose:'cheer'}),{x,y:830,s:.5,at:5.3+i*.08,an:'up',out:6.42}));
   const NP=GEO.pins[0].length,PT=[...Array(NP)].map((_,i)=>5.15+((i*7)%NP)*0.026);
   sc.upd0=t=>{const f=Math.max(0,Math.min(GEO.land.length-1,Math.round((t-4.42)/2.05*(GEO.land.length-1))));$('gll').setAttribute('d',GEO.land[f]);$('glg').setAttribute('d',GEO.grat[f]);
-   let p='';GEO.pins[f].forEach(([x,y,v],i)=>{if(!v)return;const k=cl((t-PT[i])/0.18);if(k<=0)return;const sc_=0.62*eOB(k);p+=`<g transform="translate(${x} ${y})">${pin(sc_)}</g>`;if(i%3==0&&k>=1){const u=cl((t-PT[i]-0.15)/0.8);p+=`<g transform="translate(${x} ${y-70-u*60}) scale(.3)" opacity="${1-u}">${heart(PINK)}</g>`}});$('glp').innerHTML=p};
+   let p='';GEO.pins[f].forEach(([x,y,v],i)=>{if(!v)return;const k=cl((t-PT[i])/0.18);if(k<=0)return;const sc_=0.62*eOB(k);p+=`<g transform="translate(${x} ${y})">${pin(sc_)}</g>`;});$('glp').innerHTML=p};
   // coating: each white layer is wrapped around the zinc one at a time
   const R0=56,BW=34;let L='';
   for(let i=0;i<4;i++){const r=R0+BW*i+BW/2,C=2*Math.PI*r;L+=`<circle id="ly${i}" r="${r}" fill="none" stroke="${COAT[(i+1)%4]}" stroke-width="${BW+1}" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90)"/><circle id="lo${i}" r="${R0+BW*(i+1)}" fill="none" stroke="${INK}" stroke-width="5" opacity="0"/>`}
@@ -169,7 +169,7 @@ scene({s:10.38,e:17.18,tr:'iris',cam:[[10.38,1,540,480],[12.7,1,540,480],[13.3,1
 scene({s:17.18,e:24.7,tr:'slide',cam:[[17.18,1,540,490],[24.7,1.04,540,480]],
  caps:[{at:17.22,out:19.1,html:`แต่ตัวนี้${hy('เคลือบหลายชั้น')}`},{at:19.14,out:20.5,html:`<span class="tl">ค่อยๆ ปลดปล่อย</span>`},{at:20.54,out:22.76,html:`ร่างกาย${hy('ได้รับซิงค์เรื่อยๆ')}`,size:66},{at:22.8,html:`อยู่ในร่างกาย<span class="tl">นานกว่า</span>`}],
  build(sc){
-  { let L=`<g ${SH}>`;for(let i=0;i<4;i++)L+=`<circle id="c5${i}" r="${150-i*24}" fill="${COAT[(i+1)%4]}" stroke="${INK}" stroke-width="5"/>`;L+=`<g id="c5g">${gem(46)}</g></g>`;A(sc,L,{x:230,y:300,at:17.2,an:'pop'}); }
+  { const pe=A(sc,cutaway('c5',140),{x:230,y:300,at:17.2,an:'pop'});pe.fn=(it,t)=>{it.S=1-0.55*eIO(cl((t-17.9)/6.6))}; }
   A(sc,chip('iCAP',GLD,INK,30),{x:230,y:130,at:17.3,an:'pop'});
   A(sc,beaker('bk5'),{x:560,y:560,at:17.2,an:'up'});
   A(sc,chip('ซิงค์ในร่างกาย','#fff',INK,26),{x:560,y:340,at:17.5,an:'pop'});
@@ -177,7 +177,7 @@ scene({s:17.18,e:24.7,tr:'slide',cam:[[17.18,1,540,490],[24.7,1.04,540,480]],
   // gems drip one by one from the pellet into the beaker
   for(let i=0;i<10;i++){const t0=18.3+i*0.6;const g=A(sc,gem(18),{x:230,y:300,at:t0,an:'fade'});g.fn=(it,t)=>{const k=cl((t-t0)/0.9);it.X=230+(540-230)*k+(i%3-1)*20*k;it.Y=300-90*Math.sin(k*Math.PI)+(560-300)*k*k;it.O=t<t0||k>=1?0:1;it.R=k*200}}
   const clk=A(sc,`<circle r="54" fill="#fff" stroke="${INK}" stroke-width="6"/><g id="hd5"><path d="M0 0V-36" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></g><circle r="7" fill="${INK}"/><text id="hr5" y="92" text-anchor="middle" font-family="K" font-weight="900" font-size="32" fill="#fff">1 ชม.</text>`,{x:790,y:200,at:17.4,an:'pop'});
-  sc.upd=t=>{[0,1,2,3].forEach(i=>{const k=eIO(cl((t-(18.0+i*1.6))/0.6));const e=$('c5'+i);if(e){e.setAttribute('opacity',1-k);e.setAttribute('r',(150-i*24)-14*k)}});$('c5g').setAttribute('transform',`scale(${1-0.3*eIO(cl((t-23.3)/1.3))})`);
+  sc.upd=t=>{
    const lv=0.12+0.62*eOC(cl((t-18.6)/2.0))+0.02*Math.sin(t*3);const H=356*lv;$('bk5').setAttribute('y',176-H);$('bk5').setAttribute('height',H);$('bk5w').setAttribute('y',176-H);
    const hrs=1+Math.min(5,Math.floor(Math.max(0,t-17.4)/1.25));$('hr5').textContent=hrs+' ชม.';$('hd5').setAttribute('transform',`rotate(${(t-17.4)*290})`)};
   A(sc,`<g transform="scale(.75)">${check()}</g>`,{x:680,y:300,at:22.9,an:'stamp'});
