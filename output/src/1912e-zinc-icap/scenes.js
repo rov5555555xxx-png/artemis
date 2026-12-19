@@ -97,27 +97,36 @@ scene({s:0,e:4.4,cam:[[0,1,540,490],[2.0,1,540,490],[2.6,1.1,470,470],[4.4,1.1,4
   A(sc,jar(190),{x:840,y:780,at:-1,float:.6});
   const q=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="210" fill="${GLD}" stroke="${INK}" stroke-width="12" paint-order="stroke">?</text>`,{x:850,y:330,at:-1,r:12,out:2.1});q.fn=(it,t)=>{it.R=12+7*Math.sin(t*3.4);it.S=1+0.05*Math.sin(t*6)};
   // zoom into the pellets: ring + label
-  ring(sc,350,460,170,100,2.2,-26);
+  ring(sc,388,490,265,118,2.2,-43);
   A(sc,chip('เม็ดเล็กๆ ข้างใน',GLD,INK,28),{x:350,y:175,at:2.45,an:'pop'});
   A(sc,chip('ดูดซึมดี',TEAL,'#fff',30),{x:560,y:660,at:2.8,an:'stamp'});
  }});
 
-// ===================== S2 4.40-7.74 bisglycinate, popular abroad -> coated many layers =====================
-scene({s:4.4,e:7.74,tr:'iris',cam:[[4.4,1,540,490],[6.4,1,540,490],[6.8,1.08,540,470],[7.74,1.1,540,470]],
+// ===================== S2 4.40-7.74 bisglycinate -> popular worldwide (globe + pins) -> coated layer by layer =====================
+function globe(){const L=`<path d="M60 -120C120 -150 190 -120 180 -60C170 -10 120 10 90 60C70 100 40 90 50 40C30 0 -10 -40 20 -80z"/><path d="M260 -140C330 -160 420 -130 430 -80C440 -30 380 -10 340 -30C300 -50 250 -90 260 -140z"/><path d="M300 0C350 -10 380 40 360 100C340 150 300 140 290 90C280 50 270 10 300 0z"/><path d="M480 -110C560 -150 680 -130 700 -60C720 0 640 30 600 10C560 -10 520 -40 480 -110z"/><path d="M620 60C680 50 720 90 700 130C680 160 630 150 620 110z"/><path d="M-60 80C-20 70 0 110 -20 150C-40 170 -80 150 -70 110z"/>`;
+ return `<g ${SH}><clipPath id="glc"><circle r="200"/></clipPath><circle r="200" fill="#24476B" stroke="${INK}" stroke-width="8"/><g clip-path="url(#glc)"><g id="gll" fill="#3FA37A" stroke="#1E5E45" stroke-width="4"><g transform="translate(-200 0)">${L}</g><g transform="translate(600 0)">${L}</g></g><ellipse rx="200" ry="60" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><path d="M-200 0H200" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><circle cx="-70" cy="-90" r="70" fill="#fff" opacity=".10"/></g><circle r="200" fill="none" stroke="${INK}" stroke-width="8"/></g>`}
+function pin(){return `<g ${SH}><path d="M0 0C-8 -18 -30 -34 -30 -56A30 30 0 0 1 30 -56C30 -34 8 -18 0 0z" fill="${RED}" stroke="${INK}" stroke-width="5"/><circle cy="-56" r="11" fill="#fff"/></g>`}
+scene({s:4.4,e:7.74,tr:'iris',cam:[[4.4,1,540,490],[6.4,1,540,490],[6.8,1.06,540,470],[7.74,1.1,540,470]],
  caps:[{at:4.44,out:5.9,html:`ซิงค์${hy('บิสไกลซิเนต')}`},{at:5.94,out:6.62,html:`<span class="tl">นิยมในต่างประเทศ</span>`},{at:6.66,html:`เอามา${hy('เคลือบหลายๆ ชั้น')}`}],
  build(sc){
-  const g=A(sc,gem(130,SLV),{x:540,y:430,at:4.42,an:'pop'});g.fn=(it,t)=>{const k=eIO(cl((t-6.55)/0.3));it.S=1-0.75*k;it.O=1-k;it.R=Math.sin(t*2)*4};
-  A(sc,chip('บิสไกลซิเนต','#fff',INK,30),{x:540,y:250,at:4.6,an:'pop',out:6.55});
-  // orbit trail + plane = abroad
-  A(sc,`<ellipse rx="300" ry="120" fill="none" stroke="#F3D9A4" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round"/>`,{x:540,y:430,at:5.9,an:'fade',out:6.55});
-  const pl=A(sc,`<path d="M-34 0L22 -8L38 0L22 8zM-6 -5L-18 -34H-8L14 -5zM-6 5L-18 34H-8L14 5zM-30 -3L-40 -16H-32L-22 -3z" fill="#fff" stroke="${INK}" stroke-width="3"/>`,{x:540,y:430,at:5.9,an:'fade',out:6.55});
-  pl.fn=(it,t)=>{const a=(t-5.9)*3.4;it.X=540+Math.cos(a)*300;it.Y=430+Math.sin(a)*120;it.R=a*57.3+90};
-  [[190,'#E58C3A','#7A4A22'],[890,'#6C5CE7','#E8C26A']].forEach(([x,c,h],i)=>{const u=A(sc,guy({c,hair:h,mood:'happy',pose:'cheer'}),{x,y:790,s:.62,at:5.95+i*.1,an:'up',out:6.55})});
-  [[300,560],[780,560]].forEach(([x,y],i)=>A(sc,star(22,GLD),{x,y,at:6.05+i*.1,an:'pop',out:6.55,spin:90}));
-  // the coating builds around the gem
-  const cw=A(sc,cutaway('c2',190),{x:540,y:450,at:6.6,an:'pop'});
-  const cnt=A(sc,`<rect x="-92" y="-34" width="184" height="68" rx="34" fill="${GLD}" stroke="${INK}" stroke-width="5"/><text id="lc2" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="${INK}">ชั้นที่ 1</text>`,{x:850,y:220,at:6.7,an:'pop'});
-  sc.upd=t=>{const n=1+Math.min(3,Math.floor(Math.max(0,t-6.7)/0.25));$('lc2').textContent='ชั้นที่ '+n;COAT.forEach((c,i)=>{const e=$('c2'+i);if(e)e.setAttribute('opacity',t>6.7+i*0.25?1:0)})};
+  const gl=A(sc,globe(),{x:540,y:590,at:4.42,an:'up'});gl.fn=(it,t)=>{const k=eIO(cl((t-6.45)/0.25));it.O=1-k;it.S=1-0.3*k};
+  const g=A(sc,gem(100,SLV),{x:540,y:300,at:4.42,an:'pop'});g.fn=(it,t)=>{const k=eIO(cl((t-6.45)/0.3));it.X=540;it.Y=300+150*k-(1-k)*10*Math.sin(t*3);it.S=1-0.5*k;it.R=(1-k)*Math.sin(t*2)*5};
+  A(sc,chip('บิสไกลซิเนต','#fff',INK,30),{x:540,y:160,at:4.6,an:'pop',out:6.45});
+  // pins pop all over the globe with hearts flying up = loved around the world
+  const P=[[-110,-40],[60,-90],[120,40],[-40,70],[10,-10]];
+  P.forEach(([dx,dy],i)=>{const t0=5.96+i*0.07;A(sc,pin(),{x:540+dx,y:590+dy,at:t0,an:'pop',out:6.45});
+   const h=A(sc,heart(PINK,.38),{x:540+dx,y:590+dy-70,at:t0+0.05,an:'pop',out:6.45});h.fn=(it,t)=>{it.Y=590+dy-70-(t-t0)*90}});
+  [[170,'#E58C3A','#7A4A22'],[910,'#6C5CE7','#E8C26A']].forEach(([x,c,h],i)=>A(sc,guy({c,hair:h,mood:'happy',pose:'cheer'}),{x,y:820,s:.58,at:5.95+i*.08,an:'up',out:6.45}));
+  // coating: each white layer is wrapped around the zinc one at a time
+  const R0=56,BW=34;let L='';
+  for(let i=0;i<4;i++){const r=R0+BW*i+BW/2,C=2*Math.PI*r;L+=`<circle id="ly${i}" r="${r}" fill="none" stroke="${COAT[(i+1)%4]}" stroke-width="${BW+1}" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90)"/><circle id="lo${i}" r="${R0+BW*(i+1)}" fill="none" stroke="${INK}" stroke-width="5" opacity="0"/>`}
+  A(sc,`<g ${SH}>${L}</g>`,{x:540,y:450,at:6.6});
+  const br=A(sc,`<circle r="16" fill="#fff" style="filter:drop-shadow(0 0 14px #fff)"/>`,{x:540,y:450,at:6.68,out:7.72});
+  A(sc,`<rect x="-92" y="-34" width="184" height="68" rx="34" fill="${GLD}" stroke="${INK}" stroke-width="5"/><text id="lc2" y="13" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="${INK}">ชั้นที่ 1</text>`,{x:850,y:220,at:6.7,an:'pop'});
+  const T0=6.64,D=0.22;
+  sc.upd=t=>{const n=Math.max(1,Math.min(4,1+Math.floor((t-T0)/D)));$('lc2').textContent='ชั้นที่ '+n;
+   for(let i=0;i<4;i++){const r=R0+BW*i+BW/2,C=2*Math.PI*r,k=eIO(cl((t-T0-i*D)/(D*0.9)));$('ly'+i).setAttribute('stroke-dashoffset',C*(1-k));$('lo'+i).setAttribute('opacity',k>=1?1:0)}
+   const i=Math.min(3,Math.floor(Math.max(0,t-T0)/D)),k=eIO(cl((t-T0-i*D)/(D*0.9))),r=R0+BW*i+BW/2,a=-Math.PI/2+k*2*Math.PI;br.X=540+Math.cos(a)*r;br.Y=450+Math.sin(a)*r};
  }});
 
 // ===================== S3 7.74-10.38 releases slowly — why? =====================
