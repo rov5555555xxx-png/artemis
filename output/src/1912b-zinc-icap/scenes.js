@@ -41,8 +41,9 @@ scene({s:0,e:4.4,cam:[[0,1.06,540,520],[2.0,1.06,540,520],[3.6,1,540,500],[4.4,1
   const xr=A(sc,`<rect x="-150" y="-12" width="300" height="24" rx="12" fill="#5EE0C8" opacity=".85" style="filter:drop-shadow(0 0 18px rgba(94,224,200,.9))"/>`,{x:430,y:380,at:2.15,an:'fade',out:3.3});xr.fn=(it,t)=>{it.Y=360+380*eIO(cl((t-2.2)/0.9))};
   A(sc,chip('X-RAY','#5EE0C8',INK,28),{x:430,y:300,at:2.15,an:'pop',out:3.3});
   // capsule + pellets fly out to the right
-  const cp=A(sc,capsule(2.1),{x:430,y:560,at:3.0,an:'pop'});cp.fn=(it,t)=>{const k=eOB(cl((t-3.0)/0.5));it.X=430+(780-430)*k;it.Y=560-110*k;it.R=-10*k+3*Math.sin(t*3)};
-  A(sc,chip('ดูดซึมดี',TEAL,'#fff',30),{x:780,y:330,at:3.5,an:'pop'});
+  // real capsule photo (clear half full of white pellets)
+  const cp=A(sc,photoPanel('cap1.jpg',330,330),{x:430,y:520,at:2.95,an:'pop'});cp.fn=(it,t)=>{const k=eOB(cl((t-2.95)/0.55));it.X=430+(785-430)*k;it.Y=520-40*k;it.S=0.4+0.6*k;it.R=5*k+1.5*Math.sin(t*2.4)};
+  A(sc,chip('ดูดซึมดี',TEAL,'#fff',32),{x:785,y:292,at:3.45,an:'pop'});
  }});
 
 // S2 4.40-7.74 zinc bisglycinate, popular abroad -> coated in many layers
@@ -191,7 +192,7 @@ scene({s:42.94,e:48.51,tr:'iris',cam:[[42.94,1,540,480],[44.7,1,540,480],[45.3,1
   const b=A(sc,basket(),{x:740,y:520,at:44.85,an:'drop'});b.fn=(it,t)=>{const d=t-45.55;it.S=1+(d>0&&d<0.3?0.12*Math.sin(d/0.3*Math.PI):0)};
   const hand=A(sc,`<path d="M0 0C-6 -40 -6 -80 0 -96C8 -110 26 -104 26 -88V-36C34 -44 52 -40 54 -26C64 -32 80 -26 80 -12C92 -16 104 -6 102 10C100 60 80 90 40 96C10 100 -20 80 -28 50C-34 30 -24 14 0 0z" fill="${SKIN}" ${OL}/>`,{x:820,y:640,at:45.2,an:'pop'});hand.fn=(it,t)=>{const d=t-45.4;it.Y=640-(d>0&&d<0.3?24*Math.sin(d/0.3*Math.PI):0)};
   A(sc,`<circle r="46" fill="none" stroke="#fff" stroke-width="5"/>`,{x:760,y:560,at:45.55,an:'pop',out:45.95});
-  const nw=A(sc,`<path d="M0 -80${[...Array(16)].map((_,i)=>{const a=(i+1)*Math.PI/8,r=i%2?62:80;return `L${(Math.sin(a)*r).toFixed(1)} ${(-Math.cos(a)*r).toFixed(1)}`}).join('')}z" fill="${RED}" ${OL}/>${label('NEW!',38,'#fff').replace('<text','<text y="13"')}`,{x:520,y:290,at:46.8,an:'stamp'});nw.fn=(it,t)=>{it.R=-10+Math.sin(t*4)*6};
-  [[200,300],[880,300],[600,720]].forEach(([x,y],i)=>A(sc,zmas('happy',26),{x,y,at:43.1+i*.12,an:'pop',bob:i}));
+  const ph=A(sc,photoPanel('cap2.jpg',250,250),{x:560,y:290,at:43.3,an:'pop'});ph.fn=(it,t)=>{it.R=-4+1.5*Math.sin(t*2.2)};
+  [[170,300],[900,330],[600,720]].forEach(([x,y],i)=>A(sc,zmas('happy',26),{x,y,at:43.1+i*.12,an:'pop',bob:i}));
   FLASH.push(46.78);
  }});
