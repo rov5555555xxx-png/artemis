@@ -14,11 +14,12 @@ svg{position:absolute;inset:0}
 <div id="pill"></div>
 <script src="lib.js"></script><script src="geo.js"></script><script src="scenes.js"></script>
 <script>
-const V=+(location.hash.slice(1)||1);
+const HS=location.hash.slice(1).split('-');const V=+(HS[0]||1);const PV=HS[1];
 const H={1:['ซิงค์<b>เคลือบหลายชั้น</b>','อยู่ในร่างกาย<span>นานกว่าเดิม</span>'],
 2:['ทำไมซิงค์ตัวนี้<b>อยู่นานกว่า</b>?','สูงได้ถึง <span>6 ชม.</span> แทบไม่ลดลง'],
 3:['ซิงค์<b>นวัตกรรมใหม่</b>','ค่อยๆ ปล่อย <span>อยู่นานกว่า</span>'],
 4:['ข้างในมี<b>เม็ดเล็กๆ</b> คืออะไร?','ซิงค์ที่อยู่ใน<span>ร่างกายนานกว่า</span>']}[V];
+const PL={a:'คือซิงค์ที่<span>ค่อยๆ ปล่อย</span>',b:'คือซิงค์<span>เคลือบหลายชั้น</span>',c:'ซิงค์สูงได้ถึง <span>6 ชม.</span>',d:'ซิงค์<span>นวัตกรรมใหม่ iCAP</span>',e:'ไม่ใช่ซิงค์<span>ธรรมดา!</span>',f:'ค่อยๆ ปล่อย <span>อยู่ในร่างกายนานขึ้น</span>'};if(PV)H[1]=PL[PV];
 document.getElementById('h1').innerHTML=H[0];if(V==2||V==4)document.getElementById('h1').style.fontSize='80px';document.getElementById('pill').innerHTML=H[1];
 let r7=5;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
 let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;

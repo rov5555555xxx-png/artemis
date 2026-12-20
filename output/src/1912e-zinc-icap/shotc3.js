@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));
+for(const v of 'abcdef'){await p.goto('file://'+process.cwd()+'/cover.html#4-'+v);await p.reload();await p.waitForTimeout(700);await p.screenshot({path:`c4${v}.png`})}await b.close()})()
