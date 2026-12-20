@@ -148,8 +148,8 @@ body{font-family:K,sans-serif;color:#1B2340}
  <div class="el badge" id="m2" style="width:200px;height:200px"></div>
 
  <!-- B6/B7 food -->
- <div class="el circ" id="fA" style="width:700px;height:700px"><img src="chicken.jpg"></div>
- <div class="el circ" id="fB" style="width:700px;height:700px"><img src="kaprao.jpg" style="object-position:50% 45%"></div>
+ <div class="el circ" id="fA" data-sq=".92" style="width:700px;height:700px"><img src="chicken.jpg"></div>
+ <div class="el circ" id="fB" data-sq=".92" style="width:700px;height:700px"><img src="kaprao.jpg" style="object-position:50% 45%"></div>
  <div class="el badge" id="qb" style="width:200px;height:200px;background:#E5342B;color:#fff;font-size:150px;font-weight:900;line-height:1">?</div>
  <div class="el sach" id="s7" style="width:184px;height:520px"></div>
  <div id="row"></div>
@@ -170,7 +170,7 @@ body{font-family:K,sans-serif;color:#1B2340}
  <div class="el badge" id="one" style="width:250px;height:250px;background:radial-gradient(circle at 40% 35%,#FFB067,#FF6A10 75%);color:#fff"><div style="font-size:150px;font-weight:900;line-height:.95">1</div><div style="font-size:40px;font-weight:800;line-height:1;margin-top:-4px">ซอง/วัน</div></div>
 
  <!-- B11 factory -->
- <div class="el" id="fac" data-sq=".86" style="width:1080px;height:650px;border-radius:44px;overflow:hidden;border:14px solid #fff;box-shadow:0 30px 60px rgba(27,35,64,.25)"><img src="factory.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 25%"></div>
+ <div class="el" id="fac" data-sq=".82" style="width:1080px;height:650px;border-radius:44px;overflow:hidden;border:14px solid #fff;box-shadow:0 30px 60px rgba(27,35,64,.25)"><img src="factory.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 25%"></div>
  <div class="el ring" id="facR" style="width:300px;height:300px"></div>
 
  <!-- B12 end -->
@@ -263,10 +263,10 @@ const ICON={
 // ---- row coins (B7) + ring coins (B8)
 const RW=ALLV.map(l=>mk('row','',`width:96px;height:96px;${SHADOW}`,coin(l,COL[l])));
 const TICK=`<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#0E9C8F" stroke="#fff" stroke-width="8"/><path d="M28 52l15 15 30-32" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-RW.forEach(e=>e.dataset.sq='.78');
+RW.forEach(e=>e.dataset.sq='.68');
 const RC=ALLV.map(l=>({c:mk('ringC','',`width:122px;height:122px;${SHADOW}`,coin(l,COL[l])),k:mk('ringC','',`width:50px;height:50px`,TICK)}));
-RC.forEach(r=>{r.c.dataset.sq='.85';r.k.dataset.sq='.85'});BCN.forEach(e=>e.dataset.sq='.85');CN.forEach(e=>e.dataset.sq='.9');
-const RPOS=ALLV.map((l,k)=>{const a=(120+k*300/12)*Math.PI/180;return[720+520*Math.cos(a),455+335*Math.sin(a)]});
+RC.forEach(r=>{r.c.dataset.sq='.85';r.k.dataset.sq='.85'});BCN.forEach(e=>e.dataset.sq='.72');CN.forEach(e=>e.dataset.sq='.72');
+const RPOS=ALLV.map((l,k)=>{const a=(120+k*300/12)*Math.PI/180;return[720+500*Math.cos(a),465+290*Math.sin(a)]});
 // ---- calculator
 $('calc').innerHTML=`<svg width="420" height="560" viewBox="0 0 420 560"><rect x="0" y="0" width="420" height="560" rx="54" fill="#1B2340"/><rect x="34" y="40" width="352" height="140" rx="26" fill="#E9FFF7"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${40+c*92}" y="${214+r*84}" width="76" height="66" rx="16" fill="${r==3&&c==2?'#FF6A10':'#33406A'}" ${r==3&&c==2?'id="eqb"':''}/>`).join('')).join('')}<rect x="316" y="214" width="66" height="318" rx="16" fill="#FFB020"/><text x="349" y="384" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="#1B2340">+</text><text x="292" y="506" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="#fff">=</text><text id="cdisp" x="366" y="134" text-anchor="end" font-family="K" font-weight="900" font-size="64" fill="#1B2340"></text></svg>`;
 // ---- glass
@@ -374,13 +374,13 @@ function open3(t){
    if(t>=0.88){const q=t-0.88;$('nosc').style.strokeDashoffset=1-eOC(cl(q/0.16));$('nosl').style.strokeDashoffset=1-eOC(cl((q-0.12)/0.1));put($('nos'),x,470,lerp(1.2,1,eOB(cl(q/0.25))),0,1)}}
  }else{
   const pj=eOB(cl((t-4.08)/0.35));const[jx,jy]=sq(t,[6.58],0.14);
-  put($('glow'),720,610,0.72*(1+0.12*Math.exp(-Math.max(0,t-6.58)*5)*(t>=6.58)),0,0.75*cl((t-4.08)/0.3));
-  put($('jA'),720,642+Math.sin(t*2)*5,(440/660)*lerp(.8,1,pj),0,cl((t-4.08)/0.08),` scale(${jx},${jy})`);jarShine($('jA'),t,t<6.5?4.3:6.62);
-  CN.forEach((c,i)=>{const t0=LT[i];if(t<t0)return;const x=720+(i-2.5)*205,y=170;const a=eOB(cl((t-t0)/0.28));let X=x,Y=lerp(y+40,y,eOC(cl((t-t0)/0.28))),s=.58*a;
-   const g=eIC(cl((t-6.36-i*0.03)/0.26));if(g>0){X=lerp(x,720,g);Y=lerp(Y,520,g);s*=lerp(1,.25,g)}if(g<0.97)put(c,X,Y,s,0,1)});
-  BCN.forEach((c,i)=>{const t0=5.56+i*0.045;if(t<t0)return;const x=720+(i-3.5)*150,y=355;let X=x,Y=lerp(y-30,y,eOC(cl((t-t0)/0.25))),s=.92*eOB(cl((t-t0)/0.25));
-   const g=eIC(cl((t-6.2-i*0.012)/0.22));if(g>0){X=lerp(X,720,g);Y=lerp(Y,520,g);s*=lerp(1,.25,g)}if(g<0.97)put(c,X,Y,s,0,1)});
-  {const q=t-6.58;if(q>=0&&q<0.45)put($('hr'),720,560,0.4+eOC(q/0.45)*1.4,0,1-q/0.45)}
+  put($('glow'),720,630,0.72*(1+0.12*Math.exp(-Math.max(0,t-6.58)*5)*(t>=6.58)),0,0.75*cl((t-4.08)/0.3));
+  put($('jA'),720,630+Math.sin(t*2)*5,(380/660)*lerp(.8,1,pj),0,cl((t-4.08)/0.08),` scale(${jx},${jy})`);jarShine($('jA'),t,t<6.5?4.3:6.62);
+  CN.forEach((c,i)=>{const t0=LT[i];if(t<t0)return;const x=720+(i-2.5)*(SQ?186:205),y=215;const a=eOB(cl((t-t0)/0.28));let X=x,Y=lerp(y+40,y,eOC(cl((t-t0)/0.28))),s=.58*a;
+   const g=eIC(cl((t-6.36-i*0.03)/0.26));if(g>0){X=lerp(x,720,g);Y=lerp(Y,600,g);s*=lerp(1,.25,g)}if(g<0.97)put(c,X,Y,s,0,1)});
+  BCN.forEach((c,i)=>{const t0=5.56+i*0.045;if(t<t0)return;const x=720+(i-3.5)*(SQ?135:150),y=375;let X=x,Y=lerp(y-30,y,eOC(cl((t-t0)/0.25))),s=.92*eOB(cl((t-t0)/0.25));
+   const g=eIC(cl((t-6.2-i*0.012)/0.22));if(g>0){X=lerp(X,720,g);Y=lerp(Y,600,g);s*=lerp(1,.25,g)}if(g<0.97)put(c,X,Y,s,0,1)});
+  {const q=t-6.58;if(q>=0&&q<0.45)put($('hr'),720,640,0.4+eOC(q/0.45)*1.4,0,1-q/0.45)}
  }
 }
 // ---- captions
@@ -416,7 +416,7 @@ document.querySelectorAll('.strk').forEach(e=>e.style.transform=`scaleX(${eOC(cl
  {const k=-1;CB.forEach(b=>{if(k<0||k>1){hide(b.d);return}const e=eOC(k);put(b.d,720+Math.cos(b.a)*lerp(260,720,e)*b.v,912+Math.sin(b.a)*lerp(70,230,e)*b.v,1,b.a*180/Math.PI,1-k)})}
 for(const c of CAPS){if(!(t>=c.at&&t<c.end)){c.d.style.display='none';continue}c.d.style.display='block';
  const w=c.d.scrollWidth||1;const fit=Math.min(1,(SQ?760:960)/w);const p=c.at<=0?1:cl((t-c.at)/0.24);const s=fit*(p>=1?1:c.fx?lerp(.15,1,eOB(cl((t-c.at)/0.3))):lerp(.6,1,eOB(p)));
- const y=t>=22.74?800:912;c.d.style.opacity=c.at<=0?1:cl(p*5);c.d.style.transform=`translate(720px,${y}px) translate(-50%,-50%) scale(${s})`;
+ const y=t>=22.74?780:912;c.d.style.opacity=c.at<=0?1:cl(p*5);c.d.style.transform=`translate(720px,${y}px) translate(-50%,-50%) scale(${s})`;
  for(const q of c.parts){const k=cl((t-q.at)/0.18);q.s.style.display=t<q.at?'none':'inline-block';q.s.style.opacity=1;q.s.style.transform=`scale(${t<q.at?0:lerp(.3,1,eOB(k))})`}}}
 // ---- camera
 const CUTS=[1.28,2.18,4.08,7.42,8.34,8.9,10.22,11.28,13.76,15.72,16.4,17.42,19.08,20.36,22.74];
@@ -442,8 +442,9 @@ window.render=function(t){
  const discOn=!(t<7.42||win(t,10.22,13.76)||win(t,20.36,22.74));
  let ds=1+0.015*Math.sin(t*2.4);for(const[pt,a]of PUNCH){const d=t-pt;if(d>=0&&d<0.5)ds+=a*1.6*Math.exp(-d*8)}
  if(win(t,22.74,23.1))ds*=eOB(cl((t-22.74)/0.3));if(win(t,7.42,7.9))ds*=lerp(.8,1,eOB(cl((t-7.42)/0.3)));
- if(t>=22.74)ds*=0.86;if(win(t,9.4,10.22))ds*=lerp(1,.8,eOC(cl((t-9.4)/0.25)));
- const dpos=t>=22.74?[720,380]:win(t,8.9,10.22)&&t>=9.4?[720,lerp(450,340,eOC(cl((t-9.4)/0.25)))]:[720,450];
+ if(t>=22.74)ds*=0.86;if(win(t,9.4,10.22))ds*=lerp(1,.72,eOC(cl((t-9.4)/0.25)));
+ if(win(t,13.76,15.72))ds*=.9;
+ const dpos=t>=22.74?[720,420]:win(t,13.76,15.72)?[720,500]:win(t,8.9,10.22)&&t>=9.4?[720,lerp(450,375,eOC(cl((t-9.4)/0.25)))]:[720,450];
  const d=$('disc');if(discOn){put(d,dpos[0],dpos[1],ds);const c=discCol(t);d.style.background=`radial-gradient(circle at 38% 32%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),${c}`}else hide(d);
  const raysOn=discOn&&!win(t,0,1.0)&&!win(t,7.42,8.34)&&!win(t,8.9,10.22);
  if(raysOn){put($('rays2'),dpos[0],dpos[1],ds*0.92,t*14,.9)}else hide($('rays2'));hide($('rays'));
@@ -497,29 +498,29 @@ window.render=function(t){
  if(win(t,8.34,9.1)){const s=stampS(t,8.34,.2);const tk=cl((t-8.5)/0.3);const fo=1-cl((t-8.9)/0.12);
   put($('sB'),720,450,s,-8,fo);put($('sT'),720+eOC(tk)*300,450-eOC(tk)*330+tk*tk*200,s,-8+tk*70,fo*(1-cl((tk-0.7)/0.3)));
   PW.forEach(w=>{const q=t-8.52-w.dl;if(q<0){hide(w.d);return}put(w.d,690+w.vx*q,190+w.vy*q+900*q*q,1,0,cl(1-(q-0.35)/0.2)*fo)})}else{hide($('sB'));hide($('sT'));PW.forEach(w=>hide(w.d))}
- if(win(t,8.9,10.22)){const ir=eOC(cl((t-8.9)/0.18));const mv=eOC(cl((t-9.4)/0.25));const pc=$('pour');put(pc,720,lerp(450,340,mv),lerp(1,0.8,mv)*(1+0.03*Math.sin(t*2)),0,1);pc.style.clipPath=`circle(${ir*72}% at 50% 50%)`;
+ if(win(t,8.9,10.22)){const ir=eOC(cl((t-8.9)/0.18));const mv=eOC(cl((t-9.4)/0.25));const pc=$('pour');put(pc,720,lerp(450,375,mv),lerp(1,0.72,mv)*(1+0.03*Math.sin(t*2)),0,1);pc.style.clipPath=`circle(${ir*72}% at 50% 50%)`;
   const fi=Math.min(50,Math.floor((t-8.9)*30));PF.forEach((im,i)=>im.style.display=i===fi?'block':'none');im2=PF[fi];im2.style.transform=`scale(${1.05+0.05*(t-8.9)})`;
-  put($('flav'),lerp(470,520,mv),lerp(190,120,mv),stampS(t,9.02,.22),-6,t<9.02?0:1);
-  [['m0',9.46,470],['m1',9.62,720],['m2',9.78,970]].forEach(([id,t0,x])=>{const p=cl((t-t0)/0.35);put($(id),x,lerp(1250,700,eOB(p)),0.88,0,t<t0?0:1)})}else{['pour','flav','m0','m1','m2'].forEach(i=>hide($(i)))}
+  put($('flav'),lerp(470,540,mv),lerp(190,180,mv),stampS(t,9.02,.22),-6,t<9.02?0:1);
+  [['m0',9.46,470],['m1',9.62,720],['m2',9.78,970]].forEach(([id,t0,x])=>{const p=cl((t-t0)/0.35);put($(id),x,lerp(1250,705,eOB(p)),0.85,0,t<t0?0:1)})}else{['pour','flav','m0','m1','m2'].forEach(i=>hide($(i)))}
  // ===== B6/B7 food 10.22-15.72
  if(win(t,10.22,15.72)){const fA=$('fA'),fB=$('fB');const wh=cl((t-11.28)/0.2),sp=eIO(cl((t-12.3)/0.32));
   let ax=t<11.28?720:lerp(720,-420,eIC(wh)),bx=lerp(1860,720,eOC(wh));let as=stampS(t,10.22,.2),bs=1;
-  if(sp>0){ax=lerp(-420,430,sp);bx=lerp(720,1010,sp);as=lerp(1,.74,sp);bs=lerp(1,.74,sp)}
+  if(sp>0){ax=lerp(-420,450,sp);bx=lerp(720,990,sp);as=lerp(1,.7,sp);bs=lerp(1,.7,sp)}
   const str=t>=11.28&&t<11.5?` scaleX(${1+0.18*Math.sin(Math.PI*wh)})`:'';
   const gr=cl((t-12.88)/0.2)*(1-cl((t-13.98)/0.35));const ring=mix(mix('#FF7A1A','#E5342B',cl((t-12.88)/0.15)),'#14A79D',cl((t-13.98)/0.2));
   [fA,fB].forEach(f=>{f.style.filter=`grayscale(${gr}) brightness(${1-0.12*gr})`;f.style.boxShadow=`0 0 0 12px ${ring},0 30px 50px rgba(27,35,64,.25)`});
-  if(t<11.5||sp>0)put(fA,ax,450,as,0,1,str);else hide(fA);if(t>=11.28)put(fB,bx,450,bs,0,1,str);else hide(fB);
+  if(t<11.5||sp>0)put(fA,ax,495,as,0,1,str);else hide(fA);if(t>=11.28)put(fB,bx,495,bs,0,1,str);else hide(fB);
   fA.querySelector('img').style.transform=`scale(${1.04+0.05*(t-10.22)})`;fB.querySelector('img').style.transform=`scale(${1.04+0.04*Math.max(0,t-11.28)})`;
-  put($('qb'),720,450,t<13.76?stampS(t,12.9,.22):1-cl((t-13.76)/0.12),Math.sin(t*9)*4,t<12.9?0:1);
-  if(t>=13.76){const p=cl((t-13.76)/0.36);put($('s7'),720,lerp(-400,430,eBn(p)),1,lerp(20,6,p)+Math.sin(t*3)*2,1)}else hide($('s7'));
-  RW.forEach((c,i)=>{const t0=14.15+i*0.05,p=eOC(cl((t-t0)/0.32));if(t<t0){hide(c);return}const x=720+(i-6)*93,y=140;
-   put(c,lerp(720,x,p),lerp(400,y,p)-Math.sin(Math.PI*p)*120+(p>=1?Math.sin(t*4+i)*5:0),lerp(.3,1,p),0,1)});
-  const hk=t-13.98;if(hk>=0&&hk<0.5)put($('hit'),720,450,0.3+eOC(hk/0.5)*1.4,0,1-hk/0.5);}else{['fA','fB','qb','s7'].forEach(i=>hide($(i)));RW.forEach(hide)}
+  put($('qb'),720,495,t<13.76?stampS(t,12.9,.22):1-cl((t-13.76)/0.12),Math.sin(t*9)*4,t<12.9?0:1);
+  if(t>=13.76){const p=cl((t-13.76)/0.36);put($('s7'),720,lerp(-400,485,eBn(p)),1,lerp(20,6,p)+Math.sin(t*3)*2,1)}else hide($('s7'));
+  RW.forEach((c,i)=>{const t0=14.15+i*0.05,p=eOC(cl((t-t0)/0.32));if(t<t0){hide(c);return}const x=720+(i-6)*(SQ?88:93),y=172;
+   put(c,lerp(720,x,p),lerp(430,y,p)-Math.sin(Math.PI*p)*120+(p>=1?Math.sin(t*4+i)*5:0),lerp(.3,1,p),0,1)});
+  const hk=t-13.98;if(hk>=0&&hk<0.5)put($('hit'),720,495,0.3+eOC(hk/0.5)*1.4,0,1-hk/0.5);}else{['fA','fB','qb','s7'].forEach(i=>hide($(i)));RW.forEach(hide)}
  // ===== B8 calc + ring 15.72-17.42
  if(win(t,15.72,16.4)){put($('calc'),720,450,stampS(t,15.72,.2),-3,1);const str='A+D+E+K+C+B×8';const n=Math.floor(cl((t-15.8)/0.38)*str.length);const dsp=$('cdisp');
   if(t<16.2){dsp.textContent=str.slice(0,n);dsp.setAttribute('fill','#1B2340');dsp.setAttribute('font-size','40')}else{dsp.textContent='= 1 ซอง';dsp.setAttribute('fill','#0E9C8F');dsp.setAttribute('font-size','78')}
   $('eqb').setAttribute('transform',t>=16.14&&t<16.26?'translate(292 498) scale(.88) translate(-292 -498)':'')}else hide($('calc'));
- if(win(t,16.4,17.42)){put($('jB'),720,455+Math.sin(t*2)*6,stampS(t,16.4,.22),0,1);jarShine($('jB'),t,16.9);
+ if(win(t,16.4,17.42)){put($('jB'),720,465+Math.sin(t*2)*6,stampS(t,16.4,.22),0,1);jarShine($('jB'),t,16.9);
   RC.forEach((r,i)=>{const t0=16.42+i*0.03;put(r.c,RPOS[i][0],RPOS[i][1]+Math.sin(t*4+i)*5,popS(t,t0,.28),0,t<t0?0:1);const tk=16.58+i*0.06;put(r.k,RPOS[i][0]+42,RPOS[i][1]+40,popS(t,tk,.25),0,t<tk?0:1)})}else{hide($('jB'));RC.forEach(r=>{hide(r.c);hide(r.k)})}
  // ===== B9 sun + glass 17.42-19.08
  if(win(t,17.42,19.08)){const p=eOC(cl((t-17.42)/0.5));put($('sun'),720,lerp(640,300,p),1+0.03*Math.sin(t*3),0,1);put($('glass'),720,lerp(900,520,eOB(cl((t-17.44)/0.4))),1,Math.sin(t*2)*2,1);
@@ -528,17 +529,17 @@ window.render=function(t){
   SP.forEach(s=>put(s.d,s.x,s.y,popS(t,s.t,.3),t*60,t<s.t?0:1))}else{hide($('sun'));hide($('glass'));SP.forEach(s=>hide(s.d))}
  // ===== B10 19.08-20.36
  if(win(t,19.08,20.36)){put($('jC'),560,450+Math.sin(t*2)*6,stampS(t,19.08,.22),-3,1);const p=cl((t-19.16)/0.35);put($('s10'),lerp(1500,975,eOB(p)),490,0.92,lerp(30,12,p),t<19.16?0:1);
-  put($('one'),1150,230,stampS(t,19.62,.24),-8+Math.sin(t*4)*3,t<19.62?0:1);jarShine($('jC'),t,19.4)}else{['jC','s10','one'].forEach(i=>hide($(i)))}
+  put($('one'),1085,275,stampS(t,19.62,.24),-8+Math.sin(t*4)*3,t<19.62?0:1);jarShine($('jC'),t,19.4)}else{['jC','s10','one'].forEach(i=>hide($(i)))}
  // ===== B11 factory 20.36-22.74 (+ shrink out)
  if(win(t,20.36,22.98)){const op=t<22.74?1:1-cl((t-22.74)/0.24);const sc=t<22.74?stampS(t,20.36,.22):lerp(1,.35,eIC(cl((t-22.74)/0.24)));put($('fac'),720,440,sc,0,op);
   $('fac').querySelector('img').style.transform=`scale(${1.04+0.07*(t-20.36)})`;const rk=t-21.52;if(rk>=0&&rk<0.55)put($('facR'),720,265,0.4+eOC(rk/0.55)*1.1,0,1-rk/0.55);else hide($('facR'))}else{hide($('fac'));hide($('facR'))}
  // ===== B12 end
- if(t>=22.74){const p=cl((t-22.8)/0.45);put($('jD'),720,lerp(700,355,eOB(p))+Math.sin(t*1.8)*6,0.9,0,t<22.8?0:1);jarShine($('jD'),t,23.55);
-  FAN.forEach(f=>{const q=eOB(cl((t-f.t)/0.3));if(t<f.t){hide(f.d);return}f.d.style.display='block';f.d.style.opacity=1;f.d.style.transform=`translate(${720-85}px,${590-480}px) rotate(${f.a*q}deg) scale(${lerp(.5,1,q)})`});
+ if(t>=22.74){const p=cl((t-22.8)/0.45);put($('jD'),720,lerp(720,420,eOB(p))+Math.sin(t*1.8)*6,0.78,0,t<22.8?0:1);jarShine($('jD'),t,23.55);
+  FAN.forEach(f=>{const q=eOB(cl((t-f.t)/0.3));if(t<f.t){hide(f.d);return}f.d.style.display='block';f.d.style.opacity=1;f.d.style.transform=`translate(${720-85}px,${620-480}px) rotate(${f.a*q}deg) scale(${lerp(.5,1,q)*(SQ?.8:.9)})`});
   SP2.forEach(s=>put(s.d,s.x,s.y,popS(t,s.t,.3),t*60,t<s.t?0:1));
-  const c=cl((t-23.5)/0.3);put($('cta'),720,950,(t<23.5?0:eOB(c))*(1+0.04*Math.max(0,Math.sin((t-23.8)*7))),0,t<23.5?0:1)}else{hide($('jD'));FAN.forEach(f=>hide(f.d));SP2.forEach(s=>hide(s.d));hide($('cta'))}
+  const c=cl((t-23.5)/0.3);put($('cta'),720,930,(t<23.5?0:eOB(c))*(1+0.04*Math.max(0,Math.sin((t-23.8)*7))),0,t<23.5?0:1)}else{hide($('jD'));FAN.forEach(f=>hide(f.d));SP2.forEach(s=>hide(s.d));hide($('cta'))}
  // chevrons
- if(win(t,19.7,20.36))put($('chev'),720,1028+Math.abs(Math.sin(t*7))*14,0.8,0,1);else if(t>=23.75)put($('chev'),720,1040+Math.abs(Math.sin(t*7))*12,0.75,0,1);else hide($('chev'));
+ if(false)put($('chev'),720,1028+Math.abs(Math.sin(t*7))*14,0.8,0,1);else if(false)put($('chev'),720,1040+Math.abs(Math.sin(t*7))*12,0.75,0,1);else hide($('chev'));
  // hit ring generic
  if(!(t>=13.98&&t<14.48)){let done=false;for(const[ht,hx,hy] of [[22.95,720,380]]){const k=t-ht;if(k>=0&&k<0.5){put($('hit'),hx,hy,0.3+eOC(k/0.5)*1.5,0,1-k/0.5);done=true}}if(!done)hide($('hit'))}
 };
