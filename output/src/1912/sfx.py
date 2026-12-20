@@ -18,8 +18,9 @@ def slide_whistle(f0,f1,d=0.5):
 def poof():
     t=T(0.35); return lpf(rng.standard_normal(len(t)),1800)*np.sin(np.pi*np.minimum(t/0.35,1))**2*np.exp(-t*4)
 def zip_sweep(up=True,d=0.28):
-    t=T(d); y=np.zeros_like(t); fc=np.linspace(800,6000,len(t)) if up else np.linspace(6000,800,len(t))
-    n=rng.standard_normal(len(t)); return sum(bp(n,f*0.9,f*1.1)*((np.abs(fc-f)<600).astype(float)) for f in range(1000,6000,500))*np.sin(np.pi*t/d)
+    d=max(d,0.3); t=T(d); n=rng.standard_normal(len(t))
+    y=lpf(n,900 if up else 700)*np.sin(np.pi*t/d)**2
+    return 0.55*y
 def thump(f=140):
     t=T(0.3); fr=f*(0.5+np.exp(-t*25)); return np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t*14)+0.15*lpf(rng.standard_normal(len(t)),900)*np.exp(-t*40)
 def tweet():
@@ -91,30 +92,29 @@ def pour(d=1.2):
 cues=[
  (0.0, tri_gliss([91,95,98],0.04), .1, .3),
  (0.48, pop(520,0.12), .22, 0), (0.5, wobble_bubble(0.35), .1, 0),
- (0.88, zip_sweep(True,0.18), .12, 0), (1.0, snap(), .16, 0),
- (1.1, zip_sweep(False,0.22), .16, -.5), (1.28, thump(110), .22, 0), (1.3, plink(84), .14, 0),
- (2.18, zip_sweep(True,0.22), .14, 0), (2.2, thump(120), .16, 0),
+ (1.0, snap(), .16, 0),
+ (1.28, thump(110), .22, 0), (1.3, plink(84), .14, 0),
+ (2.2, thump(120), .16, 0),
  (3.3, plink(88), .12, .2), (3.9, tri_gliss([91,95,98],0.04), .14, 0),
  (4.06, zip_sweep(True,0.25), .2, 0), (4.1, thump(115), .26, 0), (4.12, pop(650,0.1), .16, 0),
  *[(t, plink(m), .3, -.6+i*.24) for i,(t,m) in enumerate(((4.44,72),(4.62,74),(4.76,76),(4.9,79),(5.26,81),(5.4,84)))],
  *[(5.56+i*0.045, plink(84+i), .16, -.7+i*.2) for i in range(8)],
- (6.2, slide_whistle(500,1400,0.4), .17, 0), (6.58, thump(110), .4, 0), (6.62, tri_gliss([84,88,91],0.05), .22, 0),
+ (6.58, thump(110), .4, 0), (6.62, tri_gliss([84,88,91],0.05), .22, 0),
  (6.95, zip_sweep(True,0.45), .22, 0),
  (7.42, thump(120), .34, 0), *[(7.62+i*0.07, pop(420+i*60,0.08), .2, (-1)**i*.3) for i in range(5)], (7.62, boing(240,0.35), .14, .3),
  (7.95, thump(95), .45, 0), (7.96, snap(), .3, 0),
- (8.34, zip_sweep(False,0.25), .24, .2), (8.5, rip(0.2), .32, .2), (8.55, poof(), .2, 0),
+ (8.5, rip(0.2), .32, .2), (8.55, poof(), .2, 0),
  (8.9, wobble_bubble(0.35), .2, 0), (8.95, pour(1.25), .09, -.2), (9.04, pop(900), .2, -.3),
  (9.46, plink(79), .26, .4), (9.62, plink(83), .26, .4), (9.78, plink(86), .26, .4),
- (10.2, zip_sweep(True), .28, 0), (10.24, pop(700), .22, 0), (11.26, zip_sweep(False,0.22), .32, 0),
- (12.3, pop(800,0.07), .18, -.3), (12.36, pop(900,0.07), .18, .3), (12.88, buzzer(), .16, 0), (12.9, thump(90), .32, 0),
- (13.76, slide_whistle(1500,500,0.22), .17, 0), (13.98, thump(110), .45, 0), (14.0, tri_gliss([79,83,86,91],0.05), .24, 0),
+ (10.2, zip_sweep(True), .28, 0), (10.24, pop(700), .22, 0), (12.3, pop(800,0.07), .18, -.3), (12.36, pop(900,0.07), .18, .3), (12.88, buzzer(), .16, 0), (12.9, thump(90), .32, 0),
+ (13.98, thump(110), .45, 0), (14.0, tri_gliss([79,83,86,91],0.05), .24, 0),
  *[(14.15+i*0.05, pop(800+i*60,0.06), .16, -.6+i*.1) for i in range(13)], (14.9, clap1(), .24, 0),
  (15.72, zip_sweep(True,0.22), .24, 0), *[(15.8+i*0.035, snap(), .1, .1) for i in range(11)], (16.2, bike_bell(), .2, .2),
  (16.4, thump(120), .34, 0), *[(16.58+i*0.06, plink(76+i), .16, (-1)**i*.4) for i in range(13)],
- (17.42, zip_sweep(True), .24, 0), (17.45, fill_gliss(0.55), .15, 0), (18.28, tri_gliss([84,88,91,96],0.05), .24, .2),
- (19.08, thump(110), .42, 0), (19.1, clap1(), .24, 0), (19.18, zip_sweep(False,0.22), .2, .5), (19.62, pop(950), .3, .4), (19.64, snap(), .2, .4), (19.72, plink(88), .14, 0),
- (20.34, zip_sweep(False,0.28), .26, 0), (21.52, snap(), .28, 0), (21.54, tri_gliss([86,91],0.05), .18, 0),
- (22.74, slide_whistle(450,1300,0.28), .15, 0), (22.82, thump(115), .42, 0), *[(22.92+i*0.07, pop(800+i*100,0.07), .18, -.45+i*.3) for i in range(4)],
+ (17.42, zip_sweep(True), .24, 0), (18.28, tri_gliss([84,88,91,96],0.05), .24, .2),
+ (19.08, thump(110), .42, 0), (19.1, clap1(), .24, 0), (19.62, pop(950), .3, .4), (19.64, snap(), .2, .4), (19.72, plink(88), .14, 0),
+ (21.52, snap(), .28, 0), (21.54, tri_gliss([86,91],0.05), .18, 0),
+ (22.82, thump(115), .42, 0), *[(22.92+i*0.07, pop(800+i*100,0.07), .18, -.45+i*.3) for i in range(4)],
  (23.4, tri_gliss([91,95,98,103],0.04), .14, 0), (23.5, pop(700), .3, 0), (23.52, clap1(), .22, 0), (23.78, plink(84), .14, 0), (24.4, plink(88), .12, 0),
 ]
 voice_path, music_path, out_full, out_novo = sys.argv[1:5]
