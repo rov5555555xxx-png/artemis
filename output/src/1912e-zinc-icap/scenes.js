@@ -97,7 +97,7 @@ scene({s:0,e:4.4,cam:[[0,1,540,490],[2.0,1,540,490],[2.6,1.1,470,470],[4.4,1.1,4
   A(sc,jar(190),{x:840,y:780,at:-1,float:.6});
   const q=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="210" fill="${GLD}" stroke="${INK}" stroke-width="12" paint-order="stroke">?</text>`,{x:850,y:330,at:-1,r:12,out:2.1});q.fn=(it,t)=>{it.R=12+7*Math.sin(t*3.4);it.S=1+0.05*Math.sin(t*6)};
   // zoom into the pellets: ring + label
-  { const cx=404,cy=446,rx=205,ry=78,rot=-28*Math.PI/180;let d='';
+  { const cx=388,cy=440,rx=220,ry=102,rot=-25*Math.PI/180;let d='';
     for(let k=0;k<=1.0001;k+=0.01){const th=-Math.PI*0.75+k*2*Math.PI;const x=Math.cos(th)*rx,y=Math.sin(th)*ry;d+=(d?'L':'M')+(cx+x*Math.cos(rot)-y*Math.sin(rot)).toFixed(1)+' '+(cy+x*Math.sin(rot)+y*Math.cos(rot)).toFixed(1)}
     const rg=A(sc,`<path class="drw" d="${d}Z" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round"/>`,{x:0,y:0,at:2.2,an:'fade'});rg.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-2.2)/0.45))); }
   A(sc,chip('เม็ดเล็กๆ ข้างใน',GLD,INK,28),{x:350,y:175,at:2.45,an:'pop'});
@@ -169,7 +169,13 @@ scene({s:10.38,e:17.18,tr:'iris',cam:[[10.38,1,540,480],[12.7,1,540,480],[13.3,1
 scene({s:17.18,e:24.7,tr:'slide',cam:[[17.18,1,540,490],[24.7,1.04,540,480]],
  caps:[{at:17.22,out:19.1,html:`แต่ตัวนี้${hy('เคลือบหลายชั้น')}`},{at:19.14,out:20.5,html:`<span class="tl">ค่อยๆ ปลดปล่อย</span>`},{at:20.54,out:22.76,html:`ร่างกาย${hy('ได้รับซิงค์เรื่อยๆ')}`,size:66},{at:22.8,html:`อยู่ในร่างกาย<span class="tl">นานกว่า</span>`}],
  build(sc){
-  { const pe=A(sc,cutaway('c5',140),{x:230,y:300,at:17.2,an:'pop'});pe.fn=(it,t)=>{it.S=1-0.55*eIO(cl((t-17.9)/6.6))}; }
+  { const R=140,TT=[18.4,19.8,21.2,22.6];
+    const lay=n=>{let g=`<g ${SH}>`;if(n<4){const r0=R*(1-n*.2);g+=`<circle r="${r0}" fill="${COAT[n]}" stroke="${INK}" stroke-width="7"/><ellipse cx="${-r0*.35}" cy="${-r0*.42}" rx="${r0*.28}" ry="${r0*.14}" fill="#fff" opacity=".9" transform="rotate(-30)"/>`;
+      for(let i=n;i<4;i++){const r=R*(1-i*.2);g+=`<path d="M0 0L${r} 0A${r} ${r} 0 0 0 0 ${-r}Z" fill="${COAT[i]}" stroke="${INK}" stroke-width="4"/>`}}
+      return g+`<g transform="translate(${n<4?R*.16:0} ${n<4?-R*.16:0})">${gem(R*.22)}</g></g>`};
+    for(let n=0;n<=4;n++){const t0=n?TT[n-1]:17.2,t1=n<4?TT[n]:99;const it=A(sc,lay(n),{x:230,y:300,at:t0,an:n?'pop':'pop',out:t1})}
+    TT.forEach((t0,n)=>{const r=R*(1-n*.2);const sh=A(sc,`<circle r="${r}" fill="none" stroke="#fff" stroke-width="10"/>`,{x:230,y:300,at:t0,out:t0+0.5});sh.fn=(it,t)=>{const k=cl((t-t0)/0.5);it.S=1+0.35*k;it.O=1-k}});
+    TT.forEach((t0,n)=>A(sc,chip(`ชั้นที่ ${n+1} หมด`,'#fff',INK,22),{x:230,y:480,at:t0,an:'pop',out:n<3?TT[n+1]:24.7})); }
   A(sc,chip('iCAP',GLD,INK,30),{x:230,y:130,at:17.3,an:'pop'});
   A(sc,beaker('bk5'),{x:560,y:560,at:17.2,an:'up'});
   A(sc,chip('ซิงค์ในร่างกาย','#fff',INK,26),{x:560,y:340,at:17.5,an:'pop'});
