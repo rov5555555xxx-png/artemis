@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12;font-family:K}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;white-space:nowrap}
+#h1{top:255px;font-size:96px;color:#fff;text-shadow:0 7px 0 rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.6)}
+#h1 b{color:#F3D9A4;text-shadow:0 7px 0 #7A5B2E,0 16px 34px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.75) 80% 94%,transparent 94%);padding:0 6px}
+#pill{position:absolute;left:50%;top:930px;transform:translateX(-50%);white-space:nowrap;background:#E5483A;color:#fff;font-weight:900;font-size:56px;padding:4px 40px 10px;border-radius:60px;border:6px solid #23283B;box-shadow:0 10px 0 #7A1E16,0 18px 30px rgba(0,0,0,.5)}
+#pill span{color:#FFE28A}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1080"></svg>
+<div class="t" id="h1"></div>
+<div id="pill"></div>
+<script src="lib.js"></script><script src="geo.js"></script><script src="scenes.js"></script>
+<script>
+const V=+(location.hash.slice(1)||1);
+const H={1:['ซิงค์<b>เคลือบหลายชั้น</b>','อยู่ในร่างกาย<span>นานกว่าเดิม</span>'],
+2:['ทำไมซิงค์ตัวนี้<b>อยู่นานกว่า</b>?','สูงได้ถึง <span>6 ชม.</span> แทบไม่ลดลง'],
+3:['ซิงค์<b>นวัตกรรมใหม่</b>','ค่อยๆ ปล่อย <span>อยู่นานกว่า</span>'],
+4:['ข้างในมี<b>เม็ดเล็กๆ</b> คืออะไร?','ซิงค์ที่อยู่ใน<span>ร่างกายนานกว่า</span>']}[V];
+document.getElementById('h1').innerHTML=H[0];if(V==2||V==4)document.getElementById('h1').style.fontSize='80px';document.getElementById('pill').innerHTML=H[1];
+let r7=5;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
+let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
+const bg=`<defs><radialGradient id="stu" gradientUnits="userSpaceOnUse" cx="540" cy="580" r="900"><stop offset="0" stop-color="#4A4E57"/><stop offset=".42" stop-color="#22252B"/><stop offset="1" stop-color="#0B0C0F"/></radialGradient>
+<pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".32"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#stu)"/><rect width="1080" height="1080" fill="url(#g)"/>${dust}`;
+const JAR=(x,y,w)=>`<circle cx="${x}" cy="${y-w*.85}" r="${w*1.05}" fill="url(#glow)"/><g transform="translate(${x} ${y})">${jar(w)}</g>`;
+const ell=(cx,cy,rx,ry,rot)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="none" stroke="${RED}" stroke-width="9"/>`;
+const badge=(x,y,a,b)=>`<g transform="translate(${x} ${y})"><circle r="76" fill="#F3D9A4" stroke="#7A5B2E" stroke-width="8"/><circle r="62" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 9"/><text y="12" text-anchor="middle" font-family="K" font-weight="900" font-size="58" fill="#4A3A1E">${a}</text><text y="46" text-anchor="middle" font-family="K" font-weight="900" font-size="26" fill="#4A3A1E">${b}</text></g>`;
+let m='';
+if(V==1){ // cutaway pellet + jar
+ m=`<g transform="translate(380 620)">${cutaway('cv',200)}</g>${JAR(810,900,215)}${badge(950,500,'iCAP','')}`;
+ m=m.replace('>iCAP</text>',' font-size="40">iCAP</text>');
+}
+if(V==2){ // chart + jar
+ const ch=`${monitor()}<path d="${pathTo(vBlue,8)}" stroke="${BLU}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/><path d="${pathTo(vGold,8)}L${hx(8)} ${CY0}L${CX0} ${CY0}Z" fill="${GLD}" fill-opacity=".2"/><path d="${pathTo(vGold,8)}" stroke="${GLD}" stroke-width="13" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 12px rgba(246,195,67,.9))"/><path d="M${hx(6)} ${CY0}V${CY0-CYH-14}" stroke="#F3D9A4" stroke-width="5" stroke-dasharray="12 10"/>`;
+ m=`<g transform="translate(40 230) scale(.72)">${ch}</g>${JAR(870,900,200)}${badge(930,470,'6','ชม.')}`;
+}
+if(V==3){ // capsule photo + cutaway + jar
+ m=`<g transform="translate(320 620) rotate(-4)">${photoPanel('cap1.jpg',370,370)}</g>${JAR(820,900,215)}<g transform="translate(545 830)">${cutaway('cv3',85)}</g>${badge(950,480,'6','ชม.')}`;
+}
+if(V==4){ // big capsule photo with red ring + jar
+ m=`<g transform="translate(370 630) rotate(-3) scale(.88)">${photoPanel('cap1.jpg',520,520)}${ell(5,-12,232,104,-25)}</g>${JAR(845,910,200)}`;
+}
+document.getElementById('s').innerHTML=bg+m;
+</script></body></html>
