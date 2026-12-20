@@ -26,7 +26,7 @@ body{font-family:K,sans-serif;color:#1B2340}
 .circ{border-radius:50%;overflow:hidden;border:14px solid #fff}
 .circ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{border-radius:50%;background:#fff;box-shadow:0 14px 28px rgba(27,35,64,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
-.cap{position:absolute;left:0;top:0;white-space:nowrap;font-family:NL,K,sans-serif;font-weight:800;font-size:108px;line-height:1.32;color:#1B2340;display:none;background:#fff;border-radius:36px;padding:4px 44px 14px;box-shadow:0 12px 30px rgba(27,35,64,.18)}
+.cap{position:absolute;left:0;top:0;white-space:nowrap;font-family:NL,K,sans-serif;font-weight:800;font-size:92px;line-height:1.32;color:#1B2340;display:none;background:#fff;border-radius:30px;padding:2px 36px 10px;box-shadow:0 12px 30px rgba(27,35,64,.18)}
 .cap span{display:inline-block}
 .k{color:#FF6A10}.r{color:#E5342B}.t{color:#0E9C8F}
 .pill{border-radius:999px;font-weight:800;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:16px}
@@ -358,15 +358,15 @@ function openRender(t){
 }
 // ===== OPENING v3: real footage + clean vitamin layout
 const mkSeq=(par,d,n)=>{const a=[];for(let i=1;i<=n;i++){const im=document.createElement('img');im.src=`seq/${d}/${String(i).padStart(3,'0')}.jpg`;im.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none';$(par).appendChild(im);a.push(im)}return a};
-const OS=[['o1',34],['o2',22],['o3',58]].map(([d,n])=>mkSeq('ftg',d,n)),OSB=[['o1b',34],['o2b',22],['o3b',58]].map(([d,n])=>mkSeq('ftgb',d,n));
+const OS=[['o1',20],['o2',22],['o3',58]].map(([d,n])=>mkSeq('ftg',d,n)),OSB=[['o1b',20],['o2b',22],['o3b',58]].map(([d,n])=>mkSeq('ftgb',d,n));
 let OSlast=null,OSBlast=null;
 function open3(t){
  if(t<4.08){let seg,fi,k0;
-  if(t<1.28){seg=0;fi=Math.min(33,Math.floor(t*30*0.88));k0=0}else if(t<2.18){seg=1;fi=Math.min(21,Math.floor((t-1.28)*30*0.8));k0=1.28}else{seg=2;fi=Math.min(47,Math.floor((t-2.18)*30*0.82));k0=2.18}
+  if(t<1.28){seg=0;fi=Math.min(19,Math.floor(t*30*0.52));k0=0}else if(t<2.18){seg=1;fi=Math.min(21,Math.floor((t-1.28)*30*0.8));k0=1.28}else{seg=2;fi=Math.min(47,Math.floor((t-2.18)*30*0.82));k0=2.18}
   const im=OS[seg][fi];if(OSlast&&OSlast!==im)OSlast.style.display='none';im.style.display='block';OSlast=im;
   const ib=OSB[seg][fi];if(OSBlast&&OSBlast!==ib)OSBlast.style.display='none';ib.style.display='block';OSBlast=ib;
   put($('ftgb'),720,540,SQ?1.05:1.4);
-  const f=$('ftg');put(f,720,540,1080/1280);
+  const f=$('ftg');const FD=[[820,1235,1080/1235],[720,1280,1080/1280],[1080,1080,SQ?1:1.3334]][seg];f.style.width=FD[0]+'px';f.style.height=FD[1]+'px';f.style.boxShadow=seg==2?'none':'0 0 60px rgba(0,0,0,.35)';put(f,720,540,FD[2]*(seg==2?1+0.04*cl((t-k0)/1.9):1));
   const dim=win(t,0.48,1.28)?eOC(cl((t-0.48)/0.2))*(1-eIO(cl((t-1.1)/0.16))):0;
   f.style.filter=dim>0.01?`brightness(${1-0.25*dim}) blur(${6*dim}px)`:'none';
   if(win(t,0.48,1.28)){const p=eOB(cl((t-0.48)/0.3)),out=eIC(cl((t-1.1)/0.18));const x=lerp(720,-320,out),s=1.5*lerp(.55,1,p);
@@ -415,7 +415,7 @@ function capRender(t){
 document.querySelectorAll('.strk').forEach(e=>e.style.transform=`scaleX(${eOC(cl((t-0.95)/0.18))})`);
  {const k=-1;CB.forEach(b=>{if(k<0||k>1){hide(b.d);return}const e=eOC(k);put(b.d,720+Math.cos(b.a)*lerp(260,720,e)*b.v,912+Math.sin(b.a)*lerp(70,230,e)*b.v,1,b.a*180/Math.PI,1-k)})}
 for(const c of CAPS){if(!(t>=c.at&&t<c.end)){c.d.style.display='none';continue}c.d.style.display='block';
- const w=c.d.scrollWidth||1;const fit=Math.min(1,(SQ?990:1230)/w);const p=c.at<=0?1:cl((t-c.at)/0.24);const s=fit*(p>=1?1:c.fx?lerp(.15,1,eOB(cl((t-c.at)/0.3))):lerp(.6,1,eOB(p)));
+ const w=c.d.scrollWidth||1;const fit=Math.min(1,(SQ?760:960)/w);const p=c.at<=0?1:cl((t-c.at)/0.24);const s=fit*(p>=1?1:c.fx?lerp(.15,1,eOB(cl((t-c.at)/0.3))):lerp(.6,1,eOB(p)));
  const y=t>=22.74?800:912;c.d.style.opacity=c.at<=0?1:cl(p*5);c.d.style.transform=`translate(720px,${y}px) translate(-50%,-50%) scale(${s})`;
  for(const q of c.parts){const k=cl((t-q.at)/0.18);q.s.style.display=t<q.at?'none':'inline-block';q.s.style.opacity=1;q.s.style.transform=`scale(${t<q.at?0:lerp(.3,1,eOB(k))})`}}}
 // ---- camera
