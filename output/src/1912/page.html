@@ -358,11 +358,11 @@ function openRender(t){
 }
 // ===== OPENING v3: real footage + clean vitamin layout
 const mkSeq=(par,d,n)=>{const a=[];for(let i=1;i<=n;i++){const im=document.createElement('img');im.src=`seq/${d}/${String(i).padStart(3,'0')}.jpg`;im.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none';$(par).appendChild(im);a.push(im)}return a};
-const OS=[['o1',20],['o2',22],['o3',58]].map(([d,n])=>mkSeq('ftg',d,n)),OSB=[['o1b',20],['o2b',22],['o3b',58]].map(([d,n])=>mkSeq('ftgb',d,n));
+const OS=[['o1',38],['o2',27],['o3',57]].map(([d,n])=>mkSeq('ftg',d,n)),OSB=[['o1b',38],['o2b',27],['o3b',57]].map(([d,n])=>mkSeq('ftgb',d,n));
 let OSlast=null,OSBlast=null;
 function open3(t){
  if(t<4.08){let seg,fi,k0;
-  if(t<1.28){seg=0;fi=Math.min(19,Math.floor(t*30*0.52));k0=0}else if(t<2.18){seg=1;fi=Math.min(21,Math.floor((t-1.28)*30*0.8));k0=1.28}else{seg=2;fi=Math.min(47,Math.floor((t-2.18)*30*0.82));k0=2.18}
+  if(t<1.28){seg=0;fi=Math.min(37,Math.round(t*30));k0=0}else if(t<2.18){seg=1;fi=Math.min(26,Math.round((t-1.28)*30));k0=1.28}else{seg=2;fi=Math.min(56,Math.round((t-2.18)*30));k0=2.18}
   const im=OS[seg][fi];if(OSlast&&OSlast!==im)OSlast.style.display='none';im.style.display='block';OSlast=im;
   const ib=OSB[seg][fi];if(OSBlast&&OSBlast!==ib)OSBlast.style.display='none';ib.style.display='block';OSBlast=ib;
   put($('ftgb'),720,540,SQ?1.05:1.4);
