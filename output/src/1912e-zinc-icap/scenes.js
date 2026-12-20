@@ -170,12 +170,12 @@ scene({s:10.38,e:17.18,tr:'iris',cam:[[10.38,1,540,480],[12.7,1,540,480],[13.3,1
 scene({s:17.18,e:24.7,tr:'slide',cam:[[17.18,1,540,490],[24.7,1.04,540,480]],
  caps:[{at:17.22,out:19.1,html:`แต่ตัวนี้${hy('เคลือบหลายชั้น')}`},{at:19.14,out:20.5,html:`<span class="tl">ค่อยๆ ปลดปล่อย</span>`},{at:20.54,out:22.76,html:`ร่างกาย${hy('ได้รับซิงค์เรื่อยๆ')}`,size:66},{at:22.8,html:`อยู่ในร่างกาย<span class="tl">นานกว่า</span>`}],
  build(sc){
-  { const R=140,TT=[18.0,19.2,20.4,21.6];
+  { const R=140,TT=[18.0,19.4,20.8];
     let g=`<g ${SH}><circle id="c5o" r="${R}" fill="${COAT[0]}" stroke="${INK}" stroke-width="7"/><ellipse id="c5h" cx="${-R*.35}" cy="${-R*.42}" rx="${R*.28}" ry="${R*.14}" fill="#fff" opacity=".9" transform="rotate(-30)"/>`;
     for(let i=0;i<4;i++){const r=R*(1-i*.2);g+=`<path id="c5${i}" d="M0 0L${r} 0A${r} ${r} 0 0 0 0 ${-r}Z" fill="${COAT[i]}" stroke="${INK}" stroke-width="4"/>`}
-    g+=`<g id="c5gg" transform="translate(${R*.16} ${-R*.16})">${gem(R*.22)}</g></g>`;A(sc,g,{x:230,y:300,at:17.2,an:'pop'});
-    sc.peel=t=>{let r=R,c=0;TT.forEach((t0,i)=>{const k=eIO(cl((t-t0)/0.9));$('c5'+i).setAttribute('opacity',1-k);r-=R*.2*k;if(k>=0.5)c=Math.min(3,i+1)});
-      $('c5o').setAttribute('r',Math.max(0,r));const kl=eIO(cl((t-TT[3])/0.9));$('c5o').setAttribute('opacity',1-kl);$('c5h').setAttribute('opacity',.9*(1-kl));$('c5gg').setAttribute('transform',`translate(${R*.16*(1-kl)} ${-R*.16*(1-kl)})`);$('c5o').setAttribute('fill',COAT[c]);const h=$('c5h');h.setAttribute('cx',-r*.35);h.setAttribute('cy',-r*.42);h.setAttribute('rx',r*.28);h.setAttribute('ry',r*.14)}; }
+    g+=`<g transform="translate(${R*.16} ${-R*.16})">${gem(R*.22)}</g></g>`;A(sc,g,{x:230,y:300,at:17.2,an:'pop'});
+    sc.peel=t=>{let r=R,c=0;TT.forEach((t0,i)=>{const k=eIO(cl((t-t0)/0.9));$('c5'+i).setAttribute('opacity',1-k);r-=R*.2*k;if(k>=0.5)c=i+1});
+      $('c5o').setAttribute('r',r);$('c5o').setAttribute('fill',COAT[c]);const h=$('c5h');h.setAttribute('cx',-r*.35);h.setAttribute('cy',-r*.42);h.setAttribute('rx',r*.28);h.setAttribute('ry',r*.14)}; }
   A(sc,chip('iCAP',GLD,INK,30),{x:230,y:130,at:17.3,an:'pop'});
   A(sc,beaker('bk5'),{x:560,y:560,at:17.2,an:'up'});
   A(sc,chip('ซิงค์ในร่างกาย','#fff',INK,26),{x:560,y:340,at:17.5,an:'pop'});
