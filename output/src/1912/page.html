@@ -281,18 +281,19 @@ const FAN=[-58,-30,30,58].map((a,i)=>({d:mk('fan','sach',`width:170px;height:480
 // ===== NEW OPENING: character rig
 const CH={x:600,y:545,s:0.95};
 const UX=d=>SQ?d/0.78:d;
-const PK=[[0,-62,-14,20,-6],[0.5,-62,-14,20,-6],[0.68,-62,-14,135,35],[1.05,-62,-14,135,35],[1.3,-62,-14,20,-6],[1.55,-112,-44,20,-6],[3.4,-112,-44,20,-6],[3.58,-112,-44,35,125],[4.3,-112,-44,35,125],[4.5,-112,-44,20,-6],[6.1,-112,-44,20,-6],[6.35,-120,-38,20,-6],[99,-120,-38,20,-6]];
+const PK=[[0,-62,-14,20,-6],[0.5,-62,-14,20,-6],[0.68,-62,-14,135,35],[1.05,-62,-14,135,35],[1.3,-62,-14,20,-6],[1.55,-39,-130,20,-6],[3.4,-39,-130,20,-6],[3.58,-39,-130,35,125],[4.3,-39,-130,35,125],[4.5,-39,-130,20,-6],[6.1,-39,-130,20,-6],[6.35,-52,-122,20,-6],[99,-52,-122,20,-6]];
 function pose(t){let k=0;while(k<PK.length-2&&t>PK[k+1][0])k++;const A=PK[k],B=PK[k+1];const p=eIO(cl((t-A[0])/(B[0]-A[0])));return A.slice(1).map((v,i)=>lerp(v,B[i+1],p))}
 const rotv=(a,L)=>{a*=Math.PI/180;return[-L*Math.sin(a),L*Math.cos(a)]};
 const chBob=t=>Math.sin(t*2.6)*5;
 function jarW(t){const[a1,a2]=pose(t);const e=rotv(a1,150),h=rotv(a1+a2,146);const lx=130+e[0]+h[0],ly=16+e[1]+h[1]-120;return[CH.x+UX(lx*CH.s),CH.y+chBob(t)+ly*CH.s]}
 const DJ=[1090,622];
-const FRT=['orange_s','straw_s','kiwi_s','orange_s','straw_s','kiwi_s'].map(f=>mk('fru','',`width:150px;height:150px;${SHADOW}`,`<svg width="150" height="150" viewBox="0 0 100 100"><use href="#${f}"/></svg>`));
-const FSL=[[250,250],[1110,330],[170,480],[1270,200],[350,110],[1230,500]];
+const PILL=(k,c)=>k==0?`<svg width="100%" height="100%" viewBox="-50 -50 100 100"><g transform="rotate(-35)"><rect x="-42" y="-18" width="84" height="36" rx="18" fill="#fff"/><path d="M0 -18H-24a18 18 0 000 36H0z" fill="${c}"/><rect x="-42" y="-18" width="84" height="36" rx="18" fill="none" stroke="rgba(27,35,64,.12)" stroke-width="3"/><rect x="-32" y="-11" width="22" height="6" rx="3" fill="#fff" opacity=".6"/></g></svg>`:k==1?`<svg width="100%" height="100%" viewBox="-50 -50 100 100"><circle r="34" fill="${c}"/><circle r="34" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/><path d="M-22 0H22" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="-12" cy="-16" r="6" fill="#fff" opacity=".55"/></svg>`:`<svg width="100%" height="100%" viewBox="-50 -50 100 100"><ellipse rx="40" ry="26" fill="${c}" transform="rotate(25)"/><ellipse cx="-12" cy="-12" rx="12" ry="6" fill="#fff" opacity=".6" transform="rotate(25)"/></svg>`;
+const FRT=[[0,'#FF8A3D'],[1,'#2DBE7E'],[2,'#F5B400'],[0,'#9B6BFF'],[1,'#4D8DFF'],[0,'#F2545B'],[2,'#FFB020'],[1,'#FF6A10']].map(([k,c])=>mk('fru','',`width:120px;height:120px;${SHADOW}`,PILL(k,c)));
+
 const SPO=[0,1,2,3].map(()=>mk('fru','',`width:70px;height:70px`,SPK));
 const SPOFF=[[-130,-120,1],[140,-90,.8],[150,120,.7],[-140,100,.85]];
-const LS=[[1120,170],[1280,350],[1120,520],[330,150],[160,300],[310,460]];
-const BS=[[160,560],[290,650],[150,730],[430,600],[1000,640],[1150,700],[1290,590],[1300,740]];
+const JC=[840,420];const LSO=[-95,-55,-15,25,65,105].map(a=>{a*=Math.PI/180;return[245*Math.cos(a),235*Math.sin(a)]});let LS=LSO;
+const BSO=[0,1,2,3,4,5,6,7].map(i=>{return[i<4?370:490,i<4?[-200,-70,60,190][i]:[-135,-5,125,255][i-4]]});let BS=BSO;
 function sq(t,ts,a=0.13){let sx=1,sy=1;for(const bt of ts){const q=t-bt;if(q>0&&q<0.8){const k=a*Math.sin(q*22)*Math.exp(-q*7);sx+=k;sy-=k}}return[sx,sy]}
 const disp=(id,on)=>$(id).setAttribute('display',on?'inline':'none');
 function openRender(t){
@@ -327,18 +328,21 @@ function openRender(t){
  PT.forEach((q,i)=>{if(t<1.1)return;const k=eOC(cl((t-1.1)/0.28));const e=eIC(cl((t-1.45-q.dl)/0.45));if(e>=1)return;
   const r=q.r0*0.55*k,a=q.a+e*3;const bx=300+Math.cos(a)*r,by=600+Math.sin(a)*r*0.8;
   q.d.style.background=cl((t-1.1)/0.16)<0.5?q.c0:q.c1;put(q.d,lerp(bx,J[0],e),lerp(by,J[1],e),(1-0.75*e)*(1+0.5*Math.exp(-(t-1.1)*12)),0,1)});
- // fruits pop around, then get sucked into the jar
- FRT.forEach((d,i)=>{const t0=2.22+i*0.15;if(t<t0)return;const g=eIC(cl((t-3.48-i*0.05)/0.36));if(g>=1)return;const p=popS(t,t0,0.3);
-  const x=lerp(FSL[i][0],J[0],g),y=lerp(FSL[i][1]+Math.sin(t*4+i)*8,J[1],g);put(d,x,y,p*lerp(1,0.2,g),Math.sin(t*3+i)*10+g*200,1)});
+ // vitamins (pills) fly in from all sides, orbit the jar, then get sucked in
+ FRT.forEach((d,i)=>{const t0=2.2+i*0.1;if(t<t0)return;const g=eIC(cl((t-3.46-i*0.03)/0.3));if(g>=1)return;
+  const f=eOC(cl((t-t0)/0.38));const a0=i/8*2*Math.PI;const th=a0+(t-2.2)*1.9;const R0=lerp(950,1,f);
+  const ox=Math.cos(th)*150+Math.cos(a0)*R0,oy=Math.sin(th)*190+Math.sin(a0)*R0*0.8;
+  const x=lerp(J[0]+20+ox,J[0],g),y=lerp(J[1]+oy,J[1],g);put(d,x,y,lerp(1.15,0.9,f)*lerp(1,0.2,g),th*60+i*40,1)});
  // letters out of the jar
+ {const JJ=jarW(6.0);const kq=SQ?0.8:1;LS=LSO.map(o=>[JJ[0]+o[0]*kq,JJ[1]+o[1]]);BS=BSO.map(o=>[JJ[0]+o[0]*kq,JJ[1]+o[1]])}
  CN.forEach((c,i)=>{const t0=LT[i];if(t<t0)return;
-  if(i==5&&t>=5.56){const q=cl((t-5.56)/0.1);if(q<1)put(c,LS[5][0],LS[5][1],.55*(1+.35*q),0,1-q);return}
+  if(i==5&&t>=5.56){const q=cl((t-5.56)/0.1);if(q<1)put(c,LS[5][0],LS[5][1],.42*(1+.35*q),0,1-q);return}
   const f=eOC(cl((t-t0)/0.3)),a=lerp(.2,1,eOB(cl((t-t0)/0.25)));
-  let x=lerp(J[0],LS[i][0],f),y=lerp(J[1],LS[i][1],f)-Math.sin(Math.PI*f)*80,s=.55*a;if(f>=1)y+=Math.sin(t*4+i)*6;
+  let x=lerp(J[0],LS[i][0],f),y=lerp(J[1],LS[i][1],f)-Math.sin(Math.PI*f)*60,s=.42*a;if(f>=1)y+=Math.sin(t*4+i)*6;
   const g=eIC(cl((t-6.22-i*0.04)/0.3));if(g>0){x=lerp(x,J[0],g);y=lerp(y,J[1],g);s*=lerp(1,.15,g)}
   if(g<0.97)put(c,x,y,s,0,1)});
  BCN.forEach((c,i)=>{const t0=5.56+i*0.035;if(t<t0)return;const f=eOB(cl((t-t0)/0.32));
-  let x=lerp(LS[5][0],BS[i][0],eOC(cl((t-t0)/0.32))),y=lerp(LS[5][1],BS[i][1],eOC(cl((t-t0)/0.32)))+(f>=1?Math.sin(t*4+i*1.3)*5:0),s=lerp(.4,1,f);
+  let x=lerp(LS[5][0],BS[i][0],eOC(cl((t-t0)/0.32))),y=lerp(LS[5][1],BS[i][1],eOC(cl((t-t0)/0.32)))+(f>=1?Math.sin(t*4+i*1.3)*5:0),s=lerp(.4,.92,f);
   const g=eIC(cl((t-6.3-i*0.025)/0.3));if(g>0){x=lerp(x,J[0],g);y=lerp(y,J[1],g);s*=lerp(1,.15,g)}
   if(g<0.97)put(c,x,y,s,0,1)});
  // sparkles, hit ring, glow
@@ -388,7 +392,7 @@ const PUNCH=[[1.1,.03],[1.6,.04],[3.88,.04],[5.56,.04],...LT.map(x=>[x,.025]),[6
 const SHAKE=[[7.95,12],[12.88,10],[13.98,9],[19.08,6]];
 const HK=[[0,1.75,720,520],[0.45,1,720,460]];
 function camRender(t){let last=0;for(const c of CUTS)if(t>=c)last=c;let s=1+Math.min(.04,(t-last)*0.018);let fx=720,fy=460;
- if(t<7.42){const pi=eOC(cl(t/1.0));s=lerp(1.12,1,pi)+0.006*t;fx=SX(lerp(650,720,pi));fy=lerp(470,460,pi);const zq=eIO(cl((t-6.9)/0.5));if(zq>0){const J=jarW(t);s=lerp(s,2.7,zq);fx=lerp(fx,SX(J[0]),zq);fy=lerp(fy,J[1],zq)}}
+ if(t<7.42){const pi=eOC(cl(t/1.0));s=lerp(1.12,1,pi)+0.006*t;fx=SX(lerp(650,720,pi));fy=lerp(470,460,pi);{const z2=eIO(cl((t-2.05)/0.5));s=lerp(s,1.17,z2);fx=lerp(fx,SX(SQ?820:790),z2);fy=lerp(fy,440,z2)}const zq=eIO(cl((t-6.9)/0.5));if(zq>0){const J=jarW(t);s=lerp(s,2.7,zq);fx=lerp(fx,SX(J[0]),zq);fy=lerp(fy,J[1],zq)}}
  if(false){let k=0;while(k<HK.length-2&&t>HK[k+1][0])k++;const A=HK[k],B=HK[k+1],p=eOC(cl((t-A[0])/(B[0]-A[0])));s=lerp(A[1],B[1],p);fx=SX(lerp(A[2],B[2],p));fy=lerp(A[3],B[3],p)}
  for(const[pt,a]of PUNCH){const d=t-pt;if(d>=0&&d<0.6)s+=a*Math.exp(-d*9)*(d<0.05?d/0.05:1)}
  let sx=0,sy=0;for(const[st,a]of SHAKE){const d=t-st;if(d>=0&&d<0.45){const k=a*Math.exp(-d*8);sx+=Math.sin(d*75)*k;sy+=Math.cos(d*61)*k*.7}}
@@ -406,8 +410,8 @@ window.render=function(t){
  const discOn=!(t<7.42||win(t,10.22,13.76)||win(t,20.36,22.74));
  let ds=1+0.015*Math.sin(t*2.4);for(const[pt,a]of PUNCH){const d=t-pt;if(d>=0&&d<0.5)ds+=a*1.6*Math.exp(-d*8)}
  if(win(t,22.74,23.1))ds*=eOB(cl((t-22.74)/0.3));if(win(t,7.42,7.9))ds*=lerp(.8,1,eOB(cl((t-7.42)/0.3)));
- if(t>=22.74)ds*=0.86;
- const dpos=t>=22.74?[720,380]:win(t,8.9,10.22)&&t>=9.4?[lerp(720,560,eOC(cl((t-9.4)/0.25))),450]:[720,450];
+ if(t>=22.74)ds*=0.86;if(win(t,9.4,10.22))ds*=lerp(1,.8,eOC(cl((t-9.4)/0.25)));
+ const dpos=t>=22.74?[720,380]:win(t,8.9,10.22)&&t>=9.4?[720,lerp(450,340,eOC(cl((t-9.4)/0.25)))]:[720,450];
  const d=$('disc');if(discOn){put(d,dpos[0],dpos[1],ds);const c=discCol(t);d.style.background=`radial-gradient(circle at 38% 32%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),${c}`}else hide(d);
  const raysOn=discOn&&!win(t,0,1.0)&&!win(t,7.42,8.34)&&!win(t,8.9,10.22);
  if(raysOn){put($('rays2'),dpos[0],dpos[1],ds*0.92,t*14,.9)}else hide($('rays2'));hide($('rays'));
@@ -461,10 +465,10 @@ window.render=function(t){
  if(win(t,8.34,9.1)){const s=stampS(t,8.34,.2);const tk=cl((t-8.5)/0.3);const fo=1-cl((t-8.9)/0.12);
   put($('sB'),720,450,s,-8,fo);put($('sT'),720+eOC(tk)*300,450-eOC(tk)*330+tk*tk*200,s,-8+tk*70,fo*(1-cl((tk-0.7)/0.3)));
   PW.forEach(w=>{const q=t-8.52-w.dl;if(q<0){hide(w.d);return}put(w.d,690+w.vx*q,190+w.vy*q+900*q*q,1,0,cl(1-(q-0.35)/0.2)*fo)})}else{hide($('sB'));hide($('sT'));PW.forEach(w=>hide(w.d))}
- if(win(t,8.9,10.22)){const ir=eOC(cl((t-8.9)/0.18));const mv=eOC(cl((t-9.4)/0.25));const pc=$('pour');put(pc,lerp(720,560,mv),450,lerp(1,0.95,mv)*(1+0.03*Math.sin(t*2)),0,1);pc.style.clipPath=`circle(${ir*72}% at 50% 50%)`;
+ if(win(t,8.9,10.22)){const ir=eOC(cl((t-8.9)/0.18));const mv=eOC(cl((t-9.4)/0.25));const pc=$('pour');put(pc,720,lerp(450,340,mv),lerp(1,0.8,mv)*(1+0.03*Math.sin(t*2)),0,1);pc.style.clipPath=`circle(${ir*72}% at 50% 50%)`;
   const fi=Math.min(50,Math.floor((t-8.9)*30));PF.forEach((im,i)=>im.style.display=i===fi?'block':'none');im2=PF[fi];im2.style.transform=`scale(${1.05+0.05*(t-8.9)})`;
-  put($('flav'),lerp(470,340,mv),lerp(190,200,mv),stampS(t,9.02,.22),-6,t<9.02?0:1);
-  [['m0',9.46,230],['m1',9.62,450],['m2',9.78,670]].forEach(([id,t0,y])=>{const p=cl((t-t0)/0.35);put($(id),lerp(1600,1120,eOB(p)),y,1,0,t<t0?0:1)})}else{['pour','flav','m0','m1','m2'].forEach(i=>hide($(i)))}
+  put($('flav'),lerp(470,520,mv),lerp(190,120,mv),stampS(t,9.02,.22),-6,t<9.02?0:1);
+  [['m0',9.46,470],['m1',9.62,720],['m2',9.78,970]].forEach(([id,t0,x])=>{const p=cl((t-t0)/0.35);put($(id),x,lerp(1250,700,eOB(p)),0.88,0,t<t0?0:1)})}else{['pour','flav','m0','m1','m2'].forEach(i=>hide($(i)))}
  // ===== B6/B7 food 10.22-15.72
  if(win(t,10.22,15.72)){const fA=$('fA'),fB=$('fB');const wh=cl((t-11.28)/0.2),sp=eIO(cl((t-12.3)/0.32));
   let ax=t<11.28?720:lerp(720,-420,eIC(wh)),bx=lerp(1860,720,eOC(wh));let as=stampS(t,10.22,.2),bs=1;
