@@ -19,7 +19,7 @@ const H={1:['ซิงค์<b>เคลือบหลายชั้น</b>','
 2:['ทำไมซิงค์ตัวนี้<b>อยู่นานกว่า</b>?','สูงได้ถึง <span>6 ชม.</span> แทบไม่ลดลง'],
 3:['ซิงค์<b>นวัตกรรมใหม่</b>','ค่อยๆ ปล่อย <span>อยู่นานกว่า</span>'],
 4:['ข้างในมี<b>เม็ดเล็กๆ</b> คืออะไร?','ซิงค์ที่อยู่ใน<span>ร่างกายนานกว่า</span>']}[V];
-const PL={a:'ข้างในมี<span>อะไรซ้อนอยู่?</span>',b:'ทำไมต้อง<span>เคลือบหลายชั้น?</span>',c:'ซ่อน<span>ความลับ</span>ไว้ข้างใน',d:'เม็ดเล็กๆ นี้<span>มีไว้ทำไม?</span>',e:'แกะดูแล้ว<span>ต้องอึ้ง!</span>',f:'แต่ละเม็ด<span>ซ่อนอะไรไว้?</span>'};if(PV)H[1]=PL[PV];
+const PL={a:'ข้างใน<span>มีอะไรซ้อนอยู่?</span>',b:'ทำไมต้อง<span>เคลือบหลายชั้น?</span>',c:'ซ่อน<span>ความลับ</span>ไว้ข้างใน',d:'เม็ดเล็กๆ นี้<span>มีไว้ทำไม?</span>',e:'แกะดูแล้ว<span>ต้องอึ้ง!</span>',f:'แต่ละเม็ด<span>ซ่อนอะไรไว้?</span>'};if(PV)H[1]=PL[PV];
 document.getElementById('h1').innerHTML=H[0];if(V==2||V==4)document.getElementById('h1').style.fontSize='80px';document.getElementById('pill').innerHTML=H[1];
 let r7=5;const R=()=>{r7=(r7*16807)%2147483647;return r7/2147483647};
 let dust='';for(let k=0;k<34;k++)dust+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${1.5+R()*3.5}" fill="${k%3?'#F3D9A4':'#fff'}" opacity="${.2+.4*R()}"/>`;
