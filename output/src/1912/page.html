@@ -38,7 +38,8 @@ body{font-family:K,sans-serif;color:#1B2340}
  <div class="el rays" id="rays" style="width:1000px;height:1000px"></div>
  <div class="el disc" id="disc" style="width:640px;height:640px"></div>
  <div class="el rays" id="rays2" style="width:1000px;height:1000px"></div>
- <div class="el" id="ftg" style="width:1080px;height:1080px;overflow:hidden"></div>
+ <div class="el" id="ftgb" style="width:1080px;height:1080px;overflow:hidden"></div>
+ <div class="el" id="ftg" style="width:1080px;height:1350px;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.35)"></div>
  <!-- NEW OPENING 0-7.42: office room + character -->
  <div class="el" id="room" style="width:1440px;height:1080px"><svg width="1440" height="1080" viewBox="0 0 1440 1080" style="filter:blur(2.2px)">
   <defs><linearGradient id="rwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE8FF"/><stop offset="1" stop-color="#EAF5FF"/></linearGradient>
@@ -356,13 +357,16 @@ function openRender(t){
  for(const gt of[3.88,6.58]){const q=t-gt;if(q>=0&&q<0.9)put($('glow'),J[0],J[1],0.4+0.15*eOC(cl(q/0.3)),0,0.9*(1-cl((q-0.4)/0.5)))}
 }
 // ===== OPENING v3: real footage + clean vitamin layout
-const OS=[['o1',38],['o2',28],['o3',58]].map(([d,n])=>{const a=[];for(let i=1;i<=n;i++){const im=document.createElement('img');im.src=`seq/${d}/${String(i).padStart(3,'0')}.jpg`;im.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none';$('ftg').appendChild(im);a.push(im)}return a});
-let OSlast=null;
+const mkSeq=(par,d,n)=>{const a=[];for(let i=1;i<=n;i++){const im=document.createElement('img');im.src=`seq/${d}/${String(i).padStart(3,'0')}.jpg`;im.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none';$(par).appendChild(im);a.push(im)}return a};
+const OS=[['o1',38],['o2',28],['o3',58]].map(([d,n])=>mkSeq('ftg',d,n)),OSB=[['o1b',38],['o2b',28],['o3b',58]].map(([d,n])=>mkSeq('ftgb',d,n));
+let OSlast=null,OSBlast=null;
 function open3(t){
  if(t<4.08){let seg,fi,k0;
   if(t<1.28){seg=0;fi=Math.min(37,7+Math.floor(t*30));k0=0}else if(t<2.18){seg=1;fi=Math.min(27,Math.floor((t-1.28)*30));k0=1.28}else{seg=2;fi=Math.min(47,Math.floor((t-2.18)*30*0.82));k0=2.18}
   const im=OS[seg][fi];if(OSlast&&OSlast!==im)OSlast.style.display='none';im.style.display='block';OSlast=im;
-  const f=$('ftg');put(f,720,540,(SQ?1:1.3334)*(1+0.06*cl((t-k0)/1.9)));
+  const ib=OSB[seg][fi];if(OSBlast&&OSBlast!==ib)OSBlast.style.display='none';ib.style.display='block';OSBlast=ib;
+  put($('ftgb'),720,540,SQ?1.05:1.4);
+  const f=$('ftg');put(f,720,540,0.8*(1+0.04*cl((t-k0)/1.9)));
   const dim=win(t,0.48,1.28)?eOC(cl((t-0.48)/0.2))*(1-eIO(cl((t-1.1)/0.16))):0;
   f.style.filter=dim>0.01?`brightness(${1-0.25*dim}) blur(${6*dim}px)`:'none';
   if(win(t,0.48,1.28)){const p=eOB(cl((t-0.48)/0.3)),out=eIC(cl((t-1.1)/0.18));const x=lerp(720,-320,out),s=1.5*lerp(.55,1,p);
