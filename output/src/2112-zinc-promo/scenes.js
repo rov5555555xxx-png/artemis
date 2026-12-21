@@ -77,21 +77,26 @@ function yearBanner(){return `<g ${SH}><path d="M-380 -80H380L340 0L380 80H-380L
  <text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="96" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke">ช็อปส่งท้ายปี</text></g>`}
 function giftBox(c){return `<g ${SH}><rect x="-70" y="-40" width="140" height="110" rx="10" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-84" y="-70" width="168" height="40" rx="8" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-14" y="-70" width="28" height="140" fill="${GLD}" stroke="${INK}" stroke-width="5"/><path d="M0 -70C-30 -110 -66 -96 -50 -76C-40 -66 -16 -70 0 -70C16 -70 40 -66 50 -76C66 -96 30 -110 0 -70Z" fill="${GLD}" stroke="${INK}" stroke-width="5"/></g>`}
 
-// ===================== S1 0–5.36 coupon today — everything on screen at frame 0 =====================
-scene({s:0,e:5.36,cam:[[0,1,540,500],[2.0,1,540,500],[2.5,1.06,560,480],[5.36,1.06,560,480]],
+// ===================== S1 0–5.36 PRICES ON FRAME 0: real 229 card → arrow → real 183.20 card =====================
+const pOff=w=>[(113-253)*w/506,(678-379)*w/506];
+scene({s:0,e:5.36,cam:[[0,1,540,490],[5.36,1.04,540,500]],
  caps:[{at:-1,out:3.2,html:`กดวันนี้ ${hy('รับคูปอง!')}`,cls:'big'},{at:3.26,out:4.2,html:`ซิงค์ ${hy('iCAP')}`,cls:'big'},{at:4.24,html:`ตัวใหม่ของ <span class="hy">INZENT</span>`}],
  build(sc){
-  A(sc,`<circle r="230" fill="rgba(255,226,170,.15)"/>`,{x:540,y:560,at:-1,pulse:3});
-  const j=A(sc,jar(230),{x:540,y:790,at:-1});j.fn=(it,t)=>{it.S=1+0.03*Math.sin(t*5)};
-  const cp=A(sc,coupon('ลดสูงสุด','31%',GLD,340),{x:790,y:300,at:-1,r:8});cp.fn=(it,t)=>{it.R=8+3*Math.sin(t*2.6);it.S=1+0.06*Math.max(0,Math.sin(t*6))*cl(2-t)};
-  const c2=A(sc,coupon('ส่วนลด','%',PRC,230),{x:240,y:300,at:-1,r:-12});c2.fn=(it,t)=>{it.R=-12+3*Math.sin(t*2.2+1);it.Y=300+8*Math.sin(t*2.4)};
-  ring(sc,833,340,100,62,1.9,8,3.3);
-  arrowTo(sc,838,414,2.0,180,3.3,110);
-  const ph=A(sc,photo('cap1.jpg',250,250),{x:230,y:560,at:3.3,an:'pop'});ph.fn=(it,t)=>{it.R=-5+Math.sin(t*2)*1.5};
-  A(sc,chip('iCAP',GLD,INK,34),{x:230,y:410,at:3.45,an:'stamp'});
-  A(sc,chip('ใหม่!',RED,'#fff',34),{x:840,y:560,at:4.3,an:'stamp',pulse:8});
-  [[120,150],[960,520],[700,140],[400,140]].forEach(([x,y],i)=>A(sc,star(16+i%2*6,GLD),{x,y,at:-1,spin:90,pulse:5}));
-  FLASH.push(3.27);
+  const W1=360,H1=W1*758/506,[ox,oy]=pOff(W1),Y=430;
+  const L=A(sc,photo('c229.jpg',W1,H1,14),{x:270,y:Y,at:-1,r:-3});L.fn=(it,t)=>{it.R=-3+Math.sin(t*1.8)*0.8};
+  const R=A(sc,photo('c183.jpg',W1,H1,14),{x:810,y:Y,at:-1,r:3});R.fn=(it,t)=>{it.R=3+Math.sin(t*1.8+1)*0.8;it.S=1+0.025*Math.max(0,Math.sin(t*5))};
+  // 229 price circled, 183.20 price circled + red arrow — all there on frame 0
+  A(sc,`<ellipse rx="92" ry="36" fill="none" stroke="${RED}" stroke-width="8" transform="rotate(-4)"/>`,{x:270+ox,y:Y+oy+6,at:-1});
+  const r2=A(sc,`<ellipse rx="98" ry="40" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-4)"/>`,{x:810+ox,y:Y+oy+8,at:-1});r2.fn=(it,t)=>{it.S=1+0.06*Math.sin(t*7)};
+  const ar=A(sc,`<path d="M0 -120V-16M-32 -48L0 -12L32 -48" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:810+ox+20,y:Y+oy-34,at:-1});ar.fn=(it,t)=>{it.Y=Y+oy-34-Math.abs(Math.sin(t*5))*16};
+  // gold arrow 229 → 183.20 across the gap
+  A(sc,`<path d="M-120 20Q0 -70 110 20" stroke="${GLD}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M110 20l-46 -2M110 20l-12 -44" stroke="${GLD}" stroke-width="16" stroke-linecap="round"/>`,{x:540,y:175,at:-1,pulse:6});
+  A(sc,chip('ถูกกว่า!',RED,'#fff',32),{x:540,y:630,at:-1,r:-4,pulse:8,out:3.3});
+  // coupon badge in the middle when "คูปองสูงสุด 31%" is said
+  A(sc,`<g ${SH}><circle r="96" fill="${GLD}" stroke="${INK}" stroke-width="7"/><circle r="80" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 8" opacity=".5"/><text y="-30" text-anchor="middle" font-family="K" font-weight="800" font-size="26" fill="${INK}">คูปองสูงสุด</text><text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="64" fill="#B3261E">31%</text></g>`,{x:540,y:470,at:1.5,an:'stamp',pulse:6});
+  A(sc,chip('iCAP ใหม่',GLD,INK,30),{x:540,y:620,at:3.35,an:'stamp'});
+  [[110,140],[980,620],[540,300]].forEach(([x,y],i)=>A(sc,star(16+i%2*6,GLD),{x,y,at:-1,spin:90,pulse:5}));
+  FLASH.push(1.52);
  }});
 
 // ===================== S2 5.36–8.46 acne, skin, hair, nails + hormone =====================
