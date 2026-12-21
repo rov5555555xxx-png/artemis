@@ -1,0 +1,8 @@
+in/
+*.wav
+*.raw
+*.mp4
+*.log
+fr/
+old/
+new/
