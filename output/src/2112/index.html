@@ -17,8 +17,9 @@ const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{p=cl(p);const c1=1.70158,c3=c1+1;r
 const SC=[[0,1.95,-1,'c_studio'],[1.95,3.95,0],[3.95,6.1,0],[6.1,8.9,2],[8.9,10.9,-1,'p_bone'],[10.9,12.4,-1,'c_hand2'],[12.4,14.6,1],[14.6,16.3,3],[16.3,18.9,-1,'c_studio'],[18.9,21.44,0],[21.44,25.3,-1,'p_one2'],[25.3,28.66,2],[28.66,34.58,1],[34.58,41.86,3],[41.86,99,0]];
 const CAP=[[0,1.95,'D3 สูตรเก่า ทำจาก[ขนแกะ]'],[1.95,3.95,'สูตรใหม่ จาก[สาหร่ายสไปรูลิน่า]'],[3.95,6.1,'เหมาะกับคน[ทานเจ / วีแกน]'],[6.1,7.4,'มี[วิตามิน D + E]'],[7.4,8.9,'ช่วยเรื่อง[อนุมูลอิสระ]'],
 [8.9,10.9,'ใครมีปัญหา[ข้อ / กระดูก]'],[10.9,12.4,'สูตรสีน้ำเงิน[ตอบโจทย์กว่า]'],[12.4,14.6,'มี[วิตามิน D, K + แคลเซียม]'],[14.6,16.3,'เหมาะกับคน[กระดูกบาง]'],[16.3,17.56,'มีปัญหาเรื่อง[กระดูก]'],[17.56,18.9,'เลือก[สูตร 1]ตอบโจทย์กว่า'],
-[18.9,20.56,'แต่ถ้า[ทานเจ / วีแกน]'],[20.56,21.44,'ตัวนี้[เหมาะเลย]'],[21.44,23.42,'สูตรใหม่ จาก[สาหร่ายสไปรูลิน่า]'],[23.42,25.3,'สายเจ สายวีแกน[ทานได้]'],[25.3,26.96,'ตัวนี้ให้[วิตามินอี]มาด้วย'],[26.96,28.66,'เด่นเรื่อง[ผิว ผม]'],
-[28.66,30.72,'D3 กับ E [ทำงานเสริมกัน]'],[30.72,34.58,'อยู่ด้วยกัน[ดีมาก]'],[34.58,37.14,'[สูตร 1] เด่นเรื่องข้อ กระดูก'],[37.14,39.76,'[สูตร 2] ผิว ผม อนุมูลอิสระ'],[39.76,41.86,'สายเจ วีแกน[ทานได้]'],[41.86,99,'เลือก[ตัวที่เหมาะ]กับตัวเอง']];
+[18.9,20.56,'แต่ถ้า[ทานเจ / วีแกน]'],[20.56,21.44,'ตัวนี้[เหมาะเลย]'],[21.44,23.42,'สูตรใหม่ จาก[สาหร่ายสไปรูลิน่า]'],[23.42,25.3,'สายเจ สายวีแกน[ทานได้]'],[25.3,26.96,'ตัวนี้ให้[วิตามินอี]มาด้วย'],[26.96,28.66,'เด่นเรื่อง[ผื่น ภูมิ]'],
+[28.66,30.72,'D3 กับ E [ทำงานเสริมกัน]'],[30.72,33.8,'อยู่ด้วยกัน[ดีมาก]'],[33.8,34.58,'ต้อง[กดสูตรนี้]'],[34.58,37.14,'[สูตร 1] เด่นเรื่องข้อ กระดูก'],[37.14,39.76,'[สูตร 2] ผื่น ภูมิ อนุมูลอิสระ'],[39.76,41.86,'สายเจ วีแกน[ทานได้]'],[41.86,99,'เลือก[ตัวที่เหมาะ]กับตัวเอง']];
+const BG={sun:['#FFFCEB','#FFEFA8','#FFD45E'],peach:['#FFF4EA','#FFE0CC','#FFC3A1'],mint:['#F2FFF9','#C9F7E3','#8EE6C2'],lilac:['#F6F3FF','#DCD3FF','#B1A2FF'],sky:['#F3F9FF','#C7E3FF','#8FC4FF']};
 const MOOD=[['#7CC8FF','#DDF1FF','#8EDB7A','#5FC46A'],['#9FD8FF','#F2FAFF','#A8E89A','#6CCB78'],['#FFC98A','#FFF1D6','#B5E08A','#7FCB6E'],['#B9A8FF','#FFE6F2','#9EDC9A','#69C27A']];
 function hill(y0,amp,ph,col,t,sp){let d=`M0 1440 L0 ${y0}`;for(let x=0;x<=1440;x+=40){d+=` L${x} ${(y0+Math.sin(x/260+ph+t*sp)*amp).toFixed(1)}`}return `<path d="${d} L1440 1440Z" fill="${col}"/>`}
 function land(m,t){const c=MOOD[m];let s=`<defs><linearGradient id="sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><radialGradient id="spot"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="1440" fill="url(#sk)"/>`;
@@ -28,7 +29,7 @@ function land(m,t){const c=MOOD[m];let s=`<defs><linearGradient id="sk" x1="0" x
  s+=`<ellipse cx="720" cy="620" rx="640" ry="560" fill="url(#spot)"/>`;return s}
 function blurPhoto(src){return `<defs><filter id="bl"><feGaussianBlur stdDeviation="28"/></filter></defs><image href="${src}.jpg" x="-200" y="-200" width="1840" height="1840" preserveAspectRatio="xMidYMid slice" filter="url(#bl)"/><rect width="1440" height="1440" fill="#fff" opacity=".25"/>`}
 function photo(x,y,S,src,p){if(p<=0)return '';const k=eOB(p),h=S/2;return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-h-20}" y="${-h-20+14}" width="${S+40}" height="${S+40}" rx="44" fill="${N}" opacity=".9"/><rect x="${-h-20}" y="${-h-20}" width="${S+40}" height="${S+40}" rx="44" fill="#fff" stroke="${N}" stroke-width="7"/><clipPath id="c${src}"><rect x="${-h}" y="${-h}" width="${S}" height="${S}" rx="28"/></clipPath><image href="${src}.jpg" x="${-h}" y="${-h}" width="${S}" height="${S}" clip-path="url(#c${src})" preserveAspectRatio="xMidYMid slice"/></g>`}
-function jar(x,by,h,p){if(p<=0)return '';const w=h*499/775,k=eOB(p);return `<g transform="translate(${x} ${by}) scale(${k}) translate(${-x} ${-by})"><ellipse cx="${x}" cy="${by-6}" rx="${w*0.5}" ry="${h*0.04}" fill="rgba(27,42,74,.25)"/><image href="jar_cut.png" x="${x-w/2}" y="${by-h}" width="${w}" height="${h}"/></g>`}
+function jar(x,by,h,p){if(p<=0)return '';const w=h*651/999,k=eOB(p);return `<g transform="translate(${x} ${by}) scale(${k}) translate(${-x} ${-by})"><ellipse cx="${x}" cy="${by-10}" rx="${w*0.42}" ry="${h*0.03}" fill="#1B2A4A" opacity=".18"/><image href="jar2.png" x="${x-w/2}" y="${by-h}" width="${w}" height="${h}"/></g>`}
 function pop(x,y,p,inner,rot){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${eOB(p)}) rotate(${rot||0})">${inner}</g>`}
 function stk(s,fs,bg,fg,w){w=w||s.length*fs*0.55+90;const h=fs*1.45;return `<rect x="${-w/2}" y="${-h/2+10}" width="${w}" height="${h}" rx="${h/2}" fill="${N}"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}" stroke="${N}" stroke-width="7"/><text y="${fs*0.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fg}">${s}</text>`}
 function mark(x,y,rx,ry,p,arrow){if(p<=0)return '';const L=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*1.08,k=eOC(p/0.25);let s=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${R}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-4 ${x} ${y})"/>`;
@@ -43,7 +44,10 @@ function card(x,y,w,h,inner,lab,p,dim){if(p<=0)return '';return `<g transform="t
 const cap=document.querySelector('#cap .p'),capW=document.getElementById('cap'),S=document.getElementById('s');let curC=-1;
 window.render=function(t){
  let si=SC.findIndex(c=>t>=c[0]&&t<c[1]);if(si<0)si=SC.length-1;const sc=SC[si],lt=t-sc[0];
- let s=sc[2]>=0?land(sc[2],t):blurPhoto(sc[3]);
+ const BGN=['sun','mint','mint','peach','lilac','sky','sky','lilac','sun','mint','mint','peach','sky','lilac','sun'][si]||'sun',b=BG[BGN];
+ let s=`<defs><radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="${b[0]}"/><stop offset=".55" stop-color="${b[1]}"/><stop offset="1" stop-color="${b[2]}"/></radialGradient></defs><rect width="1440" height="1440" fill="url(#bg)"/>`;
+ s+=`<g transform="translate(720 560) rotate(${t*8})" opacity=".45">`;for(let i=0;i<18;i++){s+=`<path d="M0 0 L1100 -95 L1100 95Z" fill="#fff" transform="rotate(${i/18*360})"/>`}s+='</g>';
+ for(let i=0;i<14;i++){const x=(i*317)%1440,y=((i*211)+t*(20+i%4*8))%1440,r=8+i%3*6;s+=`<circle cx="${x}" cy="${1440-y}" r="${r}" fill="#fff" opacity=".7"/>`}
  const zin=si===0?1:eOC(lt/0.35),z=(1.12-0.12*zin)*(1+0.015*eOC(lt/3));
  s+=`<g opacity="${si===0?1:cl(lt/0.2)}" transform="translate(720 620) scale(${z}) translate(-720 -620)">`+scene(si,t,lt)+'</g>';
  S.innerHTML=s;
@@ -70,6 +74,9 @@ function bone(thin){const sh=`<path d="M-230 -38 H230 A55 55 0 1 1 250 -70 A55 5
  return o}
 function pcard(x,y,S,src,p,chip,cbg,dim,cw){if(p<=0)return '';const k=eOB(p),h=S/2+24;let o=photo(x,y,S,src,p);if(chip)o+=pop(x,y-S/2-10,(p-0.4)/0.6,stk(chip,48,cbg||Y,N,cw||260));
  if(dim!=null&&dim<1)o+=`<g transform="translate(${x} ${y}) scale(${k})"><g fill="#F3EEFF" opacity="${((1-dim)*1.1).toFixed(2)}"><rect x="${-h}" y="${-h}" width="${2*h}" height="${2*h+18}" rx="44"/><rect x="-134" y="${-S/2-10-40}" width="268" height="86" rx="40"/></g></g>`;return o}
+function shieldJ(sc){return `<g transform="scale(${sc})"><path d="M0 -150 L125 -105 V10 Q125 110 0 160 Q-125 110 -125 10 V-105Z" transform="translate(0 12)" fill="${N}"/><path d="M0 -150 L125 -105 V10 Q125 110 0 160 Q-125 110 -125 10 V-105Z" fill="#3DDC97" stroke="${N}" stroke-width="9"/><image href="jar2.png" x="-78" y="-125" width="156" height="242"/></g>`}
+function rash(){let o=`<circle r="120" cy="12" fill="${N}"/><circle r="120" fill="#FFD9C2" stroke="${N}" stroke-width="8"/>`;for(const[x,y,r]of[[-30,-20,15],[8,-36,11],[34,-8,16],[-6,12,13],[-44,22,10],[26,30,12],[56,-34,9],[-62,-10,8],[2,48,9]])o+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="#FF9C9C" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#E8443A" stroke="#A3241C" stroke-width="3"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.28}" fill="#fff" opacity=".6"/>`;return o}
+function immune(){return `<circle r="120" cy="12" fill="${N}"/><circle r="120" fill="#E6FFF3" stroke="${N}" stroke-width="8"/><g transform="translate(0 6) scale(.62)"><path d="M0 -150 L125 -105 V10 Q125 110 0 160 Q-125 110 -125 10 V-105Z" fill="#3DDC97" stroke="${N}" stroke-width="11"/><circle cy="-40" r="36" fill="#fff" stroke="${N}" stroke-width="8"/><path d="M-58 70 Q-58 8 0 8 Q58 8 58 70Z" fill="#fff" stroke="${N}" stroke-width="8"/></g><g transform="translate(70 70)"><circle r="34" fill="#FFD23F" stroke="${N}" stroke-width="6"/><path d="M-14 0H14M0 -14V14" stroke="${N}" stroke-width="9" stroke-linecap="round"/></g>`}
 function plus(){return `<circle r="66" cy="10" fill="${N}"/><circle r="66" fill="#fff" stroke="${N}" stroke-width="8"/><path d="M-34 0H34M0 -34V34" stroke="${R}" stroke-width="16" stroke-linecap="round"/>`}
 function sparkle(r,c){return `<path d="M0 ${-r} Q${r*.18} ${-r*.18} ${r} 0 Q${r*.18} ${r*.18} 0 ${r} Q${-r*.18} ${r*.18} ${-r} 0 Q${-r*.18} ${-r*.18} 0 ${-r}Z" fill="${c}" stroke="${N}" stroke-width="6" stroke-linejoin="round"/>`}
 function scene(i,t,lt){let s='';const fl=Math.sin(t*2.2)*8;
@@ -86,15 +93,16 @@ function scene(i,t,lt){let s='';const fl=Math.sin(t*2.2)*8;
   s+=pop(1150,850,(lt-0.7)/0.3,stk('วีแกน',54,'#fff',DG,250),3)}
  if(i===3){const sw=eIO((t-7.3)/0.4);
   s+=`<g opacity="${1-sw}">`+pop(470,600+fl,(lt-0.1)/0.35,orb(200,'#FFB347','#FF6A00','D3',140,'d'))+pop(720,600,(lt-0.5)/0.3,plus())+pop(970,600-fl,(lt-0.6)/0.35,orb(200,'#F9E77A','#E5B800','E',160,'e'))+'</g>';
-  if(t>7.3){s+=pop(720,600,(t-7.35)/0.35,shield(1.7,'E'));
-   for(let k=0;k<6;k++){const a=k/6*6.283+0.5,ph=((t*0.9+k/6)%1),d=ph<0.55?400-ph/0.55*110:290+(ph-0.55)/0.45*90,op=(ph<0.55?1:1-(ph-0.55)/0.45)*cl((t-7.5)/0.3);s+=`<g transform="translate(${(720+Math.cos(a)*d).toFixed(1)} ${(600+Math.sin(a)*d*0.8).toFixed(1)}) scale(1.2)" opacity="${op.toFixed(2)}">${radical()}</g>`}}}
+  if(t>7.3){s+=pop(720,600,(t-7.35)/0.35,shieldJ(1.85));
+   for(let k=0;k<6;k++){const a=k/6*6.283+0.5,ph=((t*0.9+k/6)%1),d=ph<0.55?480-ph/0.55*120:360+(ph-0.55)/0.45*110,op=(ph<0.55?1:1-(ph-0.55)/0.45)*cl((t-7.5)/0.3);s+=`<g transform="translate(${(720+Math.cos(a)*d).toFixed(1)} ${(600+Math.sin(a)*d*0.95).toFixed(1)}) scale(1.2)" opacity="${op.toFixed(2)}">${radical()}</g>`}}}
  if(i===4){s+=photo(720,560,760,'p_bone',1);s+=mark(720,560,250,200,lt-0.5)}
  if(i===5){s+=pcard(720,580,700,'c_hand2',1,'สูตรสีน้ำเงิน','#8FC2FF',null,400);
   s+=pop(1150,880,(lt-0.5)/0.35,chk(100))}
- if(i===6){s+=pcard(720,500,440,'c_studio',(t-12.45)/0.35,'สูตร 1','#8FC2FF');
-  s+=pop(450,920+fl,(t-12.85)/0.35,orb(125,'#FFB347','#FF6A00','D3',90,'d6'));
-  s+=pop(720,930,(t-13.45)/0.35,orb(125,'#7BE3A8','#1FA463','K2',90,'k6'));
-  s+=pop(990,920-fl,(t-13.95)/0.35,orb(125,'#8FC2FF','#2F6FD6','Ca',90,'c6'))}
+ if(i===6){s+=pcard(720,470,420,'c_studio',(t-12.45)/0.35,'สูตร 1','#8FC2FF');
+  const pl=(x,p)=>pop(x,920,p,`<circle r="46" fill="#fff" stroke="${N}" stroke-width="7"/><path d="M-22 0H22M0 -22V22" stroke="${R}" stroke-width="11" stroke-linecap="round"/>`);
+  s+=pop(330,920,(t-12.85)/0.35,orb(118,'#FFB347','#FF6A00','D3',86,'d6'));
+  s+=pl(525,(t-13.35)/0.25);s+=pop(720,920,(t-13.45)/0.35,orb(118,'#7BE3A8','#1FA463','K2',86,'k6'));
+  s+=pl(915,(t-13.85)/0.25);s+=pop(1110,920,(t-13.95)/0.35,orb(118,'#8FC2FF','#2F6FD6','Ca',86,'c6'))}
  if(i===7){s+=`<g transform="translate(720 560) rotate(-12)">`+pop(0,0,lt/0.35,bone(1))+'</g>';
   s+=pop(720,860,(lt-0.4)/0.3,stk('กระดูกบาง',64,R,'#fff',420),-2)}
  if(i===8){s+=photo(720,560,760,'c_studio',1);
@@ -110,23 +118,26 @@ function scene(i,t,lt){let s='';const fl=Math.sin(t*2.2)*8;
   s+=pop(290,820,(t-23.5)/0.35,leaf(120));
   s+=pop(290,990,(t-23.7)/0.3,stk('ทานได้',50,'#fff',DG,230),-3)}
  if(i===11){s+=pop(720,520+fl,lt/0.35,orb(220,'#F9E77A','#E5B800','E',180,'e11'));
-  s+=pop(400,800,(t-27.3)/0.35,face());s+=pop(400,970,(t-27.45)/0.3,stk('ผิว',56,'#fff',N,180));
-  s+=pop(1040,800,(t-27.85)/0.35,hairI());s+=pop(1040,970,(t-28.0)/0.3,stk('ผม',56,'#fff',N,180))}
+  s+=pop(400,800,(t-27.6)/0.35,rash());s+=pop(400,970,(t-27.75)/0.3,stk('ผื่น',56,'#fff',N,180));
+  s+=pop(1040,800,(t-28.2)/0.35,immune());s+=pop(1040,970,(t-28.35)/0.3,stk('ภูมิ',56,'#fff',N,180))}
  if(i===12){const m=eIO((t-29.5)/0.7);
   s+=`<circle cx="720" cy="620" r="${330*cl((t-30.0)/0.4)}" fill="#fff" opacity=".55"/>`+jar(720,990,640,(t-30.0)/0.35);
   const r=200-90*m;
   s+=pop(330+70*m,600+fl*(1-m),(t-28.7)/0.35,orb(r,'#FFB347','#FF6A00','D3',r*0.7,'d12'));
   s+=pop(1110-70*m,600-fl*(1-m),(t-29.1)/0.35,orb(r,'#F9E77A','#E5B800','E',r*0.8,'e12'));
-  s+=`<g opacity="${1-cl((t-29.5)/0.3)}">`+pop(720,600,(t-28.95)/0.3,plus())+'</g>'}
+  s+=`<g opacity="${1-cl((t-29.5)/0.3)}">`+pop(720,600,(t-28.95)/0.3,plus())+'</g>';
+  if(t>33.7){const tp=t>34.05&&t<34.25?0.92:1;s+=pop(1110,870,(t-33.75)/0.3,`<g transform="scale(${tp})">${stk('กดสูตรนี้',54,R,'#fff',330)}</g>`);
+   const q=eOC((t-33.85)/0.3);s+=`<g transform="translate(${1225} ${1040-60*q})" opacity="${cl((t-33.85)/0.15)}"><path d="M0 0 L0 -70 Q0 -84 14 -84 Q28 -84 28 -70 L28 -30 L60 -22 Q78 -18 76 2 L70 50 Q66 70 46 70 L10 70 Q-6 70 -14 56 L-40 14 Q-48 0 -34 -6 Q-22 -10 -12 2Z" fill="#fff" stroke="${N}" stroke-width="8" stroke-linejoin="round"/></g>`;
+   if(t>34.05){const r=(t-34.05)/0.5;if(r<1)s+=`<circle cx="1235" cy="905" r="${30+90*r}" fill="none" stroke="${R}" stroke-width="${10*(1-r)}" opacity="${1-r}"/>`}}}
  if(i===13){const r2=t>=37.14,dl=r2&&t<39.76?0.45:1;
   s+=pcard(400,520,460,'c_studio',lt/0.35,'สูตร 1','#8FC2FF',t<37.14?1:dl);
-  s+=pcard(1040,520,460,'p_one',(lt-0.2)/0.35,'สูตร 2',Y,t<37.14?0.45:1);
+  s+=pcard(1040,520,460,'p_one2',(lt-0.2)/0.35,'สูตร 2',Y,t<37.14?0.45:1);
   s+=pop(400,860,(t-35.6)/0.3,stk('ข้อ & กระดูก',50,'#fff',N,400));if(r2&&dl<1)s+=`<rect x="190" y="820" width="420" height="95" rx="47" fill="#F3EEFF" opacity=".6"/>`;
-  s+=pop(1040,860,(t-37.6)/0.3,stk('ผิว & ผม',50,'#fff',N,320));
+  s+=pop(1040,860,(t-37.6)/0.3,stk('ผื่น & ภูมิ',50,'#fff',N,320));
   s+=pop(1040,960,(t-38.8)/0.3,stk('อนุมูลอิสระ',46,'#fff',N,340));
   s+=pop(1250,300,(t-39.9)/0.35,leaf(90));
   if(t<37.14)s+=mark(400,600,300,420,t-35.0);else if(t<38.95)s+=`<g opacity="${1-cl((t-38.6)/0.3)}">`+mark(1040,600,300,420,t-37.4)+'</g>'}
- if(i===14){s+=pcard(400,560,460,'c_studio',lt/0.35,'สูตร 1','#8FC2FF');s+=pcard(1040,560,460,'p_one',(lt-0.15)/0.35,'สูตร 2',Y);
+ if(i===14){s+=pcard(400,560,460,'c_studio',lt/0.35,'สูตร 1','#8FC2FF');s+=pcard(1040,560,460,'p_one2',(lt-0.15)/0.35,'สูตร 2',Y);
   s+=pop(720,560+fl,(lt-0.4)/0.35,`<circle r="80" cy="10" fill="${N}"/><circle r="80" fill="${Y}" stroke="${N}" stroke-width="8"/><text y="40" text-anchor="middle" font-family="K" font-weight="900" font-size="110" fill="${N}">?</text>`)}
  return s}
 render(0);
