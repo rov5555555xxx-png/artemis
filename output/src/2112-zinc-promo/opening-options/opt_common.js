@@ -1,0 +1,6 @@
+const pOff=w=>[(113-253)*w/506,(678-379)*w/506];
+function priceBox(lab,pr,bg,fg,w){w=w||420;return `<g ${SH}><rect x="${-w/2}" y="-95" width="${w}" height="190" rx="34" fill="${bg}" stroke="${INK}" stroke-width="8"/><text y="-36" text-anchor="middle" font-family="K" font-weight="800" font-size="40" fill="${fg}" opacity=".85">${lab}</text><text y="64" text-anchor="middle" font-family="K" font-weight="900" font-size="112" fill="${fg}">${pr}</text></g>`}
+function strike(w){return `<path d="M${-w/2} 30L${w/2} -30" stroke="${RED}" stroke-width="16" stroke-linecap="round"/>`}
+function badge31(){return `<g ${SH}><circle r="96" fill="${GLD}" stroke="${INK}" stroke-width="7"/><circle r="80" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 8" opacity=".5"/><text y="-30" text-anchor="middle" font-family="K" font-weight="800" font-size="26" fill="${INK}">คูปองสูงสุด</text><text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="64" fill="#B3261E">31%</text></g>`}
+function bigArrow(len){return `<path d="M0 ${-len}V-30M-46 -70L0 -20L46 -70" stroke="${RED}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+const CAPS1=[{at:-1,out:3.2,html:`กดวันนี้ ${hy('รับคูปอง!')}`,cls:'big'},{at:3.26,out:4.2,html:`ซิงค์ ${hy('iCAP')}`,cls:'big'},{at:4.24,html:`ตัวใหม่ของ <span class="hy">INZENT</span>`}];
