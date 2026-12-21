@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#0E1630}
+svg{position:absolute;left:0;top:0}
+#hl{position:absolute;left:0;top:350px;width:1440px;text-align:center;font-family:K;font-weight:900;line-height:1.05}
+</style></head><body>
+<svg width="1440" height="1440" viewBox="0 0 1440 1440" id="s"></svg>
+<div id="hl"><div style="font-size:112px;color:#fff;text-shadow:0 8px 0 #050816,0 0 30px rgba(0,0,0,.6)">วิตามินดี 2 สูตร</div><div style="display:inline-block;margin-top:16px;font-size:160px;color:#1A1A2E;background:#FFD23F;border-radius:34px;padding:0 46px 16px;transform:rotate(-2deg);box-shadow:0 14px 0 #A07800,0 20px 40px rgba(0,0,0,.5)">ต่างกันยังไง?</div></div>
+<script>
+const N='#1B2A4A';
+function card(x,y,S,src,chip,cbg,cfg){const h=S/2;return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="${h+40}" rx="${h}" ry="26" fill="#000" opacity=".35"/><rect x="${-h-16}" y="${-h-16}" width="${S+32}" height="${S+32}" rx="40" fill="#fff"/><clipPath id="c${src}"><rect x="${-h}" y="${-h}" width="${S}" height="${S}" rx="26"/></clipPath><image href="${src}.jpg" x="${-h}" y="${-h}" width="${S}" height="${S}" clip-path="url(#c${src})" preserveAspectRatio="xMidYMid slice"/><g transform="translate(0 ${-h-16})"><rect x="-130" y="-44" width="260" height="88" rx="44" fill="${cbg}" stroke="#0E1630" stroke-width="7"/><text y="24" text-anchor="middle" font-family="K" font-weight="900" font-size="58" fill="${cfg}">${chip}</text></g></g>`}
+let s=`<defs><radialGradient id="g" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#26386A"/><stop offset="1" stop-color="#0B1228"/></radialGradient></defs><rect width="1440" height="1440" fill="url(#g)"/>`;
+s+=card(385,1060,440,'c_studio','สูตร 1','#5B9BFF','#fff')+card(1055,1060,440,'p_one2','สูตร 2','#FFD23F','#1A1A2E');
+s+=`<g transform="translate(720 1060) rotate(-6)"><circle r="92" fill="#E8231F" stroke="#fff" stroke-width="9"/><text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="96" fill="#fff">VS</text></g>`;
+document.getElementById('s').innerHTML=s;
+</script></body></html>
