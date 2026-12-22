@@ -8,7 +8,7 @@ function arrowTo(sc,x,y,t0,rot,out,len){len=len||110;const a=A(sc,`<g transform=
 let PID=0;
 function photo(src,w,h,r){const id='ph'+(PID++);r=r||18;return `<rect x="${-w/2-10}" y="${-h/2-10}" width="${w+20}" height="${h+20}" rx="${r+8}" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))"/><clipPath id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="${src}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`}
 // card crops are 506x758 (raw px); price "฿xxx" sits at raw (22..205, 648..708)
-const CW=400,CH=CW*758/506,CS=CW/506;
+const CW=380,CH=CW*758/506,CS=CW/506;
 const priceOff=[(113-253)*CS,(678-379)*CS];
 
 // ---------- NEW: coupon ticket ----------
@@ -77,18 +77,15 @@ function yearBanner(){return `<g ${SH}><path d="M-380 -80H380L340 0L380 80H-380L
  <text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="96" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke">ช็อปส่งท้ายปี</text></g>`}
 function giftBox(c){return `<g ${SH}><rect x="-70" y="-40" width="140" height="110" rx="10" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-84" y="-70" width="168" height="40" rx="8" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-14" y="-70" width="28" height="140" fill="${GLD}" stroke="${INK}" stroke-width="5"/><path d="M0 -70C-30 -110 -66 -96 -50 -76C-40 -66 -16 -70 0 -70C16 -70 40 -66 50 -76C66 -96 30 -110 0 -70Z" fill="${GLD}" stroke="${INK}" stroke-width="5"/></g>`}
 
-// ===================== S1 0–5.36 two real images side by side, big prices, one arrow at 183.20 =====================
-scene({s:0,e:5.36,cam:[[0,1,540,480],[5.36,1.03,540,480]],
+// ===================== S1 0–5.36 two REAL screenshots as-is, inside the safe frame, arrow at 183.20 =====================
+scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
  caps:[{at:-1,out:3.2,html:`กดวันนี้ ${hy('รับคูปอง!')}`,cls:'big'},{at:3.26,out:4.2,html:`ซิงค์ ${hy('iCAP')}`,cls:'big'},{at:4.24,html:`ตัวใหม่ของ <span class="hy">INZENT</span>`}],
  build(sc){
-  const W1=430,H1=W1*1294/1012,Y=445,PY=Y+(1153-647)*W1/1012;
-  A(sc,photo('c229_big.jpg',W1,H1,16),{x:290,y:Y,at:-1});
-  const R=A(sc,photo('c183_big.jpg',W1,H1,16),{x:790,y:Y,at:-1});R.fn=(it,t)=>{it.S=1+0.02*Math.max(0,Math.sin(t*5))};
-  A(sc,chip('ราคาปกติ','#6B7385','#fff',34),{x:290,y:150,at:-1});
-  A(sc,chip('ตอนนี้',RED,'#fff',36),{x:790,y:150,at:-1,pulse:7});
-  const rg=A(sc,`<ellipse rx="160" ry="62" fill="none" stroke="${RED}" stroke-width="12" transform="rotate(-3)"/>`,{x:790,y:PY,at:-1});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
-  const ar=A(sc,`<path d="M0 -150V-20M-48 -64L0 -14L48 -64" stroke="${RED}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #fff)"/>`,{x:790,y:PY-60,at:-1});ar.fn=(it,t)=>{it.Y=PY-62-Math.abs(Math.sin(t*5))*18};
-  A(sc,`<g transform="scale(.7)"><circle r="96" fill="${GLD}" stroke="${INK}" stroke-width="7"/><text y="-30" text-anchor="middle" font-family="K" font-weight="800" font-size="26" fill="${INK}">คูปองสูงสุด</text><text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="64" fill="#B3261E">31%</text></g>`,{x:540,y:150,at:1.5,an:'stamp',pulse:6});
+  const Y=430;
+  A(sc,photo('c229.jpg',CW,CH,14),{x:330,y:Y,at:-1});
+  A(sc,photo('c183.jpg',CW,CH,14),{x:750,y:Y,at:-1});
+  const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:750+priceOff[0],y:Y+priceOff[1]+4,at:-1});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
+  const ar=A(sc,`<path d="M0 -130V-18M-40 -56L0 -12L40 -56" stroke="${RED}" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px #fff)"/>`,{x:750+priceOff[0]+10,y:Y+priceOff[1]-34,at:-1});ar.fn=(it,t)=>{it.Y=Y+priceOff[1]-36-Math.abs(Math.sin(t*5))*16};
   FLASH.push(1.52);
  }});
 
@@ -160,7 +157,7 @@ scene({s:14.54,e:17.66,tr:'slide',cam:[[14.54,1,540,500],[17.66,1.03,560,490]],
  }});
 
 // ===================== S6 17.66–22.58 year-end promo, TikTok coupons, prices differ: 229 → 183.20 =====================
-scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[21.3,1,540,500],[21.9,1.06,560,500],[22.58,1.06,560,500]],
+scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[20.2,1,540,500],[20.5,1,540,540],[22.58,1,540,540]],
  caps:[{at:17.7,out:19.24,html:`โปรโมชั่น${hy('ช็อปส่งท้ายปี')}`},{at:19.28,out:20.9,html:`TikTok <span class="hy">แจกคูปอง</span>ให้`},{at:20.94,html:`ราคาแต่ละคน<span class="rd">ไม่เท่ากัน</span>`}],
  build(sc){
   const ban=A(sc,yearBanner(),{x:540,y:300,at:17.7,an:'drop'});ban.fn=(it,t)=>{const k=eIO(cl((t-20.2)/0.3));it.O=1-k;it.S=1-0.2*k};
@@ -169,27 +166,27 @@ scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[21.3,1,540,500],[21.9,1
   // coupons rain
   for(let i=0;i<8;i++){const t0=19.3+i*0.11,x=150+((i*113)%780);const cpn=A(sc,coupon('คูปอง',['฿','%'][i%2],i%2?GLD:PRC,170),{x,y:-100,at:t0,an:'fade',out:20.3});cpn.fn=(it,t)=>{const d=t-t0;it.Y=-100+Math.min(560+((i*71)%160),d*900);it.R=(i%2?1:-1)*(10+d*40)}}
   // the user's real screenshots: 229 card, then 183.20 card with an arrow
-  const L=A(sc,photo('c229.jpg',CW,CH,16),{x:310,y:450,at:20.25,an:'left'});L.fn=(it,t)=>{it.O=1-0.25*cl((t-21.0)/0.4)};
-  ring(sc,310+priceOff[0],450+priceOff[1],100,40,20.5,-3);
-  const R=A(sc,photo('c183.jpg',CW,CH,16),{x:770,y:450,at:20.85,an:'right'});
-  A(sc,`<path d="M-90 30Q0 -60 90 30" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M90 30l-44 -4M90 30l-10 -42" stroke="${GLD}" stroke-width="14" stroke-linecap="round"/>`,{x:545,y:170,at:21.0,an:'pop'});
-  ring(sc,770+priceOff[0],450+priceOff[1],104,42,21.25,-3);
-  arrowTo(sc,770+priceOff[0]+40,450+priceOff[1]-50,21.3,0,null,120);
-  A(sc,chip('ถูกกว่า!',RED,'#fff',30),{x:880,y:170,at:21.55,an:'stamp',pulse:8,r:8});
+  const L=A(sc,photo('c229.jpg',CW,CH,14),{x:330,y:430,at:20.25,an:'left'});L.fn=(it,t)=>{it.O=1-0.25*cl((t-21.0)/0.4)};
+  ring(sc,330+priceOff[0],430+priceOff[1]+4,96,38,20.5,-3);
+  const R=A(sc,photo('c183.jpg',CW,CH,14),{x:750,y:430,at:20.85,an:'right'});
+  A(sc,`<path d="M-90 30Q0 -60 90 30" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M90 30l-44 -4M90 30l-10 -42" stroke="${GLD}" stroke-width="14" stroke-linecap="round"/>`,{x:540,y:200,at:21.0,an:'pop'});
+  ring(sc,750+priceOff[0],430+priceOff[1]+4,100,40,21.25,-3);
+  arrowTo(sc,750+priceOff[0]+10,430+priceOff[1]-36,21.3,0,null,110);
+  A(sc,chip('ถูกกว่า!',RED,'#fff',30),{x:830,y:175,at:21.55,an:'stamp',pulse:8,r:6});
  }});
 
 // ===================== S7 22.58–25.14 coupon runs out → price can bounce up to 209 =====================
-scene({s:22.58,e:25.14,tr:'slide',cam:[[22.58,1,540,500],[24.1,1,540,500],[24.6,1.1,470,590],[25.14,1.1,470,590]],
+scene({s:22.58,e:25.14,tr:'slide',cam:[[22.58,1,540,500],[23.9,1,540,500],[24.2,1,540,540],[25.14,1,540,540]],
  caps:[{at:22.62,out:23.98,html:`บางช่วง<span class="rd">คูปองหมด</span>`},{at:24.02,html:`ราคาอาจเด้งไปถึง <span class="rd">200</span>`}],
  build(sc){
-  const cp=A(sc,coupon('ลดสูงสุด','31%',GLD,360),{x:540,y:420,at:22.6,an:'pop'});cp.fn=(it,t)=>{const k=eIO(cl((t-23.95)/0.35));it.X=540-330*k;it.Y=420-170*k;it.S=1-0.45*k;it.O=1-0.35*k;it.R=-4*k};
+  const cp=A(sc,coupon('ลดสูงสุด','31%',GLD,360),{x:540,y:420,at:22.6,an:'pop'});cp.fn=(it,t)=>{const k=eIO(cl((t-23.95)/0.35));it.X=540-290*k;it.Y=420-150*k;it.S=1-0.45*k;it.O=1-0.35*k;it.R=-4*k};
   A(sc,stamp('หมด'),{x:540,y:430,at:23.55,an:'stamp',out:23.95});
-  const s2=A(sc,`<g transform="scale(.5)">${stamp('หมด')}</g>`,{x:210,y:255,at:23.98,an:'fade'});
+  const s2=A(sc,`<g transform="scale(.5)">${stamp('หมด')}</g>`,{x:250,y:275,at:23.98,an:'fade'});
   const u=A(sc,pao({c:'#E58C3A',mood:'wow',pose:'shock'}),{x:850,y:800,s:.78,at:22.7,an:'right'});
   // real 209 card bounces up
-  const C=A(sc,photo('c209.jpg',CW,CH,16),{x:560,y:470,at:23.98,an:'drop'});
-  A(sc,`<path d="M0 70V-60M-40 -18L0 -64L40 -18" stroke="${RED}" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:560+priceOff[0]-130,y:470+priceOff[1]-20,at:24.4,an:'pop',bob:2});
-  ring(sc,560+priceOff[0],470+priceOff[1],104,42,24.4,-3);
+  const C=A(sc,photo('c209.jpg',CW,CH,14),{x:560,y:430,at:23.98,an:'drop'});
+  A(sc,`<path d="M0 70V-60M-40 -18L0 -64L40 -18" stroke="${RED}" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:560+priceOff[0]-130,y:430+priceOff[1]-20,at:24.4,an:'pop',bob:2});
+  ring(sc,560+priceOff[0],430+priceOff[1]+4,100,40,24.4,-3);
   u.fn=(it,t)=>{it.Y=800-(t>24.1?Math.abs(Math.sin(t*8))*12:0)};
  }});
 
