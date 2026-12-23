@@ -39,7 +39,7 @@ function pao(o){o=o||{};const c=o.c||'#2BB3A3',sk=o.skin||'#F2C29B',hr=o.hair||'
  s+=`<path d="M-56 -76L-60 -170Q-58 -200 -30 -206H30Q58 -200 60 -170L56 -76z" fill="${c}" ${K}/><path d="M-60 -176Q-74 -168 -78 -150L-56 -142M60 -176Q74 -168 78 -150L56 -142" fill="${c}" ${K}/>`;
  s+=`<path d="M-24 -206L0 -184L24 -206L14 -216H-14z" fill="#fff" ${K}/><path d="M0 -184V-150" ${K}/><circle cx="0" cy="-170" r="3" fill="${INK}"/><circle cx="0" cy="-156" r="3" fill="${INK}"/>`;
  // oval head
- if(o.cool){
+ if(o.style){s+=guyHead(o.style,sk,hr,K)} else if(o.cool){
   s+=`<rect x="-14" y="-226" width="28" height="24" fill="${sk}" ${K}/><ellipse cx="-54" cy="-286" rx="9" ry="14" fill="${sk}" ${K}/><ellipse cx="54" cy="-286" rx="9" ry="14" fill="${sk}" ${K}/>`;
   s+=`<path d="M-54 -300C-54 -350 54 -350 54 -300V-272C54 -240 30 -214 0 -212C-30 -214 -54 -240 -54 -272Z" fill="${sk}" ${K}/>`;
   const hs=o.hs||0;
@@ -52,8 +52,34 @@ function pao(o){o=o||{};const c=o.c||'#2BB3A3',sk=o.skin||'#F2C29B',hr=o.hair||'
  s+=`<path d="M-62 -300C-66 -350 -54 -372 -40 -374H40C54 -372 66 -350 62 -300C58 -326 50 -334 40 -336H-40C-50 -334 -58 -326 -62 -300z" fill="${hr}" ${K}/>`;
  }
  if(o.glasses)s+=`<g fill="none" stroke="${INK}" stroke-width="5"><rect x="-46" y="-302" width="36" height="26" rx="8"/><rect x="10" y="-302" width="36" height="26" rx="8"/><path d="M-10 -292H10"/></g>`;
- s+=`<g class="fc">${paoFace(o.mood||'happy')}</g><ellipse cx="-36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/><ellipse cx="36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/>`;
+ if(!o.style)s+=`<g class="fc">${paoFace(o.mood||'happy')}</g><ellipse cx="-36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/><ellipse cx="36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/>`;
  return s+'</g>'}
+function guyHead(st,sk,hr,K){
+ const IK=INK;let s=`<rect x="-14" y="-226" width="28" height="24" fill="${sk}" ${K}/><ellipse cx="-54" cy="-284" rx="9" ry="14" fill="${sk}" ${K}/><ellipse cx="54" cy="-284" rx="9" ry="14" fill="${sk}" ${K}/>`;
+ s+=`<path d="M-54 -300C-54 -352 54 -352 54 -300V-274C54 -240 30 -214 0 -212C-30 -214 -54 -240 -54 -274Z" fill="${sk}" ${K}/>`;
+ const shine=(d)=>`<path d="${d}" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+ const blush=`<ellipse cx="-34" cy="-262" rx="10" ry="5" fill="#F29A8E" opacity=".45"/><ellipse cx="34" cy="-262" rx="10" ry="5" fill="#F29A8E" opacity=".45"/>`;
+ const nose=`<path d="M-1 -282Q5 -270 -3 -267" stroke="${IK}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>`;
+ const eyes=(ry,hl)=>`<ellipse cx="-24" cy="-292" rx="7" ry="${ry}" fill="${IK}"/><ellipse cx="24" cy="-292" rx="7" ry="${ry}" fill="${IK}"/><circle cx="-21" cy="-296" r="${hl}" fill="#fff"/><circle cx="27" cy="-296" r="${hl}" fill="#fff"/>`;
+ if(st==='A'){ // curtain bangs, gentle toothy smile
+  s+=`<path d="M-60 -280C-66 -346 -34 -380 0 -380C34 -380 66 -346 60 -280C56 -302 48 -316 36 -322L0 -332L-36 -322C-48 -316 -56 -302 -60 -280Z" fill="${hr}" ${K}/>`;
+  s+=`<path d="M-2 -334C-22 -332 -46 -320 -52 -292C-42 -306 -26 -312 -10 -312C-4 -318 -2 -326 -2 -334Z" fill="${hr}" ${K}/><path d="M2 -334C22 -332 46 -320 52 -292C42 -306 26 -312 10 -312C4 -318 2 -326 2 -334Z" fill="${hr}" ${K}/>`+shine('M-30 -366Q0 -376 30 -366');
+  s+=`<path d="M-38 -306Q-26 -312 -12 -308M12 -308Q26 -312 38 -306" stroke="${IK}" stroke-width="5" stroke-linecap="round" fill="none"/>`+eyes(10,3.5)+nose+blush;
+  s+=`<path d="M-28 -254Q0 -246 28 -254Q22 -230 0 -228Q-22 -230 -28 -254Z" fill="#fff" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-22 -246Q0 -240 22 -246" stroke="${IK}" stroke-width="2.5" fill="none" opacity=".35"/>`;
+ } else if(st==='B'){ // short textured crop + fade, confident open grin
+  s+=`<path d="M-56 -290C-60 -334 -40 -356 -26 -360L-22 -376L-8 -364L2 -380L14 -364L28 -374L32 -358C48 -350 60 -330 56 -290C52 -312 44 -322 30 -326H-30C-44 -322 -52 -312 -56 -290Z" fill="${hr}" ${K}/><path d="M-55 -298V-272M55 -298V-272" stroke="${hr}" stroke-width="6" opacity=".45"/>`;
+  s+=`<path d="M-40 -310L-12 -314M12 -314L40 -310" stroke="${IK}" stroke-width="8" stroke-linecap="round"/>`+eyes(9,3)+nose+blush;
+  s+=`<path d="M-26 -256Q4 -248 28 -258Q24 -232 2 -228Q-20 -230 -26 -256Z" fill="#5A1E22" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-22 -253Q4 -246 25 -255L23 -247Q4 -240 -21 -246Z" fill="#fff"/>`;
+ } else if(st==='C'){ // anime spiky, big sparkle eyes, wide happy shout
+  s+=`<path d="M-58 -286L-74 -318L-54 -322L-66 -356L-38 -350L-36 -384L-12 -364L4 -394L18 -364L44 -384L42 -350L70 -356L56 -322L76 -318L58 -286C50 -306 40 -318 24 -322L0 -314L-26 -322C-42 -318 -52 -306 -58 -286Z" fill="${hr}" ${K}/>`;
+  s+=`<path d="M-40 -314Q-26 -322 -12 -316M12 -316Q26 -322 40 -314" stroke="${IK}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="-24" cy="-291" rx="9" ry="12" fill="${IK}"/><ellipse cx="24" cy="-291" rx="9" ry="12" fill="${IK}"/><circle cx="-20" cy="-296" r="4.5" fill="#fff"/><circle cx="28" cy="-296" r="4.5" fill="#fff"/><circle cx="-27" cy="-286" r="2" fill="#fff"/><circle cx="21" cy="-286" r="2" fill="#fff"/>`+nose+blush;
+  s+=`<path d="M-30 -258H30Q28 -222 0 -220Q-28 -222 -30 -258Z" fill="#5A1E22" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-26 -255H26L25 -248H-25Z" fill="#fff"/><ellipse cx="0" cy="-230" rx="13" ry="7" fill="#FF6B7A"/>`;
+ } else { // D: pompadour, smiling eyes, big white grin
+  s+=`<path d="M-58 -282C-66 -342 -40 -388 10 -394C58 -398 86 -364 72 -332C62 -346 48 -348 38 -340C18 -330 -22 -330 -50 -296Z" fill="${hr}" ${K}/><path d="M-52 -296C-56 -300 -58 -290 -58 -280" stroke="${hr}" stroke-width="8"/>`+shine('M-10 -380Q30 -388 60 -366M-20 -366Q20 -374 50 -356');
+  s+=`<path d="M-40 -312Q-26 -320 -12 -314M12 -314Q26 -320 40 -312" stroke="${IK}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-36 -290Q-24 -304 -12 -290M12 -290Q24 -304 36 -290" stroke="${IK}" stroke-width="7" stroke-linecap="round" fill="none"/>`+nose+blush;
+  s+=`<path d="M-30 -256Q0 -250 30 -256Q26 -226 0 -224Q-26 -226 -30 -256Z" fill="#fff" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-27 -244Q0 -238 27 -244" stroke="${IK}" stroke-width="3" fill="none"/>`;
+ }
+ return s}
 function paoFace(m){const K=`stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"`;
  if(m==='cool')return `<path d="M-42 -314Q-28 -324 -12 -316M12 -316Q28 -324 42 -314" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="-26" cy="-293" rx="7" ry="10" fill="${INK}"/><ellipse cx="26" cy="-293" rx="7" ry="10" fill="${INK}"/><circle cx="-23" cy="-297" r="3" fill="#fff"/><circle cx="29" cy="-297" r="3" fill="#fff"/><path d="M-2 -284Q5 -270 -3 -266" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M-28 -254Q0 -248 28 -254Q24 -226 0 -224Q-24 -226 -28 -254Z" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -251Q0 -246 24 -251L22 -243Q0 -239 -22 -243Z" fill="#fff"/><ellipse cx="0" cy="-232" rx="12" ry="6" fill="#FF6B7A"/>`;
  if(m==='yay')return `<path d="M-40 -284Q-27 -304 -14 -284M14 -284Q27 -304 40 -284" ${K} stroke-width="7"/><path d="M-30 -262H30Q28 -214 0 -212Q-28 -214 -30 -262Z" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -258H24V-250H-24Z" fill="#fff"/><ellipse cx="0" cy="-224" rx="16" ry="9" fill="#FF6B7A"/>`;
@@ -198,7 +224,6 @@ scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[20.2,1,540,500],[20.5,1
   ring(sc,330+priceOff[0],430+priceOff[1]+4,96,38,20.5,-3);
   const R=A(sc,photo('c183.jpg',CW,CH,14),{x:750,y:430,at:20.85,an:'right'});
   A(sc,`<path d="M-90 30Q0 -60 90 30" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M90 30l-44 -4M90 30l-10 -42" stroke="${GLD}" stroke-width="14" stroke-linecap="round"/>`,{x:540,y:200,at:21.0,an:'pop'});
-  ring(sc,750+priceOff[0],430+priceOff[1]+4,100,40,21.25,-3);
   arrowTo(sc,750+priceOff[0]+10,430+priceOff[1]-36,21.3,0,null,110);
   A(sc,chip('ถูกกว่า!',RED,'#fff',34),{x:750+priceOff[0]+10,y:430+priceOff[1]-190,at:21.55,an:'stamp',pulse:8});
   A(sc,`<g style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))"><rect x="-92" y="-40" width="184" height="80" rx="20" fill="${GLD}" stroke="${INK}" stroke-width="6"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="56" fill="${INK}">฿ ???</text></g>`,{x:750+priceOff[0]+22,y:430+priceOff[1]+4,at:20.85,r:-4});
@@ -209,7 +234,7 @@ scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[20.2,1,540,500],[20.5,1
 scene({s:22.58,e:25.14,tr:'slide',cam:[[22.58,1,540,500],[23.9,1,540,500],[24.2,1,540,540],[25.14,1,540,540]],
  caps:[{at:22.62,out:23.98,html:`บางช่วง<span class="rd">คูปองหมด</span>`},{at:24.02,html:`ราคาอาจเด้งไปถึง <span class="rd">200</span>`}],
  build(sc){
-  const cp=A(sc,coupon('ลดสูงสุด','31%',GLD,360),{x:540,y:420,at:22.6,an:'pop'});cp.fn=(it,t)=>{const k=eIO(cl((t-23.95)/0.35));it.X=540-290*k;it.Y=420-150*k;it.S=1-0.45*k;it.O=1-0.35*k;it.R=-4*k};
+  const cp=A(sc,coupon('ลดสูงสุด','29%',GLD,360),{x:540,y:420,at:22.6,an:'pop'});cp.fn=(it,t)=>{const k=eIO(cl((t-23.95)/0.35));it.X=540-290*k;it.Y=420-150*k;it.S=1-0.45*k;it.O=1-0.35*k;it.R=-4*k};
   A(sc,stamp('หมด'),{x:540,y:430,at:23.55,an:'stamp',out:23.95});
   const s2=A(sc,`<g transform="scale(.5)">${stamp('หมด')}</g>`,{x:250,y:275,at:23.98,an:'fade'});
   const u=A(sc,pao({c:'#E58C3A',mood:'wow',pose:'shock'}),{x:850,y:800,s:.78,at:22.7,an:'right'});
