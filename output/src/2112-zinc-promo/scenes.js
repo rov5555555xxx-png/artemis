@@ -77,7 +77,7 @@ function yearBanner(){return `<g ${SH}><path d="M-380 -80H380L340 0L380 80H-380L
  <text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="96" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke">ช็อปส่งท้ายปี</text></g>`}
 function giftBox(c){return `<g ${SH}><rect x="-70" y="-40" width="140" height="110" rx="10" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-84" y="-70" width="168" height="40" rx="8" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-14" y="-70" width="28" height="140" fill="${GLD}" stroke="${INK}" stroke-width="5"/><path d="M0 -70C-30 -110 -66 -96 -50 -76C-40 -66 -16 -70 0 -70C16 -70 40 -66 50 -76C66 -96 30 -110 0 -70Z" fill="${GLD}" stroke="${INK}" stroke-width="5"/></g>`}
 
-// ===================== S1 0–5.36 option 1 (curved arrow "ลดลง!") → at 2.6 s option 3 (grey left, gold right, >>) =====================
+// ===================== S1 0–5.36 red down arrow + "ลดลง!" on 183.20; at 2.6 s left greys, right gold frame =====================
 scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
  caps:[{at:-1,out:3.2,html:`กดวันนี้ ${hy('รับคูปอง!')}`,cls:'big'},{at:3.26,out:4.2,html:`ซิงค์ ${hy('iCAP')}`,cls:'big'},{at:4.24,html:`ตัวใหม่ของ <span class="hy">INZENT</span>`}],
  build(sc){
@@ -87,11 +87,9 @@ scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
   A(sc,`<rect x="${-CW/2-18}" y="${-CH/2-18}" width="${CW+36}" height="${CH+36}" rx="30" fill="none" stroke="${GLD}" stroke-width="10" style="filter:drop-shadow(0 0 18px rgba(246,195,67,.9))"/>`,{x:RX,y:Y,at:T3,an:'fade',pulse:6});
   A(sc,photo('c183.jpg',CW,CH,14),{x:RX,y:Y,at:-1});
   const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:RX+PX,y:PY,at:-1});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
-  A(sc,`<ellipse rx="${100*CW/400}" ry="${40*CW/400}" fill="none" stroke="#8C93A0" stroke-width="8" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:-1,out:T3});
   A(sc,`<ellipse rx="${100*CW/400}" ry="${40*CW/400}" fill="none" stroke="#C9CED8" stroke-width="8" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:T3,an:'fade'});
-  A(sc,`<path d="M${LX+PX} ${PY+44}C${LX+PX} 800 ${RX+PX} 800 ${RX+PX} ${PY+50}" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M${RX+PX} ${PY+46}l-30 40M${RX+PX} ${PY+46}l32 36" stroke="${RED}" stroke-width="18" stroke-linecap="round"/>`,{at:-1,out:T3});
-  A(sc,chip('ลดลง!',RED,'#fff',34),{x:(LX+RX)/2+PX,y:782,at:-1,pulse:7,out:T3});
-  const ar=A(sc,`<path d="M-34 -44L14 0L-34 44" stroke="${GLD}" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -44L44 0L-4 44" stroke="${GLD}" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`,{x:540,y:Y,at:T3,an:'pop'});ar.fn=(it,t)=>{it.X=535+Math.sin(t*6)*8};
+  const dn=A(sc,`<g style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M0 -70V20" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -70V20" stroke="${RED}" stroke-width="18" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x:RX+PX,y:PY-90,at:-1});dn.fn=(it,t)=>{it.Y=PY-90+Math.abs(Math.sin(t*5))*-14};
+  const lb=A(sc,chip('ลดลง!',RED,'#fff',36),{x:RX+PX,y:PY-190,at:-1});lb.fn=(it,t)=>{it.Y=PY-190+Math.abs(Math.sin(t*5))*-14};
   FLASH.push(1.52);
  }});
 
