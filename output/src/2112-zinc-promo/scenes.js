@@ -66,6 +66,10 @@ function guyHead(st,sk,hr,K){
   s+=`<path d="M-2 -334C-22 -332 -46 -320 -52 -292C-42 -306 -26 -312 -10 -312C-4 -318 -2 -326 -2 -334Z" fill="${hr}" ${K}/><path d="M2 -334C22 -332 46 -320 52 -292C42 -306 26 -312 10 -312C4 -318 2 -326 2 -334Z" fill="${hr}" ${K}/>`+shine('M-30 -366Q0 -376 30 -366');
   s+=`<path d="M-38 -306Q-26 -312 -12 -308M12 -308Q26 -312 38 -306" stroke="${IK}" stroke-width="5" stroke-linecap="round" fill="none"/>`+eyes(10,3.5)+nose+blush;
   s+=`<path d="M-28 -254Q0 -246 28 -254Q22 -230 0 -228Q-22 -230 -28 -254Z" fill="#fff" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-22 -246Q0 -240 22 -246" stroke="${IK}" stroke-width="2.5" fill="none" opacity=".35"/>`;
+ } else if(st==='BD'){ // B hair + D smiling-eye grin
+  s+=`<path d="M-56 -290C-60 -334 -40 -356 -26 -360L-22 -376L-8 -364L2 -380L14 -364L28 -374L32 -358C48 -350 60 -330 56 -290C52 -312 44 -322 30 -326H-30C-44 -322 -52 -312 -56 -290Z" fill="${hr}" ${K}/><path d="M-55 -298V-272M55 -298V-272" stroke="${hr}" stroke-width="6" opacity=".45"/>`;
+  s+=`<path d="M-40 -312Q-26 -320 -12 -314M12 -314Q26 -320 40 -312" stroke="${IK}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-36 -290Q-24 -304 -12 -290M12 -290Q24 -304 36 -290" stroke="${IK}" stroke-width="7" stroke-linecap="round" fill="none"/>`+nose+blush;
+  s+=`<path d="M-30 -256Q0 -250 30 -256Q26 -226 0 -224Q-26 -226 -30 -256Z" fill="#fff" stroke="${IK}" stroke-width="5" stroke-linejoin="round"/><path d="M-27 -244Q0 -238 27 -244" stroke="${IK}" stroke-width="3" fill="none"/>`;
  } else if(st==='B'){ // short textured crop + fade, confident open grin
   s+=`<path d="M-56 -290C-60 -334 -40 -356 -26 -360L-22 -376L-8 -364L2 -380L14 -364L28 -374L32 -358C48 -350 60 -330 56 -290C52 -312 44 -322 30 -326H-30C-44 -322 -52 -312 -56 -290Z" fill="${hr}" ${K}/><path d="M-55 -298V-272M55 -298V-272" stroke="${hr}" stroke-width="6" opacity=".45"/>`;
   s+=`<path d="M-40 -310L-12 -314M12 -314L40 -310" stroke="${IK}" stroke-width="8" stroke-linecap="round"/>`+eyes(9,3)+nose+blush;
@@ -156,7 +160,7 @@ scene({s:8.46,e:11.5,tr:'slide',cam:[[8.46,1,540,500],[11.5,1.03,540,490]],
   const SK=['#F2C29B','#E6B48A','#D9A273','#F5D0B0','#EDBB90','#F2C29B','#DDA678'];const HR=['#1F1A1E','#3A2A22','#1F1A1E','#2B211C','#1F1A1E','#4A3226','#1F1A1E'];
   const CR=[[200,640,.6,'#2BB3A3',0],[410,630,.6,'#E5483A',1],[670,630,.6,'#F6C343',0],[880,640,.6,'#3CB371',1],
             [300,800,.76,'#3C8DDE',0],[540,812,.84,'#E58C3A',1],[780,800,.76,'#6C5CE7',0]];
-  CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,skin:SK[i],hair:HR[i],hs:i%3,cool:1,mood:'cool',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
+  CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,skin:SK[i],hair:HR[i],hs:i%3,style:i%2?'B':'BD',mood:'cool',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
    u.fn=(it,t)=>{const j=Math.abs(Math.sin(t*7+i*1.3));it.Y=y-j*(i<4?26:36);it.R=Math.sin(t*7+i)*4}});
   // speech bubbles
   const bub=(t,w)=>`<g ${SH}><rect x="${-w/2}" y="-46" width="${w}" height="92" rx="46" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M-16 40L-4 74L16 42" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-20 38H18" stroke="#fff" stroke-width="9"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${RED}">${t}</text></g>`;
