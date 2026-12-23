@@ -39,13 +39,23 @@ function pao(o){o=o||{};const c=o.c||'#2BB3A3',sk=o.skin||'#F2C29B',hr=o.hair||'
  s+=`<path d="M-56 -76L-60 -170Q-58 -200 -30 -206H30Q58 -200 60 -170L56 -76z" fill="${c}" ${K}/><path d="M-60 -176Q-74 -168 -78 -150L-56 -142M60 -176Q74 -168 78 -150L56 -142" fill="${c}" ${K}/>`;
  s+=`<path d="M-24 -206L0 -184L24 -206L14 -216H-14z" fill="#fff" ${K}/><path d="M0 -184V-150" ${K}/><circle cx="0" cy="-170" r="3" fill="${INK}"/><circle cx="0" cy="-156" r="3" fill="${INK}"/>`;
  // oval head
+ if(o.cool){
+  s+=`<rect x="-14" y="-226" width="28" height="24" fill="${sk}" ${K}/><ellipse cx="-54" cy="-286" rx="9" ry="14" fill="${sk}" ${K}/><ellipse cx="54" cy="-286" rx="9" ry="14" fill="${sk}" ${K}/>`;
+  s+=`<path d="M-54 -300C-54 -350 54 -350 54 -300V-272C54 -240 30 -214 0 -212C-30 -214 -54 -240 -54 -272Z" fill="${sk}" ${K}/>`;
+  const hs=o.hs||0;
+  if(hs===0)s+=`<path d="M-58 -284C-66 -336 -46 -372 -6 -382C34 -394 76 -380 80 -348C68 -356 58 -352 52 -340C46 -322 22 -328 2 -330C-22 -326 -44 -314 -50 -284Z" fill="${hr}" ${K}/><path d="M-20 -372C0 -384 30 -384 52 -372" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+  else if(hs===1)s+=`<path d="M-58 -282C-64 -330 -50 -362 -16 -372C14 -380 52 -372 62 -344C66 -324 60 -300 56 -284C52 -306 46 -318 30 -322C10 -312 -10 -322 -26 -318C-40 -314 -50 -302 -50 -282Z" fill="${hr}" ${K}/><path d="M-30 -362Q-10 -340 6 -360Q22 -338 40 -356" stroke="#fff" stroke-width="5" fill="none" opacity=".22" stroke-linecap="round"/>`;
+  else s+=`<path d="M-58 -286C-62 -340 -40 -370 0 -372C40 -370 62 -340 58 -286C56 -304 50 -318 40 -324C20 -330 -20 -330 -40 -324C-50 -318 -56 -304 -58 -286Z" fill="${hr}" ${K}/><path d="M-40 -324Q-10 -348 30 -330" stroke="${hr}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+ } else {
  s+=`<rect x="-14" y="-226" width="28" height="24" fill="${sk}" ${K}/><ellipse cx="0" cy="-290" rx="60" ry="74" fill="${sk}" ${K}/><ellipse cx="-60" cy="-284" rx="10" ry="15" fill="${sk}" ${K}/><ellipse cx="60" cy="-284" rx="10" ry="15" fill="${sk}" ${K}/>`;
  // flat-top hair
  s+=`<path d="M-62 -300C-66 -350 -54 -372 -40 -374H40C54 -372 66 -350 62 -300C58 -326 50 -334 40 -336H-40C-50 -334 -58 -326 -62 -300z" fill="${hr}" ${K}/>`;
+ }
  if(o.glasses)s+=`<g fill="none" stroke="${INK}" stroke-width="5"><rect x="-46" y="-302" width="36" height="26" rx="8"/><rect x="10" y="-302" width="36" height="26" rx="8"/><path d="M-10 -292H10"/></g>`;
  s+=`<g class="fc">${paoFace(o.mood||'happy')}</g><ellipse cx="-36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/><ellipse cx="36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/>`;
  return s+'</g>'}
 function paoFace(m){const K=`stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"`;
+ if(m==='cool')return `<path d="M-42 -314Q-28 -324 -12 -316M12 -316Q28 -324 42 -314" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="-26" cy="-293" rx="7" ry="10" fill="${INK}"/><ellipse cx="26" cy="-293" rx="7" ry="10" fill="${INK}"/><circle cx="-23" cy="-297" r="3" fill="#fff"/><circle cx="29" cy="-297" r="3" fill="#fff"/><path d="M-2 -284Q5 -270 -3 -266" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M-28 -254Q0 -248 28 -254Q24 -226 0 -224Q-24 -226 -28 -254Z" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -251Q0 -246 24 -251L22 -243Q0 -239 -22 -243Z" fill="#fff"/><ellipse cx="0" cy="-232" rx="12" ry="6" fill="#FF6B7A"/>`;
  if(m==='yay')return `<path d="M-40 -284Q-27 -304 -14 -284M14 -284Q27 -304 40 -284" ${K} stroke-width="7"/><path d="M-30 -262H30Q28 -214 0 -212Q-28 -214 -30 -262Z" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -258H24V-250H-24Z" fill="#fff"/><ellipse cx="0" cy="-224" rx="16" ry="9" fill="#FF6B7A"/>`;
  if(m==='love')return `${heartEye(-26)}${heartEye(26)}<path d="M-18 -252Q0 -230 18 -252Z" fill="#7A2E2E" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
  if(m==='wow')return `<circle cx="-26" cy="-290" r="9" fill="${INK}"/><circle cx="26" cy="-290" r="9" fill="${INK}"/><path d="M-38 -312L-14 -316M14 -316L38 -312" ${K}/><ellipse cx="0" cy="-248" rx="11" ry="14" fill="#7A2E2E" stroke="${INK}" stroke-width="4"/>`;
@@ -90,6 +100,8 @@ scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
   const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:RX+PX,y:PY,at:1.45,an:'pop'});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
   const lr=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:-1,out:1.45});lr.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
   A(sc,`<g style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M-100 0H70M40 -34L78 0L40 34" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-100 0H70M40 -34L78 0L40 34" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x:(LX+RX)/2+PX-8,y:PY,at:0.9,an:'pop',out:T3});
+  const pc=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="64" fill="${RED}" stroke="#fff" stroke-width="12" paint-order="stroke" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))">-29%</text>`,{x:RX+PX+20,y:PY-40,at:1.5,an:'fade',out:2.45});
+  pc.fn=(it,t)=>{const d=cl((t-1.5)/0.9);it.Y=PY-40-150*eIO(d);it.S=0.8+0.3*eIO(cl((t-1.5)/0.3));it.O=1-cl((t-2.15)/0.3)};
   const dn=A(sc,`<g style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M0 -70V20" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -70V20" stroke="${RED}" stroke-width="18" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x:RX+PX,y:PY-90,at:T3,an:'pop'});dn.fn=(it,t)=>{it.Y=PY-90+Math.abs(Math.sin(t*5))*-14};
   const lb=A(sc,chip('ลดลง!',RED,'#fff',36),{x:RX+PX,y:PY-190,at:T3,an:'pop'});lb.fn=(it,t)=>{it.Y=PY-190+Math.abs(Math.sin(t*5))*-14};
   FLASH.push(1.52);
@@ -115,13 +127,11 @@ scene({s:8.46,e:11.5,tr:'slide',cam:[[8.46,1,540,500],[11.5,1.03,540,490]],
  caps:[{at:8.5,out:10.06,html:`${hy('ผู้ชาย')}หลายคนชอบมาก`},{at:10.1,html:`<span class="hy">อัปเดต</span>จากตัวก่อน`,cls:'big'}],
  build(sc){
   // energetic cheering crowd: 2 rows, jumping, shouting
-  const SK=['#F2C29B','#E0A878','#C98B5E','#F5D0B0','#D9A273','#EBB88C','#B97E52'];
+  const SK=['#F2C29B','#E6B48A','#D9A273','#F5D0B0','#EDBB90','#F2C29B','#DDA678'];const HR=['#1F1A1E','#3A2A22','#1F1A1E','#2B211C','#1F1A1E','#4A3226','#1F1A1E'];
   const CR=[[200,640,.6,'#2BB3A3',0],[410,630,.6,'#E5483A',1],[670,630,.6,'#F6C343',0],[880,640,.6,'#3CB371',1],
             [300,800,.76,'#3C8DDE',0],[540,812,.84,'#E58C3A',1],[780,800,.76,'#6C5CE7',0]];
-  CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,glasses:gl,skin:SK[i],mood:'yay',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
+  CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,skin:SK[i],hair:HR[i],hs:i%3,cool:1,mood:'cool',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
    u.fn=(it,t)=>{const j=Math.abs(Math.sin(t*7+i*1.3));it.Y=y-j*(i<4?26:36);it.R=Math.sin(t*7+i)*4}});
-  // shout lines around heads of front row
-  [[300,500],[540,470],[780,500]].forEach(([x,y],i)=>{const l=A(sc,`<g stroke="${GLD}" stroke-width="8" stroke-linecap="round"><path d="M-70 -20L-96 -40M-74 10L-104 10M70 -20L96 -40M74 10L104 10"/></g>`,{x,y,at:8.7+i*.08,an:'pop',out:10.05});l.fn=(it,t)=>{it.S=1+0.15*Math.abs(Math.sin(t*14+i))}});
   // speech bubbles
   const bub=(t,w)=>`<g ${SH}><rect x="${-w/2}" y="-46" width="${w}" height="92" rx="46" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M-16 40L-4 74L16 42" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-20 38H18" stroke="#fff" stroke-width="9"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${RED}">${t}</text></g>`;
   [['เย้!!',200,230,250,8.62,-8],['ชอบมาก!',290,540,180,8.85,3],['ใช่เลย!',260,850,250,9.1,8]].forEach(([t,w,x,y,t0,r],i)=>{const b=A(sc,bub(t,w),{x,y,at:t0,an:'stamp',r,out:10.05});b.fn=(it,t)=>{it.S=1+0.06*Math.abs(Math.sin(t*9+i))}});
@@ -190,7 +200,7 @@ scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[20.2,1,540,500],[20.5,1
   A(sc,`<path d="M-90 30Q0 -60 90 30" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M90 30l-44 -4M90 30l-10 -42" stroke="${GLD}" stroke-width="14" stroke-linecap="round"/>`,{x:540,y:200,at:21.0,an:'pop'});
   ring(sc,750+priceOff[0],430+priceOff[1]+4,100,40,21.25,-3);
   arrowTo(sc,750+priceOff[0]+10,430+priceOff[1]-36,21.3,0,null,110);
-  A(sc,chip('ถูกกว่า!',RED,'#fff',30),{x:830,y:175,at:21.55,an:'stamp',pulse:8,r:6});
+  A(sc,chip('ถูกกว่า!',RED,'#fff',34),{x:750+priceOff[0]+10,y:430+priceOff[1]-190,at:21.55,an:'stamp',pulse:8});
   A(sc,`<g style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))"><rect x="-92" y="-40" width="184" height="80" rx="20" fill="${GLD}" stroke="${INK}" stroke-width="6"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="56" fill="${INK}">฿ ???</text></g>`,{x:750+priceOff[0]+22,y:430+priceOff[1]+4,at:20.85,r:-4});
   A(sc,chip('กดดูราคาของคุณในตะกร้า',RED,'#fff',28),{x:540,y:768,at:21.3,an:'pop'});
  }});
