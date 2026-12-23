@@ -57,7 +57,7 @@ function lheart(r,c){r=r||1;return `<path transform="scale(${r})" d="M0 30C-40 4
 function tile(inner,txt){return `<g ${SH}><rect x="-98" y="-98" width="196" height="196" rx="40" fill="#262A33" stroke="${GOLDC}" stroke-width="6"/><g transform="translate(0 -18)">${inner}</g><text y="78" text-anchor="middle" font-family="K" font-weight="900" font-size="38" fill="#fff">${txt}</text></g>`}
 const SKN='#F2C29B',SKI=`stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
 function icoAcne(){return `<ellipse rx="46" ry="52" fill="${SKN}" ${SKI}/><path d="M-20 -10q6-6 12 0M8 -10q6-6 12 0" fill="none" ${SKI}/><path d="M-12 18q12 8 24 0" fill="none" ${SKI}/><circle cx="-26" cy="10" r="6" fill="#E5483A"/><circle cx="24" cy="4" r="5" fill="#E5483A"/><circle cx="6" cy="-30" r="5" fill="#E5483A"/><circle cx="-26" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`}
-function icoSkin(){return `<path d="M-40 50C-50 10 -46 -40 0 -52C40 -44 50 -10 44 30C40 48 20 56 0 56Z" fill="${SKN}" ${SKI}/><path d="M-20 -8q6-6 12 0M8 -8q6-6 12 0" fill="none" ${SKI}/><path d="M-10 22q10 6 20 0" fill="none" ${SKI}/><path transform="translate(34 -34) scale(.9)" d="M0 -18C2 -6 6 -2 18 0C6 2 2 6 0 18C-2 6 -6 2 -18 0C-6 -2 -2 -6 0 -18z" fill="#fff"/><path transform="translate(-36 26) scale(.55)" d="M0 -18C2 -6 6 -2 18 0C6 2 2 6 0 18C-2 6 -6 2 -18 0C-6 -2 -2 -6 0 -18z" fill="#FFF3C4"/>`}
+function icoSkin(){return `<circle r="50" fill="${SKN}" ${SKI}/><ellipse cx="-24" cy="16" rx="9" ry="5" fill="#F29A8E" opacity=".6"/><ellipse cx="24" cy="16" rx="9" ry="5" fill="#F29A8E" opacity=".6"/><path d="M-20 -8q6-6 12 0M8 -8q6-6 12 0" fill="none" ${SKI}/><path d="M-10 22q10 6 20 0" fill="none" ${SKI}/><path transform="translate(34 -34) scale(.9)" d="M0 -18C2 -6 6 -2 18 0C6 2 2 6 0 18C-2 6 -6 2 -18 0C-6 -2 -2 -6 0 -18z" fill="#fff"/><path transform="translate(-36 26) scale(.55)" d="M0 -18C2 -6 6 -2 18 0C6 2 2 6 0 18C-2 6 -6 2 -18 0C-6 -2 -2 -6 0 -18z" fill="#FFF3C4"/>`}
 function icoHair(){return `<path d="M-50 60C-60 0 -58 -56 0 -60C58 -56 60 0 50 60L34 60C36 20 30 -10 0 -16C-30 -10 -36 20 -34 60Z" fill="#2A1E1A" ${SKI}/><ellipse cy="-2" rx="30" ry="36" fill="${SKN}" ${SKI}/><path d="M-32 -14C-24 -40 24 -40 32 -14C20 -26 -4 -30 -32 -14Z" fill="#2A1E1A" ${SKI}/><path d="M-30 30C-34 10 -30 -30 -10 -44" stroke="#5A4238" stroke-width="4" fill="none" opacity=".7"/>`}
 function icoNail(){return `<path d="M-22 60V-30C-22 -52 22 -52 22 -30V60" fill="${SKN}" ${SKI}/><path d="M-14 -4V-30C-14 -44 14 -44 14 -30V-4Q0 4 -14 -4Z" fill="#F7A8C0" ${SKI}/><path d="M-6 -34q2-6 8-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`}
 function hormoneBadge(){return `<g ${SH}><circle r="150" fill="#1E2530" stroke="${GOLDC}" stroke-width="10"/><circle r="122" fill="none" stroke="${BLU}" stroke-width="5" stroke-dasharray="6 12"/>
@@ -109,7 +109,7 @@ scene({s:8.46,e:11.5,tr:'slide',cam:[[8.46,1,540,500],[11.5,1.03,540,490]],
  caps:[{at:8.5,out:10.06,html:`${hy('ผู้ชาย')}หลายคนชอบมาก`},{at:10.1,html:`<span class="hy">อัปเดต</span>จากตัวก่อน`,cls:'big'}],
  build(sc){
   const G3=[[260,'#3C8DDE',0],[540,'#E58C3A',1],[820,'#6C5CE7',0]];
-  G3.forEach(([x,c,gl],i)=>{const u=A(sc,pao({c,glasses:gl,mood:'love',pose:i==1?'thumb':'cheer'}),{x,y:780,s:i==1?.95:.82,at:8.5+i*.1,an:'up',out:10.05});u.fn=(it,t)=>{it.Y=780-Math.abs(Math.sin(t*5+i))*14}});
+  G3.forEach(([x,c,gl],i)=>{const u=A(sc,pao({c,glasses:gl,mood:'love',pose:'cheer'}),{x,y:780,s:i==1?.95:.82,at:8.5+i*.1,an:'up',out:10.05});u.fn=(it,t)=>{it.Y=780-Math.abs(Math.sin(t*5+i))*14}});
   for(let i=0;i<9;i++){const t0=8.7+i*0.15,x=180+((i*137)%720);const h=A(sc,lheart(.5+(i%3)*.15),{x,y:520,at:t0,an:'pop',out:10.05});h.fn=(it,t)=>{const d=t-t0;it.Y=520-d*160;it.X=x+Math.sin(t*3+i)*18}}
   A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${GLD}" stroke="${INK}" stroke-width="8" paint-order="stroke">ชอบมาก!</text>`,{x:540,y:220,at:8.9,an:'stamp',out:10.05,r:-4});
   // update: old capsule → loading bar → real iCAP capsule photo
@@ -148,12 +148,12 @@ scene({s:11.5,e:14.52,tr:'iris',cam:[[11.5,1,540,500],[13.2,1,540,500],[13.7,1.0
 scene({s:14.54,e:17.66,tr:'slide',cam:[[14.54,1,540,500],[17.66,1.03,560,490]],
  caps:[{at:14.58,out:16.0,html:`ไม่อยากจ่าย<span class="rd">ราคาเต็ม?</span>`},{at:16.04,html:`กด${hy('ดูราคาตอนนี้')}ได้เลย`}],
  build(sc){
-  const tg=A(sc,priceTag('฿259','ราคาเต็ม'),{x:340,y:330,at:14.56,an:'drop',r:-6});tg.fn=(it,t)=>{it.R=-6+Math.sin(t*3)*2};
+  const tg=A(sc,priceTag('฿229','ราคาเต็ม'),{x:340,y:330,at:14.56,an:'drop',r:-6});tg.fn=(it,t)=>{it.R=-6+Math.sin(t*3)*2};
   const u=A(sc,pao({c:'#3C8DDE',mood:'sad',pose:'shock'}),{x:330,y:800,s:.85,at:14.6,an:'up'});u.fn=(it,t)=>setFace(it,t>16.1?'happy':'sad');
   A(sc,`<path d="M-200 -70L200 70M-200 70L200 -70" stroke="${RED}" stroke-width="16" stroke-linecap="round"/>`,{x:340,y:330,at:15.75,an:'stamp'});
-  A(sc,phone2(),{x:760,y:470,at:15.95,an:'up'});
-  const f=A(sc,hand(),{x:790,y:760,at:16.3,an:'pop'});f.fn=(it,t)=>{const d=(t-16.6)%0.9;it.Y=760-(d>0&&d<0.3&&t>16.6?26*Math.sin(d/0.3*Math.PI):0)};
-  A(sc,`<circle r="46" fill="none" stroke="#fff" stroke-width="6"/>`,{x:760,y:666,at:16.65,an:'pop',out:17.0});
+  A(sc,phone2(),{x:760,y:420,at:15.95,an:'up'});
+  const f=A(sc,hand(),{x:790,y:705,at:16.3,an:'pop'});f.fn=(it,t)=>{const d=(t-16.6)%0.9;it.Y=705-(d>0&&d<0.3&&t>16.6?26*Math.sin(d/0.3*Math.PI):0)};
+  A(sc,`<circle r="46" fill="none" stroke="#fff" stroke-width="6"/>`,{x:760,y:616,at:16.65,an:'pop',out:17.0});
  }});
 
 // ===================== S6 17.66–22.58 year-end promo, TikTok coupons, prices differ: 229 → 183.20 =====================
@@ -196,10 +196,10 @@ scene({s:25.14,e:27.9,tr:'iris',cam:[[25.14,1,540,500],[27.9,1.04,540,490]],
  build(sc){
   A(sc,`<circle r="200" fill="rgba(255,226,170,.15)"/>`,{x:330,y:520,at:25.14,pulse:3});
   A(sc,jar(220),{x:330,y:740,at:25.16,an:'up'});
-  A(sc,phone2(),{x:760,y:470,at:25.2,an:'right'});
-  const f=A(sc,hand(),{x:790,y:760,at:25.4,an:'pop'});f.fn=(it,t)=>{const d=(t-25.6)%0.8;it.Y=760-(t>25.6&&d<0.3?26*Math.sin(d/0.3*Math.PI):0)};
-  A(sc,`<circle r="46" fill="none" stroke="#fff" stroke-width="6"/>`,{x:760,y:666,at:25.65,an:'pop',out:26.0});
-  const tg=A(sc,`<g transform="scale(.62)">${priceTag('฿259','ราคาเต็ม')}</g>`,{x:330,y:230,at:26.2,an:'pop',r:-6});
+  A(sc,phone2(),{x:760,y:420,at:25.2,an:'right'});
+  const f=A(sc,hand(),{x:790,y:705,at:25.4,an:'pop'});f.fn=(it,t)=>{const d=(t-25.6)%0.8;it.Y=705-(t>25.6&&d<0.3?26*Math.sin(d/0.3*Math.PI):0)};
+  A(sc,`<circle r="46" fill="none" stroke="#fff" stroke-width="6"/>`,{x:760,y:616,at:25.65,an:'pop',out:26.0});
+  const tg=A(sc,`<g transform="scale(.62)">${priceTag('฿229','ราคาเต็ม')}</g>`,{x:330,y:230,at:26.2,an:'pop',r:-6});
   A(sc,`<path d="M-130 -46L130 46M-130 46L130 -46" stroke="${RED}" stroke-width="14" stroke-linecap="round"/>`,{x:330,y:230,at:26.5,an:'stamp'});
   A(sc,`<g transform="scale(.8)">${check(TEAL)}</g>`,{x:520,y:400,at:26.75,an:'stamp'});
   [[140,420],[560,170],[980,200],[940,780]].forEach(([x,y],i)=>A(sc,star(18,GLD),{x,y,at:26.3+i*.07,an:'pop',spin:120}));
