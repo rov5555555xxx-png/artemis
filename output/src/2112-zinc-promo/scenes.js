@@ -158,8 +158,8 @@ scene({s:8.46,e:11.5,tr:'slide',cam:[[8.46,1,540,500],[11.5,1.03,540,490]],
  build(sc){
   // energetic cheering crowd: 2 rows, jumping, shouting
   const SK=['#F2C29B','#E6B48A','#D9A273','#F5D0B0','#EDBB90','#F2C29B','#DDA678'];const HR=['#1F1A1E','#3A2A22','#1F1A1E','#2B211C','#1F1A1E','#4A3226','#1F1A1E'];
-  const CR=[[200,640,.6,'#2BB3A3',0],[410,630,.6,'#E5483A',1],[670,630,.6,'#F6C343',0],[880,640,.6,'#3CB371',1],
-            [300,800,.76,'#3C8DDE',0],[540,812,.84,'#E58C3A',1],[780,800,.76,'#6C5CE7',0]];
+  const CR=[[400,640,.64,'#E5483A',1],[680,640,.64,'#F6C343',0],
+            [260,805,.8,'#3C8DDE',0],[540,815,.86,'#E58C3A',1],[820,805,.8,'#6C5CE7',0]];
   CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,skin:SK[i],hair:HR[i],hs:i%3,style:i%2?'B':'BD',mood:'cool',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
    u.fn=(it,t)=>{const j=Math.abs(Math.sin(t*7+i*1.3));it.Y=y-j*(i<4?26:36);it.R=Math.sin(t*7+i)*4}});
   // speech bubbles
