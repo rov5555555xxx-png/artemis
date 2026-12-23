@@ -77,15 +77,17 @@ function yearBanner(){return `<g ${SH}><path d="M-380 -80H380L340 0L380 80H-380L
  <text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="96" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke">ช็อปส่งท้ายปี</text></g>`}
 function giftBox(c){return `<g ${SH}><rect x="-70" y="-40" width="140" height="110" rx="10" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-84" y="-70" width="168" height="40" rx="8" fill="${c}" stroke="${INK}" stroke-width="6"/><rect x="-14" y="-70" width="28" height="140" fill="${GLD}" stroke="${INK}" stroke-width="5"/><path d="M0 -70C-30 -110 -66 -96 -50 -76C-40 -66 -16 -70 0 -70C16 -70 40 -66 50 -76C66 -96 30 -110 0 -70Z" fill="${GLD}" stroke="${INK}" stroke-width="5"/></g>`}
 
-// ===================== S1 0–5.36 two REAL screenshots as-is, inside the safe frame, arrow at 183.20 =====================
+// ===================== S1 0–5.36 option 3: left card grey, right card gold glow, gold >> between, ring on 183.20 =====================
 scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
  caps:[{at:-1,out:3.2,html:`กดวันนี้ ${hy('รับคูปอง!')}`,cls:'big'},{at:3.26,out:4.2,html:`ซิงค์ ${hy('iCAP')}`,cls:'big'},{at:4.24,html:`ตัวใหม่ของ <span class="hy">INZENT</span>`}],
  build(sc){
-  const Y=430;
-  A(sc,photo('c229.jpg',CW,CH,14),{x:330,y:Y,at:-1});
-  A(sc,photo('c183.jpg',CW,CH,14),{x:750,y:Y,at:-1});
-  const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:750+priceOff[0],y:Y+priceOff[1]+4,at:-1});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
-  const ar=A(sc,`<path d="M0 -130V-18M-40 -56L0 -12L40 -56" stroke="${RED}" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px #fff)"/>`,{x:750+priceOff[0]+10,y:Y+priceOff[1]-34,at:-1});ar.fn=(it,t)=>{it.Y=Y+priceOff[1]-36-Math.abs(Math.sin(t*5))*16};
+  const Y=430,LX=330,RX=750,PX=priceOff[0],PY=Y+priceOff[1]+4;
+  A(sc,`<g style="filter:grayscale(1) brightness(.8)">${photo('c229.jpg',CW,CH,14)}</g>`,{x:LX,y:Y,at:-1});
+  A(sc,`<rect x="${-CW/2-18}" y="${-CH/2-18}" width="${CW+36}" height="${CH+36}" rx="30" fill="none" stroke="${GLD}" stroke-width="10" style="filter:drop-shadow(0 0 18px rgba(246,195,67,.9))"/>`,{x:RX,y:Y,at:-1,pulse:6});
+  A(sc,photo('c183.jpg',CW,CH,14),{x:RX,y:Y,at:-1});
+  const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:RX+PX,y:PY,at:-1});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
+  A(sc,`<ellipse rx="${100*CW/400}" ry="${40*CW/400}" fill="none" stroke="#C9CED8" stroke-width="8" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:-1});
+  const ar=A(sc,`<path d="M-34 -44L14 0L-34 44" stroke="${GLD}" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -44L44 0L-4 44" stroke="${GLD}" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`,{x:540,y:Y,at:-1});ar.fn=(it,t)=>{it.X=535+Math.sin(t*6)*8};
   FLASH.push(1.52);
  }});
 
