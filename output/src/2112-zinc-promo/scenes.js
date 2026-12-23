@@ -46,6 +46,7 @@ function pao(o){o=o||{};const c=o.c||'#2BB3A3',sk=o.skin||'#F2C29B',hr=o.hair||'
  s+=`<g class="fc">${paoFace(o.mood||'happy')}</g><ellipse cx="-36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/><ellipse cx="36" cy="-258" rx="10" ry="6" fill="#F29A8E" opacity=".6"/>`;
  return s+'</g>'}
 function paoFace(m){const K=`stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"`;
+ if(m==='yay')return `<path d="M-40 -284Q-27 -304 -14 -284M14 -284Q27 -304 40 -284" ${K} stroke-width="7"/><path d="M-30 -262H30Q28 -214 0 -212Q-28 -214 -30 -262Z" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -258H24V-250H-24Z" fill="#fff"/><ellipse cx="0" cy="-224" rx="16" ry="9" fill="#FF6B7A"/>`;
  if(m==='love')return `${heartEye(-26)}${heartEye(26)}<path d="M-18 -252Q0 -230 18 -252Z" fill="#7A2E2E" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
  if(m==='wow')return `<circle cx="-26" cy="-290" r="9" fill="${INK}"/><circle cx="26" cy="-290" r="9" fill="${INK}"/><path d="M-38 -312L-14 -316M14 -316L38 -312" ${K}/><ellipse cx="0" cy="-248" rx="11" ry="14" fill="#7A2E2E" stroke="${INK}" stroke-width="4"/>`;
  if(m==='sad')return `<circle cx="-26" cy="-288" r="7" fill="${INK}"/><circle cx="26" cy="-288" r="7" fill="${INK}"/><path d="M-38 -306L-14 -314M14 -314L38 -306" ${K}/><path d="M-16 -244Q0 -258 16 -244" ${K}/><path d="M46 -300q6 14 0 20q-6 -6 0 -20z" fill="#7FD6FF" stroke="${INK}" stroke-width="3"/>`;
@@ -87,8 +88,7 @@ scene({s:0,e:5.36,cam:[[0,1,540,540],[5.36,1,540,540]],
   A(sc,`<rect x="${-CW/2-18}" y="${-CH/2-18}" width="${CW+36}" height="${CH+36}" rx="30" fill="none" stroke="${GLD}" stroke-width="10" style="filter:drop-shadow(0 0 18px rgba(246,195,67,.9))"/>`,{x:RX,y:Y,at:T3,an:'fade',pulse:6});
   A(sc,photo('c183.jpg',CW,CH,14),{x:RX,y:Y,at:-1});
   const rg=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:RX+PX,y:PY,at:1.45,an:'pop'});rg.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
-  A(sc,`<ellipse rx="${100*CW/400}" ry="${40*CW/400}" fill="none" stroke="#C9CED8" stroke-width="8" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:T3,an:'fade'});
-  const lr=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:-1,out:T3});lr.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
+  const lr=A(sc,`<ellipse rx="${104*CW/400}" ry="${42*CW/400}" fill="none" stroke="${RED}" stroke-width="10" transform="rotate(-3)"/>`,{x:LX+PX,y:PY,at:-1,out:1.45});lr.fn=(it,t)=>{it.S=1+0.05*Math.sin(t*7)};
   A(sc,`<g style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M-100 0H70M40 -34L78 0L40 34" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-100 0H70M40 -34L78 0L40 34" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x:(LX+RX)/2+PX-8,y:PY,at:0.9,an:'pop',out:T3});
   const dn=A(sc,`<g style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M0 -70V20" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -70V20" stroke="${RED}" stroke-width="18" stroke-linecap="round"/><path d="M-40 -10L0 34L40 -10" stroke="${RED}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x:RX+PX,y:PY-90,at:T3,an:'pop'});dn.fn=(it,t)=>{it.Y=PY-90+Math.abs(Math.sin(t*5))*-14};
   const lb=A(sc,chip('ลดลง!',RED,'#fff',36),{x:RX+PX,y:PY-190,at:T3,an:'pop'});lb.fn=(it,t)=>{it.Y=PY-190+Math.abs(Math.sin(t*5))*-14};
@@ -110,14 +110,26 @@ scene({s:5.36,e:8.46,tr:'iris',cam:[[5.36,1,540,500],[7.5,1,540,500],[8.0,1.04,5
   FLASH.push(7.6);
  }});
 
-// ===================== S3 8.46–11.50 lots of guys love it → updated from the previous one =====================
+// ===================== S3 8.46–11.50 crowd of 7 guys jump & shout (yay face, bubbles, confetti) → updated from the previous one =====================
 scene({s:8.46,e:11.5,tr:'slide',cam:[[8.46,1,540,500],[11.5,1.03,540,490]],
  caps:[{at:8.5,out:10.06,html:`${hy('ผู้ชาย')}หลายคนชอบมาก`},{at:10.1,html:`<span class="hy">อัปเดต</span>จากตัวก่อน`,cls:'big'}],
  build(sc){
-  const G3=[[260,'#3C8DDE',0],[540,'#E58C3A',1],[820,'#6C5CE7',0]];
-  G3.forEach(([x,c,gl],i)=>{const u=A(sc,pao({c,glasses:gl,mood:'love',pose:'cheer'}),{x,y:780,s:i==1?.95:.82,at:8.5+i*.1,an:'up',out:10.05});u.fn=(it,t)=>{it.Y=780-Math.abs(Math.sin(t*5+i))*14}});
-  for(let i=0;i<9;i++){const t0=8.7+i*0.15,x=180+((i*137)%720);const h=A(sc,lheart(.5+(i%3)*.15),{x,y:520,at:t0,an:'pop',out:10.05});h.fn=(it,t)=>{const d=t-t0;it.Y=520-d*160;it.X=x+Math.sin(t*3+i)*18}}
-  A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${GLD}" stroke="${INK}" stroke-width="8" paint-order="stroke">ชอบมาก!</text>`,{x:540,y:220,at:8.9,an:'stamp',out:10.05,r:-4});
+  // energetic cheering crowd: 2 rows, jumping, shouting
+  const SK=['#F2C29B','#E0A878','#C98B5E','#F5D0B0','#D9A273','#EBB88C','#B97E52'];
+  const CR=[[200,640,.6,'#2BB3A3',0],[410,630,.6,'#E5483A',1],[670,630,.6,'#F6C343',0],[880,640,.6,'#3CB371',1],
+            [300,800,.76,'#3C8DDE',0],[540,812,.84,'#E58C3A',1],[780,800,.76,'#6C5CE7',0]];
+  CR.forEach(([x,y,sc0,c,gl],i)=>{const u=A(sc,pao({c,glasses:gl,skin:SK[i],mood:'yay',pose:'cheer'}),{x,y,s:sc0,at:8.48+i*.05,an:'up',out:10.05});
+   u.fn=(it,t)=>{const j=Math.abs(Math.sin(t*7+i*1.3));it.Y=y-j*(i<4?26:36);it.R=Math.sin(t*7+i)*4}});
+  // shout lines around heads of front row
+  [[300,500],[540,470],[780,500]].forEach(([x,y],i)=>{const l=A(sc,`<g stroke="${GLD}" stroke-width="8" stroke-linecap="round"><path d="M-70 -20L-96 -40M-74 10L-104 10M70 -20L96 -40M74 10L104 10"/></g>`,{x,y,at:8.7+i*.08,an:'pop',out:10.05});l.fn=(it,t)=>{it.S=1+0.15*Math.abs(Math.sin(t*14+i))}});
+  // speech bubbles
+  const bub=(t,w)=>`<g ${SH}><rect x="${-w/2}" y="-46" width="${w}" height="92" rx="46" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M-16 40L-4 74L16 42" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-20 38H18" stroke="#fff" stroke-width="9"/><text y="18" text-anchor="middle" font-family="K" font-weight="900" font-size="54" fill="${RED}">${t}</text></g>`;
+  [['เย้!!',200,230,250,8.62,-8],['ชอบมาก!',290,540,180,8.85,3],['ใช่เลย!',260,850,250,9.1,8]].forEach(([t,w,x,y,t0,r],i)=>{const b=A(sc,bub(t,w),{x,y,at:t0,an:'stamp',r,out:10.05});b.fn=(it,t)=>{it.S=1+0.06*Math.abs(Math.sin(t*9+i))}});
+  // confetti burst
+  const CC=[GLD,RED,'#5EE0C8','#FF5A7A','#6C5CE7','#fff'];
+  for(let i=0;i<34;i++){const x0=120+((i*197)%840),t0=8.55+(i%9)*0.05,vy=140+(i*53)%160,sp=(i%2?1:-1)*(200+(i*37)%300);
+   const cf=A(sc,`<rect x="-9" y="-5" width="18" height="10" rx="2" fill="${CC[i%6]}"/>`,{x:x0,y:80,at:t0,an:'fade',out:10.05});
+   cf.fn=(it,t)=>{const d=t-t0;it.Y=80+d*vy+d*d*60;it.X=x0+Math.sin(t*4+i)*30;it.R=d*sp}}
   // update: old capsule → loading bar → real iCAP capsule photo
   A(sc,capsulePlain(),{x:240,y:460,at:10.08,an:'left'});
   A(sc,chip('ตัวก่อน','#6B7385','#fff',30),{x:240,y:640,at:10.15,an:'pop'});
