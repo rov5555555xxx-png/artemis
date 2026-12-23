@@ -174,11 +174,13 @@ scene({s:17.66,e:22.58,tr:'iris',cam:[[17.66,1,540,500],[20.2,1,540,500],[20.5,1
   // the user's real screenshots: 229 card, then 183.20 card with an arrow
   const L=A(sc,photo('c229.jpg',CW,CH,14),{x:330,y:430,at:20.25,an:'left'});L.fn=(it,t)=>{it.O=1-0.25*cl((t-21.0)/0.4)};
   ring(sc,330+priceOff[0],430+priceOff[1]+4,96,38,20.5,-3);
-  const R=A(sc,photo('c1xx.jpg',CW,CH,14),{x:750,y:430,at:20.85,an:'right'});
+  const R=A(sc,photo('c183.jpg',CW,CH,14),{x:750,y:430,at:20.85,an:'right'});
   A(sc,`<path d="M-90 30Q0 -60 90 30" stroke="${GLD}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M90 30l-44 -4M90 30l-10 -42" stroke="${GLD}" stroke-width="14" stroke-linecap="round"/>`,{x:540,y:200,at:21.0,an:'pop'});
   ring(sc,750+priceOff[0],430+priceOff[1]+4,100,40,21.25,-3);
   arrowTo(sc,750+priceOff[0]+10,430+priceOff[1]-36,21.3,0,null,110);
   A(sc,chip('ถูกกว่า!',RED,'#fff',30),{x:830,y:175,at:21.55,an:'stamp',pulse:8,r:6});
+  A(sc,`<g style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))"><rect x="-92" y="-40" width="184" height="80" rx="20" fill="${GLD}" stroke="${INK}" stroke-width="6"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="56" fill="${INK}">฿ ???</text></g>`,{x:750+priceOff[0]+22,y:430+priceOff[1]+4,at:20.85,r:-4});
+  A(sc,chip('กดดูราคาของคุณในตะกร้า',RED,'#fff',28),{x:540,y:768,at:21.3,an:'pop'});
  }});
 
 // ===================== S7 22.58–25.14 coupon runs out → price can bounce up to 209 =====================
