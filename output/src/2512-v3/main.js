@@ -166,7 +166,7 @@ window.draw3d=function(t){
   hero.arm(0,V(-.82,.95,.55),{dir:V(.5,.4,.6).normalize()});hero.arm(1,V(.82,.95,.6),{dir:V(-.5,.4,.6).normalize()});
   const o=eOC(lt/1.4);setCam(lerp(-1.3,.25,o),1.35,lerp(6.2,6.6,o),0,1.98,0)}
  else if(i===2){hero.face(t<4.9?'talk':'happy',t);const e=eOB(P(t,3.44,.4));
-  show(photo1,0,1.3,.95);photo1.scale.setScalar(.5+.5*e);photo1.rotation.set(0,sw*.08,Math.sin(t*2)*.02);hold(hero,1.0,.95,.63);
+  show(photo1,0,1.5,.95);photo1.scale.setScalar(.5+.5*e);photo1.rotation.set(0,sw*.08,Math.sin(t*2)*.02);hold(hero,1.15,.95,.63);
   const o=eOC(lt/1.9);setCam(lerp(.9,0,o),2.05,lerp(6.3,7.0,o),0,1.86,0)}
  else if(i===3){hero.face('happy',t);const h1=.35*eOC(P(t,5.55,.6)),h2=1.15*eOC(P(t,5.8,.8));
   hero.arm(0,V(-.95,2.25+Math.sin(t*8)*.06,.45),{thumb:true,dir:V(0,1,0)});hero.arm(1,V(.95,2.25+Math.sin(t*8+2)*.06,.45),{thumb:true,dir:V(0,1,0)});
@@ -192,7 +192,7 @@ window.draw3d=function(t){
   drawPhone(P(t,11.96,.4),P(t,12.6,.35));
   let tx=0,ty=1.78,d=7.2;ty=lerp(ty,1.35,toP);d=lerp(d,4.6,toP);ty=lerp(ty,1.05,toB);d=lerp(d,4.9,toB);setCam(0,ty+.22,d,tx,ty,0)}
  else if(i===7){const up=t>=15.26;hero.face(t<14.24?'confident':'shock',t);
-  show(cardP,0,1.5,.92);cardP.rotation.set(-.03,sw*.06,t>14.24?Math.sin(t*30)*.02*(1-cl(P(t,14.24,.5))):0);hold(hero,1.0,.92,.64);
+  show(cardP,0,1.62,.92);cardP.rotation.set(-.03,sw*.06,t>14.24?Math.sin(t*30)*.02*(1-cl(P(t,14.24,.5))):0);hold(hero,1.0,.92,.64);
   if(up){arrow.visible=true;const e=eOB(P(t,15.26,.45));arrow.scale.set(e,e,1)}
   const e=eIO(P(t,14.24,.3)),b=eIO(P(t,15.26,.4));setCam(0,2.0,lerp(lerp(7.0,6.2,e),7.6,b),0,lerp(1.78,1.95,b),0)}
  else if(i===8){[pB,pC].forEach(c=>{c.g.visible=true;c.pose(t)});

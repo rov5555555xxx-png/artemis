@@ -22,7 +22,6 @@ const MID=1125,RED='#E5484D',Y='#FFD400',INK='#16171B';
 function label(t){const L=(a,b,s,fs,bg,fg,w,y)=>t>=a&&t<b?pop(720,y||MID,P(t,a,.22),pill(s,fs,bg,fg,w),-2):'';
  return L(.0001,2.04,'',1,'none','none',0)
  +(t<2.04?`<g transform="translate(720 640) scale(${1+.06*Math.max(0,Math.sin(P(t,.86,.3)*3.14))*(t>.86&&t<1.16?1:0)}) rotate(-2)">${pill('฿158.09',118,Y,INK,540)}</g>`:'')
- +L(2.26,3.44,'ตัวใหม่! INZENT',76,RED,'#fff',660)
  +L(4.3,5.36,'⏱ อยู่ได้นาน 6 ชม.',72,'#2A5BC0','#fff',760)
  +L(6.04,6.84,'✓ ดูดซึมดีกว่า',72,'#1E9E60','#fff',600)
  +L(8.2,8.62,'เต็มที่!',100,RED,'#fff',460)
