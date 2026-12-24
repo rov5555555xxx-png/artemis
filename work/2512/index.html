@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
+#st{position:relative;width:1440px;height:1440px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3A3222 0%,#1A1710 45%,#070503 100%)}
+svg{position:absolute;left:0;top:0}
+#sub{position:absolute;left:0;right:0;top:1160px;text-align:center;font-family:K;font-weight:900;color:#fff;font-size:80px;line-height:1.3;white-space:nowrap;text-shadow:0 6px 0 rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.8)}
+#sub span.w{display:inline-block;border-radius:18px;padding:0 20px 4px;margin:0 10px;text-shadow:none}
+#sub .g{color:#141006;background:linear-gradient(180deg,#FFE29A,#E9B949);box-shadow:0 7px 0 #8A6A1E}
+#sub .r{color:#fff;background:#E5484D;box-shadow:0 7px 0 #8E1F23}
+#sub .in{display:inline-block}
+</style></head><body><div id="st"><svg id="s" width="1440" height="1440" viewBox="0 0 1440 1440"></svg><div id="sub"><span class="in"></span></div></div><script>
+const CAP=[[0,2.04,'คูปองส่วนลด [r:คริสต์มาส]'],[2.04,3.44,'[g:ซิงค์ดำ] ตัวใหม่'],[3.44,5.36,'อยู่ในร่างกาย [g:นานกว่า]'],[5.36,6.84,'[g:ดูดซึม] ได้ดีกว่าตัวทั่วไป'],[6.84,8.62,'ร่างกายเอาไปใช้ [g:เต็มที่]'],[8.62,10.88,'ซิงค์ทั่วไป [g:เทียบไม่ติด]'],[10.88,12.5,'คูปองช่วง [r:คริสต์มาส]'],[12.5,13.58,'ใครจะกด [r:รีบกดเลย]'],[13.58,15.26,'หลังจากนี้ [r:ไม่ใช่ราคานี้]'],[15.26,16.2,'ราคาจะ [r:ปรับขึ้น]'],[16.2,18.14,'คูปองแต่ละคน [g:ไม่เท่ากัน]'],[18.14,99,'กดดูก่อน [r:คูปองหมดเวลา]']];
+const cl=x=>Math.max(0,Math.min(1,x)),eOB=p=>{p=cl(p);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},eOC=p=>1-Math.pow(1-cl(p),3),eIO=p=>{p=cl(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+const P=(t,a,d)=>(t-a)/(d||0.3);
+function pop(x,y,p,inner,rot){if(p<=0)return '';return `<g transform="translate(${x} ${y}) scale(${eOB(p)}) rotate(${rot||0})">${inner}</g>`}
+function T(x,y,s,fs,fill,extra){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${fill||'#fff'}" ${extra||''}>${s}</text>`}
+function E(c,fs){return `<text text-anchor="middle" y="${fs*.36}" font-family="Noto Color Emoji" font-size="${fs}">${c}</text>`}
+function pill(s,fs,bg,fg,w){const h=fs*1.55;return `<rect x="${-w/2}" y="${-h/2+9}" width="${w}" height="${h}" rx="${h/2}" fill="#000" opacity=".55"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${bg}"/>`+T(0,fs*.36,s,fs,fg)}
+const GOLD='url(#gold)',RED='#E5484D',INK='#141006';
+function glow(x,y,r,o){return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gl)" opacity="${o||1}"/>`}
+/* whole products, upright */
+function bottle(x,by,h){const w=h*434/810;return `<ellipse cx="${x}" cy="${by-4}" rx="${w*.62}" ry="${h*.035}" fill="#000" opacity=".55"/><image href="bottle60.png" x="${x-w/2}" y="${by-h}" width="${w}" height="${h}"/>`}
+function box(x,by,h){const w=h*660/1048;return `<ellipse cx="${x}" cy="${by-4}" rx="${w*.6}" ry="${h*.03}" fill="#000" opacity=".55"/><image href="box.png" x="${x-w/2}" y="${by-h}" width="${w}" height="${h}"/>`}
+function strike(x,y,w,p){const k=eOC(p);return k>0?`<path d="M${x-w/2} ${y+10} L${x-w/2+w*k} ${y-14-10*0}" stroke="${RED}" stroke-width="15" stroke-linecap="round"/>`:''}
+function old(x,y,fs,p){return T(x,y,'฿259',fs,'#CFC6B0')+strike(x,y-fs*.34,fs*2.5,p)}
+function now(x,y,fs){return T(x,y,'฿158.09',fs,GOLD,`stroke="#3A2A05" stroke-width="${fs*.07}" paint-order="stroke" stroke-linejoin="round"`)}
+function badge(r){let p='';for(let i=0;i<28;i++){const a=i/28*6.283,q=i%2?r*.86:r;p+=`${(Math.cos(a)*q).toFixed(1)},${(Math.sin(a)*q).toFixed(1)} `}return `<polygon points="${p}" fill="${RED}" stroke="#FFD9A0" stroke-width="7"/>`+T(0,-r*.02,'-39%',r*.56)+T(0,r*.45,'ส่วนลด',r*.27)}
+function ticket(w,h,label){const x=-w/2,y=-h/2,n=h*.16;return `<path d="M${x} ${y}H${x+w}V${-n}A${n} ${n} 0 0 0 ${x+w} ${n}V${y+h}H${x}V${n}A${n} ${n} 0 0 0 ${x} ${-n}Z" transform="translate(0 12)" fill="#000" opacity=".5"/><path d="M${x} ${y}H${x+w}V${-n}A${n} ${n} 0 0 0 ${x+w} ${n}V${y+h}H${x}V${n}A${n} ${n} 0 0 0 ${x} ${-n}Z" fill="#C8252D" stroke="${'#FFE29A'}" stroke-width="7"/><path d="M${x+50} ${y+20}V${y+h-20}M${x+w-50} ${y+20}V${y+h-20}" stroke="#FFE29A" stroke-width="5" stroke-dasharray="12 12"/>`+T(0,h*.14,label,h*.44,'#fff')}
+function mini(t,y){return `<g transform="translate(720 ${y||1070})"><rect x="-270" y="-55" width="540" height="112" rx="56" fill="#120E07" stroke="#E9B949" stroke-width="5"/>${T(-135,20,'฿259',54,'#B9B09A')}${strike(-135,2,140,1)}${T(105,25,'฿158.09',72,GOLD)}</g>`}
+function note(y){return T(720,y,'*ราคาตามคูปองของแต่ละคน',34,'#B9B09A')}
+function check(r){return `<circle r="${r}" fill="#2FBF71" stroke="#fff" stroke-width="7"/><path d="M${-r*.42} 0L${-r*.1} ${r*.32}L${r*.45} ${-r*.32}" stroke="#fff" stroke-width="${r*.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+const SC=[0,2.04,3.44,5.36,6.84,8.62,10.88,13.58,16.2,18.14];
+function scene(i,t,lt){let s='';const bob=Math.sin(t*2.4)*8;
+if(i===0){s+=glow(720,560,520)+bottle(720,815,480);
+ s+=`<g transform="translate(720 230) rotate(${Math.sin(t*3)*1.5})">${ticket(880,170,'คูปองคริสต์มาส')}</g>`;s+=`<g transform="translate(1150 160) rotate(14)">${E('🎄',120)}</g>`;
+ s+=old(720,900,82,P(t,0.2,0.3))+now(720,1085,200);
+ s+=pop(1120,590+bob,P(t,0.86),badge(140),8);s+=pop(300,590,P(t,1.32),E('🎁',200),-10)}
+if(i===1){s+=glow(720,600,560)+`<g transform="translate(${-(1-eOC(lt/.35))*300} 0)">${box(565,960,700)}</g>`+`<g transform="translate(${(1-eOC(lt/.35))*300} 0)">${bottle(940,975,660)}</g>`;
+ s+=pop(720,205,P(t,2.26),pill('ตัวใหม่!',80,RED,'#fff',420),-4);s+=pop(1180,300,P(t,3.0),pill('INZENT',52,GOLD,INK,300),6)+mini(t,1070)}
+if(i===2){s+=glow(720,600,520);const cx=720,cy=610,r=420,pr=eIO(P(t,3.5,1.6));const L=2*Math.PI*r;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#4A3F25" stroke-width="30"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFD76A" stroke-width="30" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-pr*0.75)}" transform="rotate(-90 ${cx} ${cy})"/>`+bottle(720,950,660);
+ s+=pop(1150,330,P(t,4.3),E('⏰',190),Math.sin(t*18)*8);s+=pop(1140,820,P(t,4.78),`<circle r="140" fill="${GOLD}" stroke="#FFF1C4" stroke-width="7"/>`+T(0,30,'6 ชม.',84,INK)+T(0,80,'ค่อยๆ ปล่อย',34,INK),-6)+mini(t,1070)}
+if(i===3){const h1=260*eOC(P(t,5.45,0.7)),h2=640*eOC(P(t,5.75,0.9));
+ const bar=(x,h,f,l,lf)=>`<rect x="${x-140}" y="${900-h}" width="280" height="${h}" rx="30" fill="${f}"/>`+T(x,975,l,58,lf);
+ s+=`<path d="M250 902H1190" stroke="#8A6A1E" stroke-width="8" stroke-linecap="round"/>`+bar(470,h1,'#8D877A','ทั่วไป','#CFC6B0')+bar(970,h2,GOLD,'ตัวนี้','#FFE29A');
+ for(let k=0;k<6;k++){const y=900-((t*380+k*105)%Math.max(100,h2));if(h2>100)s+=`<circle cx="${890+(k%3)*80}" cy="${y}" r="14" fill="#fff" opacity=".75"/>`}
+ s+=pop(970,200,P(t,6.04),check(80));s+=pop(440,330,P(t,5.9),pill('ดูดซึมดีกว่า',60,'#fff',INK,440),-5)+mini(t,1070)}
+if(i===4){const f=eIO(P(t,7.36,0.9));const body=`<circle cx="720" cy="300" r="105"/><path d="M545 440 Q720 390 895 440 Q960 460 955 560 L925 720 Q900 750 875 720 L865 610 L850 940 Q815 975 775 940 L740 760 H700 L665 940 Q625 975 590 940 L575 610 L565 720 Q540 750 515 720 L485 560 Q480 460 545 440Z"/>`;
+ s+=glow(720,600,520,0.5+f*0.5)+`<defs><clipPath id="bd">${body}</clipPath></defs><g fill="#3B3528">${body}</g><rect x="440" y="${980-800*f}" width="560" height="${800*f}" fill="${GOLD}" clip-path="url(#bd)"/><g fill="none" stroke="#FFE29A" stroke-width="7">${body}</g>`;
+ for(let k=0;k<22;k++){const ph=(t*1.1+k*.137)%1;const sx=220+(k%2)*1000;s+=`<circle cx="${sx+(720-sx)*ph+Math.sin(k)*40}" cy="${250+(k%5)*120+(560-(250+(k%5)*120))*ph}" r="${15*(1-ph*.4)}" fill="#F4F1EA" stroke="#8A8578" stroke-width="3" opacity="${(1-ph*ph).toFixed(2)}"/>`}
+ s+=pop(1150,800,P(t,8.2),pill('เต็มที่!',76,RED,'#fff',360),-8)+mini(t,1070)}
+if(i===5){const X=h=>240+h*124,Y=v=>880-v*560;const k=eOC(P(t,8.75,1.35));
+ s+=`<rect x="130" y="150" width="1180" height="860" rx="50" fill="#0F0C07" opacity=".8" stroke="#8A6A1E" stroke-width="4"/><path d="M240 250V880H1290" stroke="#6E6650" stroke-width="7" fill="none"/>`;
+ [0,2,4,6,8].forEach(h=>s+=T(X(h),945,h+' ชม.',40,h===6?'#FFD76A':'#8D877A'));
+ s+=`<defs><clipPath id="gc"><rect x="230" y="150" width="${20+1070*k}" height="760"/></clipPath></defs><g clip-path="url(#gc)" fill="none" stroke-linecap="round"><path d="M${X(0)} ${Y(0)}C${X(.8)} ${Y(.2)} ${X(1.2)} ${Y(.92)} ${X(2.2)} ${Y(.92)}C${X(3.4)} ${Y(.9)} ${X(3.6)} ${Y(.2)} ${X(5)} ${Y(.1)}L${X(8)} ${Y(.04)}" stroke="#9A9488" stroke-width="15"/><path d="M${X(0)} ${Y(0)}C${X(.5)} ${Y(.1)} ${X(.9)} ${Y(.76)} ${X(1.8)} ${Y(.78)}L${X(6)} ${Y(.78)}C${X(6.9)} ${Y(.77)} ${X(7.2)} ${Y(.5)} ${X(8)} ${Y(.42)}" stroke="#FFD76A" stroke-width="24"/></g>`;
+ s+=`<path d="M${X(6)} ${Y(.78)}V880" stroke="#FFD76A" stroke-width="5" stroke-dasharray="14 14" opacity="${cl(P(t,9.6))}"/>`;
+ s+=pop(760,330,P(t,9.0),pill('ตัวนี้ นาน 6 ชม.',52,GOLD,INK,480));s+=pop(1010,740,P(t,9.4),pill('ซิงค์ทั่วไป',44,'#9A9488',INK,320));s+=pop(720,1070,P(t,10.24),pill('เทียบไม่ติด!',84,RED,'#fff',600),-4)}
+if(i===6){s+=glow(720,560,540);s+=`<g transform="translate(720 235)">${pop(0,0,P(t,10.9,.35),ticket(820,165,'คูปองคริสต์มาส'),Math.sin(t*4)*1.5)}</g>`;
+ s+=bottle(330,850,500);s+=pop(940,480,P(t,11.1),old(0,0,130,P(t,11.45,.3)));
+ s+=pop(940,680,P(t,11.96,.35),now(0,0,180));s+=pop(1200,360,P(t,12.2),badge(115),10);
+ if(t>=12.5){const pr=t>13.0&&t<13.2?0.93:1+0.03*Math.sin(t*12);s+=pop(720,975,P(t,12.6),`<g transform="scale(${pr})">${pill('รีบกดเลย!',90,GOLD,INK,620)}</g>`);s+=pop(1010+(1-eOC(P(t,12.86,.2)))*150,1040,P(t,12.86,.2),E('👆',150),-25)}
+ else s+=pop(720,975,P(t,11.96),pill('ลดเหลือ',64,RED,'#fff',380))}
+if(i===7){s+=glow(720,560,500);const up=eIO(P(t,15.26,.5));
+ if(t<15.26){s+=`<g transform="translate(720 560)">${pop(0,0,P(t,13.62),`<rect x="-470" y="-270" width="940" height="540" rx="50" fill="#120E07" stroke="#E9B949" stroke-width="7"/>`+T(0,-140,'ราคานี้',76,'#FFE29A')+now(0,100,210))}</g>`;
+   s+=pop(1140,240,P(t,13.9),E('⏳',190),Math.sin(t*9)*10);if(t>=14.24)s+=pop(720,900,P(t,14.24,.25),pill('หลังจากนี้ ไม่ใช่ราคานี้',62,RED,'#fff',860),-4)}
+ else{for(let k=0;k<4;k++){const h=(150+k*150)*eOC(P(t,15.26+k*.1,.3));s+=`<rect x="${300+k*230}" y="${930-h}" width="150" height="${h}" rx="22" fill="${k===3?RED:'#8A6A1E'}"/>`}
+   s+=`<path d="M300 700 L560 560 L760 600 L1090 240" fill="none" stroke="#FF6B6F" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="${1200*(1-up)}"/>`+pop(1100,230,P(t,15.7,.2),`<path d="M-70 -10L50 -70L60 65Z" fill="#FF6B6F"/>`);
+   s+=pop(480,300,P(t,15.54),pill('ราคาขึ้น!',86,RED,'#fff',460),-6)}}
+if(i===8){const who=[['👩',300,16.4],['🧔',720,16.95],['👨‍🦳',1140,17.26]];
+ who.forEach(([e,x,a],k)=>{s+=pop(x,790,P(t,16.25+k*.12),`<circle r="130" fill="#2A2415" stroke="#E9B949" stroke-width="6"/>`+E(e,170));
+   s+=pop(x,420+Math.sin(t*4+k*2)*14,P(t,a),ticket(340,230,'฿ ?'),(k-1)*6)});
+ s+=pop(510,420,P(t,17.64,.2),`<circle r="62" fill="#fff"/>`+T(0,30,'≠',100,RED));s+=pop(930,420,P(t,17.76,.2),`<circle r="62" fill="#fff"/>`+T(0,30,'≠',100,RED));
+ s+=T(720,1040,'ราคาของคุณอาจต่างจากคนอื่น',46,'#CFC6B0')}
+if(i===9){s+=glow(720,520,560)+box(560,730,540)+bottle(900,740,500);s+=old(380,865,76,1)+now(850,890,160);
+ s+=pop(1185,300+bob,P(t,18.2),badge(115),10);s+=pop(250,300,P(t,18.96),E('⏳',180),Math.sin(t*9)*12);
+ if(t>=18.42){const pr=1+0.05*Math.sin(t*11);s+=pop(720,1010,P(t,18.42),`<g transform="scale(${pr})">${pill('กดตะกร้าเลย',80,GOLD,INK,640)}</g>`);s+=`<g transform="translate(1110 ${990+Math.sin(t*9)*16})">${E('👈',140)}</g>`}
+ s+=note(1120)}
+return s}
+const sub=document.querySelector('#sub .in'),S=document.getElementById('s');let cur=-1,fit=1;
+window.render=function(t){
+ let si=0;for(let i=0;i<SC.length;i++)if(t>=SC[i])si=i;const lt=t-SC[si];const cx=720,cy=580;
+ let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".62"/><stop offset=".45" stop-color="#E9B949" stop-opacity=".2"/><stop offset="1" stop-color="#E9B949" stop-opacity="0"/></radialGradient><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".55" stop-color="#FFD04D"/><stop offset="1" stop-color="#D89A22"/></linearGradient><linearGradient id="fl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9B949" stop-opacity="0"/><stop offset="1" stop-color="#E9B949" stop-opacity=".14"/></linearGradient></defs>`;
+ s+=`<rect x="0" y="820" width="1440" height="620" fill="url(#fl)"/>`;
+ for(let i=-8;i<=8;i++)s+=`<path d="M${cx+i*40} 820 L${cx+i*260} 1440" stroke="rgba(233,185,73,.08)" stroke-width="2"/>`;
+ for(let j=0;j<6;j++){const y=820+Math.pow((j+((t*0.25)%1))/6,2)*620;s+=`<path d="M0 ${y} H1440" stroke="rgba(233,185,73,.07)" stroke-width="2"/>`}
+ for(let i=0;i<10;i++){const a=i/10*6.283+t*0.12;s+=`<path d="M${cx} ${cy} L${cx+Math.cos(a-.06)*1100} ${cy+Math.sin(a-.06)*1100} L${cx+Math.cos(a+.06)*1100} ${cy+Math.sin(a+.06)*1100}Z" fill="#E9B949" opacity=".055"/>`}
+ for(let i=0;i<55;i++){const x=(i*733)%1440+Math.sin(t*1.5+i)*20,y=((i*397)+t*(40+(i%5)*18))%1440;s+=`<circle cx="${x}" cy="${y}" r="${2+i%4}" fill="${i%3?'#fff':'#F2C764'}" opacity="${.18+(i%5)*.09}"/>`}
+ const z=si===0?1:1.1-0.1*eOC(lt/.3);
+ s+=`<g opacity="${si===0?1:cl(lt/.14)}" transform="translate(720 600) scale(${z*(1+0.012*eOC(lt/3))}) translate(-720 -600)">${scene(si,t,lt)}</g>`;
+ const pu=si?Math.exp(-lt*9):0;if(pu>.02)s+=`<rect width="1440" height="1440" fill="#FFE7A8" opacity="${pu*.35}"/>`;
+ S.innerHTML=s;
+ let ci=0;for(let i=0;i<CAP.length;i++)if(t>=CAP[i][0])ci=i;
+ if(ci!==cur){sub.innerHTML=CAP[ci][2].replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>');cur=ci;sub.style.transform='';fit=Math.min(1,1320/sub.offsetWidth)}
+ sub.style.transform=`scale(${fit*(ci===0?1:0.9+0.1*eOB((t-CAP[ci][0])/.25))})`;
+};
+</script></body></html>
