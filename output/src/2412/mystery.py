@@ -34,10 +34,10 @@ svg=f"""<meta charset="utf-8"><style>{f}body{{margin:0;width:1440px;height:1440p
 <radialGradient id="gl"><stop offset="0" stop-color="#FFE08A" stop-opacity=".75"/><stop offset=".55" stop-color="#FFD050" stop-opacity=".28"/><stop offset="1" stop-color="#FFD050" stop-opacity="0"/></radialGradient></defs>
 <rect width="1440" height="1440" fill="url(#bg)"/><ellipse cx="720" cy="1055" rx="420" ry="460" fill="url(#gl)"/>{small}
 <ellipse cx="720" cy="1376" rx="240" ry="26" fill="#000" opacity=".5"/>
-<g fill="#0B0E1C" stroke="#FFC531" stroke-width="11" stroke-linejoin="round">
-<path d="M612 790Q612 768 634 768H806Q828 768 828 790V828Q828 840 816 846V878Q816 890 828 894C892 918 932 958 932 1028V1318Q932 1368 882 1368H558Q508 1368 508 1318V1028C508 958 548 918 612 894Q624 890 624 878V846Q612 840 612 828Z"/></g>
-<path d="M624 846H816" stroke="#FFC531" stroke-width="9"/>
-<text x="720" y="1235" text-anchor="middle" font-size="330" fill="#FFC531">?</text>
+<defs><filter id="sil" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d0"/><feGaussianBlur in="d0" stdDeviation="3"/><feComponentTransfer result="d"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer><feFlood flood-color="#FFC531"/><feComposite in2="d" operator="in" result="rim"/><feFlood flood-color="#0B0E1C"/><feComposite in2="SourceAlpha" operator="in" result="body"/><feMerge><feMergeNode in="rim"/><feMergeNode in="body"/></feMerge></filter><clipPath id="cap"><rect x="540" y="700" width="360" height="107"/></clipPath></defs>
+<image href="file://{W}/mg.png" x="534" y="710" width="372" height="752" filter="url(#sil)" transform="translate(720 755) scale(.83) translate(-720 -710)"/>
+<g transform="translate(720 755) scale(.83) translate(-720 -710)"><image href="file://{W}/mg.png" x="534" y="710" width="372" height="752" clip-path="url(#cap)" style="filter:grayscale(1) brightness(.75)"/></g>
+<text x="720" y="1230" text-anchor="middle" font-size="290" fill="#FFC531">?</text>
 <text x="720" y="450" text-anchor="middle" font-size="104" fill="#fff" style="filter:drop-shadow(0 8px 0 #0A0D1E)">แมกนีเซียมมี 10 กว่าฟอร์ม</text>
 <g transform="translate(720 603) rotate(-2)"><rect x="-550" y="-92" width="1100" height="200" rx="36" fill="#B98A12"/><rect x="-550" y="-104" width="1100" height="200" rx="36" fill="#FFC531"/><text y="46" text-anchor="middle" font-size="136" fill="#1B2142">เลือกฟอร์มไหนดี?</text></g>
 </svg>"""
