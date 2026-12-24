@@ -203,6 +203,6 @@ window.draw3d=function(t){
   setCam(Math.sin(lt*.7)*.35,2.05,lerp(7.9,7.5,eOC(lt/1.9)),0,1.5,0)}
  else{hero.face('happy',t);show(phone,0,1.33+Math.sin(t*3)*.012,.86);phone.scale.setScalar(1.14);phone.rotation.set(-.04,sw*.05,0);hold(hero,.7,1.02,.66);
   drawPhone(P(t,18.2,.3),P(t,18.42,.3));const e=eOC(lt/2);setCam(0,2.05,lerp(7.6,7.0,e),0,1.72,0)}
- cam.zoom=.9;cam.setViewOffset(1440,1440,0,70,1440,1440);cam.updateProjectionMatrix();if(i===0||i===1||i===2||i===6||i===7||i===9){[phone,cardP,photo1,bottleP,boxP,arrow].forEach(o=>o.visible=false);rest(hero,0);rest(hero,1)}
+ cam.zoom=i===5?.86:.9;cam.setViewOffset(1440,1440,0,i===5?-215:70,1440,1440);cam.updateProjectionMatrix();if(i===0||i===1||i===2||i===6||i===7||i===9){[phone,cardP,photo1,bottleP,boxP,arrow].forEach(o=>o.visible=false);rest(hero,0);rest(hero,1)}
  renderer.render(scene,cam);
 };
