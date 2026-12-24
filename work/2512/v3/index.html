@@ -44,7 +44,6 @@ function label(t){const L=(a,b,s,fs,bg,fg,w,y)=>t>=a&&t<b?pop(720,y||MID,P(t,a,.
  return L(4.3,5.36,'⏱ อยู่ได้นาน 6 ชม.',84,'#2A5BC0','#fff',880,1120)
  +L(6.04,6.84,'✓ ดูดซึมดีกว่า',72,'#1E9E60','#fff',600)
  +L(8.2,8.62,'เต็มที่!',100,RED,'#fff',460)
- +L(9.36,10.24,'ตัวนี้ นาน 6 ชม.',72,Y,INK,680)
  +L(10.24,10.88,'เทียบไม่ติด!',100,RED,'#fff',660)
   +L(17.64,18.14,'ราคา ≠ กัน',84,'#fff',INK,520)}
 function arrow(t){if(t<15.26||t>=16.2)return '';const k=1-Math.pow(1-cl(P(t,15.26,.45)),3);
@@ -73,13 +72,30 @@ function rise(t){if(t<14.65||t>=16.2)return '';const k=eOC(P(t,14.65,.4));
  if(k>.95)s+='<path d="M745 933 L670 979 L680 875Z" fill="#E8063C" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>';
  if(t>=15.54)s+=pop(1075,1130+Math.sin(t*9)*10,P(t,15.54,.25),`<rect x="-215" y="-78" width="430" height="156" rx="78" fill="#E8063C" stroke="#fff" stroke-width="10"/>`+T(0,36,'ขึ้น! ⬆',100,'#fff'),-5);
  return s}
-/* absorption chart above the two characters */
-function chart(t){if(t<8.62||t>=10.88)return '';const a=cl(P(t,8.62,.25)),k=eOC(P(t,8.75,1.2)),X=h=>250+h*118,Y=v=>500-v*310;
- let s=`<g opacity="${a}"><rect x="170" y="70" width="1100" height="520" rx="44" fill="#0D0F14" fill-opacity=".88" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><path d="M${X(0)} 140V500H${X(8)+20}" fill="none" stroke="#6B707C" stroke-width="6"/>`;
- [0,2,4,6,8].forEach(h=>s+=T(X(h),558,h+' ชม.',40,h===6?Y_:'#C9CDD6'));
- s+=`<clipPath id="gc"><rect x="230" y="80" width="${30+1010*k}" height="450"/></clipPath><g clip-path="url(#gc)" fill="none" stroke-linecap="round"><path d="M${X(0)} ${Y(0)}C${X(.8)} ${Y(.2)} ${X(1.1)} ${Y(.95)} ${X(2)} ${Y(.95)}C${X(3.2)} ${Y(.92)} ${X(3.5)} ${Y(.18)} ${X(5)} ${Y(.1)}L${X(8)} ${Y(.04)}" stroke="#9AA0AC" stroke-width="15"/><path d="M${X(0)} ${Y(0)}C${X(.5)} ${Y(.1)} ${X(.9)} ${Y(.74)} ${X(1.8)} ${Y(.76)}L${X(6)} ${Y(.76)}C${X(6.9)} ${Y(.74)} ${X(7.2)} ${Y(.5)} ${X(8)} ${Y(.42)}" stroke="${Y_}" stroke-width="24"/></g>`;
- if(t>=9.6)s+=`<path d="M${X(6)} ${Y(.76)}V500" stroke="${Y_}" stroke-width="5" stroke-dasharray="14 14"/>`;
- s+=`<rect x="760" y="108" width="54" height="20" rx="10" fill="${Y_}"/>`+T(880,135,'ตัวนี้',48,Y_)+`<rect x="970" y="108" width="54" height="20" rx="10" fill="#9AA0AC"/>`+T(1135,135,'ซิงค์ทั่วไป',44,'#C9CDD6');
+/* bar chart in the style of the approved zinc clips: ordinary first, then ours */
+function arw(x1,y1,x2,y2,c,p){if(p<=0)return '';const k=eOC(p),x=x1+(x2-x1)*k,y=y1+(y2-y1)*k,a=Math.atan2(y2-y1,x2-x1),h=(d,r)=>`${x+Math.cos(a+d)*r},${y+Math.sin(a+d)*r}`;
+ return `<path d="M${x1} ${y1}L${x} ${y}" stroke="${c}" stroke-width="17" stroke-linecap="round"/><polygon points="${h(0,30)} ${h(2.45,42)} ${h(-2.45,42)}" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/>`}
+function tag(x,y,s,fs,bg,fg,w,p){const h=fs*1.55;return pop(x,y,p,`<rect x="${-w/2}" y="${-h/2+6}" width="${w}" height="${h}" rx="20" fill="#000" opacity=".4"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="20" fill="${bg}"/>`+T(0,fs*.36,s,fs,fg))}
+const OURS=[.11,.72,.95,.98,1,1,1,.76,.53,.35,.2],GEN=[.13,.7,1,.72,.48,.3,.18,.1,.05];
+const E=(c,fs)=>`<text text-anchor="middle" y="${fs*.36}" font-family="Noto Color Emoji" font-size="${fs}">${c}</text>`;
+function chart(t){if(t<8.62||t>=10.88)return '';const mine=t>=9.36,t0=mine?9.36:8.62,d=mine?OURS:GEN,n=d.length;
+ const L=190,R=1250,base=650,H=300,step=(R-L-40)/n,X=i=>L+20+step*(i+.5),Yt=i=>base-H*d[i];
+ let s=`<g transform="translate(0 ${18*(1-eOC(P(t,t0,.2)))})"><rect x="130" y="85" width="1180" height="660" rx="48" fill="${mine?'#15171D':'#17418F'}" fill-opacity=".96" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>`;
+ d.forEach((v,i)=>{const h=Math.max(6,H*v*eOC(P(t,t0+i*.022,.25)));s+=`<rect x="${X(i)-step*.34}" y="${base-h}" width="${step*.68}" height="${h}" rx="14" fill="${mine?'#D6DAE4':'#7FC4FF'}" opacity="${mine&&(i===0||i>6)?.45:1}"/>`+T(X(i),base+52,''+i,40,'#fff')});
+ s+=`<path d="M${L} ${base+4}H${R}" stroke="#8A909C" stroke-width="5"/>`+T(R+22,base+52,'ชม.',34,'#C9CDD6');
+ if(mine){s+=arw(X(0)-10,Yt(0)-20,X(2)-10,Yt(2)-34,'#2BE08A',P(t,9.55,.3));
+   s+=arw(X(2)+10,Yt(2)-42,X(6)+10,Yt(6)-42,'#fff',P(t,9.8,.3));
+   s+=arw(X(6)+30,Yt(6)-34,X(10),Yt(10)-44,'#FF9F3D',P(t,10.05,.3));
+   s+=tag(300,430,'ขึ้น ↑',44,'#2BE08A',INK,180,P(t,9.55));
+   s+=tag(X(4),Yt(4)-94,'คงที่ถึง 6 ชม.',48,'#fff',INK,430,P(t,9.8));
+   s+=tag(1060,375,'6–10 ชม. ค่อยๆ ลด',42,'#FF9F3D',INK,430,P(t,10.05));
+   s+=pop(240,170,P(t,9.45),E('🔒',120));
+   s+=tag(690,142,'ตัวนี้ : อยู่ยาว 6 ชม.',52,Y_,INK,600,P(t,9.36,.2));s+=pop(1200,205,P(t,9.4),'<image href="bottle60.png" x="-55" y="-103" width="110" height="205"/>')}
+ else{s+=arw(X(0)-20,Yt(0)-20,X(2)-22,Yt(2)-16,'#2BE08A',P(t,8.75,.25));
+   s+=arw(X(2)+26,Yt(2)-22,X(8),Yt(8)-40,'#FF4650',P(t,8.95,.3));
+   s+=tag(X(2),Yt(2)-70,'2 ชม.',48,RED,'#fff',210,P(t,8.95));
+   s+=tag(960,370,'2–8 ชม. ลดลง',50,'#fff','#E8063C',440,P(t,9.05));
+   s+=tag(720,142,'ซิงค์ทั่วไป',56,'#fff',INK,420,P(t,8.62,.2))}
  return s+'</g>'}
 const Y_='#FFD400';
 function hero(t){for(const e of document.querySelectorAll('#hero .el'))e.style.display='none';
@@ -94,10 +110,10 @@ function hero(t){for(const e of document.querySelectorAll('#hero .el'))e.style.d
  else if(t<16.2){pair(t)}
  else{product(720,540,470,P(t,18.14,.3));price(752,920,P(t,18.2,.3),P(t,18.3,.4));crop('btn',BTN,940);place('btn',720,1045,940,P(t,18.42,.3));
    if(t>=19.14)place('tap',1265,1140+Math.sin(t*11)*18,190,P(t,19.14,.2),-55)}}
-/* -39% lifts off the real badge on "ส่วนลด", floats to the middle and fades */
-function off(t){if(t<.86||t>=2.04)return '';const k=cl((t-.86)/1.05),e=1-Math.pow(1-k,2.2);
- const x=398+(720-398)*e,y=878-510*e,z=(.55+.75*eOB((t-.86)/.35))*(1+.25*e),a=1-cl((t-1.62)/.36);
- return a<=0?'':`<g transform="translate(${x} ${y}) scale(${z}) rotate(-6)" opacity="${a}"><rect x="-205" y="-92" width="410" height="200" rx="52" fill="#000" opacity=".45"/><rect x="-205" y="-102" width="410" height="200" rx="52" fill="#fff" stroke="#E8063C" stroke-width="12"/>${T(0,54,'-39%',160,'#E8063C')}</g>`}
+/* a faint -39% drifts up out of the price on "ส่วนลด" and fades */
+function off(t){if(t<.86||t>=2.04)return '';const k=cl((t-.86)/1.1),e=1-Math.pow(1-k,1.8);
+ const a=.85*cl((t-.86)/.18)*(1-cl((k-.45)/.55));if(a<=0)return '';
+ return `<g transform="translate(${400+90*e} ${885-330*e}) scale(${1+.35*e})" opacity="${a}">${T(0,36,'-39%',104,'#FF2E55','stroke="#fff" stroke-width="14" stroke-linejoin="round" paint-order="stroke"')}</g>`}
 function extra(t){let s='';
  if(t>=18.14)s+=T(720,1365,'*ราคาตามคูปองของแต่ละคน',38,'#C9CDD6','stroke="#000" stroke-width="7" paint-order="stroke"');
  return s}

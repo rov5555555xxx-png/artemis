@@ -181,7 +181,7 @@ window.draw3d=function(t){
    pellets.forEach((m,k)=>{const ph=(t*.55+k*.0618*3)%1,a=k*2.4+t*2;m.visible=true;m.position.set(Math.cos(a)*(.75+.2*Math.sin(k)),.5+ph*2.6,Math.sin(a)*.75);m.scale.setScalar((1-ph*.6)*f)})}
   const z=eIO(P(t,6.84,.75)),out=eIO(P(t,7.55,.5));setCam(0,lerp(2.3,2.15,out),lerp(lerp(5.6,4.7,z),6.9,out),0,lerp(lerp(2.15,2.25,z),1.82,out),0)}
  else if(i===5){grey.g.visible=true;grey.pose(t);hero.g.position.set(.82,0,0);hero.g.rotation.y=-.12;hero.g.scale.setScalar(.82);grey.g.position.set(-.82,0,0);grey.g.rotation.y=.12;grey.g.scale.setScalar(.82);
-  const tired=eIO(P(t,9.45,.6));grey.face(tired>.4?'tired':'confident',t);hero.face('happy',t);
+  const tired=eIO(P(t,8.9,.4));grey.face(tired>.4?'tired':'confident',t);hero.face('happy',t);
   grey.torso.rotation.x=.16*tired;grey.head.position.y=1.58-.1*tired;grey.head.rotation.x=.3*tired;
   grey.arm(0,V(-.7,.95+.02,.1+.3*tired));grey.arm(1,V(.7,.97,.1+.3*tired));
   hero.arm(0,V(-1.0,2.3+Math.sin(t*9)*.07,.3),{thumb:true,dir:V(0,1,0)});hero.arm(1,V(1.0,2.3+Math.sin(t*9+1)*.07,.3),{thumb:true,dir:V(0,1,0)});
@@ -203,6 +203,6 @@ window.draw3d=function(t){
   setCam(Math.sin(lt*.7)*.35,2.05,lerp(7.9,7.5,eOC(lt/1.9)),0,1.5,0)}
  else{hero.face('happy',t);show(phone,0,1.33+Math.sin(t*3)*.012,.86);phone.scale.setScalar(1.14);phone.rotation.set(-.04,sw*.05,0);hold(hero,.7,1.02,.66);
   drawPhone(P(t,18.2,.3),P(t,18.42,.3));const e=eOC(lt/2);setCam(0,2.05,lerp(7.6,7.0,e),0,1.72,0)}
- cam.zoom=i===5?.86:.9;cam.setViewOffset(1440,1440,0,i===5?-215:70,1440,1440);cam.updateProjectionMatrix();if(i===0||i===1||i===2||i===6||i===7||i===9){[phone,cardP,photo1,bottleP,boxP,arrow].forEach(o=>o.visible=false);rest(hero,0);rest(hero,1)}
+ cam.zoom=i===5?.78:.9;cam.setViewOffset(1440,1440,0,i===5?-330:70,1440,1440);cam.updateProjectionMatrix();if(i===0||i===1||i===2||i===6||i===7||i===9){[phone,cardP,photo1,bottleP,boxP,arrow].forEach(o=>o.visible=false);rest(hero,0);rest(hero,1)}
  renderer.render(scene,cam);
 };
