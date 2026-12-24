@@ -38,9 +38,9 @@ function canvasTex(w,h){const c=document.createElement('canvas');c.width=w;c.hei
 /* ---------- backdrop: floor, pillars, floating shards, gold dust ---------- */
 const floor=mesh(new THREE.CircleGeometry(30,48),mat('#23262d',{roughness:.9}),0,0,0,scene);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
 const flat=c=>mat(c,{flatShading:true,roughness:.85});
-/* no pillars / floating rocks: the user found the busy backdrop pulled focus off the subject */
-const shards=[];for(let i=0;i<34;i++){const m=mesh(new THREE.IcosahedronGeometry(.05+rnd()*.17,0),flat(i%4?'#454c5a':'#b98a2e'),(rnd()-.5)*11,.3+rnd()*5,-2-rnd()*6,scene);m.castShadow=false;m.visible=false;shards.push({m,y:m.position.y,p:rnd()*6,s:.3+rnd()})}
-const dust=(()=>{const n=220,a=new Float32Array(n*3),base=[];for(let i=0;i<n;i++)base.push([(rnd()-.5)*9,rnd()*5,(rnd()-.5)*6-1,.1+rnd()*.3]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#ffd98a',size:.028,transparent:true,opacity:.75,depthWrite:false}));p.visible=false;scene.add(p);return t=>{base.forEach((b,i)=>{a[i*3]=b[0]+Math.sin(t+i)*.06;a[i*3+1]=(b[1]+t*b[3])%5;a[i*3+2]=b[2]});g.attributes.position.needsUpdate=true}})();
+const busy=[];{const n=scene.children.length;for(let i=0;i<22;i++){const s=i%2?1:-1,x=s*(2.6+rnd()*6),z=-3-rnd()*9,h=2+rnd()*5;mesh(new THREE.CylinderGeometry(.12,.26+rnd()*.2,h,5),flat('#2e333d'),x,h/2,z,scene);mesh(new THREE.IcosahedronGeometry(.25+rnd()*.5,0),flat('#3a404c'),x,h+.1,z,scene)};busy.push(...scene.children.slice(n))}
+const shards=[];for(let i=0;i<34;i++){const m=mesh(new THREE.IcosahedronGeometry(.05+rnd()*.17,0),flat(i%4?'#454c5a':'#b98a2e'),(rnd()-.5)*11,.3+rnd()*5,-2-rnd()*6,scene);m.castShadow=false;shards.push({m,y:m.position.y,p:rnd()*6,s:.3+rnd()})}
+const dust=(()=>{const n=220,a=new Float32Array(n*3),base=[];for(let i=0;i<n;i++)base.push([(rnd()-.5)*9,rnd()*5,(rnd()-.5)*6-1,.1+rnd()*.3]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#ffd98a',size:.028,transparent:true,opacity:.75,depthWrite:false}));scene.add(p);busy.push(p);return t=>{base.forEach((b,i)=>{a[i*3]=b[0]+Math.sin(t+i)*.06;a[i*3+1]=(b[1]+t*b[3])%5;a[i*3+2]=b[2]});g.attributes.position.needsUpdate=true}})();
 function radial(col){const k=canvasTex(256,256),gr=k.g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');k.g.fillStyle=gr;k.g.fillRect(0,0,256,256);return k.t}
 function halo(col,w){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:radial(col),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));s.scale.set(w,w,1);scene.add(s);return s}
 const back=halo('rgba(120,150,230,.42)',6.5);back.position.set(0,2.1,-1.8);
@@ -155,7 +155,7 @@ window.draw3d=function(t){
  [phone,cardP,photo1,photo2,bottleP,boxP,capsule,arrow,...bars,...coupons,...pellets].forEach(o=>o.visible=false);
  [grey,pB,pC].forEach(c=>c.g.visible=false);hero.g.visible=true;hero.g.position.set(0,0,0);hero.g.rotation.set(0,0,0);hero.g.scale.setScalar(1);
  hero.pose(t);hero.hat.visible=(i===0||i===6||i===9);aura.material.opacity=0;aura.position.set(0,1.8,-.6);
- shards.forEach(s=>{s.m.position.y=s.y+Math.sin(t*s.s+s.p)*.15;s.m.rotation.set(t*s.s*.5,t*s.s*.3,0)});dust(t);
+ busy.forEach(o=>o.visible=t<5.36);shards.forEach(s=>{s.m.visible=t<5.36;s.m.position.y=s.y+Math.sin(t*s.s+s.p)*.15;s.m.rotation.set(t*s.s*.5,t*s.s*.3,0)});dust(t);
  back.material.color.set(i===7?'#ff8a8a':'#ffffff');
  const show=(o,x,y,z)=>{o.visible=true;o.position.set(x,y,z)};
  if(i===0){const e=eIO(P(t,.1,1.7));hero.face(t<1.3?'talk':'happy',t);
