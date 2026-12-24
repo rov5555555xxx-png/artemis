@@ -68,9 +68,9 @@ function pair(t){const m=eOC(P(t,14.24,.4)),up=cl(P(t,15.76,.3));
  ringOf('c2',P(t,15.26,.4))}
 /* red arrow from the old price to the new one, then an up badge */
 function rise(t){if(t<14.65||t>=16.2)return '';const k=eOC(P(t,14.65,.4));
- const ln=(c,w)=>`<path d="M352 898 L752 938" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-100*k}"/>`;
+ const ln=(c,w)=>`<path d="M350 895 L694 928" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-100*k}"/>`;
  let s=ln('#fff',52)+ln('#E8063C',30);
- if(k>.95)s+='<path d="M800 943 L724 994 L734 884Z" fill="#E8063C" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>';
+ if(k>.95)s+='<path d="M745 933 L670 979 L680 875Z" fill="#E8063C" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>';
  if(t>=15.54)s+=pop(1075,1130+Math.sin(t*9)*10,P(t,15.54,.25),`<rect x="-215" y="-78" width="430" height="156" rx="78" fill="#E8063C" stroke="#fff" stroke-width="10"/>`+T(0,36,'ขึ้น! ⬆',100,'#fff'),-5);
  return s}
 /* absorption chart above the two characters */
