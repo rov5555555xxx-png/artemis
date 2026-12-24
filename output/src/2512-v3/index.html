@@ -22,7 +22,7 @@ html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#000}
 #hero .card{background:#fff;border-radius:34px;box-shadow:0 30px 60px rgba(0,0,0,.65)}
 .card img{width:100%;display:block;border-radius:34px}.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #tap{font:190px 'Noto Color Emoji';line-height:1}
-</style></head><body><canvas id="c" width="1440" height="1440"></canvas><div id="vig"></div><div id="hero">
+</style></head><body><div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 48%,#2b2f38,#14161c 62%,#08090c)"></div><canvas id="c" width="1440" height="1440"></canvas><div id="vig"></div><div id="hero">
 <div id="glow" class="el"></div>
 <img id="bx" class="el" src="box.png"><img id="bt" class="el" src="bottle60.png">
 <div id="price" class="el crop"><img src="page.jpg"><svg viewBox="0 0 430 155"><ellipse id="ring" cx="258" cy="45" rx="122" ry="42" fill="none" stroke="#FFD400" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-3 258 45)"/></svg></div>
@@ -93,7 +93,7 @@ function chart(t){if(t<8.62||t>=10.88)return '';
  return s+'</g>'}
 const Y_='#FFD400';
 function hero(t){for(const e of document.querySelectorAll('#hero .el'))e.style.display='none';
- for(const id of ['c1','c2'])$(id).style.filter='none';const on=t<5.36||(t>=10.88&&t<16.2)||t>=18.14;$('c').style.filter=on?'blur(11px) brightness(.45)':'none';if(!on)return;
+ for(const id of ['c1','c2'])$(id).style.filter='none';const on=t<5.36||(t>=10.88&&t<16.2)||t>=18.14;$('c').style.visibility=on?'hidden':'visible';if(!on)return;
  if(!(t>=3.44&&t<5.36))$('glow').style.display='block';
  if(t<2.04){product(720,780,500,1);price(990,1000,1,P(t,.86,.45),t>.86&&t<1.2?Math.sin((t-.86)*30)*1.5:0)}
  else if(t<3.44){product(720,1165,880,P(t,2.04,.35))}
