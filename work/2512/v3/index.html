@@ -70,6 +70,10 @@ function hero(t){for(const e of document.querySelectorAll('#hero .el'))e.style.d
  else if(t<16.2){if(t<15.26)product(720,490,410,P(t,13.58,.3));price(720,1120,P(t,13.58,.3),P(t,14.54,.4))}
  else{product(720,540,470,P(t,18.14,.3));price(752,920,P(t,18.2,.3),P(t,18.3,.4));crop('btn',BTN,940);place('btn',720,1045,940,P(t,18.42,.3));
    if(t>=19.14)place('tap',1265,1140+Math.sin(t*11)*18,190,P(t,19.14,.2),-55)}}
+/* -39% lifts off the real badge on "ส่วนลด", floats to the middle and fades */
+function off(t){if(t<.86||t>=2.04)return '';const k=cl((t-.86)/1.05),e=1-Math.pow(1-k,2.2);
+ const x=398+(720-398)*e,y=878-510*e,z=(.55+.75*eOB((t-.86)/.35))*(1+.25*e),a=1-cl((t-1.62)/.36);
+ return a<=0?'':`<g transform="translate(${x} ${y}) scale(${z}) rotate(-6)" opacity="${a}"><rect x="-205" y="-92" width="410" height="200" rx="52" fill="#000" opacity=".45"/><rect x="-205" y="-102" width="410" height="200" rx="52" fill="#fff" stroke="#E8063C" stroke-width="12"/>${T(0,54,'-39%',160,'#E8063C')}</g>`}
 function extra(t){let s='';
  if(t>=8.75&&t<10.88){const a=cl(P(t,8.75,.25));s+=`<g opacity="${a}">`+[[455,'ซิงค์ทั่วไป','#C9CDD6'],[985,'ตัวนี้',Y]].map(([x,n,c])=>T(x,300,n,70,c,'stroke="#000" stroke-width="10" paint-order="stroke"')).join('')+'</g>'}
  if(t>=18.14)s+=T(720,1365,'*ราคาตามคูปองของแต่ละคน',38,'#C9CDD6','stroke="#000" stroke-width="7" paint-order="stroke"');
@@ -78,7 +82,7 @@ const sub=document.querySelector('#sub .in'),S=document.getElementById('s');let 
 const SCN=[0,2.04,3.44,5.36,6.84,8.62,10.88,13.58,16.2,18.14];
 window.render=function(t){
  draw3d(t);let si=0;for(let i=0;i<SCN.length;i++)if(t>=SCN[i])si=i;const fl=si?Math.exp(-(t-SCN[si])*14):0;
- S.innerHTML=(fl>.02?`<rect width="1440" height="1440" fill="#000" opacity="${fl*.55}"/>`:'')+arrow(t)+label(t)+extra(t);hero(t);
+ S.innerHTML=(fl>.02?`<rect width="1440" height="1440" fill="#000" opacity="${fl*.55}"/>`:'')+arrow(t)+off(t)+label(t)+extra(t);hero(t);
  let ci=0;for(let i=0;i<CAP.length;i++)if(t>=CAP[i][0])ci=i;
  if(ci!==cur){sub.innerHTML=CAP[ci][2].replace(/\[(g|r):([^\]]+)\]/g,'<span class="w $1">$2</span>');cur=ci;sub.style.transform='';fit=Math.min(1,1180/sub.offsetWidth)}
  sub.style.transform=`scale(${fit*(ci===0?1:.9+.1*eOB((t-CAP[ci][0])/.25))})`;
