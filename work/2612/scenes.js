@@ -30,7 +30,7 @@ sc(0,6.2,t=>{let o='';
 // 6.2-11.3 the new FITWHEY plant protein, 7 sources
 sc(6.2,11.3,t=>{let o='';const small=eio(P(t,10.0,.4));
  o+=iso(540,lerp(850,810,small),lerp(500,430,small),1,br(t));
- if(t<7.3){const dr=drawSeq(t,'chalk',[{d:'M790,430 L836,476',a:6.66,dur:.22},{d:'M836,476 L905,372',a:6.92,dur:.3}],{enter:.25,exit:.3});o+=ch('M790,430 L836,476',dr.p[0],22,GRN)+ch('M836,476 L905,372',dr.p[1],22,GRN);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);return {o,h:dr.hand};}
+ if(t<7.3){const dr=drawSeq(t,'chalk',[{d:'M790,430 L836,476',a:6.62,dur:.12},{d:'M836,476 L905,372',a:6.74,dur:.14}],{enter:.1,exit:.15});o+=ch('M790,430 L836,476',dr.p[0],22,GRN)+ch('M836,476 L905,372',dr.p[1],22,GRN);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);return {o,h:dr.hand};}
  if(t<7.3){o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
  if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.3),8);}
  o+=big(540,285,'7 ชนิด',120,pop(t,10.3,.4));
