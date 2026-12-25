@@ -39,7 +39,7 @@ function keyS(c,blank){return `<g ${SH}><path d="M-60 0a44 44 0 1 1 -88 0a44 44 
 function lockDoor(id){return `<g ${SH}><rect x="-86" y="-104" width="172" height="208" rx="14" fill="#1A1D24" stroke="${GOLDC}" stroke-width="6"/><g id="${id}l"></g><g id="${id}"><rect x="-80" y="-98" width="160" height="196" rx="10" fill="#6B7385" ${K6}/><circle cx="-34" cy="-8" r="15" fill="${INK}"/><path d="M-41 0L-46 34H-22L-27 0Z" fill="${INK}"/></g></g>`}
 function basket(){return `<path d="M-30 -8L-14 -36M30 -8L14 -36" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-42 -10H42L32 32H-32Z" fill="${GLD}" ${K6}/><path d="M-16 0V22M0 0V22M16 0V22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
 function fade(sc){ // dark fades so the step bar and captions stay readable when the camera is in close
- const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.92) 0,rgba(11,12,15,.8) 17%,rgba(11,12,15,0) 25%,rgba(11,12,15,0) 70%,rgba(11,12,15,.93) 77%,rgba(11,12,15,1) 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
+ const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.75) 0,rgba(11,12,15,0) 13%,rgba(11,12,15,0) 70%,rgba(11,12,15,.93) 77%,rgba(11,12,15,1) 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
 
 // ===================== 1a 0–3.04 many want it → which form? read the label =====================
 scene({s:0,e:3.04,cam:[[0,1,540,540],[1.75,1.04,540,540],[2.25,...Z(2.05,570,300)],[3.5,...Z(2.12,570,300)]],
@@ -190,9 +190,3 @@ scene({s:23.94,e:27.3,tr:'slide',cam:[[23.94,1,540,540],[25.2,1.02,540,540],[25.
   ring(sc,690,660,112,58,25.7,-2,null,8);redArrow(sc,722,606,25.85,28,null,84,15);
   fade(sc)}});
 
-// ===================== step bar (fixed, does not zoom) =====================
-const STEPS=[['รู้จักฟอร์ม',0],['เข้าเซลล์',3.04],['อนุมูลอิสระ',6.36],['เลือกตัวไหน',10.56],['กินแล้วไปไหน',16.5],['ทำไมใช้ง่าย',20.3]],STEND=23.94;
-const _build=buildAll;buildAll=function(){_build();const st=$('stage');const w=document.createElement('div');w.style.cssText='position:absolute;left:130px;width:820px;top:138px;height:60px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:60';
- STEPS.forEach((s,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;height:56px;border-radius:28px;border:4px solid #E6C68A;overflow:hidden;font-weight:900;white-space:nowrap;box-sizing:border-box';d.innerHTML=`<div style="width:48px;text-align:center;font-size:31px;line-height:48px;flex:none">${i+1}</div><div style="font-size:33px;line-height:48px;overflow:hidden;box-sizing:border-box">${s[0]}</div>`;w.appendChild(d);s.d=d});st.appendChild(w);
- STEPS.forEach(s=>{const l=s.d.children[1];l.style.paddingRight='20px';s.w=l.scrollWidth+4});
- const r=window.render;window.render=t=>{r(t);STEPS.forEach((s,i)=>{const e=i+1<STEPS.length?STEPS[i+1][1]:STEND;const k=(i?eIO(cl((t-s[1])/.35)):1)*(1-eIO(cl((t-e)/.35)));const past=t>=e;s.d.children[1].style.width=s.w*k+'px';s.d.children[1].style.paddingRight=20*k+'px';s.d.style.width=(48+s.w*k)+'px';s.d.style.background=k>.5?'#F6C343':past?'#E6C68A':'#1B1E25';s.d.style.color=k>.5||past?'#23283B':'#E6C68A'})}};
