@@ -1,0 +1,292 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+html,body{margin:0;background:#1e1f22;overflow:hidden}
+#st{position:relative;width:1080px;height:1080px;overflow:hidden;
+ background:radial-gradient(ellipse 75% 65% at 50% 42%,#45474b 0%,#303236 45%,#1d1e21 100%)}
+#sv{position:absolute;inset:0}
+#cap{position:absolute;left:0;right:0;top:880px;height:110px;display:flex;align-items:center;justify-content:center;
+ font:800 66px/1.15 K;color:#fff;text-shadow:0 4px 10px rgba(0,0,0,.55);white-space:nowrap}
+#cap .y{color:#ffd23f}
+#cap .rb{background:#e2332f;color:#fff;border-radius:14px;padding:0 22px 6px;text-shadow:none;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#cap span.w{display:inline-block}
+.safe #st::after{content:'';position:absolute;inset:70px;border:2px dashed #0f0;pointer-events:none}
+</style></head><body>
+<div id="st"><svg id="sv" width="1080" height="1080" viewBox="0 0 1080 1080"></svg><div id="cap"></div></div>
+<svg width="0" height="0" style="position:absolute"><path id="meas" d="M0,0"/></svg>
+<script>
+if(location.hash=='#safe')document.body.classList.add('safe');
+const CH='#f2efe6',INK='#34363a',YEL='#ffd23f',RED='#e2332f',GRN='#2faa58',BLU='#7fa3d6';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,d)=>d<=0?(t>=a?1:0):cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const pop=(t,a,d=.35)=>eb(P(t,a,d));
+const lerp=(a,b,p)=>a+(b-a)*p;
+let UID=0;const uid=()=>'u'+(UID++);
+const meas=document.getElementById('meas');
+function ptAt(d,p){meas.setAttribute('d',d);const L=meas.getTotalLength();const q=meas.getPointAtLength(L*cl(p));return {x:q.x,y:q.y};}
+const cvs=document.createElement('canvas').getContext('2d');
+function tw(txt,size,wt=800){cvs.font=`${wt} ${size}px K`;return cvs.measureText(txt).width;}
+
+// ---------- primitives ----------
+function ch(d,p,w=7,c=CH,extra=''){if(p<=0)return '';return `<path d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#chf)" ${extra}/>`;}
+function g(inner,{x=0,y=0,s=1,r=0,o=1}={}){if(o<=0.001||!inner)return '';return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" opacity="${o}">${inner}</g>`;}
+function coin(x,y,r,lab,fill='#efe9da',tc=INK,fs){fs=fs||r*.72;return `<g><circle cx="${x}" cy="${y+4}" r="${r}" fill="rgba(0,0,0,.35)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#2a2b2e" stroke-width="3"/><text x="${x}" y="${y+fs*.36}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${tc}">${lab}</text></g>`;}
+function capsule(x,y,L,ang,kind='plain',o=1){const h=L*.42,r=h/2;let s=`<g transform="translate(${x},${y}) rotate(${ang})" opacity="${o}">`;
+ s+=`<rect x="${-L/2+3}" y="${-r+6}" width="${L}" height="${h}" rx="${r}" fill="rgba(0,0,0,.35)"/>`;
+ if(kind=='plain'){s+=`<path d="M0,${-r} H${L/2-r} A${r},${r} 0 0 1 ${L/2-r},${r} H0Z" fill="#9ca2aa" stroke="#2a2b2e" stroke-width="3"/><path d="M0,${-r} H${-L/2+r} A${r},${r} 0 0 0 ${-L/2+r},${r} H0Z" fill="#f2eee4" stroke="#2a2b2e" stroke-width="3"/>`;}
+ else if(kind=='white'){s+=`<rect x="${-L/2}" y="${-r}" width="${L}" height="${h}" rx="${r}" fill="#f4f2ec" stroke="#2a2b2e" stroke-width="3"/><line x1="0" y1="${-r}" x2="0" y2="${r}" stroke="#2a2b2e" stroke-width="2.5"/>`;}
+ else{ // icap: left clear packed with pellets, right cream Zn
+  s+=`<path d="M0,${-r} H${-L/2+r} A${r},${r} 0 0 0 ${-L/2+r},${r} H0Z" fill="rgba(220,230,238,.28)" stroke="#2a2b2e" stroke-width="3"/>`;
+  const pr=h*.11;for(let i=0;i<5;i++)for(let j=0;j<4;j++){const px=-L/2+r*.55+i*pr*2.15+(j%2)*pr*.9,py=-r+pr*1.5+j*pr*2.05;if(px>-pr*1.1)continue;const dx=px-(-L/2+r),dy=py;if(px<-L/2+r&&dx*dx+dy*dy>(r-pr*1.2)**2)continue;s+=`<circle cx="${px}" cy="${py}" r="${pr}" fill="#fbfaf6" stroke="#2a2b2e" stroke-width="1.6"/>`;}
+  s+=`<path d="M0,${-r} H${L/2-r} A${r},${r} 0 0 1 ${L/2-r},${r} H0Z" fill="#e9dcbc" stroke="#2a2b2e" stroke-width="3"/><text x="${L/4}" y="${h*.13}" font-family="K" font-weight="800" font-size="${h*.38}" text-anchor="middle" fill="${INK}">Zn</text>`;}
+ return s+'</g>';}
+function ticks(x,y,R,p,c=CH,n=6,a0=-90){if(p<=0||p>=1)return '';let s='';const k=Math.sin(p*Math.PI);for(let i=0;i<n;i++){const a=(a0+i*360/n)*Math.PI/180,r1=R+p*18,r2=r1+26*k;s+=`<line x1="${x+Math.cos(a)*r1}" y1="${y+Math.sin(a)*r1}" x2="${x+Math.cos(a)*r2}" y2="${y+Math.sin(a)*r2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;}return s;}
+function check(x,y,s,p,c=GRN,w=12){return ch(`M${x-s*.5},${y} L${x-s*.12},${y+s*.38} L${x+s*.55},${y-s*.45}`,p,w,c);}
+function cross(x,y,s,p,c=RED,w=11){return ch(`M${x-s/2},${y-s/2} L${x+s/2},${y+s/2}`,cl(p*2),w,c)+ch(`M${x+s/2},${y-s/2} L${x-s/2},${y+s/2}`,cl(p*2-1),w,c);}
+function male(x,y,r,p,c=CH,w=8){const a=Math.PI/4,ex=x+Math.cos(-a)*r,ey=y+Math.sin(-a)*r,L=r*.85;
+ return ch(`M${x+r},${y} A${r},${r} 0 1 1 ${x+r-.01},${y-.5}`,cl(p*1.4),w,c)+ch(`M${ex},${ey} L${ex+L*.7},${ey-L*.7}`,cl(p*3-1.6),w,c)+ch(`M${ex+L*.7-r*.5},${ey-L*.7} L${ex+L*.7},${ey-L*.7} L${ex+L*.7},${ey-L*.7+r*.5}`,cl(p*3-2),w,c);}
+function paper(x,y,w,h,r,inner,o=1,s=1){if(o<=0)return '';const id=uid();return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" opacity="${o}"><rect x="${-w/2+5}" y="${-h/2+9}" width="${w}" height="${h}" fill="rgba(0,0,0,.4)" rx="3"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="#efe8d6" rx="3"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="url(#pgrain)" rx="3" opacity=".5"/>${inner}<rect x="-42" y="${-h/2-16}" width="84" height="30" fill="rgba(226,221,196,.82)" transform="rotate(-3)"/></g>`;}
+function tag(x,y,txt,r=-3,fs=34,o=1,s=1,col=INK){fs=Math.round(fs*1.3);const w=tw(txt,fs,800)+40,h=fs*1.45;return paper(x,y,w,h,r,`<text x="0" y="${fs*.36}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${col}">${txt}</text>`,o,s);}
+function ctext(x,y,txt,fs,p,c=CH,anchor='middle',wt=800){if(p<=0)return '';const w=tw(txt,fs,wt),x0=anchor=='middle'?x-w/2:anchor=='end'?x-w:x;const id=uid();
+ return `<clipPath id="${id}"><rect x="${x0-10}" y="${y-fs*1.3}" width="${(w+20)*p}" height="${fs*1.9}"/></clipPath><text clip-path="url(#${id})" x="${x0}" y="${y}" font-family="K" font-weight="${wt}" font-size="${fs}" fill="${c}" filter="url(#chf)">${txt}</text>`;}
+function ctextRange(x,y,txt,fs,anchor='middle',wt=800){const w=tw(txt,fs,wt),x0=anchor=='middle'?x-w/2:anchor=='end'?x-w:x;return {d:`M${x0},${y-fs*.25} L${x0+w},${y-fs*.25}`,x0,w};}
+function jar(cx,bottom,h,o=1,r=0){const w=h*434/810;return `<g opacity="${o}" transform="rotate(${r} ${cx} ${bottom})"><ellipse cx="${cx}" cy="${bottom-4}" rx="${w*.48}" ry="${h*.025}" fill="rgba(0,0,0,.45)"/><image href="inzent_zinc_icap.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}"/></g>`;}
+function box(cx,bottom,h,o=1,r=0){const w=h*660/1048;return `<g opacity="${o}" transform="rotate(${r} ${cx} ${bottom})"><image href="inzent_zinc_icap_box30.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}"/></g>`;}
+function body(cx,cy,s){return {head:`M${cx+45*s},${cy-160*s} A${45*s},${45*s} 0 1 1 ${cx+45*s-.01},${cy-160.5*s}`,
+ torso:`M${cx-115*s},${cy+170*s} L${cx-115*s},${cy-40*s} Q${cx-115*s},${cy-95*s} ${cx-55*s},${cy-95*s} L${cx+55*s},${cy-95*s} Q${cx+115*s},${cy-95*s} ${cx+115*s},${cy-40*s} L${cx+115*s},${cy+170*s}`};}
+
+// captions
+const CAPS=[
+ [0,'เป็น<span class="y">โปรตีน</span>ด้วย'],
+ [1.0,'เป็น<span class="y">ไฟเบอร์</span>ด้วย'],
+ [1.92,'ช่วยเรื่อง<span class="y">การขับถ่าย</span>'],
+ [3.0,'สองอย่างใน<span class="y">ตัวเดียว</span>'],
+ [4.3,'ใครต้องการ<span class="y">ไฟเบอร์</span>'],
+ [5.15,'และ<span class="y">โปรตีน</span>ในตัวเดียว'],
+ [6.2,'ตัวนี้<span class="y">ตอบโจทย์</span>เลยครับ'],
+ [7.3,'โปรตีนพืช<span class="y">ตัวใหม่</span>'],
+ [8.6,'ของ <span class="y">FITWHEY</span>'],
+ [9.12,'เอาโปรตีนจาก<span class="y">พืช 7 ชนิด</span>'],
+ [10.8,'มา<span class="y">รวมกัน</span>'],
+ [11.3,'ได้<span class="y">โปรตีนจากพืช</span>'],
+ [12.7,'และ<span class="y">ไฟเบอร์จากพืช</span>'],
+ [13.48,'<span class="y">รสชาติ</span>เลือกได้เอง'],
+ [15.28,'จุดเด่น <span class="y">โปรตีนสูง</span>'],
+ [16.82,'ไฟเบอร์<span class="y">เยอะมาก</span>'],
+ [18.56,'<span class="y">ต่อครั้ง</span>ที่กิน'],
+ [19.02,'ได้โปรตีนถึง <span class="y">32 กรัม</span>'],
+ [20.42,'ไฟเบอร์อีก <span class="y">5 กรัม</span>'],
+ [21.4,'และ<span class="rb">น้ำตาล 0</span>'],
+ [22.84,'โปรตีนจากพืช<span class="y">ถึง 7 ชนิด</span>'],
+ [24.96,'<span class="y">ถั่วลันเตา</span>'],
+ [25.8,'<span class="y">ข้าว</span>'],
+ [26.18,'<span class="y">ควินัว</span>'],
+ [26.68,'<span class="y">อัลมอนด์</span>'],
+ [27.06,'<span class="y">ถั่วเขียว</span>'],
+ [27.7,'<span class="y">เมล็ดฟักทอง</span>'],
+ [28.5,'<span class="y">เมล็ดทานตะวัน</span>'],
+ [29.24,'โปรตีนพืช<span class="y">เน้นๆ 7 ชนิด</span>'],
+ [31.06,'คนที่แพ้<span class="y">นมวัว</span>'],
+ [31.9,'หรือ<span class="y">ถั่วเหลือง</span>'],
+ [32.5,'ก็<span class="y">ทานได้</span>'],
+ [33.48,'กระปุกเดียว <span class="y">กินได้ 45 ครั้ง</span>'],
+ [34.94,'ไฟเบอร์<span class="y">สูงมาก</span>'],
+ [36.0,'โปรตีน<span class="y">ก็ให้เยอะ</span>'],
+ [36.94,'<span class="rb">ครั้งแรก</span>ของ FITWHEY'],
+ [37.95,'ที่ผสมโปรตีน<span class="y">ถึง 7 ชนิด</span>'],
+ [39.6,'ใน<span class="y">กระปุกเดียว</span>'],
+ [40.56,'ใครอยากลอง<span class="y">ตัวใหม่</span>'],
+ [42.48,'ไม่เหมือน<span class="y">โปรตีนรุ่นอื่น</span>'],
+ [43.8,'โปรตีนพืช<span class="y">เน้นๆ 7 ชนิด</span>'],
+ [45.9,'กดที่<span class="y">ตะกร้า</span>ซ้ายล่างได้เลย'],
+];
+const capEl=document.getElementById('cap');let capIdx=-1;
+function setCap(t){let i=0;for(let k=0;k<CAPS.length;k++)if(t>=CAPS[k][0])i=k;
+ if(i!==capIdx){capEl.innerHTML=CAPS[i][1];capIdx=i;}
+ const lt=t-CAPS[i][0];const s=i==0?1:lerp(.86,1,eb(P(lt,0,.28)));const o=i==0?1:cl(lt/.08);
+ capEl.style.transform=`scale(${s})`;capEl.style.opacity=o;}
+
+// ---------- product & icons ----------
+function iso(cx,bottom,h,o=1,s=1){const w=h*930/1419;return `<g opacity="${o}" transform="translate(${cx},${bottom}) scale(${s}) translate(${-cx},${-bottom})"><ellipse cx="${cx}" cy="${bottom-6}" rx="${w*.5}" ry="${h*.035}" fill="rgba(0,0,0,.5)"/><image href="isotub.png" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}" filter="url(#rim)"/></g>`;}
+function disc(x,y,r,inner,s=1,fill='#efe8d6'){return g(`<circle cx="0" cy="6" r="${r}" fill="rgba(0,0,0,.35)"/><circle r="${r}" fill="${fill}" stroke="#2a2b2e" stroke-width="4"/>${inner}`,{x,y,s});}
+const IC={
+ protein:`<g stroke="#2a2b2e" stroke-width="3.5" stroke-linejoin="round">
+  <rect x="44" y="-6" width="46" height="16" rx="8" fill="#d9e1e8"/>
+  <path d="M-62,-6 L52,-6 Q50,44 -5,48 Q-60,44 -62,-6Z" fill="#eef3f6"/>
+  <path d="M-58,4 Q-50,40 -5,42" fill="none" stroke="#c3ced8" stroke-width="5"/>
+  <path d="M-66,-6 Q-58,-52 -6,-56 Q46,-52 56,-6Z" fill="#8a5a36"/></g>
+  <path d="M-40,-22 Q-24,-46 6,-46" fill="none" stroke="#b07a4f" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#6d4427">${[[-30,-14],[-6,-24],[18,-14],[30,-30],[-18,-36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g>
+  <g fill="#8a5a36">${[[66,-30],[74,-46],[-74,-24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`,
+ fiber:`<g stroke="#2a2b2e" stroke-width="3.5" stroke-linejoin="round">
+  <path d="M0,-34 C-8,-72 -48,-84 -62,-64 C-50,-48 -24,-38 0,-34Z" fill="#43a047"/>
+  <path d="M2,-34 C14,-80 60,-92 72,-66 C58,-46 28,-36 2,-34Z" fill="#66bb6a"/>
+  <path d="M-60,0 L60,0 Q57,48 0,50 Q-57,48 -60,0Z" fill="#f2efe6"/>
+  <path d="M-64,0 Q-46,-38 0,-40 Q46,-38 64,0Z" fill="#8bc34a"/></g>
+  <path d="M-4,-36 Q-28,-56 -50,-62 M4,-36 Q34,-60 62,-66" fill="none" stroke="#1f6d24" stroke-width="3"/>
+  <g stroke="#558b2f" stroke-width="3" stroke-linecap="round">${[[-36,-14,-22,-20],[-10,-26,6,-22],[18,-12,34,-18],[-24,-4,-8,-8],[30,-4,44,-10]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}</g>
+  <path d="M-52,10 Q-46,40 0,44" fill="none" stroke="#d8d2c2" stroke-width="5"/>`,
+ pea:`<path d="M-38,10 Q0,-30 38,-10 Q0,30 -38,10Z" fill="#7cb342" stroke="#2a2b2e" stroke-width="3"/><circle cx="-14" cy="2" r="7" fill="#aed581"/><circle cx="2" cy="-3" r="7" fill="#aed581"/><circle cx="18" cy="-7" r="6" fill="#aed581"/>`,
+ rice:`<g fill="#f3ead2" stroke="#2a2b2e" stroke-width="3"><ellipse cx="-16" cy="4" rx="9" ry="17" transform="rotate(-20 -16 4)"/><ellipse cx="4" cy="-6" rx="9" ry="17" transform="rotate(10 4 -6)"/><ellipse cx="20" cy="10" rx="9" ry="17" transform="rotate(35 20 10)" fill="#c9a26b"/></g>`,
+ quinoa:`<g fill="#e8cf9a" stroke="#2a2b2e" stroke-width="2.5">${[[-18,-12],[0,-16],[16,-8],[-10,6],[8,8],[24,10],[-24,10],[0,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`,
+ almond:`<path d="M0,-34 C22,-20 26,14 0,34 C-26,14 -22,-20 0,-34Z" fill="#b5713e" stroke="#2a2b2e" stroke-width="3"/><path d="M0,-24 C8,-8 8,10 0,24" fill="none" stroke="#8a5229" stroke-width="3"/>`,
+ mung:`<g fill="#5f9e3a" stroke="#2a2b2e" stroke-width="3">${[[-16,-8],[6,-14],[18,6],[-6,10],[-22,14]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="7"/>`).join('')}</g>`,
+ pumpkin:`<path d="M-26,-20 C-6,-34 28,-20 26,6 C24,26 0,34 -14,24 C-30,12 -36,-6 -26,-20Z" fill="#c5d58a" stroke="#2a2b2e" stroke-width="3"/><path d="M-14,-12 C2,-18 16,-8 14,8" fill="none" stroke="#8fa04e" stroke-width="3"/>`,
+ sunflower:`<path d="M0,-36 C18,-16 18,16 0,36 C-18,16 -18,-16 0,-36Z" fill="#2b2b2b" stroke="#2a2b2e" stroke-width="3"/><path d="M0,-30 L0,30 M-8,-20 L-8,20 M8,-20 L8,20" stroke="#eee" stroke-width="3"/>`,
+ soy:`<g fill="#e6c98a" stroke="#2a2b2e" stroke-width="3"><circle cx="-14" cy="0" r="14"/><circle cx="14" cy="-4" r="14"/></g>`,
+ milk:`<path d="M-22,-10 L0,-34 L22,-10 L22,36 L-22,36Z" fill="#fff" stroke="#2a2b2e" stroke-width="3"/><path d="M-22,6 L22,6" stroke="#5aa0e0" stroke-width="10"/>`,
+};
+function heading(x,y,txt,fs=64,p=1,col=CH){if(p<=0)return '';const w=tw(txt,fs,800);return `<text x="${x}" y="${y}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${col}" filter="url(#chf)" opacity="${cl(p*2)}">${txt}</text>`+ch(`M${x-w/2-10},${y+24} Q${x},${y+38} ${x+w/2+10},${y+20}`,P(p,.3,.7),8,YEL);}
+function downArrow(x,y,p){return ch(`M${x},${y} L${x},${y+40}`,cl(p*2),6)+ch(`M${x-14},${y+26} L${x},${y+42} L${x+14},${y+26}`,cl(p*2-1),6);}
+function label(x,y,txt,fs=34,o=1,col=CH){return o>0?`<text x="${x}" y="${y}" font-family="K" font-weight="800" font-size="${fs}" text-anchor="middle" fill="${col}" opacity="${o}">${txt}</text>`:'';}
+
+// ---------- scenes ---------- (everything stays between y 230 and 850, centred)
+const S=[];const sc=(s,e,f)=>S.push({s,e,f});
+const br=(t,a=0)=>1+.012*Math.sin((t-a)*2.6);
+const PROT=(x,y,r,s)=>disc(x,y,r,g(IC.protein,{s:r/95,y:r*.07}),s);
+const FIB=(x,y,r,s)=>disc(x,y,r,g(IC.fiber,{s:r/95,y:r*.1}),s,'#e8f2d8');
+const big=(x,y,txt,fs,p,col=YEL)=>p>0?g(`<text y="${fs*.36}" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${col}" filter="url(#chf)">${txt}</text>`,{x,y,s:p}):'';
+const stamp=(x,y,txt,fs,p,r=-6,bg=RED)=>{if(p<=0)return '';const w=tw(txt,fs,900)+56;return g(`<rect x="${-w/2}" y="${-fs*.78}" width="${w}" height="${fs*1.55}" rx="16" fill="${bg}"/><text y="${fs*.34}" font-family="K" font-weight="900" font-size="${fs}" text-anchor="middle" fill="#fff">${txt}</text>`,{x,y,s:p,r});};
+const upArrow=(x,y,h,p,c=YEL)=>ch(`M${x},${y} L${x},${y-h}`,cl(p*1.4),18,c)+ch(`M${x-34},${y-h+36} L${x},${y-h} L${x+34},${y-h+36}`,cl(p*3-2),18,c);
+const SRC=[['pea','ถั่วลันเตา',24.96],['rice','ข้าว',25.8],['quinoa','ควินัว',26.18],['almond','อัลมอนด์',26.68],['mung','ถั่วเขียว',27.06],['pumpkin','เมล็ดฟักทอง',27.7],['sunflower','เมล็ดทานตะวัน',28.5]];
+const ring=(cx,cy,rx,ry)=>[180,218,256,0,0,0,0].length&&[[-1,-.55],[-1.08,.12],[-.92,.8],[0,-1.12],[.92,.8],[1.08,.12],[1,-.55]].map(([a,b])=>[cx+rx*a,cy+ry*b]);
+const RING=[[190,390],[140,525],[150,665],[200,795],[900,400],[935,585],[890,765]];
+const GRID=[[330,340],[540,340],[750,340],[330,540],[540,540],[750,540],[540,740]];
+
+// 0-6.2 protein + fibre in one
+sc(0,6.2,t=>{let o='';
+ const mv=eio(P(t,3.0,.55)),gone=P(t,3.62,.25);
+ const fx=lerp(1180,780,eb(P(t,.95,.45)));
+ const px=lerp(lerp(540,300,eio(P(t,.95,.45))),500,mv), qx=lerp(fx,580,mv);
+ if(gone<1){const k=lerp(1,.6,mv)*(1-gone);
+  o+=PROT(px,520,150,k*br(t));if(t>.95)o+=FIB(qx,520,150,k*br(t,1));
+  o+=label(px,745,'โปรตีน',62,1-mv);if(t>1.4)o+=label(qx,745,'ไฟเบอร์',62,(1-mv)*P(t,1.4,.2));
+  o+=stamp(780,315,'ช่วยขับถ่าย',44,pop(t,2.1)*(1-mv),5,GRN);
+  o+=big(540,520,'+',130,pop(t,1.4)*(1-mv));}
+ if(t>=3.62){const q=pop(t,3.62,.45);o+=ticks(540,520,230,P(t,3.7,.6),YEL,10);
+  o+=iso(540,850,510,1,q*br(t));
+  o+=PROT(195,400,100,pop(t,3.9)*(t>5.15?1+.22*Math.sin(P(t,5.15,.5)*Math.PI):1));
+  o+=FIB(885,400,100,pop(t,4.05)*(t>4.3?1+.22*Math.sin(P(t,4.6,.5)*Math.PI):1));
+  o+=stamp(540,280,'2 อย่าง ในตัวเดียว',48,pop(t,4.0),-3);}
+ return {o,h:''};});
+// 6.2-11.3 the new FITWHEY plant protein, 7 sources
+sc(6.2,11.3,t=>{let o='';const small=eio(P(t,10.0,.4));
+ o+=iso(540,lerp(850,810,small),lerp(500,430,small),1,br(t));
+ if(t<7.3){o+=check(880,430,150,P(t,6.66,.35),GRN,24);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
+ if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.3),8);}
+ o+=big(540,285,'7 ชนิด',120,pop(t,10.3,.4));
+ if(t>=10.0)SRC.forEach(([k],i)=>{const [x,y]=RING[i];o+=disc(x,y,70,g(IC[k],{s:1.2}),pop(t,10.25+i*.12,.3));});
+ return {o,h:''};});
+// 11.3-15.28 protein, fibre, flavour
+sc(11.3,15.28,t=>{let o='';
+ if(t<13.48){o+=iso(540,850,480,1,br(t));
+  o+=PROT(195,470,120,pop(t,11.75));o+=label(195,665,'จากพืช',48,P(t,11.95,.2));
+  o+=FIB(885,470,120,pop(t,12.8));o+=label(885,665,'จากพืช',48,P(t,13.0,.2));}
+ else{o+=iso(330,850,540,1,br(t));
+  o+=heading(790,300,'เลือกรสได้',64,P(t,13.6,.3));
+  [['#7a4a2b','ช็อกโกแลต','เฮเซลนัท'],['#8a8f99','รสอื่น',''],['#a9aeb8','รสอื่น','']].forEach(([c,a,b],i)=>{const y=420+i*165,q=pop(t,13.75+i*.18);
+   const on=t<14.4?-1:(t<14.72?1:t<14.95?2:0);
+   o+=g(`<rect x="-185" y="-70" width="370" height="140" rx="30" fill="#efe8d6" stroke="${on===i?YEL:'#2a2b2e'}" stroke-width="${on===i?14:4}"/><circle cx="-118" cy="0" r="42" fill="${c}"/>${i?'<text x="-118" y="20" font-family="K" font-weight="900" font-size="58" text-anchor="middle" fill="#fff">?</text>':''}<text x="52" y="${b?-6:16}" font-family="K" font-weight="800" font-size="44" text-anchor="middle" fill="${INK}">${a}</text><text x="52" y="44" font-family="K" font-weight="800" font-size="44" text-anchor="middle" fill="${INK}">${b}</text>`,{x:790,y,s:q});});}
+ return {o,h:''};});
+// 15.28-18.56 high protein, lots of fibre
+sc(15.28,18.56,t=>{let o='';
+ o+=iso(540,850,500,1,br(t));
+ o+=PROT(200,610,120,pop(t,15.95));o+=upArrow(200,460,200,P(t,16.4,.4));
+ o+=label(200,790,'โปรตีนสูง',50,P(t,16.54,.2),YEL);
+ o+=FIB(880,610,120,pop(t,17.4));o+=upArrow(880,460,200,P(t,17.92,.4));
+ o+=label(880,790,'ไฟเบอร์เยอะ',50,P(t,18.04,.2),YEL);
+ o+=ticks(200,610,135,P(t,16.6,.5),YEL,8)+ticks(880,610,135,P(t,18.2,.35),YEL,8);
+ return {o,h:''};});
+// 18.56-22.84 per serving
+sc(18.56,22.84,t=>{let o='';
+ o+=iso(215,830,450,1,br(t));
+ o+=heading(720,280,'1 ครั้ง ได้',60,P(t,18.6,.35));
+ const row=(y,a,icon,name,val)=>{const q=pop(t,a,.35);if(q<=0)return '';return g(`<rect x="-270" y="-78" width="540" height="156" rx="34" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.25)" stroke-width="3"/>`,{x:720,y,s:q})+icon(q)+g(`<text x="0" y="0" font-family="K" font-weight="800" font-size="46" fill="${CH}">${name}</text><text x="0" y="64" font-family="K" font-weight="900" font-size="70" fill="${YEL}">${val}</text>`,{x:622,y:y-12,o:cl(q)});};
+ o+=row(410,19.66,q=>PROT(535,410,62,q),'โปรตีน','32 กรัม');
+ o+=row(585,21.02,q=>FIB(535,585,62,q),'ไฟเบอร์','5 กรัม');
+ o+=row(760,22.0,q=>disc(535,760,62,`<text y="26" font-family="K" font-weight="900" font-size="78" text-anchor="middle" fill="${INK}">0</text>`,q),'น้ำตาล','0');
+ return {o,h:''};});
+// 22.84-29.24 the seven sources, one at a time in the middle
+sc(22.84,29.24,t=>{let o='';
+ if(t<24.96){o+=iso(540,850,520,1,br(t));o+=big(540,265,'7 ชนิด',120,pop(t,24.5,.35));o+=ticks(540,560,250,P(t,23.2,.6),YEL,10)+ticks(540,560,250,P(t,23.9,.6),YEL,10);}
+ else{let cur=0;SRC.forEach(([, ,a],i)=>{if(t>=a)cur=i;});const [k,lab,a]=SRC[cur];
+  const q=pop(t,a,.28);o+=disc(540,500,215,g(IC[k],{s:4.2}),lerp(.75,1,q));
+  o+=ticks(540,500,230,P(t,a,.4),YEL,10);
+  SRC.forEach(([k2],i)=>{const x=180+i*120,on=i===cur;if(i<=cur)o+=disc(x,795,on?52:44,g(IC[k2],{s:on?.95:.8}),1,on?YEL:'#efe8d6');else o+=`<circle cx="${x}" cy="795" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4" stroke-dasharray="10 10"/>`;});
+  o+=big(540,255,(cur+1)+' / 7',72,1,CH);}
+ return {o,h:''};});
+// 29.24-31.06 all seven
+sc(29.24,31.06,t=>{let o='';
+ SRC.forEach(([k],i)=>{const [x,y]=GRID[i];o+=disc(x,y,88,g(IC[k],{s:1.6}),pop(t,29.26+i*.08,.3)*(1+.1*Math.sin(P(t,30.2+i*.05,.4)*Math.PI)));});
+ o+=stamp(850,750,'เน้นๆ!',50,pop(t,30.34),-8);
+ return {o,h:''};});
+// 31.06-33.48 dairy or soy allergy
+sc(31.06,33.48,t=>{let o='';
+ if(t<32.5){
+  o+=disc(320,500,175,g(IC.milk,{s:3.2}),pop(t,31.45,.35));o+=label(320,750,'นมวัว',60,P(t,31.55,.2));
+  o+=ch('M205,385 L435,615',P(t,31.75,.2),22,RED);
+  if(t>=31.9){o+=disc(760,500,175,g(IC.soy,{s:3.6}),pop(t,32.05,.3));o+=label(760,750,'ถั่วเหลือง',60,P(t,32.1,.2));o+=ch('M645,385 L875,615',P(t,32.25,.2),22,RED);}
+  o+=heading(540,270,'ใครแพ้',68,P(t,31.1,.3));}
+ else{o+=iso(540,850,490,1,br(t));o+=check(860,430,170,P(t,32.7,.3),GRN,28);o+=stamp(540,290,'ทานได้!',60,pop(t,32.75),-4,GRN);}
+ return {o,h:''};});
+// 33.48-34.94 45 servings
+sc(33.48,34.94,t=>{let o='';
+ o+=iso(315,850,520,1,br(t));
+ const n=Math.round(lerp(1,45,eio(P(t,33.6,.75))));
+ o+=heading(790,330,'กินได้',64,1);o+=big(790,520,''+n,240,1);o+=label(790,720,'ครั้ง',70,1);
+ o+=ticks(790,520,160,P(t,34.35,.45),YEL,10);
+ return {o,h:''};});
+// 34.94-36.94 fibre high, protein plenty
+sc(34.94,36.94,t=>{let o='';
+ const two=t>=36.0;
+ o+=iso(330,850,540,1,br(t));
+ if(!two){o+=FIB(780,560,160,pop(t,35.0));o+=upArrow(780,370,120,P(t,35.44,.35));o+=label(780,800,'ไฟเบอร์สูง',58,1,YEL);}
+ else{o+=PROT(780,560,160,pop(t,36.02));o+=upArrow(780,370,120,P(t,36.62,.3));o+=label(780,800,'โปรตีนเยอะ',58,1,YEL);}
+ return {o,h:''};});
+// 36.94-40.56 first from FITWHEY: seven plants into one tub
+sc(36.94,40.56,t=>{let o='';
+ SRC.forEach(([k],i)=>{const [x,y]=RING[i],m=eio(P(t,39.05+i*.1,.55));if(m<1)o+=disc(lerp(x,540,m),lerp(y,600,m),72*(1-.55*m),g(IC[k],{s:1.25*(1-.55*m)}),pop(t,37.9+i*.1,.3));});
+ o+=iso(540,830,450,1,br(t)*(1+.09*Math.sin(P(t,39.75,.5)*Math.PI)));
+ if(t<37.95)o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.02),-4);
+ else if(t<39.6)o+=big(540,330,'',1,1);
+ o+=ticks(540,600,240,P(t,39.85,.6),YEL,12)+ticks(540,600,250,P(t,37.1,.6),YEL,12);
+ return {o,h:''};});
+// 40.56-43.8 try the new one / not like the others
+sc(40.56,43.8,t=>{let o='';const m=eio(P(t,42.35,.45));
+ if(m>0){const gx=lerp(1250,800,m);
+  o+=g(`<rect x="-105" y="-430" width="210" height="80" rx="16" fill="#6d7078"/><rect x="-160" y="-362" width="320" height="362" rx="62" fill="#8a8e97"/><rect x="-160" y="-260" width="320" height="170" fill="#b9bcc4"/><text y="-155" font-family="K" font-weight="900" font-size="54" text-anchor="middle" fill="${INK}">รุ่นอื่น</text>`,{x:gx,y:830,o:.75});}
+ o+=iso(lerp(540,320,m),850,lerp(590,540,m),1,br(t));
+ if(t<42.35){o+=stamp(850,330,'ลองเลย!',52,pop(t,41.0),8);o+=ticks(540,560,270,P(t,41.1,.6),YEL,10)+ticks(540,560,270,P(t,41.85,.5),YEL,10);}
+ o+=big(560,520,'≠',150,pop(t,42.75,.35));
+ return {o,h:''};});
+// 43.8-end seven plants, then the yellow basket bottom-left
+sc(43.8,48.2,t=>{let o='';const b=eio(P(t,45.75,.45));
+ const cx=lerp(540,660,b),h=lerp(440,500,b);
+ if(b<1)SRC.forEach(([k],i)=>{const [x,y]=RING[i];o+=g(disc(x,y,70,g(IC[k],{s:1.2}),pop(t,43.9+i*.14,.3)),{o:1-b});});
+ o+=iso(cx,lerp(820,850,b),h,1,br(t));
+ o+=big(540,330,'',1,1);
+ if(t>=45.9){const q=pop(t,46.0,.4),bob=Math.sin(t*7)*14;
+  o+=g(`<circle r="135" fill="rgba(255,210,63,.18)"/><path d="M-78,-18 H78 L58,82 Q55,94 42,94 H-42 Q-55,94 -58,82Z" fill="${YEL}" stroke="#2a2b2e" stroke-width="7"/><rect x="-94" y="-40" width="188" height="30" rx="12" fill="#ffc21a" stroke="#2a2b2e" stroke-width="7"/><path d="M-48,-40 Q-40,-100 0,-100 Q40,-100 48,-40" fill="none" stroke="${YEL}" stroke-width="14" stroke-linecap="round"/><path d="M-32,6 V66 M0,6 V66 M32,6 V66" stroke="#2a2b2e" stroke-width="9" stroke-linecap="round"/>`,{x:230,y:680,s:q*br(t*2)});
+  o+=g(ch('M80,-120 Q10,-40 -40,30',P(t,46.4,.35),18,YEL)+ch('M-48,-26 L-42,34 L18,30',P(t,46.7,.2),18,YEL),{x:170+bob*.5,y:500+bob});}
+ return {o,h:''};});
+
+// ---------- render ----------
+const sv=document.getElementById('sv');
+const DEFS=`<defs><filter id="chf" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="1480"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+<filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#cfd3da" flood-opacity=".55"/><feComposite in2="d" operator="in" result="r"/><feGaussianBlur in="r" stdDeviation="3" result="rb"/><feMerge><feMergeNode in="rb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="pgrain" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e6dcc4"/><circle cx="2" cy="2" r=".8" fill="#d7ccb2"/></pattern></defs>`;
+window.render=function(t){UID=0;let o='',h='';
+ for(let i=0;i<S.length;i++){const s=S[i];const nx=S[i+1];const end=nx?nx.s:s.e;
+  if(t<s.s||t>=end+0.32)continue;let r=s.f(t);
+  if(t>=end){const q=eio(P(t,end,.32));o+=g(r.o+r.h,{x:-140*q,o:1-q});}else{o+=r.o;h+=r.h;}}
+ sv.innerHTML=DEFS+o+h;setCap(t);};
+render(0);
+</script></body></html>
