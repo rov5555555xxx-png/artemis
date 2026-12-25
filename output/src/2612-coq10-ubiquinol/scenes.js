@@ -40,6 +40,9 @@ function lockDoor(id){return `<g ${SH}><rect x="-86" y="-104" width="172" height
 function basket(){return `<path d="M-30 -8L-14 -36M30 -8L14 -36" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-42 -10H42L32 32H-32Z" fill="${GLD}" ${K6}/><path d="M-16 0V22M0 0V22M16 0V22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
 // ---------- one gripping hand: palm outside the box edge, four fingers wrapped over the front (points +x) ----------
 function gripHand(sk){const f=[-39,-13,13,39];return `<rect x="-62" y="-52" width="72" height="104" rx="30" fill="${sk}" ${K6}/>`+f.map(y=>`<path d="M-14 ${y}H${Math.abs(y)>30?34:44}" stroke="${INK}" stroke-width="32" stroke-linecap="round"/>`).join('')+f.map(y=>`<path d="M-22 ${y}H${Math.abs(y)>30?34:44}" stroke="${sk}" stroke-width="21" stroke-linecap="round"/>`).join('')+f.map(y=>`<path d="M${Math.abs(y)>30?35:45} ${y-4}v8" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>`).join('')}
+// ---------- far hand of the same person: palm + fingers go BEHIND the box, only the thumb lies on the front ----------
+function farPalm(sk){const f=[-34,-11,12,35],w=[84,94,90,76];return f.map((y,i)=>`<path d="M20 ${y}H${w[i]}" stroke="${INK}" stroke-width="31" stroke-linecap="round"/>`).join('')+f.map((y,i)=>`<path d="M20 ${y}H${w[i]}" stroke="${sk}" stroke-width="20" stroke-linecap="round"/>`).join('')+`<path d="M-64 -34Q-62 -50 -40 -52L40 -46V46L-36 48Q-60 46 -64 30Z" fill="${sk}" ${K6}/><path d="M-34 34Q-12 26 -14 2" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".35"/>`}
+function farThumb(sk){const p='M-40 -8Q-14 -34 34 -22';return `<path d="${p}" stroke="${INK}" stroke-width="42" stroke-linecap="round" fill="none"/><path d="M-52 6Q-46 -20 -30 -24" stroke="${sk}" stroke-width="30" stroke-linecap="round" fill="none"/><path d="${p}" stroke="${sk}" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M34 -27L41 -25" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".55"/>`}
 // ---------- unbranded supplement containers, origin = bottom centre ----------
 function capIcon(y,c){return `<g transform="translate(0 ${y}) rotate(-28)"><rect x="-24" y="-11" width="48" height="22" rx="11" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M0 -11H13A11 11 0 0 1 13 11H0Z" fill="${c}" stroke="${INK}" stroke-width="4"/></g>`}
 function ribs(w,y,h){let q='';for(let x=-w/2+12;x<w/2-4;x+=13)q+=`M${x} ${y+7}V${y+h-7}`;return `<path d="${q}" stroke="${INK}" stroke-width="3" opacity=".3"/>`}
@@ -57,14 +60,22 @@ scene({s:0,e:3.04,cam:[[0,1,540,540],[1.75,1.04,540,540],[2.25,...Z(2.05,570,300
   const free=t=>eOB(cl((t-1.68)/.4)),gone=t=>eIO(cl((t-1.68)/.3));
   const bx=t=>{const f=free(t);return{x:540+34*k(t),y:515-90*f,r:6*k(t),s:.9+.1*f}};
   const pt=(o,lx,ly)=>{const a=o.r*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return[o.x+o.s*(lx*c-ly*n),o.y+o.s*(lx*n+ly*c)]};
-  const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{const o=bx(t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s};
-  // two people, both hands each: [side, grip height on box, arm start x,y, sleeve, skin]
-  [[-1,-58,-130,540,'#3C8DDE','#D9A273'],[1,-58,1210,540,'#E58C3A','#F2C29B'],[-1,74,-130,690,'#3C8DDE','#D9A273'],[1,74,1210,690,'#E58C3A','#F2C29B']].forEach(([d,ly,ax,ay,c,sk],n)=>{
-   const g=A(sc,`<path class="a" stroke="${INK}" stroke-width="74" fill="none"/><path class="a" stroke="${sk}" stroke-width="62" fill="none"/><path class="s" stroke="${INK}" stroke-width="112" fill="none"/><path class="s" stroke="${c}" stroke-width="100" fill="none"/><path class="u" stroke="#fff" stroke-width="100" opacity=".28" fill="none"/><g class="h">${gripHand(sk)}</g>`,{x:0,y:0});
+  // two people, both hands each, held the way a person really holds a box: elbows low, forearms rising from one body,
+  // near hand = fingers on the front, far hand = behind the box with the thumb on the front
+  const ppl=[[-1,'#3C8DDE','#2F72B6','#D9A273','#C48F62'],[1,'#E58C3A','#BF722C','#F2C29B','#DEAC84']];
+  const pose=(d,far,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,W=k(t)*d,lose=cl(-W),win=cl(W),p=pt(o,d*(158+10*lose),far?-62:66),X=p[0]+out,Y=p[1];
+   const ex=540+d*(far?655:640)+out+26*k(t),ey=(far?728:806)+30*win-26*lose;          // elbow: drops back when pulling, lifts when dragged
+   const arm=Math.atan2(Y-ey,(X-ex)*-d)*57.2958,ha=arm*.42+o.r*-d*.5,q=ha*Math.PI/180,wx=X+d*46*Math.cos(q),wy=Y-46*Math.sin(q);   // hand flatter than the forearm: bent wrist
+   return{X,Y,ex,ey,ha,wx,wy,lose,win,on:t<2.05?1:0}};
+  const armG=(d,far,c,sk,hand)=>{const g=A(sc,`<path class="a" stroke="${INK}" stroke-width="72" stroke-linecap="round" fill="none"/><path class="a" stroke="${sk}" stroke-width="60" stroke-linecap="round" fill="none"/>${far?`<g class="h">${hand}</g>`:''}<path class="s" stroke="${INK}" stroke-width="116" fill="none"/><path class="s" stroke="${c}" stroke-width="104" fill="none"/><path class="u" stroke="#fff" stroke-width="104" opacity=".28" fill="none"/>${far?'':`<g class="h">${hand}</g>`}`,{x:0,y:0});
    const q=x=>[...g.inner.querySelectorAll(x)],a=q('.a'),sl=q('.s'),u=q('.u')[0],h=q('.h')[0];
-   g.fn=(it,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,W=k(t)*d,lose=cl(-W),p=pt(o,d*(158+16*lose),ly),jx=0;const X=p[0]+out,Y=p[1]+jx,sx=ax+out+30*k(t),sy=ay+34*W;const L=Math.hypot(X-sx,Y-sy),ux=(X-sx)/L,uy=(Y-sy)/L,at=m=>`${X-ux*m} ${Y-uy*m}`;
-    a.forEach(e=>e.setAttribute('d',`M${sx} ${sy}L${at(44)}`));sl.forEach((e,i)=>e.setAttribute('d',`M${sx} ${sy}L${at((i?156:150)+58*lose-22*cl(W))}`));u.setAttribute('d',`M${at(176+58*lose-22*cl(W))}L${at(156+58*lose-22*cl(W))}`);
-    h.setAttribute('transform',`translate(${X} ${Y}) rotate(${Math.atan2(uy,ux)*57.2958}) scale(1 ${d})`);it.O=t<2.05?1:0}});
+   g.fn=(it,t)=>{const v=pose(d,far,t),L=Math.hypot(v.wx-v.ex,v.wy-v.ey),ux=(v.wx-v.ex)/L,uy=(v.wy-v.ey)/L,at=m=>`${v.wx-ux*m} ${v.wy-uy*m}`,cf=112+34*v.lose-14*v.win;
+    a.forEach(e=>e.setAttribute('d',`M${v.ex} ${v.ey}L${at(0)}`));sl.forEach((e,i)=>e.setAttribute('d',`M${v.ex} ${v.ey}L${at(cf+(i?6:0))}`));u.setAttribute('d',`M${at(cf+26)}L${at(cf+6)}`);
+    h.setAttribute('transform',`translate(${v.X} ${v.Y}) scale(${-d} 1) rotate(${v.ha})`);it.O=v.on}};
+  ppl.forEach(([d,c,c2,sk,sk2])=>armG(d,1,c2,sk2,farPalm(sk2)));
+  const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{const o=bx(t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s};
+  ppl.forEach(([d,c,c2,sk,sk2])=>{const g=A(sc,`<g class="h">${farThumb(sk2)}</g>`,{x:0,y:0}),h=g.inner.querySelector('.h');g.fn=(it,t)=>{const v=pose(d,1,t);h.setAttribute('transform',`translate(${v.X} ${v.Y}) scale(${-d} 1) rotate(${v.ha})`);it.O=v.on}});
+  ppl.forEach(([d,c,c2,sk])=>armG(d,0,c,sk,gripHand(sk)));
   // force lines at the pulling side, sweat at the losing side (no text)
   [-1,1].forEach(d=>{const f=A(sc,`<path d="M0 -66L${d*20} -98M${d*34} -58L${d*66} -82M${d*-32} -62L${d*-32} -98" stroke="#FFE27A" stroke-width="9" stroke-linecap="round"/>`,{x:0,y:0});f.fn=(it,t)=>{const p=pt(bx(t),d*182,-62),h=k(t)*d;it.X=p[0];it.Y=p[1];it.O=t>1.6?0:cl((h-.55)/.3);it.S=.85+.25*cl(h)};
    for(let i=0;i<3;i++){const w=A(sc,`<path d="M0 -13Q10 3 0 9Q-10 3 0 -13Z" fill="#8FD3FF" stroke="${INK}" stroke-width="4"/>`,{x:0,y:0});w.fn=(it,t)=>{const L=cl(-k(t)*d*2-.4),u=(t*2+i*.33)%1,p=pt(bx(t),d*200,96);it.X=p[0]+d*(10+60*u)+i*8*d;it.Y=p[1]+70+70*u*u-46*u+i*6;it.O=t<1.6?L*(1-u):0;it.R=d*-30;it.S=1.6}}});
