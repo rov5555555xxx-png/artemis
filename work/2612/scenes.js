@@ -21,7 +21,7 @@ sc(0,6.2,t=>{let o='';
   o+=label(px,745,'โปรตีน',62,1-mv);if(t>1.4)o+=label(qx,745,'ไฟเบอร์',62,(1-mv)*P(t,1.4,.2));
   o+=stamp(780,315,'ช่วยขับถ่าย',44,pop(t,2.1)*(1-mv),5,GRN);
   o+=big(540,520,'+',130,pop(t,1.4)*(1-mv));}
- if(t>=3.62){const q=pop(t,3.62,.45);o+=ticks(540,520,230,P(t,3.7,.6),YEL,10);
+ if(t>=3.62){const q=pop(t,3.62,.45);o+=ticks(540,520,230,P(t,3.7,.6),YEL,6,0);
   o+=iso(540,850,510,1,q*br(t));
   o+=PROT(195,400,100,pop(t,3.9)*(t>5.15?1+.22*Math.sin(P(t,5.15,.5)*Math.PI):1));
   o+=FIB(885,400,100,pop(t,4.05)*(t>4.3?1+.22*Math.sin(P(t,4.6,.5)*Math.PI):1));
@@ -53,7 +53,7 @@ sc(15.28,18.56,t=>{let o='';
  o+=label(200,790,'โปรตีนสูง',50,P(t,16.54,.2),YEL);
  o+=FIB(880,610,120,pop(t,17.4));o+=upArrow(880,460,200,P(t,17.92,.4));
  o+=label(880,790,'ไฟเบอร์เยอะ',50,P(t,18.04,.2),YEL);
- o+=ticks(200,610,135,P(t,16.6,.5),YEL,8)+ticks(880,610,135,P(t,18.2,.35),YEL,8);
+ o+=ticks(200,610,135,P(t,16.6,.5),YEL,6,0)+ticks(880,610,135,P(t,18.2,.35),YEL,6,0);
  return {o,h:''};});
 // 18.56-22.84 per serving
 sc(18.56,22.84,t=>{let o='';
@@ -66,10 +66,10 @@ sc(18.56,22.84,t=>{let o='';
  return {o,h:''};});
 // 22.84-29.24 the seven sources, one at a time in the middle
 sc(22.84,29.24,t=>{let o='';
- if(t<24.96){o+=iso(540,850,520,1,br(t));o+=big(540,265,'7 ชนิด',120,pop(t,24.5,.35));o+=ticks(540,560,250,P(t,23.2,.6),YEL,10)+ticks(540,560,250,P(t,23.9,.6),YEL,10);}
+ if(t<24.96){o+=iso(540,850,520,1,br(t));o+=big(540,265,'7 ชนิด',120,pop(t,24.5,.35));o+=ticks(540,560,250,P(t,23.2,.6),YEL,6,0)+ticks(540,560,250,P(t,23.9,.6),YEL,6,0);}
  else{let cur=0;SRC.forEach(([, ,a],i)=>{if(t>=a)cur=i;});const [k,lab,a]=SRC[cur];
   const q=pop(t,a,.28);o+=disc(540,500,215,g(IC[k],{s:4.2}),lerp(.75,1,q));
-  o+=ticks(540,500,230,P(t,a,.4),YEL,10);
+  o+=ticks(540,500,230,P(t,a,.4),YEL,6,0);
   SRC.forEach(([k2],i)=>{const x=180+i*120,on=i===cur;if(i<=cur)o+=disc(x,795,on?52:44,g(IC[k2],{s:on?.95:.8}),1,on?YEL:'#efe8d6');else o+=`<circle cx="${x}" cy="795" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4" stroke-dasharray="10 10"/>`;});
   o+=big(540,255,(cur+1)+' / 7',72,1,CH);}
  return {o,h:''};});
@@ -92,7 +92,7 @@ sc(33.48,34.94,t=>{let o='';
  o+=iso(315,850,520,1,br(t));
  const n=Math.round(lerp(1,45,eio(P(t,33.6,.75))));
  o+=heading(790,330,'กินได้',64,1);o+=big(790,520,''+n,240,1);o+=label(790,720,'ครั้ง',70,1);
- o+=ticks(790,520,160,P(t,34.35,.45),YEL,10);
+ o+=ticks(790,520,160,P(t,34.35,.45),YEL,6,0);
  return {o,h:''};});
 // 34.94-36.94 fibre high, protein plenty
 sc(34.94,36.94,t=>{let o='';
@@ -107,14 +107,14 @@ sc(36.94,40.56,t=>{let o='';
  o+=iso(540,830,450,1,br(t)*(1+.09*Math.sin(P(t,39.75,.5)*Math.PI)));
  if(t<37.95)o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.02),-4);
  else if(t<39.6)o+=big(540,330,'',1,1);
- o+=ticks(540,600,240,P(t,39.85,.6),YEL,12)+ticks(540,600,250,P(t,37.1,.6),YEL,12);
+ o+=ticks(540,600,240,P(t,39.85,.6),YEL,6,0)+ticks(540,600,250,P(t,37.1,.6),YEL,6,0);
  return {o,h:''};});
 // 40.56-43.8 try the new one / not like the others
 sc(40.56,43.8,t=>{let o='';const m=eio(P(t,42.35,.45));
  if(m>0){const gx=lerp(1250,800,m);
   o+=g(`<rect x="-105" y="-430" width="210" height="80" rx="16" fill="#6d7078"/><rect x="-160" y="-362" width="320" height="362" rx="62" fill="#8a8e97"/><rect x="-160" y="-260" width="320" height="170" fill="#b9bcc4"/><text y="-155" font-family="K" font-weight="900" font-size="54" text-anchor="middle" fill="${INK}">รุ่นอื่น</text>`,{x:gx,y:830,o:.75});}
  o+=iso(lerp(540,320,m),850,lerp(590,540,m),1,br(t));
- if(t<42.35){o+=stamp(850,330,'ลองเลย!',52,pop(t,41.0),8);o+=ticks(540,560,270,P(t,41.1,.6),YEL,10)+ticks(540,560,270,P(t,41.85,.5),YEL,10);}
+ if(t<42.35){o+=stamp(850,330,'ลองเลย!',52,pop(t,41.0),8);o+=ticks(540,560,270,P(t,41.1,.6),YEL,6,0)+ticks(540,560,270,P(t,41.85,.5),YEL,6,0);}
  o+=big(560,520,'≠',150,pop(t,42.75,.35));
  return {o,h:''};});
 // 43.8-end seven plants, then the yellow basket bottom-left
