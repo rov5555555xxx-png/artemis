@@ -107,8 +107,8 @@ sc(36.94,40.56,t=>{let o='';
  SRC.forEach(([k],i)=>{const [x,y]=RING[i],m=eio(P(t,39.05+i*.1,.55));if(m<1)o+=disc(lerp(x,540,m),lerp(y,600,m),72*(1-.55*m),g(IC[k],{s:1.25*(1-.55*m)}),pop(t,37.9+i*.1,.3));});
  o+=iso(540,830,450,1,br(t)*(1+.09*Math.sin(P(t,39.75,.5)*Math.PI)));
  const ph=placeHand(t,'stamp',540,300,36.9,.45,.25,.35);
- if(t<37.95)o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.32),-4);
- else if(t<39.6)o+=big(540,330,'',1,1);
+ o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.95),-4);
+ 
  o+=ticks(540,600,240,P(t,39.85,.6),YEL,6,0)+ticks(540,600,250,P(t,37.1,.6),YEL,6,0);
  return {o,h:ph.hand};});
 // 40.56-43.8 try the new one / not like the others
