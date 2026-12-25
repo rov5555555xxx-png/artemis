@@ -53,18 +53,27 @@ scene({s:0,e:3.04,cam:[[0,1,540,540],[1.75,1.04,540,540],[2.25,...Z(2.05,570,300
  caps:[{at:-1,out:1.86,size:70,html:`${hy('CoQ10')} ที่หลายคนต้องการ`},{at:1.95,html:`ฟอร์ม${hy('ยูบิควินอล')}`,cls:'big'}],
  build(sc){
   const g=A(sc,`<circle r="330" fill="rgba(246,195,67,.13)" style="filter:blur(30px)"/>`,{x:540,y:450});g.fn=(it,t)=>{it.S=1+.05*Math.sin(t*4)};
-  const k=t=>Math.sin(Math.PI*2*(t+.2)/1.25)*(1-eIO(cl((t-1.55)/.25))); // gentle tug
+  // tug: left yanks & holds -> right yanks back -> left again; the losing side claws a little back during each hold
+  const YK=[[-9,-1],[.5,1],[1.05,-1]],yank=(t,t0)=>{const u=cl((t-t0)/.26);return u<1?eOB(u):1};
+  const k=t=>{let i=0;while(i<2&&t>=YK[i+1][0])i++;const [t0,v]=YK[i],h=i?t-t0:t+.12,claw=v*(1-.3*cl((h-.26)/.3));let q=claw;if(i){const pv=-v*.7;q=t-t0<.26?pv+(v-pv)*yank(t,t0):claw}
+   return(q+.05*Math.sin(t*44))*(1-eIO(cl((t-1.58)/.2)))};
   const free=t=>eOB(cl((t-1.68)/.4)),gone=t=>eIO(cl((t-1.68)/.3));
-  const bx=t=>{const f=free(t);return{x:540+34*k(t),y:515-90*f,r:4*k(t),s:.9+.1*f}};
+  const bx=t=>{const f=free(t);return{x:540+66*k(t),y:515-90*f+8*Math.abs(k(t)),r:9*k(t),s:.9+.1*f}};
   const pt=(o,lx,ly)=>{const a=o.r*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return[o.x+o.s*(lx*c-ly*n),o.y+o.s*(lx*n+ly*c)]};
   const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{const o=bx(t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s};
   // two people, only their arms: [side, grip height on box, arm start x,y, sleeve, skin]
   [[-1,30,-90,660,'#3C8DDE','#D9A273'],[1,30,1170,660,'#E58C3A','#F2C29B']].forEach(([d,ly,ax,ay,c,sk],n)=>{
    const g=A(sc,`<path class="a" stroke="${INK}" stroke-width="74" fill="none"/><path class="a" stroke="${sk}" stroke-width="62" fill="none"/><path class="s" stroke="${INK}" stroke-width="112" fill="none"/><path class="s" stroke="${c}" stroke-width="100" fill="none"/><path class="u" stroke="#fff" stroke-width="100" opacity=".28" fill="none"/><g class="h">${gripHand(sk)}</g>`,{x:0,y:0});
    const q=x=>[...g.inner.querySelectorAll(x)],a=q('.a'),sl=q('.s'),u=q('.u')[0],h=q('.h')[0];
-   g.fn=(it,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,p=pt(o,d*160,ly),jx=0;const X=p[0]+out,Y=p[1]+jx,sx=ax+out+22*k(t),sy=ay;const L=Math.hypot(X-sx,Y-sy),ux=(X-sx)/L,uy=(Y-sy)/L,at=m=>`${X-ux*m} ${Y-uy*m}`;
-    a.forEach(e=>e.setAttribute('d',`M${sx} ${sy}L${at(44)}`));sl.forEach((e,i)=>e.setAttribute('d',`M${sx} ${sy}L${at(i?156:150)}`));u.setAttribute('d',`M${at(176)}L${at(156)}`);
+   g.fn=(it,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,W=k(t)*d,lose=cl(-W),p=pt(o,d*(158+16*lose),ly),jx=0;const X=p[0]+out,Y=p[1]+jx,sx=ax+out+30*k(t),sy=ay+46*W;const L=Math.hypot(X-sx,Y-sy),ux=(X-sx)/L,uy=(Y-sy)/L,at=m=>`${X-ux*m} ${Y-uy*m}`;
+    a.forEach(e=>e.setAttribute('d',`M${sx} ${sy}L${at(44)}`));sl.forEach((e,i)=>e.setAttribute('d',`M${sx} ${sy}L${at((i?156:150)+58*lose-22*cl(W))}`));u.setAttribute('d',`M${at(176+58*lose-22*cl(W))}L${at(156+58*lose-22*cl(W))}`);
     h.setAttribute('transform',`translate(${X} ${Y}) rotate(${Math.atan2(uy,ux)*57.2958}) scale(1 ${d})`);it.O=t<2.05?1:0}});
+  // who is winning says so; force lines at the pulling hand, sweat at the losing hand
+  const say=(x,tx,q,t0,t1)=>{const g=A(sc,`<g ${SH}><path d="M${q*58} 26L${q*112} 74L${q*14} 34Z" fill="#fff" ${K6}/><rect x="-104" y="-44" width="208" height="84" rx="38" fill="#fff" ${K6}/><path d="M${q*54} 30L${q*96} 62L${q*20} 32Z" fill="#fff"/></g><text y="16" text-anchor="middle" font-family="K" font-weight="900" font-size="46" fill="${RED}">${tx}</text>`,{x,y:408});
+   g.fn=(it,t)=>{const a=t0<0?1:cl((t-t0)/.2),o=cl((t-t1)/.1);it.S=.88*(a<1?eOB(a):1)*(1+.03*Math.sin(t*30));it.R=q*-4;it.O=(a>0?1:0)*(1-o)}};
+  say(222,'ของฉัน!',-1,-1,.5);say(860,'ฉันก่อน!',1,.52,1.05);say(222,'ของฉัน!',-1,1.07,1.6);
+  [-1,1].forEach(d=>{const f=A(sc,`<path d="M0 -66L${d*20} -98M${d*34} -58L${d*66} -82M${d*-32} -62L${d*-32} -98" stroke="#FFE27A" stroke-width="9" stroke-linecap="round"/>`,{x:0,y:0});f.fn=(it,t)=>{const p=pt(bx(t),d*176,22),h=YK.map(y=>y[1]===d?t-(y[0]<0?-.1:y[0]):-1).filter(v=>v>=0&&v<.42)[0];it.X=p[0];it.Y=p[1];it.O=h===undefined||t>1.6?0:1-cl((h-.25)/.17);it.S=.9+.3*cl((h||0)/.2)};
+   for(let i=0;i<3;i++){const w=A(sc,`<path d="M0 -13Q10 3 0 9Q-10 3 0 -13Z" fill="#8FD3FF" stroke="${INK}" stroke-width="4"/>`,{x:0,y:0});w.fn=(it,t)=>{const L=cl(-k(t)*d*2-.4),u=(t*2+i*.33)%1,p=pt(bx(t),d*200,20);it.X=p[0]+d*(10+60*u)+i*8*d;it.Y=p[1]+70+70*u*u-46*u+i*6;it.O=t<1.6?L*(1-u):0;it.R=d*-30;it.S=1.6}}});
   // topic word: on screen from frame 0, pops, then vanishes before the label zoom
   const w=A(sc,`<text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#7A5B2E" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round" transform="translate(0 10)">โคคิวเท็น</text><text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#FFD766" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">โคคิวเท็น</text>`,{x:540,y:285});
   w.fn=(it,t)=>{const o=cl((t-1.55)/.18);it.S=(1+.14*Math.exp(-t*9)*Math.cos(t*20)+.02*Math.sin(t*5))*(1+.25*o);it.O=1-o};
