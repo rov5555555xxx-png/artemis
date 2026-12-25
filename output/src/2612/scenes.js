@@ -32,7 +32,10 @@ sc(6.2,11.3,t=>{let o='';const small=eio(P(t,10.0,.4));
  o+=iso(540,lerp(850,810,small),lerp(500,430,small),1,br(t));
  if(t<7.3){const dr=drawSeq(t,'chalk',[{d:'M790,430 L836,476',a:6.62,dur:.12},{d:'M836,476 L905,372',a:6.74,dur:.14}],{enter:.1,exit:.15});o+=ch('M790,430 L836,476',dr.p[0],22,GRN)+ch('M836,476 L905,372',dr.p[1],22,GRN);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);return {o,h:dr.hand};}
  if(t<7.3){o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
- if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.3),8);}
+ if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));
+ const STAR='M0,-26 Q4,-4 26,0 Q4,4 0,26 Q-4,4 -26,0 Q-4,-4 0,-26Z';
+ [[230,430,7.45],[835,395,7.6],[215,700,7.75],[860,690,7.9]].forEach(([x,y,a],i)=>{const q=pop(t,a,.3);if(q>0)o+=g('<path d="'+STAR+'" fill="'+YEL+'" stroke="#2a2b2e" stroke-width="3"/>',{x:x,y:y,s:q*(1+.15*Math.sin(t*6+i)),r:(t-a)*90+i*40});});
+ o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.3),8+3*Math.sin(t*9)*(t>8.6?1:0));}
  o+=big(540,285,'7 ชนิด',120,pop(t,10.3,.4));
  if(t>=10.0)SRC.forEach(([k],i)=>{const [x,y]=RING[i];o+=disc(x,y,70,g(IC[k],{s:1.2}),pop(t,10.25+i*.12,.3));});
  return {o,h:''};});
