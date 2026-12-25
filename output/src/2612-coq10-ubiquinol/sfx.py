@@ -85,7 +85,7 @@ def snap():
     t=T(0.05); return bp(rng.standard_normal(len(t)),2500,8000)*np.exp(-t*150)
 
 cues=[
- (0.05, thump(130), .36, 0), (0.05, zip_sweep(True,0.25), .24, .5), (0.29, boing(200,0.3), .2, -.5), (0.34, zip_sweep(False,0.25), .24, -.5), (0.74, boing(230,0.3), .2, .5), (0.79, zip_sweep(True,0.25), .24, .5), (1.19, boing(200,0.3), .2, -.5), (1.24, zip_sweep(False,0.25), .24, -.5), (1.68, slide_whistle(600,1200,0.3), .2, 0), (1.92, zip_sweep(True,0.3), .28, 0), (2.25, snap(), .3, .2), (2.5, plink(88), .24, .3),
+ (0.02, thump(130), .34, 0), (0.05, tri_gliss([79,83,86],0.05), .26, 0), (0.45, zip_sweep(False,0.3), .1, -.4), (1.05, zip_sweep(True,0.3), .1, .4), (1.56, pop(900), .24, 0), (1.92, zip_sweep(True,0.3), .28, 0), (2.25, snap(), .3, .2), (2.5, plink(88), .24, .3),
  (3.04, zip_sweep(False,0.28), .26, 0), *[(3.62+i*0.13, drip(950+i*90), .2, -.3+i*.12) for i in range(6)], (3.55, thump(150), .22, -.4),
  (4.5, wobble_bubble(0.35), .22, 0), (4.9, plink(84), .24, 0), (5.3, zip_sweep(False,0.28), .22, 0), *[(5.62+i*0.42, thump(90), .4, 0) for i in range(2)],
  (6.38, zip_sweep(True), .28, 0), (6.6, buzzer(), .13, -.3), (7.28, boing(240,0.35), .22, .2),

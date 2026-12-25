@@ -53,18 +53,21 @@ scene({s:0,e:3.04,cam:[[0,1,540,540],[1.75,1.04,540,540],[2.25,...Z(2.05,570,300
  caps:[{at:-1,out:1.86,size:70,html:`${hy('CoQ10')} ที่หลายคนต้องการ`},{at:1.95,html:`ฟอร์ม${hy('ยูบิควินอล')}`,cls:'big'}],
  build(sc){
   const g=A(sc,`<circle r="330" fill="rgba(246,195,67,.13)" style="filter:blur(30px)"/>`,{x:540,y:450});g.fn=(it,t)=>{it.S=1+.05*Math.sin(t*4)};
-  const sw=t=>Math.sin(Math.PI*2*(t+.16)/.9),k=t=>Math.tanh(2.2*sw(t))/Math.tanh(2.2)*(1-eIO(cl((t-1.62)/.2)))+.05*Math.sin(t*70)*(t<1.7?1:0);
+  const k=t=>Math.sin(Math.PI*2*(t+.2)/1.25)*(1-eIO(cl((t-1.55)/.25))); // gentle tug
   const free=t=>eOB(cl((t-1.68)/.4)),gone=t=>eIO(cl((t-1.68)/.3));
-  const bx=t=>{const f=free(t);return{x:540+88*k(t),y:440-15*f+10*Math.abs(k(t)),r:10*k(t),s:.92+.08*f}};
+  const bx=t=>{const f=free(t);return{x:540+34*k(t),y:515-90*f,r:4*k(t),s:.9+.1*f}};
   const pt=(o,lx,ly)=>{const a=o.r*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return[o.x+o.s*(lx*c-ly*n),o.y+o.s*(lx*n+ly*c)]};
   const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{const o=bx(t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s};
-  // four different people, only their arms: [side, grip height on box, arm start x,y, sleeve, skin]
-  [[-1,-70,-90,250,'#3C8DDE','#D9A273'],[1,-30,1170,300,'#6C5CE7','#F5D0B0'],[-1,62,-90,690,'#E58C3A','#F2C29B'],[1,100,1170,700,'#3CB371','#E6B48A']].forEach(([d,ly,ax,ay,c,sk],n)=>{
+  // two people, only their arms: [side, grip height on box, arm start x,y, sleeve, skin]
+  [[-1,30,-90,660,'#3C8DDE','#D9A273'],[1,30,1170,660,'#E58C3A','#F2C29B']].forEach(([d,ly,ax,ay,c,sk],n)=>{
    const g=A(sc,`<path class="a" stroke="${INK}" stroke-width="74" fill="none"/><path class="a" stroke="${sk}" stroke-width="62" fill="none"/><path class="s" stroke="${INK}" stroke-width="112" fill="none"/><path class="s" stroke="${c}" stroke-width="100" fill="none"/><path class="u" stroke="#fff" stroke-width="100" opacity=".28" fill="none"/><g class="h">${gripHand(sk)}</g>`,{x:0,y:0});
    const q=x=>[...g.inner.querySelectorAll(x)],a=q('.a'),sl=q('.s'),u=q('.u')[0],h=q('.h')[0];
-   g.fn=(it,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,p=pt(o,d*160,ly),jx=3*Math.sin(t*60+n*2);const X=p[0]+out,Y=p[1]+jx,sx=ax+out+60*k(t),sy=ay;const L=Math.hypot(X-sx,Y-sy),ux=(X-sx)/L,uy=(Y-sy)/L,at=m=>`${X-ux*m} ${Y-uy*m}`;
+   g.fn=(it,t)=>{const o=bx(Math.min(t,1.7)),out=gone(t)*d*620,p=pt(o,d*160,ly),jx=0;const X=p[0]+out,Y=p[1]+jx,sx=ax+out+22*k(t),sy=ay;const L=Math.hypot(X-sx,Y-sy),ux=(X-sx)/L,uy=(Y-sy)/L,at=m=>`${X-ux*m} ${Y-uy*m}`;
     a.forEach(e=>e.setAttribute('d',`M${sx} ${sy}L${at(44)}`));sl.forEach((e,i)=>e.setAttribute('d',`M${sx} ${sy}L${at(i?156:150)}`));u.setAttribute('d',`M${at(176)}L${at(156)}`);
     h.setAttribute('transform',`translate(${X} ${Y}) rotate(${Math.atan2(uy,ux)*57.2958}) scale(1 ${d})`);it.O=t<2.05?1:0}});
+  // topic word: on screen from frame 0, pops, then vanishes before the label zoom
+  const w=A(sc,`<text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#7A5B2E" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round" transform="translate(0 10)">โคคิวเท็น</text><text y="0" text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#FFD766" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">โคคิวเท็น</text>`,{x:540,y:285});
+  w.fn=(it,t)=>{const o=cl((t-1.55)/.18);it.S=(1+.14*Math.exp(-t*9)*Math.cos(t*20)+.02*Math.sin(t*5))*(1+.25*o);it.O=1-o};
   const L=lab(320);ring(sc,540+L.x,425+L.y,L.rx+8,L.ry-2,2.2,-1,null,6);redArrow(sc,540+L.x+118,425+L.y+18,2.45,100,null,44,8);
   fade(sc)}});
 
