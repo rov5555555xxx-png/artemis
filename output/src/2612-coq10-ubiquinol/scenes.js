@@ -38,16 +38,45 @@ function timer(){return `<g ${SH}><rect x="-16" y="-104" width="32" height="26" 
 function keyS(c,blank){return `<g ${SH}><path d="M-60 0a44 44 0 1 1 -88 0a44 44 0 1 1 88 0ZM-84 0a20 20 0 1 0 -40 0a20 20 0 1 0 40 0Z" fill="${c}" fill-rule="evenodd" ${K6}/><path d="${blank?'M-62 -15H112V15H-62Z':'M-62 -15H112V15H96V42H76V15H56V34H36V15H-62Z'}" fill="${c}" ${K6}/></g>`}
 function lockDoor(id){return `<g ${SH}><rect x="-86" y="-104" width="172" height="208" rx="14" fill="#1A1D24" stroke="${GOLDC}" stroke-width="6"/><g id="${id}l"></g><g id="${id}"><rect x="-80" y="-98" width="160" height="196" rx="10" fill="#6B7385" ${K6}/><circle cx="-34" cy="-8" r="15" fill="${INK}"/><path d="M-41 0L-46 34H-22L-27 0Z" fill="${INK}"/></g></g>`}
 function basket(){return `<path d="M-30 -8L-14 -36M30 -8L14 -36" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-42 -10H42L32 32H-32Z" fill="${GLD}" ${K6}/><path d="M-16 0V22M0 0V22M16 0V22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
+// ---------- people pulling (approved hair B; face changes: grin when winning, gritted teeth when losing) ----------
+function tugger(c,sk,hr,look){const K=`stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+ const leg=(col,w)=>`<path d="M-22 -80L-40 -10M22 -80L40 -10" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const body=leg(INK,30)+leg('#3A3F55',20)+`<path d="M-64 0Q-62 -18 -38 -16L-22 -12V0zM64 0Q62 -18 38 -16L22 -12V0z" fill="#F7F3EC" ${K}/><path d="M-56 -76L-60 -170Q-58 -200 -30 -206H30Q58 -200 60 -170L56 -76z" fill="${c}" ${K}/><path d="M-24 -206L0 -184L24 -206L14 -216H-14z" fill="#fff" ${K}/><path d="M0 -184V-150" ${K}/>`;
+ const head=`<rect x="-14" y="-226" width="28" height="24" fill="${sk}" ${K}/><ellipse cx="-54" cy="-284" rx="9" ry="14" fill="${sk}" ${K}/><ellipse cx="54" cy="-284" rx="9" ry="14" fill="${sk}" ${K}/><path d="M-54 -300C-54 -352 54 -352 54 -300V-274C54 -240 30 -214 0 -212C-30 -214 -54 -240 -54 -274Z" fill="${sk}" ${K}/><path d="M-56 -290C-60 -334 -40 -356 -26 -360L-22 -376L-8 -364L2 -380L14 -364L28 -374L32 -358C48 -350 60 -330 56 -290C52 -312 44 -322 30 -326H-30C-44 -322 -52 -312 -56 -290Z" fill="${hr}" ${K}/>`;
+ const m=look*5,g=(q)=>`<g transform="translate(${m} 0)">${q}</g>`,nose=`<path d="M-1 -282Q5 -270 -3 -267" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/><ellipse cx="-34" cy="-262" rx="10" ry="5" fill="#F29A8E" opacity=".5"/><ellipse cx="34" cy="-262" rx="10" ry="5" fill="#F29A8E" opacity=".5"/>`;
+ const win=g(`<path d="M-40 -312Q-26 -320 -12 -314M12 -314Q26 -320 40 -312M-36 -290Q-24 -304 -12 -290M12 -290Q24 -304 36 -290" stroke="${INK}" stroke-width="7" stroke-linecap="round" fill="none"/>${nose}<path d="M-28 -256Q0 -250 28 -256Q24 -228 0 -226Q-24 -228 -28 -256Z" fill="#fff" ${K}/>`);
+ const lose=g(`<path d="M-40 -316L-13 -306M13 -306L40 -316" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><ellipse cx="${-24+m}" cy="-290" rx="7" ry="9" fill="${INK}"/><ellipse cx="${24+m}" cy="-290" rx="7" ry="9" fill="${INK}"/><circle cx="${-21+m}" cy="-294" r="3" fill="#fff"/><circle cx="${27+m}" cy="-294" r="3" fill="#fff"/>${nose}<rect x="-25" y="-255" width="50" height="22" rx="10" fill="#fff" ${K}/><path d="M-22 -244H22M-11 -253V-235M1 -253V-235M13 -253V-235" stroke="${INK}" stroke-width="2.5"/>`)+`<path d="M${-look*66} -318q-12 18 0 24q12 -6 0 -24Z" fill="#8FD3FF" stroke="${INK}" stroke-width="4"/>`;
+ return `<g ${SH}>${body}${head}<g class="win">${win}</g><g class="lose">${lose}</g></g>`}
+// ---------- unbranded supplement containers, origin = bottom centre ----------
+function capIcon(y,c){return `<g transform="translate(0 ${y}) rotate(-28)"><rect x="-24" y="-11" width="48" height="22" rx="11" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M0 -11H13A11 11 0 0 1 13 11H0Z" fill="${c}" stroke="${INK}" stroke-width="4"/></g>`}
+function ribs(w,y,h){let q='';for(let x=-w/2+12;x<w/2-4;x+=13)q+=`M${x} ${y+7}V${y+h-7}`;return `<path d="${q}" stroke="${INK}" stroke-width="3" opacity=".3"/>`}
+function jar(w,h,c,lid,acc){const cw=w*.84;return `<g ${SH}><rect x="${-cw/2}" y="${-h}" width="${cw}" height="40" rx="8" fill="${lid}" ${K6}/>${ribs(cw,-h,40)}<rect x="${-w/2}" y="${-h+38}" width="${w}" height="${h-38}" rx="24" fill="${c}" ${K6}/><rect x="${-w/2+3}" y="${-h+74}" width="${w-6}" height="${h-108}" fill="#F7F3EC" stroke="${INK}" stroke-width="4"/>${capIcon(-h+102,acc)}<path d="M${-w*.3} ${-h+136}H${w*.3}M${-w*.3} ${-h+152}H${w*.12}" stroke="#A9AFBC" stroke-width="7" stroke-linecap="round"/><path d="M${-w/2+16} ${-h+58}H${w/2-36}" stroke="#fff" stroke-width="6" opacity=".45" stroke-linecap="round"/></g>`}
+function bottle(w,h,c,lid,acc){const n=w*.5;return `<g ${SH}><rect x="${-n/2}" y="${-h}" width="${n}" height="42" rx="8" fill="${lid}" ${K6}/>${ribs(n,-h,42)}<path d="M${-n/2+5} ${-h+42}H${n/2-5}V${-h+54}C${n/2} ${-h+72} ${w/2} ${-h+70} ${w/2} ${-h+100}V-18Q${w/2} 0 ${w/2-18} 0H${-w/2+18}Q${-w/2} 0 ${-w/2} -18V${-h+100}C${-w/2} ${-h+70} ${-n/2} ${-h+72} ${-n/2+5} ${-h+54}Z" fill="${c}" ${K6}/><rect x="${-w/2+3}" y="${-h+106}" width="${w-6}" height="${h-134}" fill="#F7F3EC" stroke="${INK}" stroke-width="4"/>${capIcon(-h+132,acc)}<path d="M${-w*.28} ${-h+162}H${w*.28}M${-w*.28} ${-h+177}H${w*.1}" stroke="#A9AFBC" stroke-width="7" stroke-linecap="round"/><path d="M${-w/2+14} ${-h+98}V-26" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/></g>`}
 function fade(sc){ // dark fades so the step bar and captions stay readable when the camera is in close
  const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.75) 0,rgba(11,12,15,0) 13%,rgba(11,12,15,0) 70%,rgba(11,12,15,.93) 77%,rgba(11,12,15,1) 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
 
 // ===================== 1a 0–3.04 many want it → which form? read the label =====================
-scene({s:0,e:3.04,cam:[[0,1,540,540],[1.75,1.04,540,540],[2.25,...Z(2.05,570,300)],[3.5,...Z(2.12,570,300)]],
+scene({s:0,e:3.04,cam:[[0,.91,540,560],[1.6,.93,540,555],[1.85,1.02,540,540],[2.25,...Z(2.05,570,300)],[3.5,...Z(2.12,570,300)]],
  caps:[{at:-1,out:1.86,size:70,html:`${hy('CoQ10')} ที่หลายคนต้องการ`},{at:1.95,html:`ฟอร์ม${hy('ยูบิควินอล')}`,cls:'big'}],
  build(sc){
-  const g=A(sc,`<circle r="330" fill="rgba(246,195,67,.13)" style="filter:blur(30px)"/>`,{x:540,y:430});g.fn=(it,t)=>{it.S=1+.05*Math.sin(t*4)};
-  const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{it.Y=425-7*Math.sin(t*3)*cl(1.8-t)};
-  [[205,700,18,'#3C8DDE','#F2C29B',0],[350,745,8,'#E58C3A','#D9A273',1],[730,745,-8,'#3CB371','#F5D0B0',0],[875,700,-18,'#6C5CE7','#EBB88C',1]].forEach(([x,y,r,c,sk,fl],i)=>{const h=A(sc,reach(c,sk,fl),{x,y,r});h.fn=(it,t)=>{it.Y=y-22*Math.abs(Math.sin(t*4.2+i*1.1))+cl((t-1.7)/.4)*200;it.O=1-cl((t-1.75)/.3)}});
+  const g=A(sc,`<circle r="330" fill="rgba(246,195,67,.13)" style="filter:blur(30px)"/>`,{x:540,y:450});g.fn=(it,t)=>{it.S=1+.05*Math.sin(t*4)};
+  const FL=742,sw=t=>Math.sin(Math.PI*2*(t+.16)/.9),k=t=>Math.tanh(2.2*sw(t))/Math.tanh(2.2)*(1-eIO(cl((t-1.62)/.2)))+.05*Math.sin(t*70)*(t<1.7?1:0);
+  const free=t=>eOB(cl((t-1.68)/.4)),gone=t=>eIO(cl((t-1.7)/.28));
+  const bx=t=>{const f=free(t);return{x:540+62*k(t),y:470-45*f,r:9*k(t),s:.78+.22*f}};
+  const P=[[-335,'#3C8DDE','#D9A273','#1F1A1E',1.02,.85],[335,'#6C5CE7','#F5D0B0','#3A2A22',1.02,.85],[-205,'#E58C3A','#F2C29B','#2B211C',1.14,1],[205,'#3CB371','#E6B48A','#1F1A1E',1.14,1]];
+  const st=(i,t)=>{const p=P[i],d=Math.sign(p[0]),q=k(t);return{x:540+p[0]+34*q*p[5]+d*300*gone(t),y:FL+(i<2?-14:0),r:d*9+13*q*p[5],s:p[4]}};
+  const pt=(o,lx,ly)=>{const a=o.r*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return[o.x+o.s*(lx*c-ly*n),o.y+o.s*(lx*n+ly*c)]};
+  const limb=(w,c)=>`<path stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const armsOf=(i,targets)=>{const sk=P[i][2],g=A(sc,targets.map(()=>limb(31,INK)+limb(20,sk)+`<circle r="17" fill="${sk}" stroke="${INK}" stroke-width="5"/>`).join(''),{x:0,y:0});
+   const el=[...g.inner.querySelectorAll('path,circle')];g.fn=(it,t)=>{const o=st(i,t),d=Math.sign(P[i][0]);it.O=1-cl((t-1.7)/.2);targets.forEach((f,n)=>{const a=pt(o,-d*48,-180+n*12),h=f(t);const m=[(a[0]+h[0])/2,(a[1]+h[1])/2+(n?26:4)];const p=`M${a}Q${m} ${h}`;el[n*3].setAttribute('d',p);el[n*3+1].setAttribute('d',p);el[n*3+2].setAttribute('cx',h[0]);el[n*3+2].setAttribute('cy',h[1])})}};
+  const body=i=>{const p=P[i],d=Math.sign(p[0]);const g=A(sc,tugger(p[1],p[2],p[3],-d),{x:0,y:0});const w=g.inner.querySelector('.win'),l=g.inner.querySelector('.lose');g.fn=(it,t)=>{const o=st(i,t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s;it.O=1-cl((t-1.72)/.24);const W=k(t)*d>0;w.style.display=W?'':'none';l.style.display=W?'none':''}};
+  body(0);body(1);
+  const b=A(sc,box(320),{x:540,y:425});b.fn=(it,t)=>{const o=bx(t);it.X=o.x;it.Y=o.y;it.R=o.r;it.S=o.s};
+  const grip=(d,ly)=>t=>{const o=bx(t);return pt(o,d*150,ly)};
+  // back row holds the front person's waist, front row holds the box
+  body(2);body(3);
+  armsOf(0,[t=>pt(st(2,t),-50,-112)]);armsOf(1,[t=>pt(st(3,t),50,-112)]);
+  armsOf(2,[grip(-1,20),grip(-1,110)]);armsOf(3,[grip(1,20),grip(1,110)]);
   const L=lab(320);ring(sc,540+L.x,425+L.y,L.rx+8,L.ry-2,2.2,-1,null,6);redArrow(sc,540+L.x+118,425+L.y+18,2.45,100,null,44,8);
   fade(sc)}});
 
@@ -83,8 +112,8 @@ scene({s:6.36,e:8.0,tr:'slide',cam:[[6.36,1,540,540],[6.85,1,540,540],[7.3,...Z(
   const m=A(sc,radical(78),{x:330,y:430});m.fn=(it,t)=>{it.R=5*Math.sin(t*16);it.S=1+.04*Math.sin(t*12)};
   const e1=A(sc,`<circle r="19" fill="#5AA9FF" stroke="${INK}" stroke-width="5"/>`,{x:330-93,y:430+93});
   const hole=A(sc,`<circle r="22" fill="#15171c" stroke="${RED}" stroke-width="6" stroke-dasharray="9 7"/>${txt('?',30,'#FF9C90',0).replace('<text','<text y="11"')}`,{x:330+93,y:430-93});hole.fn=(it,t)=>{it.S=1+.12*Math.sin(t*9)};
-  [[560,250],[575,690],[930,250],[950,700]].forEach(([x,y],i)=>{const r=A(sc,radical(34),{x,y});const a=Math.atan2(470-y,760-x);r.fn=(it,t)=>{const d=18*Math.abs(Math.sin(t*6+i));it.X=x+Math.cos(a)*d;it.Y=y+Math.sin(a)*d;it.R=8*Math.sin(t*14+i)}});
-  ring(sc,423,337,38,36,7.25,0,null,7);A(sc,chip('ขาดคู่ เลยไปแย่งจากเซลล์','#fff',INK,22),{x:350,y:606,at:7.35,an:'pop'});
+  [[560,250],[930,250]].forEach(([x,y],i)=>{const r=A(sc,radical(34),{x,y});const a=Math.atan2(470-y,760-x);r.fn=(it,t)=>{const d=18*Math.abs(Math.sin(t*6+i));it.X=x+Math.cos(a)*d;it.Y=y+Math.sin(a)*d;it.R=8*Math.sin(t*14+i)}});
+  ring(sc,423,337,38,36,7.25,0,null,7);
   fade(sc)}});
 
 // ===================== 3b 8.0–10.56 handles them better than the ordinary form =====================
@@ -108,7 +137,7 @@ scene({s:10.56,e:13.34,tr:'slide',cam:[[10.56,1,540,540],[12.1,1.03,540,540],[12
  caps:[{at:10.64,out:12.2,html:`อยากกิน${hy('ฟอร์มนี้')} ?`,cls:'big'},{at:12.28,html:`${hy('Dr.Aum')} จัดให้แล้ว`,cls:'big'}],
  build(sc){
   A(sc,`<g ${SH}><rect x="-440" y="0" width="880" height="26" rx="6" fill="#7A5B2E" ${K6}/></g>`,{x:540,y:603});
-  [[190,'#56607A'],[365,'#4E6B62'],[715,'#6B5368'],[890,'#5F5A4B']].forEach(([x,c],i)=>{const b=A(sc,plainBox(148,c),{x,y:508});b.fn=(it,t)=>{it.O=1-.6*cl((t-12.2)/.3)}});
+  [[185,jar(136,196,'#5B7FB8','#E9EDF3','#5B7FB8')],[350,bottle(118,236,'#B4692E','#F7F3EC','#C9794A')],[730,bottle(122,222,'#4E8A68','#23283B','#4E8A68')],[895,jar(138,184,'#8E6BA8','#F3D9A0','#8E6BA8')]].forEach(([x,q])=>{const b=A(sc,q,{x,y:603});b.fn=(it,t)=>{it.O=1-.6*cl((t-12.2)/.3)}});
   const g=A(sc,`<circle r="230" fill="rgba(246,195,67,.3)" style="filter:blur(26px)"/>`,{x:540,y:420,at:12.15,an:'grow'});
   const b=A(sc,box(200),{x:540,y:475});b.fn=(it,t)=>{const k=eOB(cl((t-12.2)/.4));it.Y=475-60*k;it.S=1+.3*k};
   // search spotlight hops along the shelf and lands on the box
