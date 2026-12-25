@@ -205,10 +205,6 @@ sc(6.2,11.3,t=>{let o='';const small=eio(P(t,10.0,.4));
  if(t<7.3){const dr=drawSeq(t,'chalk',[{d:'M790,430 L836,476',a:6.62,dur:.12},{d:'M836,476 L905,372',a:6.74,dur:.14}],{enter:.1,exit:.15});o+=ch('M790,430 L836,476',dr.p[0],22,GRN)+ch('M836,476 L905,372',dr.p[1],22,GRN);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);return {o,h:dr.hand};}
  if(t<7.3){o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
  if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));
- const L1='M372,470 C330,600 360,800 540,842', L2='M540,842 C720,840 752,640 708,468 C684,360 388,352 372,470';
- const dr=drawSeq(t,'chalk',[{d:L1,a:7.5,dur:.35},{d:L2,a:7.87,dur:.45}],{enter:.15,exit:.2});
- o+=ch(L1,dr.p[0],12,YEL)+ch(L2,dr.p[1],12,YEL);
- o+=dr.hand;
  const ph=placeHand(t,'stamp',880,500,8.0,.4,.2,.3);
  o+=ph.hand;
  o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.45),8);}
