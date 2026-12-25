@@ -30,7 +30,8 @@ sc(0,6.2,t=>{let o='';
 // 6.2-11.3 the new FITWHEY plant protein, 7 sources
 sc(6.2,11.3,t=>{let o='';const small=eio(P(t,10.0,.4));
  o+=iso(540,lerp(850,810,small),lerp(500,430,small),1,br(t));
- if(t<7.3){o+=check(880,430,150,P(t,6.66,.35),GRN,24);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
+ if(t<7.3){const dr=drawSeq(t,'chalk',[{d:'M790,430 L836,476',a:6.66,dur:.22},{d:'M836,476 L905,372',a:6.92,dur:.3}],{enter:.25,exit:.3});o+=ch('M790,430 L836,476',dr.p[0],22,GRN)+ch('M836,476 L905,372',dr.p[1],22,GRN);o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);return {o,h:dr.hand};}
+ if(t<7.3){o+=stamp(540,285,'ตอบโจทย์!',54,pop(t,6.66),-4,GRN);}
  if(t>=7.3&&t<9.9){o+=heading(540,295,'โปรตีนพืช',70,P(t,7.6,.35));o+=stamp(880,500,'ตัวใหม่!',50,pop(t,8.3),8);}
  o+=big(540,285,'7 ชนิด',120,pop(t,10.3,.4));
  if(t>=10.0)SRC.forEach(([k],i)=>{const [x,y]=RING[i];o+=disc(x,y,70,g(IC[k],{s:1.2}),pop(t,10.25+i*.12,.3));});
@@ -50,9 +51,9 @@ sc(11.3,15.28,t=>{let o='';
 sc(15.28,18.56,t=>{let o='';
  o+=iso(540,850,500,1,br(t));
  o+=PROT(200,610,120,pop(t,15.95));o+=upArrow(200,460,200,P(t,16.4,.4));
- o+=label(200,790,'โปรตีนสูง',50,P(t,16.54,.2),YEL);
+ o+=label(200,790,'โปรตีน 32 กรัม',46,P(t,16.54,.2),YEL);
  o+=FIB(880,610,120,pop(t,17.4));o+=upArrow(880,460,200,P(t,17.92,.4));
- o+=label(880,790,'ไฟเบอร์เยอะ',50,P(t,18.04,.2),YEL);
+ o+=label(880,790,'ไฟเบอร์ 5 กรัม',46,P(t,18.04,.2),YEL);
  o+=ticks(200,610,135,P(t,16.6,.5),YEL,2,0)+ticks(880,610,135,P(t,18.2,.35),YEL,2,0);
  return {o,h:''};});
 // 18.56-22.84 per serving
@@ -98,17 +99,18 @@ sc(33.48,34.94,t=>{let o='';
 sc(34.94,36.94,t=>{let o='';
  const two=t>=36.0;
  o+=iso(330,850,540,1,br(t));
- if(!two){o+=FIB(780,560,160,pop(t,35.0));o+=upArrow(780,370,120,P(t,35.44,.35));o+=label(780,800,'ไฟเบอร์สูง',58,1,YEL);}
- else{o+=PROT(780,560,160,pop(t,36.02));o+=upArrow(780,370,120,P(t,36.62,.3));o+=label(780,800,'โปรตีนเยอะ',58,1,YEL);}
+ if(!two){o+=FIB(780,560,160,pop(t,35.0));o+=upArrow(780,370,120,P(t,35.44,.35));o+=label(780,800,'ไฟเบอร์ 5 กรัม',50,1,YEL);}
+ else{o+=PROT(780,560,160,pop(t,36.02));o+=upArrow(780,370,120,P(t,36.62,.3));o+=label(780,800,'โปรตีน 32 กรัม',50,1,YEL);}
  return {o,h:''};});
 // 36.94-40.56 first from FITWHEY: seven plants into one tub
 sc(36.94,40.56,t=>{let o='';
  SRC.forEach(([k],i)=>{const [x,y]=RING[i],m=eio(P(t,39.05+i*.1,.55));if(m<1)o+=disc(lerp(x,540,m),lerp(y,600,m),72*(1-.55*m),g(IC[k],{s:1.25*(1-.55*m)}),pop(t,37.9+i*.1,.3));});
  o+=iso(540,830,450,1,br(t)*(1+.09*Math.sin(P(t,39.75,.5)*Math.PI)));
- if(t<37.95)o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.02),-4);
+ const ph=placeHand(t,'stamp',540,300,36.9,.45,.25,.35);
+ if(t<37.95)o+=stamp(540,300,'ครั้งแรก!',68,pop(t,37.32),-4);
  else if(t<39.6)o+=big(540,330,'',1,1);
  o+=ticks(540,600,240,P(t,39.85,.6),YEL,6,0)+ticks(540,600,250,P(t,37.1,.6),YEL,6,0);
- return {o,h:''};});
+ return {o,h:ph.hand};});
 // 40.56-43.8 try the new one / not like the others
 sc(40.56,43.8,t=>{let o='';const m=eio(P(t,42.35,.45));
  if(m>0){const gx=lerp(1250,800,m);
@@ -124,7 +126,7 @@ sc(43.8,48.2,t=>{let o='';const b=eio(P(t,45.75,.45));
  o+=iso(cx,lerp(820,850,b),h,1,br(t));
  o+=big(540,330,'',1,1);
  if(t>=45.9){const q=pop(t,46.0,.4),bob=Math.sin(t*7)*14;
-  o+=g(`<circle r="135" fill="rgba(255,210,63,.18)"/><path d="M-78,-18 H78 L58,82 Q55,94 42,94 H-42 Q-55,94 -58,82Z" fill="${YEL}" stroke="#2a2b2e" stroke-width="7"/><rect x="-94" y="-40" width="188" height="30" rx="12" fill="#ffc21a" stroke="#2a2b2e" stroke-width="7"/><path d="M-48,-40 Q-40,-100 0,-100 Q40,-100 48,-40" fill="none" stroke="${YEL}" stroke-width="14" stroke-linecap="round"/><path d="M-32,6 V66 M0,6 V66 M32,6 V66" stroke="#2a2b2e" stroke-width="9" stroke-linecap="round"/>`,{x:230,y:680,s:q*br(t*2)});
-  o+=g(ch('M80,-120 Q10,-40 -40,30',P(t,46.4,.35),18,YEL)+ch('M-48,-26 L-42,34 L18,30',P(t,46.7,.2),18,YEL),{x:170+bob*.5,y:500+bob});}
+  o+=g(`<circle r="135" fill="rgba(255,210,63,.18)"/><path d="M-78,-18 H78 L58,82 Q55,94 42,94 H-42 Q-55,94 -58,82Z" fill="${YEL}" stroke="#2a2b2e" stroke-width="7"/><rect x="-94" y="-40" width="188" height="30" rx="12" fill="#ffc21a" stroke="#2a2b2e" stroke-width="7"/><path d="M-48,-40 Q-40,-100 0,-100 Q40,-100 48,-40" fill="none" stroke="${YEL}" stroke-width="14" stroke-linecap="round"/><path d="M-32,6 V66 M0,6 V66 M32,6 V66" stroke="#2a2b2e" stroke-width="9" stroke-linecap="round"/>`,{x:230,y:745,s:q*br(t*2)});
+  o+=g(ch('M80,-120 Q10,-40 -40,30',P(t,46.4,.35),18,YEL)+ch('M-48,-26 L-42,34 L18,30',P(t,46.7,.2),18,YEL),{x:170+bob*.5,y:585+bob});}
  return {o,h:''};});
 
