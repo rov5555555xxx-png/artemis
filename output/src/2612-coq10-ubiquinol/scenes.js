@@ -8,9 +8,9 @@ function ring(sc,x,y,rx,ry,t0,rot,out,w){const r=A(sc,`<ellipse class="drw" rx="
 function redArrow(sc,x,y,t0,rot,out,len,w){len=len||100;w=w||16;const q=(rot||0)*Math.PI/180;const a=A(sc,`<g transform="rotate(${rot||0})"><path d="M0 ${-len}V-14M${-w*1.7} ${-14-w*1.7}L0 -12L${w*1.7} ${-14-w*1.7}" stroke="${RED}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,{x,y,at:t0,an:'fade',out});
  a.fn=(it,t)=>{const d=(1-eOB(cl((t-t0)/0.4)))*-80+Math.sin(t*9)*6*cl(t-t0-.4);it.X=x-Math.sin(q)*d;it.Y=y+Math.cos(q)*d};return a}
 function txt(t,fs,c,o){return `<text text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${c||'#fff'}" stroke="${INK}" stroke-width="${o??8}" paint-order="stroke" stroke-linejoin="round">${t}</text>`}
-const BR=1386/1100;
+const BR=978/771;
 function box(w){const h=w*BR;return `<image href="box.png" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" style="filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 22px 26px rgba(0,0,0,.6))"/>`}
-const lab=(w)=>({x:w*.09,y:-w*BR/2+w*BR*.118,rx:w*.285,ry:w*.105}); // red UBIQUINOL band on the box
+const lab=(w)=>({x:w*.087,y:-w*BR/2+w*BR*.1205,rx:w*.285,ry:w*.108}); // red UBIQUINOL band on the box
 // ---------- CoQ10 bead: round head + zig-zag tail (the real molecule's outline) ----------
 let BID=0;
 function bead(r,ord,tail){const id='bd'+(BID++),a=ord?'#E9A27A':'#FFE9A8',b=ord?'#A9552C':'#E0A21C';let s=`<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>`;
