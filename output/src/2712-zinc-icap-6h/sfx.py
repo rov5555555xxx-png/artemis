@@ -86,13 +86,13 @@ def snap():
 
 cues=[
  # 1 swallow, down to the stomach, 2 h ring
- (0.02,thump(130),.3,0),(0.05,tri_gliss([74,78,81],0.05),.24,.2),(0.36,slide_whistle(620,980,0.45),.17,.2),(0.86,squeak(620),.2,-.2),(0.95,slide_whistle(900,300,0.5),.18,-.2),(1.46,pop(420,0.14),.3,-.2),*[(1.55+k*.09,pop(700+(k*37)%240,0.05),.13,-.4+(k%4)*.2) for k in range(8)],(2.26,buzzer(),.12,.1),(2.29,thump(150),.34,.1),
+ (0.02,thump(130),.3,0),(0.05,tri_gliss([74,78,81],0.05),.24,.2),(0.36,slide_whistle(620,980,0.45),.17,.2),(0.86,squeak(620),.2,-.2),(0.95,slide_whistle(900,300,0.5),.18,-.2),(1.46,pop(420,0.14),.3,-.2),*[(1.55+k*.09,pop(700+(k*37)%240,0.05),.13,-.4+(k%4)*.2) for k in range(8)],(1.62,wobble_bubble(0.6),.15,-.1),(2.34,buzzer(),.12,.2),(2.37,thump(150),.34,.2),
  # 2 graph falls away
- (2.98,zip_sweep(False,0.26),.2,0),(3.3,plink(83),.2,-.2),(3.6,slide_whistle(1050,480,1.4),.14,.1),(5.5,slide_whistle(560,250,0.9),.16,.3),(6.4,zip_sweep(True,0.3),.18,.2),(6.82,plink(62),.26,.2),
+ (2.98,zip_sweep(False,0.26),.2,0),(3.3,plink(83),.2,-.2),(3.4,slide_whistle(1050,250,2.9),.14,.15),(6.4,zip_sweep(True,0.3),.18,.2),(6.82,plink(62),.26,.2),
  # 3 capsule bursts
  (7.3,zip_sweep(True,0.24),.18,0),(7.62,drum_roll(0.36),.2,0),(8.03,thump(110),.4,0),*[(8.06+k*.045,pop(720+(k*37)%260,0.05),.17,-.5+(k%6)*.2) for k in range(12)],
- # 4 blood vessel, straight out
- (9.04,zip_sweep(False,0.26),.22,0),(9.35,wobble_bubble(0.5),.17,-.2),(10.02,zip_sweep(True,0.45),.2,.3),(10.36,drip(1100),.22,.3),(10.72,drip(850),.2,.45),
+ # 4 all of it pours into the blood at once, swept away
+ (8.64,slide_whistle(1100,300,0.55),.2,0),(9.18,thump(85),.42,0),(9.2,poof(),.2,0),*[(9.2+k*.04,drip(900+(k*170)%600),.15,-.3+(k%5)*.15) for k in range(7)],(10.0,zip_sweep(True,0.5),.22,.3),(10.4,squeak(700),.12,.4),
  # 5 iCAP arrives
  (11.4,fill_gliss(0.4),.18,0),(11.72,bike_bell(),.18,0),(12.72,zip_sweep(False,0.24),.18,-.3),(12.88,boing(300,0.36),.24,.2),(13.35,zip_sweep(True,0.3),.2,.1),(13.75,tri_gliss([86,90,93],0.05),.2,.2),
  # 6 coats, then one at a time

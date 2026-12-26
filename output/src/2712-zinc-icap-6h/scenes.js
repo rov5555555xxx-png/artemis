@@ -53,33 +53,39 @@ const bodyS=`<path d="M${BX-52} 385V440C${BX-60} 462 ${BX-215} 452 ${BX-250} 530
  <path d="M${BX-66} 236q22-14 40-2M${BX+26} 234q20-12 40 2" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>
  <ellipse cx="${BX-68}" cy="314" rx="17" ry="10" fill="#F08C8C" opacity=".55"/><ellipse cx="${BX+68}" cy="314" rx="17" ry="10" fill="#F08C8C" opacity=".55"/>`;
 const stomS=`<path d="M356 372V590C356 625 340 640 312 648C285 656 285 690 312 692C330 720 370 745 415 735C470 722 490 665 478 615C468 572 425 565 404 595C396 605 388 600 388 585V372Z" fill="#F4A3A0" ${K6}/><path d="M430 600C452 596 462 622 462 650" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>`;
-scene({s:0,e:3.1,cam:[[0,1,540,540],[.45,1,540,540],[1.45,...Z(1.35,480,640)],[3.6,...Z(1.42,485,640)]],
- caps:[{at:-1,out:1.5,html:`ถ้าคุณกิน${hy('ซิงค์ปกติ')}`,cls:'big'},{at:1.56,html:`ดูดซึมได้แค่ ${rd('2 ชม.')}`,cls:'big'}],
+scene({s:0,e:3.1,cam:[[0,1,540,540],[.45,1,540,540],[1.45,...Z(1.28,515,615)],[3.6,...Z(1.33,515,615)]],
+ caps:[{at:-1,out:1.38,html:`ถ้าคุณกิน${hy('ซิงค์ปกติ')}`,cls:'big'},{at:1.56,html:`ดูดซึมได้แค่ ${rd('2 ชม.')}`,cls:'big'}],
  build(sc){
   glow(sc,540,460,360);
   A(sc,`<g ${SH}>${bodyS}</g>`,{x:0,y:0});
   const ey=A(sc,`<ellipse cx="${BX-46}" cy="272" rx="13" ry="17" fill="${INK}"/><ellipse cx="${BX+46}" cy="272" rx="13" ry="17" fill="${INK}"/><circle cx="${BX-41}" cy="265" r="5" fill="#fff"/><circle cx="${BX+51}" cy="265" r="5" fill="#fff"/>`,{x:0,y:0});ey.fn=(it,t)=>{it.X=9*(1-cl((t-.7)/.25))};
   A(sc,`<ellipse cx="${BX}" cy="346" rx="36" ry="33" fill="#7A1F2B" ${K6}/><path d="M${BX-24} 361Q${BX} 340 ${BX+24} 361Q${BX} 388 ${BX-24} 361Z" fill="#F07C7C"/>`,{x:0,y:0}).fn=(it,t)=>{it.O=t<.86?1:0};
   A(sc,`<path d="M${BX-26} 340Q${BX} 364 ${BX+26} 340" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.O=t<.86?0:1};
-  // x-ray organs light up as the capsule goes down
+  // blood vessels: stomach -> both arms, neck, lower body; they brighten as zinc flows through
+  const VP=['M455 640C520 625 520 548 566 556C612 566 612 660 618 800','M305 668C235 660 232 548 180 556C132 566 132 660 124 800','M432 600C440 550 408 530 402 490C399 465 399 450 399 430','M408 725C416 780 400 830 400 900'];
+  const vs=A(sc,VP.map(p=>`<path d="${p}" stroke="${INK}" stroke-width="46" fill="none" stroke-linecap="round"/>`).join('')+VP.map(p=>`<path d="${p}" stroke="#E0685F" stroke-width="37" fill="none" stroke-linecap="round"/><path class="vp" d="${p}" stroke="#8E1F26" stroke-width="25" fill="none" stroke-linecap="round"/>`).join(''),{x:0,y:0});vs.fn=(it,t)=>{it.O=.35+.65*cl((t-1.2)/.35)};
+  const VE=[...vs.inner.querySelectorAll('.vp')],VL=VE.map(p=>p.getTotalLength());
+  const ride=(html,n,t0,d,fr)=>{A(sc,html,{x:0,y:0}).fn=(it,t)=>{const u=(t-t0)/d;if(u<=0||u>=1){it.O=0;return}const p=VE[n].getPointAtLength(VL[n]*u);it.O=Math.min(1,u*9,(1-u)*7);it.X=p.x;it.Y=p.y;it.R=fr*Math.sin(u*9+n)}};
+  for(let n=0;n<4;n++)for(let i=0;i<4;i++)ride(cell(9),n,.4+n*.07+i*.75,1.5,20);
   A(sc,`<g clip-path="inset(0)">${stomS.replace('M356 372V590','M356 474V590').replace('V372Z','V474Z')}</g>`,{x:0,y:0});
   const cp=t=>t<.35?[770,430,1]:t<.86?(k=>[770-400*k,430-84*k-30*Math.sin(Math.PI*k),1-.72*k])(eIO((t-.35)/.51)):(k=>[372+22*cl((k-.72)/.28),346+(655-346)*k,.28])(eIO(cl((t-.86)/.62)));
   A(sc,`<g ${SH}>${half(-1,150,122,'#F7F3EA')}${half(1,150,122,'#DDE1E8')}</g>`,{x:770,y:430}).fn=(it,t)=>{const [x,y,q]=cp(t);it.X=x;it.Y=y;it.S=q*(t<.35?1+.03*Math.sin(t*16):1);it.R=t<.35?-20+4*Math.sin(t*9):-20-70*cl((t-.35)/.5);it.O=(t>.86&&y<470)?0:1-cl((t-1.5)/.2)};
   A(sc,txt('ซิงค์ปกติ',96,'#FFC93C',18),{x:770,y:270,out:.95});
-  // absorption clock: one ring = the 2 hours it lasts
-  const R0=152,per=2*Math.PI*R0;
-  A(sc,`<circle r="${R0}" fill="none" stroke="#0E1117" stroke-width="26" opacity=".75"/><circle class="tm" r="${R0}" fill="none" stroke="${GLD}" stroke-width="18" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 9999"/>`,{x:390,y:648,at:1.36,an:'fade'}).fn=(it,t)=>{const k=eIO(cl((t-1.5)/.75)),e=it.inner.querySelector('.tm');e.setAttribute('stroke-dasharray',`${(per*k).toFixed(1)} 9999`);e.setAttribute('stroke',t>2.25?RED:GLD)};
-  for(let i=0;i<12;i++){const a=i*2.399+.4,t0=1.5+i*.06;A(sc,gem(23),{x:0,y:0}).fn=(it,t)=>{const u=cl((t-t0)/.75);it.O=u<=0||u>=1?0:Math.min(1,u*5,(1-u)*4);it.X=395+Math.cos(a)*(35+185*u);it.Y=655+Math.sin(a)*(25+150*u);it.R=40*Math.sin(a+u)}}
-  A(sc,`<text y="34" text-anchor="middle" font-family="K" font-weight="900" font-size="76" fill="#fff" stroke="${INK}" stroke-width="13" paint-order="stroke" class="hh"></text>`,{x:680,y:640,at:1.42,an:'fade',out:2.2}).fn=(it,t)=>{it.inner.querySelector('.hh').textContent=(2*eIO(cl((t-1.5)/.75))).toFixed(1)+' ชม.'};
-  A(sc,pill('หมดเวลา',RED,'#fff',46,220),{x:680,y:640,at:2.28,an:'stamp'});
+  // zinc leaves the stomach and is carried away by the blood, small clock runs to 2 h
+  for(let i=0;i<7;i++){const a=i*2.399+.4;A(sc,gem(21),{x:0,y:0}).fn=(it,t)=>{const u=cl((t-1.42-i*.05)/.6);it.O=u<=0||u>=1?0:Math.min(1,u*6,(1-u)*4);it.X=395+Math.cos(a)*(8+48*u);it.Y=668+Math.sin(a)*(6+36*u)}}
+  for(let n=0;n<4;n++)for(let i=0;i<5;i++)ride(gem(23),n,1.5+i*.17+n*.03,n<2?.95:.8,14);
+  const ck=t=>2*eIO(cl((t-1.5)/.8));
+  A(sc,`<g transform="scale(.6)">${clock(165,RED)}</g>`,{x:745,y:460,at:1.3,an:'pop'}).fn=(it,t)=>setClock(it.inner,165,ck(t));
+  A(sc,`<text y="28" text-anchor="middle" font-family="K" font-weight="900" font-size="76" fill="#fff" stroke="${INK}" stroke-width="13" paint-order="stroke" class="hh"></text>`,{x:755,y:618,at:1.36,an:'fade',out:2.28}).fn=(it,t)=>{it.inner.querySelector('.hh').textContent=ck(t).toFixed(1)+' ชม.'};
+  A(sc,pill('หมดเวลา',RED,'#fff',46,220),{x:745,y:618,at:2.36,an:'stamp'});
   fade(sc)}});
 
 // ===================== 2 3.1–7.44 (v2) zinc-in-blood graph falls away =====================
 scene({s:3.1,e:7.44,tr:'zoom',cam:[[3.1,...Z(1.1,520,460)],[3.7,...Z(1.1,520,460)],[5.0,1,540,540],[6.35,1,540,540],[6.9,...Z(1.5,770,560)],[8,...Z(1.55,770,560)]],
- caps:[{at:3.18,out:4.34,html:`จากนั้นก็${rd('ค่อยๆ ลดลง')}`,size:78},{at:4.4,out:5.5,html:`${hy('เร็วมาก')}ใช่ไหม ?`,cls:'big'},{at:5.56,out:6.62,html:`ผ่านไป ${hy('8 ชั่วโมง')}`,cls:'big'},{at:6.68,html:`ในเลือด${rd('แทบไม่เหลือ')}`,size:80}],
+ caps:[{at:3.18,out:4.22,html:`จากนั้นก็${rd('ค่อยๆ ลดลง')}`,size:78},{at:4.4,out:5.38,html:`${hy('เร็วมาก')}ใช่ไหม ?`,cls:'big'},{at:5.56,out:6.50,html:`ผ่านไป ${hy('8 ชั่วโมง')}`,cls:'big'},{at:6.68,html:`ในเลือด${rd('แทบไม่เหลือ')}`,size:80}],
  build(sc){
   glow(sc,540,470,330);
-  const H=t=>2+3.6*eIO(cl((t-3.3)/2.0))+2.4*eIO(cl((t-5.4)/1.1)),col=v=>v>.55?GR2:v>.2?GLD:RED;
+  const H=t=>{const u=cl((t-3.25)/3.15);return 2+6*(u-.35*Math.sin(2*Math.PI*u)/(2*Math.PI))},col=v=>v>.55?GR2:v>.2?GLD:RED;
   A(sc,axes(),{x:0,y:0});
   A(sc,`<path class="f" opacity=".32"/><path class="l" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="v" stroke="#fff" stroke-width="5" stroke-dasharray="12 11" opacity=".75"/>`,{x:0,y:0}).fn=(it,t)=>{const h=H(t),v=vBlue(h),c=col(v),d=pathTo(vBlue,h),q=x=>it.inner.querySelector(x);
    q('.l').setAttribute('d',d);q('.l').setAttribute('stroke',c);q('.f').setAttribute('d',d+`L${hx(h)} ${CY0}L${CX0} ${CY0}Z`);q('.f').setAttribute('fill',c);q('.v').setAttribute('d',`M${hx(h)} ${vy(v)}V${CY0}`)};
@@ -89,30 +95,31 @@ scene({s:3.1,e:7.44,tr:'zoom',cam:[[3.1,...Z(1.1,520,460)],[3.7,...Z(1.1,520,460
   ring(sc,hx(8),vy(vBlue(8))-34,74,62,6.8,-3);
   fade(sc)}});
 
-// ===================== 3 7.44–9.18 it all comes out at once =====================
-scene({s:7.44,e:9.18,tr:'slide',cam:[[7.44,...Z(1.35,540,480)],[8.0,...Z(1.35,540,480)],[8.35,1,540,540],[9.8,1.04,540,540]],
- caps:[{at:7.5,out:8.2,html:`เพราะ${hy('ซิงค์ปกติ')}`,cls:'big'},{at:8.24,html:rd('ปลดปล่อยเร็วมาก'),size:88}],
+// ===================== 3+4 7.44–11.46 one shot: capsule bursts, ALL the zinc pours into the blood at once, then is swept away =====================
+scene({s:7.44,e:11.46,tr:'slide',cam:[[7.44,...Z(1.35,540,390)],[8.0,...Z(1.35,540,390)],[8.35,...Z(1,540,430)],[8.66,...Z(1,540,445)],[9.22,...Z(1.08,655,985)],[10.05,...Z(1.08,800,985)],[10.75,...Z(1.08,980,985)],[12,...Z(1.1,1000,985)]],
+ caps:[{at:7.5,out:8.08,html:`เพราะ${hy('ซิงค์ปกติ')}`,cls:'big'},{at:8.24,out:9.1,html:rd('ปลดปล่อยเร็วมาก'),size:88},{at:9.24,out:10.0,html:`${hy('ดูดซึมเร็ว')}`,cls:'big'},{at:10.16,html:`ออกจากเลือด${rd('เร็วเกินไป')}`,size:80}],
  build(sc){
-  glow(sc,540,470,330);const T=8.05,q=t=>eOC(cl((t-T)/.45));
-  for(let i=0;i<26;i++){const a=i*2.399,r=Math.sqrt((i+.5)/26)*350,x=Math.cos(a)*r*1.18,y=Math.sin(a)*r*.72;const g=A(sc,gem(34+(i%3)*5),{x:540,y:440,at:T});g.fn=(it,t)=>{const k=eOC(cl((t-T-(i%5)*.02)/.55));it.X=540+x*k;it.Y=450+y*k+26*cl(t-T-.4);it.R=((i*47)%60-30)*k;it.S=.3+.7*k}}
+  glow(sc,540,420,330);const T=8.05,V=1010,q=t=>eOC(cl((t-T)/.45));
+  // vessel with an open branch on top
+  A(sc,vessel(3400,290),{x:900,y:V});
+  A(sc,`<path d="M330 770C350 850 400 872 420 905H660C680 872 730 850 750 770Z" fill="#8E1F26"/><rect x="420" y="862" width="240" height="60" fill="#8E1F26"/>${[-1,1].map(d=>{const p=`M${540+d*212} 770C${540+d*190} 850 ${540+d*150} 850 ${540+d*132} 886`;return `<path d="${p}" stroke="${INK}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="${p}" stroke="#E0685F" stroke-width="38" fill="none" stroke-linecap="round"/>`}).join('')}`,{x:0,y:0});
+  for(let k=0;k<13;k++)A(sc,cell(26),{x:0,y:0}).fn=(it,t)=>{const o=k*2300/13;it.X=-300+((o+190*(t-7)+420*Math.pow(Math.max(0,t-10),2))%2300);it.Y=V+Math.sin(k*2.4+t*1.4)*72;it.R=Math.sin(k+t)*20};
+  for(let i=0;i<28;i++){const a=i*2.399,r=Math.sqrt((i+.5)/28)*330,bx=Math.cos(a)*r*1.12,by=Math.sin(a)*r*.62,ts=8.66+(i%7)*.022,D=.52,dx=((i*37)%11-5)*17,lane=((i*53)%9-4)*19,sp=70+((i*11)%28)*25;
+   A(sc,gem(34+(i%3)*5),{x:540,y:390,at:T}).fn=(it,t)=>{const k=eOC(cl((t-T-(i%5)*.02)/.55)),x0=540+bx*k,y0=395+by*k;it.S=.3+.7*k;
+    const u=cl((t-ts)/D),w=u*u*(1.6-.6*u);
+    if(u<=0){it.X=x0;it.Y=y0;it.R=((i*47)%60-30)*k}
+    else{const x2=540+dx,y1=640,y2=V+lane;it.X=(1-w)*(1-w)*x0+2*w*(1-w)*x2+w*w*x2;it.Y=(1-w)*(1-w)*y0+2*w*(1-w)*y1+w*w*y2;it.R=(i*47)%60-30+40*w;
+     const e=t-ts-D;if(e>-.08){const f=Math.max(0,e+.08);it.X+=sp*(f+.05*(Math.exp(-f/.05)-1))+900*Math.pow(Math.max(0,t-10),2);it.Y+=9*Math.sin(t*7+i)*cl(f*3)}}}}
   const w=t=>t<T?Math.sin(t*70)*5*cl((t-7.65)/.3):0;
-  A(sc,`<g ${SH}>${half(-1,190,150,'#F7F3EA')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540-250*q(t)+w(t);it.Y=460+20*q(t);it.R=-14-40*q(t)};
-  A(sc,`<g ${SH}>${half(1,190,150,'#DDE1E8')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540+250*q(t)+w(t);it.Y=460-20*q(t);it.R=-14+44*q(t)};
-  fade(sc)}});
-
-// ===================== 4 9.18–11.46 rushes into the blood and straight out =====================
-scene({s:9.18,e:11.46,tr:'slide',cam:[[9.18,...Z(1.25,400,480)],[10.0,...Z(1.25,430,480)],[10.7,...Z(1.25,680,480)],[12,...Z(1.28,690,480)]],
- caps:[{at:9.24,out:10.1,html:`${hy('ดูดซึมเร็ว')}`,cls:'big'},{at:10.16,html:`ออกจากเลือด${rd('เร็วเกินไป')}`,size:80}],
- build(sc){
-  A(sc,vessel(1700,290),{x:540,y:500});flow(sc,500,170,9,70);
-  for(let i=0;i<14;i++){const g=A(sc,gem(36),{x:0,y:0});g.fn=(it,t)=>{const u=t-9.05-i*.05;it.X=-60+u*(700+((i*37)%5)*30);it.Y=500+Math.sin(i*2.1)*78+8*Math.sin(t*9+i);it.R=22*Math.sin(t*6+i)}}
-  A(sc,pill('กระแสเลือด',CRM,INK,54,380),{x:400,y:300,out:10.2});
-  const a=A(sc,`<path d="M-120 0H90M40 -48L98 0L40 48" stroke="${RED}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:760,y:300,at:10.35,an:'left'});a.fn=(it,t)=>{it.X=760+14*Math.sin(t*10)};
+  A(sc,`<g ${SH}>${half(-1,190,150,'#F7F3EA')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540-265*q(t)+w(t);it.Y=390+20*q(t);it.R=-14-40*q(t)};
+  A(sc,`<g ${SH}>${half(1,190,150,'#DDE1E8')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540+265*q(t)+w(t);it.Y=390-20*q(t);it.R=-14+44*q(t)};
+  A(sc,pill('กระแสเลือด',CRM,INK,50,340),{x:945,y:775,at:9.18,an:'stamp',out:10.1});
+  const a=A(sc,`<path d="M-120 0H90M40 -48L98 0L40 48" stroke="${RED}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:980,y:775,at:10.35,an:'left'});a.fn=(it,t)=>{it.X=980+14*Math.sin(t*10)};
   fade(sc)}});
 
 // ===================== 5 11.46–14.6 this is why iCAP exists =====================
 scene({s:11.46,e:14.6,tr:'iris',cam:[[11.46,1,540,540],[12.7,1.04,540,535],[13.3,1,540,540],[13.75,...Z(1.75,640,505)],[15,...Z(1.85,640,505)]],
- caps:[{at:11.52,out:12.7,html:`จึงเป็นที่มาของ${hy('ตัวนี้')}`,size:80},{at:12.76,out:13.5,html:hy('ซิงค์ iCAP'),cls:'big'},{at:13.56,html:tl('เทคโนโลยีใหม่'),cls:'big'}],
+ caps:[{at:11.52,out:12.58,html:`จึงเป็นที่มาของ${hy('ตัวนี้')}`,size:80},{at:12.76,out:13.38,html:hy('ซิงค์ iCAP'),cls:'big'},{at:13.56,html:tl('เทคโนโลยีใหม่'),cls:'big'}],
  build(sc){
   glow(sc,540,450,350);
   const j=A(sc,jarI(300),{x:540,y:440,at:11.5,an:'up'});j.fn=(it,t)=>{const k=eIO(cl((t-12.7)/.4));it.X=540-265*k;it.S=1-.1*k};
@@ -121,7 +128,7 @@ scene({s:11.46,e:14.6,tr:'iris',cam:[[11.46,1,540,540],[12.7,1.04,540,535],[13.3
 
 // ===================== 6 14.6–18.3 coats go on one by one → comes out one at a time =====================
 scene({s:14.6,e:18.3,tr:'zoom',cam:[[14.6,...Z(1.25,540,480)],[16.1,...Z(1.02,540,480)],[16.5,1,540,540],[19,1.04,540,540]],
- caps:[{at:14.66,out:16.3,html:`เอาซิงค์ไป${hy('เคลือบหลายชั้น')}`,size:78},{at:16.36,html:`ไม่ให้${rd('ปล่อยรวดเดียว')}`,cls:'big'}],
+ caps:[{at:14.66,out:16.18,html:`เอาซิงค์ไป${hy('เคลือบหลายชั้น')}`,size:78},{at:16.36,html:`ไม่ให้${rd('ปล่อยรวดเดียว')}`,cls:'big'}],
  build(sc){
   glow(sc,540,470,350);
   // the coated pellet shrinks into a crowd of pellets, each letting zinc out one at a time
@@ -137,7 +144,7 @@ scene({s:14.6,e:18.3,tr:'zoom',cam:[[14.6,...Z(1.25,540,480)],[16.1,...Z(1.02,54
 
 // ===================== 7 18.3–21.94 2 h → 6 h =====================
 scene({s:18.3,e:21.94,tr:'slide',cam:[[18.3,1,540,540],[18.9,...Z(1.04,560,500)],[20.1,...Z(1.04,560,500)],[20.5,1,540,540],[21.2,...Z(1.14,600,460)],[22.6,...Z(1.18,600,460)]],
- caps:[{at:18.36,out:20.1,html:`แต่ก่อนสูงได้แค่ ${rd('2 ชม.')}`,size:80},{at:20.16,html:`ตอนนี้เพิ่มเป็น ${hy('6 ชม.')}`,size:80}],
+ caps:[{at:18.36,out:19.98,html:`แต่ก่อนสูงได้แค่ ${rd('2 ชม.')}`,size:80},{at:20.16,html:`ตอนนี้เพิ่มเป็น ${hy('6 ชม.')}`,size:80}],
  build(sc){
   A(sc,axes(),{x:0,y:0});
   A(sc,`<path class="f" fill="${GLD}" opacity=".2"/><path class="l" stroke="${BLU}" stroke-width="13" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.inner.querySelector('.l').setAttribute('d',pathTo(vBlue,8*eIO(cl((t-18.4)/1.3))));it.O=1-.45*cl((t-20.2)/.3)};
@@ -150,7 +157,7 @@ scene({s:18.3,e:21.94,tr:'slide',cam:[[18.3,1,540,540],[18.9,...Z(1.04,560,500)]
 
 // ===================== 8 21.94–25.3 stays in the blood longer =====================
 scene({s:21.94,e:25.3,tr:'zoom',cam:[[21.94,1,540,540],[23.6,1.03,540,540],[24.3,...Z(1.22,560,560)],[26,...Z(1.26,560,560)]],
- caps:[{at:22.0,out:22.8,html:hy('นวัตกรรมใหม่'),cls:'big'},{at:22.86,out:24.36,html:`ช่วยให้ซิงค์อยู่${hy('ในเลือด')}`,size:80},{at:24.42,html:tl('ได้นานกว่าเดิม'),cls:'big'}],
+ caps:[{at:22.0,out:22.68,html:hy('นวัตกรรมใหม่'),cls:'big'},{at:22.86,out:24.24,html:`ช่วยให้ซิงค์อยู่${hy('ในเลือด')}`,size:80},{at:24.42,html:tl('ได้นานกว่าเดิม'),cls:'big'}],
  build(sc){
   const top=A(sc,vessel(1700,170),{x:540,y:300});flow(sc,300,120,8,30);
   [0,1].forEach(i=>{A(sc,gem(32),{x:0,y:0}).fn=(it,t)=>{it.X=560+i*230+(t-21.94)*230;it.Y=300+(i?22:-20)}});
@@ -162,7 +169,7 @@ scene({s:21.94,e:25.3,tr:'zoom',cam:[[21.94,1,540,540],[23.6,1.03,540,540],[24.3
 
 // ===================== 9 25.3–27.36 hero =====================
 scene({s:25.3,e:27.36,tr:'iris',cam:[[25.3,1,540,540],[26.2,1.03,540,535],[26.7,...Z(1.45,545,480)],[28,...Z(1.52,545,480)]],
- caps:[{at:25.36,out:26.42,html:`ใครสนใจ${hy('ซิงค์ iCAP')}`,size:88},{at:26.48,html:tl('นวัตกรรมใหม่'),cls:'big'}],
+ caps:[{at:25.36,out:26.30,html:`ใครสนใจ${hy('ซิงค์ iCAP')}`,size:88},{at:26.48,html:tl('นวัตกรรมใหม่'),cls:'big'}],
  build(sc){
   glow(sc,540,450,360);
   const orb=(b)=>{for(let i=0;i<8;i++)A(sc,gem(34),{x:0,y:0}).fn=(it,t)=>{const a=i*.785+(t-25)*1.5,z=Math.sin(a);it.X=540+345*Math.cos(a);it.Y=470+92*z;it.S=.85+.3*z;it.O=1}};
@@ -172,7 +179,7 @@ scene({s:25.3,e:27.36,tr:'iris',cam:[[25.3,1,540,540],[26.2,1.03,540,535],[26.7,
 // ===================== 10 27.36–30.3 Thai-owned, Thai factory, FDA number =====================
 const flag=(w)=>{const h=w*.62;return `<g ${SH}><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="16" fill="#fff" ${K6}/><rect x="${-w/2+3}" y="${-h/2+h*.02}" width="${w-6}" height="${h*.155}" rx="10" fill="#D8303A"/><rect x="${-w/2+3}" y="${h/2-h*.175}" width="${w-6}" height="${h*.155}" rx="10" fill="#D8303A"/><rect x="${-w/2+3}" y="${-h/6}" width="${w-6}" height="${h/3}" fill="#27357F"/></g>`};
 scene({s:27.36,e:30.3,tr:'slide',cam:[[27.36,1,540,540],[28.05,1.05,555,535],[28.2,1,540,540],[28.92,1.03,540,540],[29.05,1,540,540],[29.35,1,540,540],[29.9,1.05,520,530],[31,1.06,520,530]],
- caps:[{at:27.42,out:28.1,html:`ของ${hy('คนไทย')}`,cls:'big'},{at:28.16,out:28.92,html:`โรงงาน${hy('ไทย')}`,cls:'big'},{at:28.98,html:`มี อย. ${tl('ครบถ้วน')}`,cls:'big'}],
+ caps:[{at:27.42,out:27.98,html:`ของ${hy('คนไทย')}`,cls:'big'},{at:28.16,out:28.80,html:`โรงงาน${hy('ไทย')}`,cls:'big'},{at:28.98,html:`มี อย. ${tl('ครบถ้วน')}`,cls:'big'}],
  build(sc){
   glow(sc,540,460,340);
   A(sc,photo('own.jpg',748,560),{x:540,y:448,at:27.3,an:'none',r:1,out:28.16});
