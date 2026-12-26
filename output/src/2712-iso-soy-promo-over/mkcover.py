@@ -10,7 +10,7 @@ const WH=(sc,t,fs,y)=>A(sc,`<text text-anchor="middle" font-family="K" font-weig
 const C=(i,f)=>scene({s:i*10,e:i*10+10,cam:[[0,1,540,540],[99,1,540,540]],caps:[],build:f});
 // 1 the old price is crossed out
 C(0,sc=>{glow(sc,540,590,340);BIG(sc,'ISO SOY',190,300);A(sc,tub(440),{x:540,y:560});A(sc,s1413(540),{x:540,y:755,r:-3});
- A(sc,`<path d="M-50 -22L150 -48" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M-50 -22L150 -48" stroke="#FFD766" stroke-width="8" stroke-linecap="round"/>`,{x:540,y:755});PILL(sc,'ราคานี้[ไม่มีแล้ว] ?',62)});
+ PILL(sc,'ราคานี้[ไม่มีแล้ว] ?',62)});
 // 2 price tag with a question mark
 C(1,sc=>{glow(sc,540,610,340);WH(sc,'หมดโปรแล้ว',108,205);WH(sc,'[ซื้อดีไหม ?]',140,378);A(sc,tub(440),{x:470,y:648});A(sc,tag('?',ORG,INK,290,170),{x:780,y:650,r:11});PILL(sc,'[ISO SOY] ตอนนี้ราคาเท่าไหร่?',50)});
 // 3 the hand has just stamped it
