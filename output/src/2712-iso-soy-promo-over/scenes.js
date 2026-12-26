@@ -140,21 +140,17 @@ scene({s:12.48,e:15.12,tr:'slide',cam:[[12.48,1,540,540],[13.45,1.02,540,540],[1
   fade(sc)}});
 
 // ===================== 7 15.12–16.74 a different price in every period → a big hand stamps "ราคาไม่เท่ากัน" over it (user 27/12) =====================
-const STW=790,STH=336;
-// the print: red ink, white rim so it reads on every bar colour, slightly worn
-function print_(){return `<filter id="worn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.7" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
- <rect x="${-STW/2}" y="${-STH/2}" width="${STW}" height="${STH}" rx="34" fill="#FFF6EA"/><g filter="url(#worn)"><rect x="${-STW/2+13}" y="${-STH/2+13}" width="${STW-26}" height="${STH-26}" rx="25" fill="none" stroke="#DF2026" stroke-width="15"/><rect x="${-STW/2+32}" y="${-STH/2+32}" width="${STW-64}" height="${STH-64}" rx="14" fill="none" stroke="#DF2026" stroke-width="5"/>
- <text y="-28" text-anchor="middle" font-family="K" font-weight="900" font-size="132" fill="#DF2026">ราคา</text><text y="122" text-anchor="middle" font-family="K" font-weight="900" font-size="166" fill="#DF2026">ไม่เท่ากัน</text></g>`}
-// the stamp from above: wooden plate, knob, one clean fist (style A skin, no nails) and a blue sleeve
-function stamper(){const sk='#F6C9A0',dk='#E3A877',st=`stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
- return `<rect x="${-STW/2-8}" y="${-STH/2+6}" width="${STW+16}" height="${STH+12}" rx="40" fill="#B3161C" ${st}/><rect x="${-STW/2-8}" y="${-STH/2-16}" width="${STW+16}" height="${STH+8}" rx="40" fill="#B9763A" ${st}/><rect x="${-STW/2+16}" y="${-STH/2+6}" width="${STW-32}" height="${STH-36}" rx="26" fill="#D08E4C"/>
- <path d="M-330 -70H-190M-340 0H-220M-320 70H-180M200 80H330M230 20H345" stroke="#B9763A" stroke-width="8" stroke-linecap="round"/>
- <ellipse cy="62" rx="128" ry="62" fill="#8E5626" ${st}/>
- <g transform="translate(0 -40)">
-  <path d="M70 -30L560 -560" stroke="${INK}" stroke-width="150"/><path d="M60 -20L560 -560" stroke="${sk}" stroke-width="132"/>
-  <path d="M225 -198L700 -712" stroke="${INK}" stroke-width="212"/><path d="M231 -204L700 -712" stroke="#2F7FD6" stroke-width="194"/><path d="M231 -204L262 -238" stroke="#7DB4EE" stroke-width="194"/>
+// user 27/12: smaller, see-through, prices must stay visible all the time, letters crisp (no worn ink)
+const STW=770,STH=142;
+function print_(){const fr=(c,w)=>`<rect x="${-STW/2}" y="${-STH/2}" width="${STW}" height="${STH}" rx="26" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ return `<rect x="${-STW/2}" y="${-STH/2}" width="${STW}" height="${STH}" rx="26" fill="#0E1016" opacity=".3"/>${fr('#fff',26)}${fr('#DF2026',14)}<text y="38" text-anchor="middle" font-family="K" font-weight="900" font-size="112" fill="#DF2026" stroke="#fff" stroke-width="17" stroke-linejoin="round" paint-order="stroke">ราคาไม่เท่ากัน</text>`}
+function stamper(){const sk='#F6C9A0',dk='#E3A877',st=`stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`,s6=`stroke="${INK}" stroke-width="7"`;
+ return `<rect x="${-STW/2-16}" y="${-STH/2+4}" width="${STW+32}" height="${STH+10}" rx="30" fill="#B3161C" ${s6}/><rect x="${-STW/2-16}" y="${-STH/2-12}" width="${STW+32}" height="${STH+6}" rx="30" fill="#B9763A" ${s6}/><rect x="${-STW/2+12}" y="${-STH/2+4}" width="${STW-24}" height="${STH-26}" rx="20" fill="#D08E4C"/>
+ <path d="M-320 -22H-190M-335 16H-230M205 26H320" stroke="#B9763A" stroke-width="7" stroke-linecap="round"/>
+ <g transform="translate(0 -14) scale(.6)"><ellipse cy="98" rx="128" ry="56" fill="#8E5626" ${st}/>
+  <path d="M60 -20L900 -190" stroke="${INK}" stroke-width="150"/><path d="M50 -18L900 -190" stroke="${sk}" stroke-width="132"/>
+  <path d="M300 -69L1500 -312" stroke="${INK}" stroke-width="212"/><path d="M308 -71L1500 -312" stroke="#2F7FD6" stroke-width="194"/><path d="M308 -71L353 -80" stroke="#7DB4EE" stroke-width="194"/>
   <path d="M-96 -118C-70 -158 20 -166 78 -138C140 -108 164 -40 146 34C132 92 84 122 26 122H-88C-120 122 -134 98 -124 74C-148 62 -152 34 -138 18C-158 2 -158 -28 -140 -42C-152 -66 -136 -92 -112 -94C-112 -104 -106 -112 -96 -118Z" fill="${sk}" ${st}/>
-  <path d="M75 -112C122 -78 134 -18 116 36" stroke="#fff" stroke-width="12" opacity=".28" fill="none" stroke-linecap="round"/>
   <path d="M-138 -42H-28M-138 18H-22M-122 74H-26" stroke="${dk}" stroke-width="9" stroke-linecap="round"/>
   <path d="M84 -120C40 -150 -34 -142 -72 -112C-96 -92 -78 -62 -48 -70C-18 -80 16 -72 38 -44" fill="${sk}"/><path d="M40 -140C0 -146 -44 -134 -72 -112C-96 -92 -78 -62 -48 -70C-18 -80 16 -72 38 -44" fill="none" ${st}/>
  </g>`}
@@ -168,13 +164,13 @@ scene({s:15.12,e:16.74,tr:'zoom',
    const b=A(sc,`<g ${SH}><rect class="b" x="-88" width="176" rx="18" fill="${c}" ${K6}/></g>`,{x,y:686});b.fn=(it,t)=>{const k=Math.max(.03,eOB(cl((t-t0)/.36)));const r=it.inner.querySelector('.b');r.setAttribute('y',-h*k);r.setAttribute('height',h*k)};
    A(sc,txt('฿'+p,66,'#fff',12),{x,y:686-h-24,at:t0+.14,an:'pop'});
    A(sc,txt(n,46,c===GLD?INK:'#fff',c===GLD?0:8),{x,y:660,at:t0+.12,an:'fade'})});
-  const PX=540,PY=556,PR=-6;
+  const PX=540,PY=521,PR=-2;
   A(sc,`<g ${SH}>${print_()}</g>`,{x:PX,y:PY,r:PR,at:HIT,an:'none'});
-  for(let i=0;i<10;i++){const a=i*.628+.3;const p=A(sc,`<path d="M0 0H44" stroke="#FFE27A" stroke-width="12" stroke-linecap="round"/>`,{x:0,y:0,r:a*57.3,at:HIT,out:HIT+.2});p.fn=(it,t)=>{const k=eOC(cl((t-HIT)/.3));it.X=PX+(400+70*k)*Math.cos(a);it.Y=PY+(170+70*k)*Math.sin(a)}}
+  for(const a of [-.4,0,.4,Math.PI-.4,Math.PI,Math.PI+.4]){const p=A(sc,`<path d="M0 0H44" stroke="#FFE27A" stroke-width="12" stroke-linecap="round"/>`,{x:0,y:0,r:a*57.3,at:HIT,out:HIT+.2});p.fn=(it,t)=>{const k=eOC(cl((t-HIT)/.3));it.X=PX+(405+60*k)*Math.cos(a);it.Y=PY+(90+50*k)*Math.sin(a)}}
   // shadow closes in as the stamp comes down, then hand lifts off up-right
   const lift=t=>t<HIT?Math.pow(1-cl((t-15.6)/(HIT-15.6)),1.6):(q=>q*q*(3-2*q))(cl((t-HIT-.1)/.3));
-  const sd=A(sc,`<rect x="${-STW/2}" y="${-STH/2}" width="${STW}" height="${STH}" rx="40" fill="#000" style="filter:blur(16px)"/>`,{x:PX,y:PY,r:PR,at:15.6});sd.fn=(it,t)=>{const l=lift(t);it.X=PX+l*120;it.Y=PY+18+l*60;it.O=.55*Math.max(0,1-l*1.25)};
-  const h=A(sc,stamper(),{x:PX,y:PY,r:PR,at:15.6});h.fn=(it,t)=>{const l=lift(t),pr=t>=HIT?.03*Math.exp(-(t-HIT)*22):0;it.X=PX+l*760;it.Y=PY-l*900;it.S=1+.35*l-pr;it.R=PR+l*14;it.O=l>.995?0:1};
+  const sd=A(sc,`<rect x="${-STW/2}" y="${-STH/2}" width="${STW}" height="${STH}" rx="40" fill="#000" style="filter:blur(16px)"/>`,{x:PX,y:PY,r:PR,at:15.6});sd.fn=(it,t)=>{const l=lift(t);it.X=PX+l*300;it.Y=PY+14+l*40;it.O=.4*Math.max(0,1-l*1.25)};
+  const h=A(sc,stamper(),{x:PX,y:PY,r:PR,at:15.6});h.fn=(it,t)=>{const l=lift(t),pr=t>=HIT?.03*Math.exp(-(t-HIT)*22):0;it.X=PX+l*1250;it.Y=PY-l*30;it.S=1+.18*l-pr;it.R=PR+l*4;it.O=l>.995?0:1};
   fade(sc)}});
 
 // ---------- traffic light ----------
