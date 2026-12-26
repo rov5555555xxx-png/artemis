@@ -92,7 +92,7 @@ cues=[
  # 3 capsule bursts
  (7.3,zip_sweep(True,0.24),.18,0),(7.62,drum_roll(0.36),.2,0),(8.03,thump(110),.4,0),*[(8.06+k*.045,pop(720+(k*37)%260,0.05),.17,-.5+(k%6)*.2) for k in range(12)],
  # 4 all of it pours into the blood at once, swept away
- (8.64,slide_whistle(1100,300,0.55),.2,0),(9.18,thump(85),.42,0),(9.2,poof(),.2,0),*[(9.2+k*.04,drip(900+(k*170)%600),.15,-.3+(k%5)*.15) for k in range(7)],(9.95,zip_sweep(False,0.35),.18,.2),*[(10.1+k*.11,drip(1300-k*90),.18,.1+(k%3)*.15) for k in range(8)],(10.42,squeak(700),.12,.4),
+ (8.64,slide_whistle(1100,300,0.55),.2,0),(9.0,poof(),.16,0),*[(8.98+k*.05,drip(900+(k*170)%600),.15,-.3+(k%5)*.15) for k in range(8)],(9.7,zip_sweep(False,0.4),.15,.2),*[(9.95+k*.15,drip(1300-k*70),.17,-.2+(k%3)*.25) for k in range(9)],
  # 5 iCAP arrives
  (11.4,fill_gliss(0.4),.18,0),(11.72,bike_bell(),.18,0),(12.72,zip_sweep(False,0.24),.18,-.3),(12.88,boing(300,0.36),.24,.2),(13.35,zip_sweep(True,0.3),.2,.1),(13.75,tri_gliss([86,90,93],0.05),.2,.2),
  # 6 coats, then one at a time
