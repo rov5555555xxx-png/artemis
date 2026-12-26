@@ -40,7 +40,7 @@ const cell=r=>`<ellipse rx="${r}" ry="${r*.76}" fill="#F08A84"/><ellipse rx="${r
 function flow(sc,y,v,n,h){for(let i=0;i<n;i++){const o=i*1700/n;const c=A(sc,cell(26),{x:0,y:0});c.fn=(it,t)=>{it.X=-310+((o+v*t)%1700);it.Y=y+Math.sin(i*2.4+t*1.4)*h;it.R=Math.sin(i+t)*20}}}
 // release chart (blue 2 h peak / gold plateau to 6 h — the curve pair the user picked)
 const CX0=205,CX1=885,CY0=650,CYH=330,hx=h=>CX0+(CX1-CX0)*h/8,vy=v=>CY0-CYH*v;
-const vBlue=h=>.9*Math.pow(h/2*Math.exp(1-h/2),2.4),vLow=h=>vBlue(h)*.5,vGold=h=>.82*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*.3));
+const LOW=.76,vBlue=h=>.9*Math.pow(h/2,2)*Math.exp(2*(1-h/2)),vB7=h=>vBlue(h)*LOW,vG7=h=>vGold(h)*LOW,vGold=h=>.82*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*.3));
 function pathTo(f,h1){let d='';for(let h=0;h<=h1+1e-6;h+=.05)d+=(d?'L':'M')+hx(h).toFixed(1)+' '+vy(f(h)).toFixed(1);return d}
 function axes(){let s='';for(let h=0;h<=8;h+=2)s+=`<path d="M${hx(h)} ${CY0-CYH-10}V${CY0}" stroke="#fff" opacity=".09" stroke-width="3"/><text x="${hx(h)}" y="${CY0+48}" text-anchor="middle" font-family="K" font-weight="900" font-size="42" fill="#E9EDF3">${h}</text>`;
  return s+`<path d="M${CX0} ${CY0-CYH-20}V${CY0}H${CX1+20}" stroke="#E9EDF3" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${CX1+30}" y="${CY0+48}" font-family="K" font-weight="900" font-size="36" fill="#E9EDF3">ชม.</text>`}
@@ -101,34 +101,32 @@ scene({s:3.1,e:7.44,tr:'zoom',cam:[[3.1,1,540,540],[6.3,1.02,540,535],[6.85,...Z
   fade(sc)}});
 
 // ===================== 3+4 7.44–11.46 one shot: capsule bursts, ALL the zinc pours into the blood at once, then is swept away =====================
-scene({s:7.44,e:11.46,tr:'slide',cam:[[7.44,...Z(1.35,540,390)],[8.0,...Z(1.35,540,390)],[8.35,...Z(1,540,430)],[8.66,...Z(1,540,445)],[9.2,...Z(1.08,640,1010)],[9.7,...Z(1.08,790,1010)],[11.4,...Z(1.08,1290,1010)],[12,...Z(1.08,1420,1010)]],
+scene({s:7.44,e:11.46,tr:'slide',cam:[[7.44,...Z(1.35,540,390)],[8.0,...Z(1.35,540,390)],[8.35,...Z(1,540,430)],[8.66,...Z(1,540,445)],[9.2,...Z(1.08,640,1010)],[9.9,...Z(1.08,730,1085)],[11.4,...Z(1.08,985,1090)],[12,...Z(1.08,1050,1090)]],
  caps:[{at:7.5,out:8.08,html:`เพราะ${hy('ซิงค์ปกติ')}`,cls:'big'},{at:8.24,out:9.1,html:rd('ปลดปล่อยเร็วมาก'),size:88},{at:9.24,out:10.0,html:`${hy('ดูดซึมเร็ว')}`,cls:'big'},{at:10.16,html:`ออกจากเลือด${rd('เร็วเกินไป')}`,size:80}],
  build(sc){
   glow(sc,540,420,330);const T=8.05,V=1010,q=t=>eOC(cl((t-T)/.45));
-  const BR=[[960,1],[1160,-1],[1380,1],[1590,-1]],P1=([x,d])=>[x+40,V+d*195],P2=([x,d],f)=>[x+(f?150:20),V+d*300];
-  const bp=BR.map(b=>[0,1].map(f=>{const [x,d]=b,p=P1(b),e=P2(b,f);return `M${x-70} ${V+d*70}C${x} ${V+d*100} ${p[0]} ${V+d*140} ${p}S${e[0]} ${V+d*250} ${e}`}).join('')),
-   st=(w,c)=>bp.map((d,n)=>`<path d="${d}" stroke="${typeof c=='string'?c:c[BR[n][1]>0?1:0]}" stroke-width="${w}" fill="none"/>`).join('');
-  A(sc,`<defs>${bloodG('lum34')}<linearGradient id="brF" gradientUnits="userSpaceOnUse" x1="0" y1="${V-300}" x2="0" y2="${V+300}"><stop offset="0" stop-color="#000"/><stop offset=".15" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="brM" maskUnits="userSpaceOnUse" x="-900" y="${V-320}" width="3800" height="640"><rect x="-900" y="${V-320}" width="3800" height="640" fill="url(#brF)"/></mask></defs><g mask="url(#brM)">${st(76,INK)}<path d="M-900 859H2900V1161H-900Z" fill="${INK}"/>${st(64,'#F7B7AC')}<path d="M-900 865H2900V1155H-900Z" fill="#F7B7AC"/>${st(42,['#C2454C','#B93E47'])}<rect x="-900" y="897" width="3800" height="226" fill="url(#lum34)"/></g><path d="M-900 922H2900" stroke="#fff" stroke-width="16" opacity=".2"/>`,{x:0,y:0});
+  A(sc,`<defs>${bloodG('lum34')}</defs><g ${SH}><rect x="-900" y="865" width="3800" height="290" fill="#F7B7AC" ${K6}/><rect x="-900" y="897" width="3800" height="226" fill="url(#lum34)"/></g><path d="M-900 922H2900" stroke="#fff" stroke-width="16" opacity=".2"/>`,{x:0,y:0});
   for(let k=0;k<13;k++)A(sc,cell(26),{x:0,y:0}).fn=(it,t)=>{const o=k*2300/13;it.X=-300+((o+190*(t-7)+0)%2300);it.Y=V+Math.sin(k*2.4+t*1.4)*72;it.R=Math.sin(k+t)*20};
-  const bz=(p,u)=>{const m=1-u;return [0,1].map(a=>m*m*m*p[0][a]+3*m*m*u*p[1][a]+3*m*u*u*p[2][a]+u*u*u*p[3][a])},SPD=410;
-  for(let i=0;i<28;i++){const a=i*2.399,r=Math.sqrt((i+.5)/28)*330,bx=Math.cos(a)*r*1.12,by=Math.sin(a)*r*.62,ts=8.5+((i*13)%28)*.013,D=.62,j=(i*11)%28,x2=240+j*29,lane=[-66,14,68,-28,40][j%5],ta=ts+D;
-   const ok=BR.map((b,n)=>n).filter(n=>BR[n][0]-170-x2>210&&BR[n][0]-170-x2<700),n=i%4===3||!ok.length?-1:ok[i%ok.length],f=(i>>1)%2;
-   // glow where it soaks through the wall
+  const SPD=250;
+  for(let i=0;i<28;i++){const a=i*2.399,r=Math.sqrt((i+.5)/28)*330,bx=Math.cos(a)*r*1.12,by=Math.sin(a)*r*.62,dl=((i*13)%28)*.013,ts=8.5+dl,D=.62,j=(i*11)%28,x2=235+j*29+SPD*dl,lane=[-66,14,68,-28,40][j%5],ta=ts+D;
+   const go=j%7!==3&&j%7!==6,te=9.9+((i*5)%28)/28*1.1,xf=t=>x2+SPD*((t-ta)+.16*(Math.exp(-(t-ta)/.16)-1)),fall=1155+125-(V+lane),tw=te+.3;
+   // soft glow where it soaks in, and where it seeps out
    A(sc,`<ellipse rx="30" ry="12" fill="#fff"/>`,{x:x2,y:881}).fn=(it,t)=>{const g=(t-ta+.16)/.42;it.O=g>0&&g<1?.75*Math.sin(Math.PI*g):0;it.S=.6+.7*cl(g)};
+   if(go)A(sc,`<ellipse rx="34" ry="12" fill="#fff"/>`,{x:0,y:1139}).fn=(it,t)=>{const g=(t-tw+.12)/.5;it.X=xf(tw);it.O=g>0&&g<1?.75*Math.sin(Math.PI*g):0;it.S=.6+.7*cl(g)};
    A(sc,gem(33+(i%3)*4),{x:540,y:390,at:T}).fn=(it,t)=>{const k=eOC(cl((t-T-(i%5)*.02)/.5)),x0=540+bx*k,y0=395+by*k;it.S=.3+.7*k;it.O=t<T?0:1;it.R=((i*47)%60-30)*k;
     const u=cl((t-ts)/D),w=u*u*(1.7-.7*u);
     if(u<=0){it.X=x0;it.Y=y0;return}
     const e=t-ta;
     if(e<0){it.X=x0+(x2-x0)*eIO(cl(u*1.15));it.Y=y0+(V+lane-y0)*w}
-    else{it.X=x2+SPD*(e+.16*(Math.exp(-e/.16)-1));it.Y=V+lane+8*Math.sin(t*6+i)*cl(e*3)}
-    it.O=1-.55*Math.exp(-Math.pow((it.Y-881)/26,2));
-    if(n>=0&&e>0){const b=BR[n],xs=b[0]-170,d=b[1];if(it.X>xs){const v=it.X-xs,p=P1(b),q=P2(b,f),sy=V+lane,L1=330,L2=130;
-      if(v<L1){[it.X,it.Y]=bz([[xs,sy],[xs+120,sy],[p[0],V+d*70],p],v/L1);it.S=1-.52*cl((v-90)/170)}
-      else{const g=cl((v-L1)/L2);[it.X,it.Y]=bz([p,[p[0],V+d*225],[q[0],V+d*255],q],g);it.S=.48;it.O=1-cl((g-.35)/.6)}}}}}
+    else{it.X=xf(t);it.Y=V+lane+8*Math.sin(t*6+i)*cl(e*3)}
+    let wall=Math.exp(-Math.pow((it.Y-881)/26,2)),fd=1;
+    if(go&&t>te){const g=t-te,p=cl(g/.62);it.Y+=fall*p*p*(3-2*p)+35*Math.max(0,g-.62);
+     if(t>tw)it.X=xf(tw)+SPD*.18*(1-Math.exp(-(t-tw)/.18));it.R+=50*p;it.S=1-.12*p;wall=Math.exp(-Math.pow((it.Y-1139)/24,2));fd=1-cl((g-.72)/.4)}
+    it.O=(1-.5*wall)*fd}}
   const w=t=>t<T?Math.sin(t*70)*5*cl((t-7.65)/.3):0;
   A(sc,`<g ${SH}>${half(-1,190,150,'#F7F3EA')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540-265*q(t)+w(t);it.Y=390+20*q(t);it.R=-14-40*q(t)};
   A(sc,`<g ${SH}>${half(1,190,150,'#DDE1E8')}</g>`,{x:0,y:0}).fn=(it,t)=>{it.X=540+265*q(t)+w(t);it.Y=390-20*q(t);it.R=-14+44*q(t)};
-  A(sc,pill('กระแสเลือด',CRM,INK,50,340),{x:560,y:785,at:9.3,an:'stamp',out:10.2});
+  A(sc,pill('กระแสเลือด',CRM,INK,50,340),{x:790,y:790,at:9.3,an:'stamp'});
   fade(sc)}});
 
 // ===================== 5 11.46–14.6 this is why iCAP exists =====================
@@ -161,14 +159,12 @@ scene({s:18.3,e:21.94,tr:'slide',cam:[[18.3,1,540,540],[18.9,...Z(1.04,560,500)]
  caps:[{at:18.36,out:19.98,html:`แต่ก่อนสูงได้แค่ ${rd('2 ชม.')}`,size:80},{at:20.16,html:`ตอนนี้เพิ่มเป็น ${hy('6 ชม.')}`,size:80}],
  build(sc){
   A(sc,axes(),{x:0,y:0});
-  A(sc,`<path class="f" fill="${GLD}" opacity=".2"/><path class="l" stroke="${BLU}" stroke-width="13" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.inner.querySelector('.l').setAttribute('d',pathTo(vLow,8*eIO(cl((t-18.4)/1.3))));it.O=1-.15*cl((t-20.2)/.3)};
-  const span=(h,v,c,t0,d)=>{A(sc,'<path fill="none" stroke-linecap="round" stroke-width="12" stroke="'+c+'"/>',{x:0,y:0}).fn=(it,t)=>{const x=hx(h*eIO(cl((t-t0)/d))),y=vy(v);it.O=t<t0?0:1;it.inner.querySelector('path').setAttribute('d',`M${CX0+10} ${y-18}V${y+18}M${CX0+10} ${y}H${Math.max(CX0+11,x)}M${Math.max(CX0+11,x)} ${y-18}V${y+18}`)}};
-  span(2,.55,BLU,18.95,.35);
+  A(sc,`<path class="f" fill="${GLD}" opacity=".2"/><path class="l" stroke="${BLU}" stroke-width="13" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.inner.querySelector('.l').setAttribute('d',pathTo(vB7,8*eIO(cl((t-18.4)/1.3))));it.O=1-.45*cl((t-20.2)/.3)};
+  A(sc,pill('ปกติ 2 ชม.',BLU,'#fff',50,320),{x:hx(2)+95,y:vy(.9*LOW)-62,at:19.0,an:'stamp',out:20.15});
   const G=t=>8*eIO(cl((t-20.15)/1.15));
-  A(sc,`<path class="f" fill="${GLD}" opacity=".22"/><path class="l" stroke="${GLD}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:0,y:0,at:20.15}).fn=(it,t)=>{const h=G(t),d=pathTo(vGold,h);it.inner.querySelector('.l').setAttribute('d',d);it.inner.querySelector('.f').setAttribute('d',d+`L${hx(h)} ${CY0}L${CX0} ${CY0}Z`)};
-  span(6,.93,GLD,20.55,.6);
-  A(sc,pill('ปกติ 2 ชม.',BLU,'#fff',50,320),{x:hx(2)+190,y:vy(.55),at:19.2,an:'stamp'});
-  A(sc,pill('iCAP 6 ชม.',GLD,INK,58,370),{x:hx(3)+20,y:vy(.93)-62,at:21.0,an:'stamp'});
+  A(sc,`<path class="f" fill="${GLD}" opacity=".22"/><path class="l" stroke="${GLD}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:0,y:0,at:20.15}).fn=(it,t)=>{const h=G(t),d=pathTo(vG7,h);it.inner.querySelector('.l').setAttribute('d',d);it.inner.querySelector('.f').setAttribute('d',d+`L${hx(h)} ${CY0}L${CX0} ${CY0}Z`)};
+  A(sc,`<path d="M${hx(6)} ${CY0}V${vy(.98*LOW)}" stroke="#fff" stroke-width="6" stroke-dasharray="14 12"/>`,{x:0,y:0,at:20.95,an:'fade'});
+  A(sc,pill('iCAP 6 ชม.',GLD,INK,58,370),{x:hx(6)-20,y:vy(.98*LOW)-40,at:21.0,an:'stamp'});
   fade(sc)}});
 
 // ===================== 8 21.94–25.3 stays in the blood longer =====================
