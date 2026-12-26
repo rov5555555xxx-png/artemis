@@ -89,32 +89,34 @@ scene({s:7.12,e:8.28,tr:'zoom',cam:[[7.12,1,540,540],[7.35,1,540,540],[7.8,...Z(
   n.fn=(it,t)=>{const k=cl((t-7.25)/.5);it.R=-84+48*eOB(k)+2.5*Math.sin(t*16)*k};
   fade(sc)}});
 
+// user 27/12: the "over 2,000" price must weigh the same as 1,669 → equal cards, both in frame the whole time
+const card=(w,h,inner)=>`<g ${SH}><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${RED}" stroke-width="8"/></g>${inner}`;
 // ===================== 4 8.28–10.1 still under the 2,000 line =====================
-scene({s:8.28,e:10.1,tr:'slide',cam:[[8.28,1,540,540],[9.0,1,540,540],[9.45,...Z(1.45,500,440)],[10.8,...Z(1.52,500,440)]],
+scene({s:8.28,e:10.1,tr:'slide',cam:[[8.28,1,540,540],[9.0,1,540,540],[9.5,...Z(1.1,540,452)],[10.8,...Z(1.14,540,452)]],
  caps:[{at:8.36,out:9.2,html:`อย่างน้อย${hy('ราคา')}`,cls:'big'},{at:9.24,html:`ยัง${hy('ไม่ถึง 2,000')}`,cls:'big'}],
  build(sc){
-  glow(sc,540,560,300);
-  const ln=A(sc,`<path d="M-430 0H430" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M-430 0H430" stroke="${RED}" stroke-width="12" stroke-linecap="round" stroke-dasharray="34 24"/><g transform="translate(-40 -62)">${txt('2,000',104,'#FF6B6E',14,20)}</g>`,{x:540,y:350});
-  ln.fn=(it,t)=>{it.S=1+.04*Math.exp(-Math.max(0,t-9.42)*8)*(t>9.42?1:0)};
-  const y=t=>{const u=eOC(cl((t-8.5)/.9));return 690-205*u+(t>9.4?16*Math.exp(-(t-9.4)*7)*Math.sin((t-9.4)*24):0)};
-  const p=A(sc,s1669(500),{x:540,y:0});p.fn=(it,t)=>{it.Y=y(t)};
-  A(sc,pill('ตัวอย่างราคา',CRM,INK,32,250),{x:540,y:0}).fn=(it,t)=>{it.Y=y(t)+112};
-  ring(sc,611,462,116,48,9.62,-2,null,8,'#FFD766');
-  A(sc,check(GR2),{x:812,y:420,at:9.7,an:'stamp',s:1.05});
+  glow(sc,540,450,330);
+  A(sc,`<path d="M-470 0H470" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M-470 0H470" stroke="${RED}" stroke-width="12" stroke-linecap="round" stroke-dasharray="34 24"/>`,{x:540,y:405});
+  const c=A(sc,card(540,176,`<text y="41" text-anchor="middle" font-family="K" font-weight="900" font-size="116" fill="${RED}">฿2,000</text>`),{x:540,y:292});
+  c.fn=(it,t)=>{const k=t-9.45;it.S=1+(k>0?.1*Math.exp(-k*4)*Math.abs(Math.cos(k*11)):0)+.05*Math.exp(-Math.max(0,t-8.5)*5)};
+  const y=t=>{const u=eOC(cl((t-8.5)/.8));return 690-174*u+(t>9.3?14*Math.exp(-(t-9.3)*7)*Math.sin((t-9.3)*24):0)};
+  const p=A(sc,s1669(540),{x:540,y:0});p.fn=(it,t)=>{it.Y=y(t)};
+  A(sc,pill('ตัวอย่างราคา',CRM,INK,34,264),{x:540,y:0}).fn=(it,t)=>{it.Y=y(t)+118};
+  A(sc,check(GR2),{x:806,y:440,at:9.62,an:'stamp',s:1.15});
   fade(sc)}});
 
 // ===================== 5 10.1–12.48 cheaper than the usual price =====================
-scene({s:10.1,e:12.48,tr:'zoom',cam:[[10.1,1,540,540],[10.75,1,540,540],[11.35,1.03,540,540],[11.8,...Z(1.3,540,560)],[13.2,...Z(1.36,540,560)]],
+scene({s:10.1,e:12.48,tr:'zoom',cam:[[10.1,1,540,540],[11.0,1,540,540],[11.5,1.05,540,530],[13.2,1.08,540,528]],
  caps:[{at:10.16,out:11.2,html:`ยังซื้อได้ในราคา`,cls:'big'},{at:11.26,html:hy('ถูกกว่าปกติ'),cls:'big'}],
  build(sc){
-  glow(sc,540,560,320);
-  A(sc,pill('ราคาปกติ','#8C93A0','#fff',42,260),{x:300,y:212});
-  const a=A(sc,s2188(620),{x:540,y:300});a.fn=(it,t)=>{it.O=1-.45*cl((t-11.6)/.3)};
-  const x=A(sc,`<path class="drw" d="M-118 12L118 -12" stroke="${RED}" stroke-width="15" stroke-linecap="round"/>`,{x:484,y:300,at:11.1});x.fn=(it,t)=>drawOn(it.inner,eOC(cl((t-11.1)/.25)));
-  const dn=A(sc,`<g ${SH}><path d="M-34 -52H34V6H72L0 72L-72 6H-34Z" fill="${GR2}" ${K6}/></g>`,{x:540,y:435,at:10.55,an:'down'});dn.fn=(it,t)=>{it.Y=435+9*Math.sin(t*9)};
-  A(sc,pill('ต้นเดือน',ORG,INK,42,240),{x:310,y:492,at:10.2});
-  const b=A(sc,s1669(600),{x:540,y:630});b.fn=(it,t)=>{it.S=1+.05*Math.sin((t-11.75)*9)*Math.exp(-Math.max(0,t-11.75)*2)*(t>11.75?1:0)};
-  ring(sc,625,602,140,56,11.82,-2,null,10,'#FFD766');
+  glow(sc,540,450,340);const W=600,H=W*174/520;
+  const pu=(it,t,t0)=>{const k=t-t0;it.S=1+(k>0?.07*Math.exp(-k*4)*Math.abs(Math.cos(k*11)):0)};
+  const a=A(sc,card(W,H,`<image href="p2188a.png" x="-278" y="-84" width="478" height="${478*98/398}"/><image href="p2188b.png" x="-284" y="38.0" width="196" height="40.0"/>`),{x:540,y:298});a.fn=(it,t)=>pu(it,t,10.45);
+  const b=A(sc,s1669(W),{x:540,y:622});b.fn=(it,t)=>pu(it,t,11.3);
+  A(sc,pill('ราคาปกติ',RED,'#fff',46,280),{x:350,y:168});A(sc,pill('ต้นเดือน',ORG,INK,46,280),{x:350,y:492});
+  const dn=A(sc,`<g ${SH}><path d="M-30 -46H30V4H64L0 58L-64 4H-30Z" fill="${GR2}" ${K6}/></g>`,{x:660,y:460,at:10.85,an:'down'});dn.fn=(it,t)=>{it.Y=460+4*Math.sin(t*9)};
+  // one ring each, same size: first the usual price, then this one
+  ring(sc,549,275,134,54,10.5,-2,null,10);ring(sc,622,594,130,54,11.35,-2,null,10,'#FFD766');
   fade(sc)}});
 
 // ===================== 6 12.48–15.12 check the price at the yellow basket =====================
@@ -133,7 +135,7 @@ scene({s:12.48,e:15.12,tr:'slide',cam:[[12.48,1,540,540],[13.45,1.02,540,540],[1
 
 // ===================== 7 15.12–16.74 a different price in every period (all three from the shop captures) =====================
 scene({s:15.12,e:16.74,tr:'zoom',cam:[[15.12,1,540,540],[15.5,1,300,540],[16.2,1.04,560,540],[17.4,1.06,560,540]],
- caps:[{at:15.2,html:`แต่ละช่วง${rd('ไม่เท่ากัน')}`,cls:'big'}],
+ caps:[{at:15.2,html:`ราคาแต่ละช่วง<span class="bx">ไม่เท่ากัน</span>`,size:75}],
  build(sc){
   sc.cam=[[15.12,...Z(1.35,330,560)],[15.55,...Z(1.35,420,540)],[16.05,1,540,540],[17.4,1.03,540,540]];
   A(sc,`<path d="M-400 0H400" stroke="#8C93A0" stroke-width="9" stroke-linecap="round"/>`,{x:540,y:690});
