@@ -198,12 +198,10 @@ scene({s:27.36,e:30.3,tr:'slide',cam:[[27.36,1,540,540],[28.05,1.05,555,535],[28
   A(sc,photo('p1.jpg',760,470),{x:540,y:460,at:28.12,an:'pop',r:-2,out:28.98});
   A(sc,flag(180),{x:226,y:192,at:27.36,an:'none',out:28.98}).fn=(it,t)=>{it.R=-5+3*Math.sin(t*4)};
   A(sc,photo('fda.jpg',388,631),{x:306,y:440,at:28.96,an:'up'});
-  // number line on the page: source px (35..181, 228) of the 414x673 crop, scale .937
-  ring(sc,213,338,84,20,29.3,-1,null,6);
-  A(sc,`<path d="M300 338C400 338 420 290 512 286" stroke="${RED}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>`,{x:0,y:0,at:29.4,an:'fade'});
-  A(sc,`<g ${SH}><rect x="-222" y="-88" width="444" height="184" rx="26" fill="#fff" stroke="${RED}" stroke-width="8"/></g><text y="-28" text-anchor="middle" font-family="K" font-weight="800" font-size="42" fill="#4A5163">เลขสารบบ</text><text y="46" text-anchor="middle" font-family="K" font-weight="900" font-size="43" fill="${INK}">71-1-02462-5-0582</text>`,{x:742,y:270,at:29.42,an:'pop'});
-  A(sc,jarI(176),{x:742,y:560,at:29.0,an:'up'});
-  A(sc,`<circle r="46" fill="${GR2}" ${K6}/><path d="M-21 2L-6 18L23 -16" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:862,y:650,at:29.75,an:'stamp'});
+  // the number stays on the page only; nothing enlarged outside it (reads like a phone number)
+  ring(sc,213,341,84,17,29.3,-1,null,6);
+  A(sc,jarI(270),{x:745,y:440,at:29.0,an:'up'});
+  A(sc,`<circle r="56" fill="${GR2}" ${K6}/><path d="M-26 2L-8 22L28 -20" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:888,y:610,at:29.75,an:'stamp'});
   fade(sc)}});
 
 // ===================== 11 30.3–32.33 basket bottom-left =====================
