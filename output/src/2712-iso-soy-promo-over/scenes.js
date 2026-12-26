@@ -40,13 +40,19 @@ scene({s:0,e:2.64,cam:[[0,1,540,540],[.95,1.02,540,540],[1.4,...Z(1.7,560,640)],
   fade(sc)}});
 
 // ===================== 2a 2.64–3.95 shop sign flips: promo → over =====================
-scene({s:2.64,e:3.95,tr:'zoom',cam:[[2.64,1,540,540],[3.0,1,540,540],[3.5,...Z(1.28,540,470)],[4.6,...Z(1.34,540,470)]],
+scene({s:2.64,e:3.95,tr:'zoom',cam:[[2.64,1,540,540],[2.9,1,540,540],[3.7,...Z(1.28,540,470)],[4.6,...Z(1.34,540,470)]],
  caps:[{at:2.72,html:`หมด${rd('โปรโมชั่น')}แล้ว`,cls:'big'}],
  build(sc){
   glow(sc,540,460,320);
-  const g=A(sc,`<path d="M-190 180L0 0L190 180" stroke="${GLD}" stroke-width="9" fill="none" stroke-linejoin="round"/><circle r="17" fill="${GLD}" ${K6}/><g class="f1" transform="translate(0 180)">${sign('โปรโมชั่น',GR2,'#fff')}</g><g class="f2" transform="translate(0 180)">${sign('หมดแล้ว!',RED,'#fff')}</g>`,{x:540,y:200});
-  const f1=g.inner.querySelector('.f1'),f2=g.inner.querySelector('.f2');
-  g.fn=(it,t)=>{const k=cl((t-3.12)/.34),a=k<.5?1-2*k:2*k-1,e=Math.max(.02,eIO(a));f1.setAttribute('opacity',k<.5?1:0);f2.setAttribute('opacity',k<.5?0:1);[f1,f2].forEach(f=>f.setAttribute('transform',`translate(0 ${180+95*(1-e)}) scale(1 ${e})`));it.R=5*Math.sin((t-2.64)*5)*Math.exp(-(t-2.64)*.9)+(t>3.4?4*Math.sin((t-3.4)*12)*Math.exp(-(t-3.4)*5):0)};
+  // user 27/12: flip must be smooth → the sign turns on its nail like a real hanging sign, ropes turn with it, no stall edge-on
+  const shd='<rect class="sh" x="-265" y="0" width="530" height="190" rx="26" fill="#000" opacity="0"/>';
+  const g=A(sc,`<path class="rp" stroke="${GLD}" stroke-width="9" fill="none" stroke-linejoin="round"/><circle r="17" fill="${GLD}" ${K6}/><rect class="eg" y="180" height="190" rx="6" fill="#12151F"/><g class="f1">${sign('โปรโมชั่น',GR2,'#fff')}${shd}</g><g class="f2">${sign('หมดแล้ว!',RED,'#fff')}${shd}</g>`,{x:540,y:200});
+  const q=c=>g.inner.querySelector(c),f1=q('.f1'),f2=q('.f2'),rp=q('.rp'),eg=q('.eg'),sh=g.inner.querySelectorAll('.sh');
+  const sn=p=>.5-.5*Math.cos(Math.PI*cl(p));
+  g.fn=(it,t)=>{const th=Math.PI*(1.09*sn((t-2.94)/.68)-.09*sn((t-3.62)/.3)),c=Math.cos(th),a=Math.max(.004,Math.abs(c)),z=Math.abs(Math.sin(th));
+   f1.setAttribute('opacity',c>0?1:0);f2.setAttribute('opacity',c>0?0:1);[f1,f2].forEach(f=>f.setAttribute('transform',`translate(0 180) scale(${a} 1)`));
+   sh.forEach(e=>e.setAttribute('opacity',.42*z*z));const w=530*a+18*z;eg.setAttribute('x',-w/2);eg.setAttribute('width',w);eg.setAttribute('rx',Math.max(5,26*a));
+   rp.setAttribute('d',`M${-190*a} 184L0 0L${190*a} 184`);it.R=4*Math.sin((t-2.64)*4.4)*Math.exp(-(t-2.64)*1.1)};
   fade(sc)}});
 
 // ===================== 2b 3.95–5.5 the price springs up =====================
