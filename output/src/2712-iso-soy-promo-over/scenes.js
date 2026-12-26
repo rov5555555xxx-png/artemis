@@ -13,7 +13,7 @@ const TR0=890/826;
 function tub(w){const h=w*TR0;return `<image href="tub.png" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" style="filter:drop-shadow(0 0 2.5px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 22px 24px rgba(0,0,0,.6))"/>`}
 let PID=0;
 function strip(src,w,ar){const h=w*ar,id='st'+(PID++);return `<g ${SH}><clipPath id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="16"/></clipPath><image href="${src}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="none" clip-path="url(#${id})"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="16" fill="none" stroke="#fff" stroke-width="7"/></g>`}
-const s1208=w=>strip('p1208.png',w,177/560),s1669=w=>strip('p1669.png',w,174/520),s2188=w=>strip('p2188.png',w,98/604);
+const s1413=w=>strip('p1413.png',w,172/553),s1669=w=>strip('p1669.png',w,174/520),s2188=w=>strip('p2188.png',w,98/604);
 const glow=(sc,x,y,r,c,o)=>A(sc,`<circle r="${r}" fill="${c||'rgba(246,150,30,.2)'}" style="filter:blur(28px)"/>`,{x,y,...o});
 // price tag with a hole and string, pointing up
 function tag(t,c,fg,w,fs){w=w||230;const h=w*.62;return `<g ${SH}><path d="M${-w*.32} ${-h*.62}H${w*.32}L${w/2} ${-h*.3}V${h*.5}Q${w/2} ${h*.62} ${w/2-16} ${h*.62}H${-w/2+16}Q${-w/2} ${h*.62} ${-w/2} ${h*.5}V${-h*.3}Z" fill="${c}" ${K6}/><circle cy="${-h*.38}" r="${w*.05}" fill="${INK}"/></g><text y="${h*.32}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||w*.3}" fill="${fg||'#fff'}">${t}</text>`}
@@ -33,7 +33,7 @@ scene({s:0,e:2.64,cam:[[0,1,540,540],[.95,1.02,540,540],[1.4,...Z(1.7,560,640)],
   const w=A(sc,big('ISO SOY',150),{x:540,y:252});w.fn=(it,t)=>{it.S=1+.12*Math.exp(-t*8)*Math.cos(t*20)};
   const b=A(sc,tub(330),{x:540,y:460});b.fn=(it,t)=>{it.S=1+.05*Math.exp(-t*7)*Math.cos(t*18);it.R=2.2*Math.sin(t*2.4)*(t<2?1:0)+cl(1-Math.abs(t-2.25)*4)*5*Math.sin(t*60)};
   // price strip hangs on the tub, gets stamped off and falls
-  const st=A(sc,s1208(470),{x:540,y:662});st.fn=(it,t)=>{const f=cl((t-2.2)/.42);it.Y=662+620*f*f;it.X=540+90*f;it.R=-2+46*f;it.O=1-cl((f-.75)/.25)};
+  const st=A(sc,s1413(470),{x:540,y:662});st.fn=(it,t)=>{const f=cl((t-2.2)/.42);it.Y=662+620*f*f;it.X=540+90*f;it.R=-2+46*f;it.O=1-cl((f-.75)/.25)};
   ring(sc,592,640,108,46,1.42,-3,2.1,8,'#FFD766');
   const x=A(sc,`<path class="drw" d="M-175 -62L175 62" stroke="${RED}" stroke-width="24" stroke-linecap="round"/><path class="drw" d="M175 -62L-175 62" stroke="${RED}" stroke-width="24" stroke-linecap="round"/>`,{x:540,y:662,at:2.02});x.fn=(it,t)=>{drawOn(it.inner,cl((t-2.02)/.16));const f=cl((t-2.2)/.42);it.Y=662+620*f*f;it.X=540+90*f;it.R=-2+46*f;it.O=1-cl((f-.75)/.25)};
   for(let i=0;i<8;i++){const a=i*.785;const p=A(sc,`<path d="M0 0H26" stroke="#FFE27A" stroke-width="9" stroke-linecap="round"/>`,{x:0,y:0,r:a*57.3,at:2.2,out:2.4});p.fn=(it,t)=>{const k=eOC(cl((t-2.2)/.35));it.X=540+(120+130*k)*Math.cos(a);it.Y=655+(60+80*k)*Math.sin(a)}}
@@ -65,15 +65,16 @@ scene({s:3.95,e:5.5,tr:'slide',cam:[[3.95,...Z(1.3,560,590)],[4.5,...Z(1.3,560,5
   fade(sc)}});
 
 // ===================== 3a 5.5–7.12 beginning of the month =====================
-scene({s:5.5,e:7.12,tr:'iris',cam:[[5.5,1,540,540],[6.1,1,540,540],[6.6,...Z(1.42,540,420)],[7.8,...Z(1.48,540,420)]],
+scene({s:5.5,e:7.12,tr:'iris',cam:[[5.5,1,540,540],[6.1,1,540,540],[6.6,...Z(1.1,540,478)],[7.8,...Z(1.13,540,478)]],
  caps:[{at:5.58,html:`ยังดีที่เป็น${hy('ต้นเดือน')}`,cls:'big'}],
  build(sc){
-  const W=640,H=520;glow(sc,540,470,340);
-  A(sc,calendar(W,H,'ต้นเดือน'),{x:540,y:470});
-  for(let d=1;d<=28;d++){const c=(d-1)%7,r=(d-1)/7|0,x=540-W/2+W/14+c*W/7,y=470-H/2+158+r*98;
-   const q=A(sc,`<rect x="-37" y="-40" width="74" height="80" rx="14" fill="${GLD}" class="bg" opacity="0"/><text y="17" text-anchor="middle" font-family="K" font-weight="900" font-size="48" fill="${INK}">${d}</text>`,{x,y});
-   if(d<8){const t0=6.3+d*.06;q.fn=(it,t)=>{const k=cl((t-t0)/.18);it.inner.querySelector('.bg').setAttribute('opacity',k);it.S=1+.18*Math.sin(Math.PI*k)}}else q.fn=(it,t)=>{it.O=1-.62*cl((t-6.4)/.4)}}
-  ring(sc,540,368,336,60,6.62,-1,null,10);
+  // the good window runs 27 → 31 then 1 → 10 (user, 27/12): 15 days = 5 columns x 3 rows, lit one after another
+  const W=640,H=500,cw=124,rh=122;glow(sc,540,460,340);
+  A(sc,calendar(W,H,'ต้นเดือน'),{x:540,y:460});
+  [27,28,29,30,31,1,2,3,4,5,6,7,8,9,10].forEach((d,i)=>{const x=540+(i%5-2)*cw,y=460-H/2+168+(i/5|0)*rh,t0=5.95+i*.05;
+   const q=A(sc,`<rect x="-53" y="-50" width="106" height="100" rx="18" fill="${GLD}" class="bg" opacity="0"/><text y="23" text-anchor="middle" font-family="K" font-weight="900" font-size="66" fill="${INK}">${d}</text>`,{x,y});
+   q.fn=(it,t)=>{const k=cl((t-t0)/.16);it.inner.querySelector('.bg').setAttribute('opacity',k);it.S=1+.14*Math.sin(Math.PI*k)}});
+  const rg=A(sc,`<path class="drw" d="M-250 -190H262Q316 -190 316 -136V136Q316 190 262 190H-262Q-316 190 -316 136V-136Q-316 -190 -236 -194" fill="none" stroke="${RED}" stroke-width="11" stroke-linecap="round" transform="rotate(-.6)"/>`,{x:540,y:460-H/2+290});rg.fn=(it,t)=>{drawOn(it.inner,eIO(cl((t-6.62)/.38)));it.O=t<6.62?0:1};
   fade(sc)}});
 
 // ===================== 3b 7.12–8.28 gauge: not that high yet =====================
@@ -136,7 +137,7 @@ scene({s:15.12,e:16.74,tr:'zoom',cam:[[15.12,1,540,540],[15.5,1,300,540],[16.2,1
  build(sc){
   sc.cam=[[15.12,...Z(1.35,330,560)],[15.55,...Z(1.35,420,540)],[16.05,1,540,540],[17.4,1.03,540,540]];
   A(sc,`<path d="M-400 0H400" stroke="#8C93A0" stroke-width="9" stroke-linecap="round"/>`,{x:540,y:690});
-  [['ช่วงโปร','1,208',221,GR2,280],['ต้นเดือน','1,669',305,GLD,540],['ปกติ','2,188',400,RED,800]].forEach(([n,p,h,c,x],i)=>{const t0=15.15+i*.24;
+  [['ช่วงโปร','14XX',258,GR2,280],['ต้นเดือน','16XX',305,GLD,540],['ปกติ','21XX',400,RED,800]].forEach(([n,p,h,c,x],i)=>{const t0=15.15+i*.24;
    const b=A(sc,`<g ${SH}><rect class="b" x="-88" width="176" rx="18" fill="${c}" ${K6}/></g>`,{x,y:686});b.fn=(it,t)=>{const k=Math.max(.03,eOB(cl((t-t0)/.42)));const r=it.inner.querySelector('.b');r.setAttribute('y',-h*k);r.setAttribute('height',h*k)};
    A(sc,txt('฿'+p,66,'#fff',12),{x,y:686-h-24,at:t0+.22,an:'pop'});
    A(sc,txt(n,46,c===GLD?INK:'#fff',c===GLD?0:8),{x,y:660,at:t0+.15,an:'fade'})});
