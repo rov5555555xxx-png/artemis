@@ -109,7 +109,7 @@ scene({s:7.44,e:11.46,tr:'slide',cam:[[7.44,...Z(1.35,540,390)],[8.0,...Z(1.35,5
   for(let k=0;k<13;k++)A(sc,cell(26),{x:0,y:0}).fn=(it,t)=>{const o=k*2300/13;it.X=-300+((o+190*(t-7)+0)%2300);it.Y=V+Math.sin(k*2.4+t*1.4)*72;it.R=Math.sin(k+t)*20};
   const SPD=250;
   for(let i=0;i<28;i++){const a=i*2.399,r=Math.sqrt((i+.5)/28)*330,bx=Math.cos(a)*r*1.12,by=Math.sin(a)*r*.62,dl=((i*13)%28)*.013,ts=8.5+dl,D=.62,j=(i*11)%28,x2=235+j*29+SPD*dl,lane=[-66,14,68,-28,40][j%5],ta=ts+D;
-   const go=j%7!==3&&j%7!==6,te=9.9+((i*5)%28)/28*1.1,xf=t=>x2+SPD*((t-ta)+.16*(Math.exp(-(t-ta)/.16)-1)),fall=1155+125-(V+lane),tw=te+.3;
+   const rk=[7,15,2,19,11,4,17,9,21,0,13].indexOf(j),go=rk>=0,te=9.95+rk*.1,xf=t=>x2+SPD*((t-ta)+.16*(Math.exp(-(t-ta)/.16)-1)),fall=1155+125-(V+lane),tw=te+.3;
    // soft glow where it soaks in, and where it seeps out
    A(sc,`<ellipse rx="30" ry="12" fill="#fff"/>`,{x:x2,y:881}).fn=(it,t)=>{const g=(t-ta+.16)/.42;it.O=g>0&&g<1?.75*Math.sin(Math.PI*g):0;it.S=.6+.7*cl(g)};
    if(go)A(sc,`<ellipse rx="34" ry="12" fill="#fff"/>`,{x:0,y:1139}).fn=(it,t)=>{const g=(t-tw+.12)/.5;it.X=xf(tw);it.O=g>0&&g<1?.75*Math.sin(Math.PI*g):0;it.S=.6+.7*cl(g)};
