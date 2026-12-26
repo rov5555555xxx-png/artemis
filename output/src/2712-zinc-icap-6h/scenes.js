@@ -40,7 +40,7 @@ const cell=r=>`<ellipse rx="${r}" ry="${r*.76}" fill="#F08A84"/><ellipse rx="${r
 function flow(sc,y,v,n,h){for(let i=0;i<n;i++){const o=i*1700/n;const c=A(sc,cell(26),{x:0,y:0});c.fn=(it,t)=>{it.X=-310+((o+v*t)%1700);it.Y=y+Math.sin(i*2.4+t*1.4)*h;it.R=Math.sin(i+t)*20}}}
 // release chart (blue 2 h peak / gold plateau to 6 h — the curve pair the user picked)
 const CX0=205,CX1=885,CY0=650,CYH=330,hx=h=>CX0+(CX1-CX0)*h/8,vy=v=>CY0-CYH*v;
-const LOW=.76,vBlue=h=>.9*Math.pow(h/2,2)*Math.exp(2*(1-h/2)),vB7=h=>vBlue(h)*LOW,vG7=h=>vGold(h)*LOW,vGold=h=>.82*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*.3));
+const LOW=.88,vBlue=h=>.9*Math.pow(h/2,2)*Math.exp(2*(1-h/2)),vB7=h=>vBlue(h)*LOW,vG7=h=>vGold(h)*LOW,vGold=h=>.82*(1-Math.exp(-h*1.1))*(h<6?1:Math.exp(-(h-6)*.3));
 function pathTo(f,h1){let d='';for(let h=0;h<=h1+1e-6;h+=.05)d+=(d?'L':'M')+hx(h).toFixed(1)+' '+vy(f(h)).toFixed(1);return d}
 function axes(){let s='';for(let h=0;h<=8;h+=2)s+=`<path d="M${hx(h)} ${CY0-CYH-10}V${CY0}" stroke="#fff" opacity=".09" stroke-width="3"/><text x="${hx(h)}" y="${CY0+48}" text-anchor="middle" font-family="K" font-weight="900" font-size="42" fill="#E9EDF3">${h}</text>`;
  return s+`<path d="M${CX0} ${CY0-CYH-20}V${CY0}H${CX1+20}" stroke="#E9EDF3" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="${CX1+30}" y="${CY0+48}" font-family="K" font-weight="900" font-size="36" fill="#E9EDF3">ชม.</text>`}
