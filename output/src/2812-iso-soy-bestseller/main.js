@@ -21,14 +21,26 @@ const setGlass=(it,h,pw,lq)=>{it.inner.querySelector('.pw').setAttribute('transf
 // handle to the left; dir -1 mirrors it
 function scoopSvg(){const id='sp'+(GID++);return `<g ${SH}><path d="M-60 -34L-262 -58" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M-60 -34L-262 -58" stroke="#FFD21F" stroke-width="32" stroke-linecap="round"/><path d="M-80 -44L-250 -64" stroke="#FFF0A0" stroke-width="7" stroke-linecap="round"/><g class="md"><clipPath id="${id}"><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44Z"/></clipPath><image href="powder.jpg" x="-85" y="-130" width="170" height="170" clip-path="url(#${id})"/><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44" fill="none" stroke="${INK}" stroke-width="6"/></g><path d="M-88 -48H88L74 46Q70 70 46 70H-46Q-70 70 -74 46Z" fill="#FFD21F" ${K6}/><path d="M-62 -30L-54 40" stroke="#FFF0A0" stroke-width="10" stroke-linecap="round"/></g>`}
 
-// ===================== 1 0–2.4 the brand's bestseller (real footage, crown from frame 0) =====================
-scene({s:0,e:2.4,cam:[[0,1,540,540],[2.8,1.03,540,545]],
- caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:82}],
- build(sc){ // sharp footage panel over a dimmed, enlarged copy of itself
-  const bg=vid(sc,'tub',{x:540,y:420,w:1400,t0:-.1,sp:.55});bg.inner.style.filter='blur(20px) brightness(.42)';
-  vid(sc,'tub',{x:540,y:438,w:606,h:640,rx:36,t0:-.1,sp:.55,fy:.45});
-  const c=A(sc,crown(),{x:540,y:104,s:1.05});c.fn=(it,t)=>{it.Y=122+8*Math.sin(t*5);it.R=-4+4*Math.sin(t*3)};
-  const b=A(sc,pill('ครั้งละ 10 กว่าบาท',RED,'#fff',64,640),{x:540,y:706,r:-2});b.fn=(it,t)=>{it.S=1+.1*Math.exp(-t*6)*Math.cos(t*18)};burst(sc,540,104,.12,130,60);fade(sc)}});
+// ===================== 1 0–2.4 the whole tub fills the screen and slams in (user 28/12: no framed panel) =====================
+scene({s:0,e:2.4,cam:[[0,1,540,540],[2.8,1.0,540,540]],
+ caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:92}],
+ build(sc){const Y=428,W=764,hit=.2;
+  let rays='';for(let i=0;i<18;i++){const a=i*20*Math.PI/180,b=a+.17;rays+=`<path d="M0 0L${1100*Math.cos(a)} ${1100*Math.sin(a)}L${1100*Math.cos(b)} ${1100*Math.sin(b)}Z" fill="#FFD968"/>`}
+  A(sc,`<defs><radialGradient id="opg"><stop offset="0" stop-color="#FFC93C"/><stop offset=".5" stop-color="#F28A14"/><stop offset="1" stop-color="#7A2E05"/></radialGradient></defs><rect x="-700" y="-700" width="1400" height="1400" fill="url(#opg)"/>`,{x:540,y:Y});
+  const r=A(sc,`<g opacity=".5">${rays}</g>`,{x:540,y:Y});r.fn=(it,t)=>{it.R=t*16};
+  // shock rings + powder puff thrown out by the hit
+  [0,.1].forEach(d=>{const q=A(sc,`<circle r="330" fill="none" stroke="#FFF3DC" stroke-width="22"/>`,{x:540,y:Y});q.fn=(it,t)=>{const k=cl((t-hit-d)/.5);it.S=.8+1.5*eOC(k);it.O=k>0&&k<1?(1-k)*.9:0}});
+  const pf=A(sc,`<g style="filter:blur(15px)"></g>`,{x:540,y:770});let h='';for(let k=0;k<26;k++)h+=`<circle r="${44+(k*17%40)}" fill="${['#E8DCD2','#CDBDB3','#F4ECE4'][k%3]}"/>`;pf.inner.firstChild.innerHTML=h;const cs=[...pf.inner.querySelectorAll('circle')];
+  pf.fn=(it,t)=>{const k=cl((t-hit)/.9),e=eOC(k);cs.forEach((c,n)=>{const d=n%2?1:-1;c.setAttribute('cx',d*(250+(110+(n*53)%260)*e));c.setAttribute('cy',-((n*37)%150)*e+30*k);c.setAttribute('opacity',k>0?.85*(1-k):0)})};
+  const img=o=>`<image href="tub_big.png" x="${-W/2}" y="${-W*TR0/2}" width="${W}" height="${W*TR0}" ${o||''}/>`;
+  const b=A(sc,`<ellipse cy="${W*TR0/2-14}" rx="300" ry="26" fill="rgba(40,14,0,.6)" style="filter:blur(12px)"/>${img('style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 18px 26px rgba(50,18,0,.65))"')}<g style="mask-image:none"><mask id="opm" style="mask-type:alpha">${img()}</mask><g mask="url(#opm)"><rect class="sw" x="-70" y="-700" width="120" height="1400" fill="#fff" opacity=".42" style="filter:blur(20px)"/></g></g>`,{x:540,y:Y});
+  b.fn=(it,t)=>{const k=cl(t/hit),a=t-hit,sh=a>0?Math.exp(-a*9):0;it.S=t<hit?1.2-.24*k*k:1-.04*Math.exp(-a*8)*Math.cos(a*26)+.03*cl(a/2.2);it.X=540+15*sh*Math.sin(a*75);it.Y=Y+11*sh*Math.cos(a*62);
+   it.inner.querySelector('.sw').setAttribute('transform',`translate(${-640+1300*eIO(cl((t-.95)/.7))} 0) rotate(18)`)};
+  // price seal sits on the plain black lid corner, clear of the label
+  let st='';for(let i=0;i<40;i++){const q=i*9*Math.PI/180,R=i%2?150:172;st+=(i?'L':'M')+(R*Math.cos(q)).toFixed(1)+' '+(R*Math.sin(q)).toFixed(1)}
+  const p=A(sc,`<g ${SH}><path d="${st}Z" fill="${RED}" ${K6}/></g>${txt('ครั้งละ',50,'#fff',0,-52)}${txt('10',118,'#FFE27A',10,44)}${txt('กว่าบาท',54,'#fff',0,98)}`,{x:884,y:186,r:9});
+  p.fn=(it,t)=>{it.S=1+.22*Math.exp(-Math.max(0,t-.45)*6)*Math.cos((t-.45)*20)*(t>.45?1:0);it.R=9+2.5*Math.sin(t*4)};
+  const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,0) 69%,rgba(11,12,15,.9) 78%,rgba(11,12,15,1) 90%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}});
 
 // ===================== 2 2.4–5.02 in 2026 it is ISO SOY, 30 g =====================
 scene({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,540,520],[5.4,1.07,540,520]],
