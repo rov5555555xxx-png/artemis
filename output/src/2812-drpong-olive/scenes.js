@@ -24,14 +24,14 @@ const ok=`<g ${SH}><circle r="54" fill="${GR2}" stroke="#fff" stroke-width="8"/>
 scene({s:0,e:3.64,cam:[[0,1,540,540],[1.7,1.025,540,535],[2.1,1,540,540],[2.9,1,540,540],[3.3,1.03,540,535],[4.2,1.03,540,535]],
  caps:[{at:-1,out:1.86,html:`เม็ดเดียว = ${hy('26 ช้อน')} !`,size:100},{at:2.0,html:`น้ำมันมะกอก ${hy('26 ช้อนชา')}`,size:88}],
  build(sc){const k=t=>mv(t,1.9,.45),hop=(t,a)=>Math.sin(cl((t-a)/.4)*Math.PI);
-  A(sc,bot(240),{x:0,y:0}).fn=(it,t)=>{it.X=lerp(224,216,k(t));it.Y=lerp(430,338,k(t));it.S=lerp(1,.854,k(t))};
-  A(sc,sg(282),{x:0,y:0,r:-14}).fn=(it,t)=>{it.X=lerp(478,456,k(t));it.Y=lerp(430,345,k(t))+7*Math.sin(t*3);it.S=1+.08*hop(t,.05)};
-  A(sc,`<path d="M-30 -16H30M-30 16H30" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.X=lerp(670,643,k(t));it.Y=lerp(430,335,k(t));it.S=1+.3*hop(t,.35)};
-  A(sc,pill('1 เม็ด',OLV,'#fff',44,180),{x:478,y:585,out:1.86});A(sc,pill('น้ำมันมะกอก',OIL,INK,44,280),{x:844,y:585,out:1.86});
-  A(sc,txt('26',222,RED,16,56)+txt('ช้อนชา',74,INK,10,146),{x:844,y:310,at:2.3,an:'pop'}).fn=(it,t)=>{it.S=1+.15*hop(t,2.84)+.012*Math.sin(t*5)};
-  let n=0;[9,8,9].forEach((c,j)=>{for(let i=0;i<c;i++){const q=n++,X=540+(i-(c-1)/2)*95,y=556+j*80;if(!q)continue;A(sc,spo(110),{x:X,y,at:2.25+q*.036,an:'pop'})}});
+  A(sc,bot(290),{x:540,y:0}).fn=(it,t)=>{it.Y=lerp(290,198,k(t));it.S=lerp(1,.66,k(t))*(1+.03*hop(t,0))};
+  A(sc,sg(300),{x:0,y:0,r:-12}).fn=(it,t)=>{it.X=lerp(278,292,k(t));it.Y=lerp(622,446,k(t))+5*Math.sin(t*3);it.S=lerp(1,.93,k(t))*(1+.08*hop(t,.05))};
+  A(sc,`<path d="M-30 -16H30M-30 16H30" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.X=lerp(530,536,k(t));it.Y=lerp(620,446,k(t));it.S=1+.3*hop(t,.35)};
+  A(sc,pill('1 เม็ด',OLV,'#fff',40,165),{x:278,y:752,out:1.86});A(sc,pill('น้ำมันมะกอก',OIL,INK,40,260),{x:790,y:752,out:1.86});
+  A(sc,txt('26',215,RED,16,74),{x:762,y:446,at:2.3,an:'pop'}).fn=(it,t)=>{it.S=1+.12*hop(t,2.84)+.012*Math.sin(t*5)};
+  let n=0;[9,8,9].forEach((c,j)=>{for(let i=0;i<c;i++){const q=n++,X=540+(i-(c-1)/2)*95,y=592+j*80;if(!q)continue;A(sc,spo(110),{x:X,y,at:2.25+q*.036,an:'pop'})}});
   // the one big spoon of oil flies down and becomes spoon no. 1
-  A(sc,spo(260),{x:0,y:0}).fn=(it,t)=>{const e=k(t);it.X=lerp(844,160,e);it.Y=lerp(425,556,e)+110*Math.sin(e*Math.PI)+5*Math.sin(t*3+1)*(1-e);it.S=lerp(1,.423,e)*(1+.12*hop(t,.6)*(1-e))};
+  A(sc,spo(260),{x:0,y:0}).fn=(it,t)=>{const e=k(t);it.X=lerp(790,160,e);it.Y=lerp(615,592,e)+60*Math.sin(e*Math.PI)+5*Math.sin(t*3+1)*(1-e);it.S=lerp(1,.423,e)*(1+.12*hop(t,.6)*(1-e))};
   }});
 
 // ===================== 2 3.64–5.88 olives, pressed, into the capsule, by Dr.PONG =====================
