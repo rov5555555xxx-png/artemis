@@ -25,7 +25,7 @@ scene({s:0,e:3.64,cam:[[0,1,540,540],[1.7,1.025,540,535],[2.1,1,540,540],[2.9,1,
  caps:[{at:-1,out:1.86,html:`เม็ดเดียว = ${hy('26 ช้อน')} !`,size:100},{at:2.0,html:`น้ำมันมะกอก ${hy('26 ช้อนชา')}`,size:88}],
  build(sc){const k=t=>mv(t,1.9,.45),hop=(t,a)=>Math.sin(cl((t-a)/.4)*Math.PI);
   A(sc,bot(290),{x:540,y:0}).fn=(it,t)=>{it.Y=lerp(290,198,k(t));it.S=lerp(1,.66,k(t))*(1+.03*hop(t,0))};
-  A(sc,sg(300),{x:0,y:0,r:-12}).fn=(it,t)=>{it.X=lerp(278,292,k(t));it.Y=lerp(622,446,k(t))+5*Math.sin(t*3);it.S=lerp(1,.93,k(t))*(1+.08*hop(t,.05))};
+  A(sc,sg(300),{x:0,y:0}).fn=(it,t)=>{it.X=lerp(278,292,k(t));it.Y=lerp(622,446,k(t))+5*Math.sin(t*3);it.S=lerp(1,.93,k(t))*(1+.08*hop(t,.05))};
   A(sc,`<path d="M-30 -16H30M-30 16H30" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`,{x:0,y:0}).fn=(it,t)=>{it.X=lerp(530,536,k(t));it.Y=lerp(620,446,k(t));it.S=1+.3*hop(t,.35)};
   A(sc,pill('1 เม็ด',OLV,'#fff',40,165),{x:278,y:752,out:1.86});A(sc,pill('น้ำมันมะกอก',OIL,INK,40,260),{x:790,y:752,out:1.86});
   A(sc,txt('26',215,RED,16,74),{x:762,y:446,at:2.3,an:'pop'}).fn=(it,t)=>{it.S=1+.12*hop(t,2.84)+.012*Math.sin(t*5)};
@@ -66,7 +66,7 @@ scene({s:8.78,e:10.5,tr:'zoom',cam:[[8.78,1,540,540],[9.9,1.03,540,535],[10.2,1.
   A(sc,oil(170),{x:265,y:440}).fn=(it,t)=>{it.R=5*Math.sin(t*6)*cl(9.7-t);it.O=dim(t)};
   for(let j=0;j<3;j++)for(let i=0;i<3;i++){const n=j*3+i;A(sc,spo(178),{x:495+i*172,y:270+j*160,at:8.84+n*.075,an:'pop'}).fn=(it,t)=>{it.O=dim(t)}}
   A(sc,xx,{x:540,y:435,at:9.55,an:'stamp',out:9.95});
-  A(sc,sg(470,200),{x:540,y:430,at:9.98,an:'pop',r:-14});A(sc,ok,{x:770,y:300,at:10.14,an:'stamp',s:1.15});
+  A(sc,sg(470,200),{x:540,y:430,at:9.98,an:'pop'});A(sc,ok,{x:770,y:300,at:10.14,an:'stamp',s:1.15});
   fade(sc)}});
 
 // ===================== 5 10.5–11.8 blood test card: LDL =====================
@@ -113,7 +113,7 @@ scene({s:16.5,e:18.1,tr:'slide',cam:[[16.5,...Z(1.07,585,470)],[17.25,...Z(1.07,
  build(sc){
   A(sc,fork,{x:148,y:440});A(sc,tspn,{x:692,y:440});A(sc,plate,{x:420,y:440});
   A(sc,`<g ${SH}><ellipse rx="112" ry="112" fill="#EEF4D3" stroke="${OLV}" stroke-width="5"/></g>`,{x:850,y:470});
-  A(sc,sg(172,74),{x:850,y:470,at:16.6,an:'drop',r:-20});
+  A(sc,sg(172,74),{x:850,y:470,at:16.6,an:'drop'});
   A(sc,pill('1 เม็ด',OLV,'#fff',44,190),{x:850,y:625,at:16.95,an:'pop'});
   fade(sc)}});
 
@@ -125,7 +125,7 @@ scene({s:18.1,e:20.44,tr:'zoom',cam:[[18.1,1,540,540],[19.6,1,540,540],[20.0,1.0
   A(sc,`<path d="M-270 0H270" stroke="${OLV}" stroke-width="20" stroke-linecap="round"/><circle r="26" fill="${LIM}" stroke="${OLV}" stroke-width="8"/>`,{x:540,y:280}).fn=(it,t)=>{it.R=tilt(t)};
   const pan=(sd,html,w)=>{const p=A(sc,`<path d="M0 0L${-w} 210M0 0L${w} 210" stroke="#B9C48F" stroke-width="6"/><g class="in">${html}</g><g ${SH}><path d="M${-w-14} 210H${w+14}Q${w-20} 268 0 268Q${-w+20} 268 ${-w-14} 210Z" fill="#fff" stroke="${OLV}" stroke-width="7" stroke-linejoin="round"/></g>`,{x:0,y:0});
    p.fn=(it,t)=>{const a=tilt(t)*Math.PI/180;it.X=540+sd*270*Math.cos(a);it.Y=280+sd*270*Math.sin(a);if(sd>0)[...it.inner.querySelectorAll('.sp')].forEach((e,i)=>e.setAttribute('opacity',k(t)*26>=i+.5?1:0))};return p};
-  pan(-1,`<g transform="translate(0 162) rotate(-6)">${sg(200,86)}</g>`,130);
+  pan(-1,`<g transform="translate(0 168)">${sg(200,86)}</g>`,130);
   let s='',n=0;[[8,190],[7,162],[6,134],[5,106]].forEach(([c,y])=>{for(let i=0;i<c;i++){s+=`<g class="sp" transform="translate(${(i-(c-1)/2)*27} ${y})">${spo(84)}</g>`;n++}});pan(1,s,130);
   A(sc,pill('1 เม็ด',OLV,'#fff',42,180),{x:270,y:650});
   const c=A(sc,pill('26 ช้อนชา',OIL,INK,42,250),{x:810,y:650});c.fn=(it,t)=>{it.inner.querySelector('text').textContent=Math.max(1,Math.round(26*k(t)))+' ช้อนชา';it.S=1+.12*Math.sin(cl((t-T1)/.35)*Math.PI)};
@@ -140,7 +140,7 @@ scene({s:20.44,e:21.65,tr:'slide',cam:[[20.44,1,540,540],[20.85,1,540,540],[21.2
   A(sc,`<g transform="scale(.92)">${wom(0)}</g>`,{x:310,y:500}).fn=(it,t)=>{it.R=2.5*Math.sin(t*16)};
   A(sc,`<g transform="scale(.92)">${wom(1)}</g>`,{x:770,y:500}).fn=(it,t)=>{it.Y=500-8*Math.abs(Math.sin(t*6))};
   A(sc,spo(210),{x:330,y:255}).fn=(it,t)=>{it.Y=255+6*Math.sin(t*4)};
-  A(sc,sg(170,72),{x:770,y:240,r:-14}).fn=(it,t)=>{it.Y=240+6*Math.sin(t*4)};
+  A(sc,sg(170,72),{x:770,y:240}).fn=(it,t)=>{it.Y=240+6*Math.sin(t*4)};
   A(sc,`<rect x="-240" y="-330" width="450" height="680" fill="#fff"/>`,{x:310,y:450}).fn=(it,t)=>{it.O=.6*cl((t-20.95)/.3)};
   A(sc,ok,{x:925,y:215,at:21.0,an:'stamp'});
   fade(sc)}});
@@ -152,6 +152,6 @@ scene({s:21.65,e:24.1,tr:'iris',cam:[[21.65,1,540,540],[22.6,1.03,540,535],[22.9
  build(sc){const k=t=>mv(t,22.55,.4);
   [[250,250,92,-1],[830,280,104,1],[270,630,104,1],[810,610,88,-1]].forEach(([x,y,r,d],i)=>A(sc,lem(r),{x,y,at:21.6+i*.07,an:'pop'}).fn=(it,t)=>{it.R=d*t*26;it.X=lerp(x,x+(x<540?-40:50),k(t))});
   A(sc,bot(360),{x:540,y:445,at:22.6,an:'pop'});
-  A(sc,sg(430,184),{x:0,y:0}).fn=(it,t)=>{it.X=lerp(540,828,k(t));it.Y=lerp(440,655,k(t))+6*Math.sin(t*3);it.S=lerp(1,.5,k(t));it.R=-14};
+  A(sc,sg(430,184),{x:0,y:0}).fn=(it,t)=>{it.X=lerp(540,828,k(t));it.Y=lerp(440,655,k(t))+6*Math.sin(t*3);it.S=lerp(1,.5,k(t))};
   A(sc,ok,{x:735,y:215,at:23.05,an:'stamp',s:1.1});
   fade(sc)}});
