@@ -86,7 +86,7 @@ def snap():
 
 cues=[
  # 1 one capsule = 26 teaspoons
- (0.02,thump(120),.26,0),(0.06,tri_gliss([76,81,85],0.05),.22,.1),(0.46,plink(88),.2,.4),(1.6,zip_sweep(True,0.3),.17,0),*[(2.2+k*.045,plink(72+[0,2,4,7,9][k%5]+(k//9)*5),.1,-.5+(k%9)*.12) for k in range(26)],
+ (0.02,thump(120),.26,0),(0.06,tri_gliss([76,81,85],0.05),.22,.1),*[(.17+k*.045,plink(74+[0,2,4,7,9][k%5]+(k//9)*4),.06,-.5+(k%9)*.12) for k in range(26)],(2.86,thump(120),.26,.3),*[(2.2+k*.045,plink(72+[0,2,4,7,9][k%5]+(k//9)*5),.1,-.5+(k%9)*.12) for k in range(26)],
  # 2 olives drip into the capsule
  (3.6,wobble_bubble(0.4),.14,0),*[(4.45+k*.17,drip(950+(k*130)%420),.17,-.1+(k%3)*.1) for k in range(4)],(5.0,zip_sweep(False,0.28),.18,.3),(5.28,pop(520,0.13),.24,.3),
  # 3 lens, HT dots

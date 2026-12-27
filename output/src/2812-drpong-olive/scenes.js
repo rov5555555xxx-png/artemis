@@ -13,24 +13,23 @@ const card=(w,h,f)=>`<g ${SH}><rect x="${-w/2}" y="${-h/2}" width="${w}" height=
 function fade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 72%,rgba(255,255,255,.94) 78%,#fff 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
 const im=(src,w,r)=>`<image href="${src}" x="${-w/2}" y="${-w*r/2}" width="${w}" height="${w*r}" style="filter:drop-shadow(0 16px 16px rgba(70,80,30,.26))"/>`;
 const bot=w=>im('bottle.png',w,1219/782),spo=w=>`<image href="spoon.png" x="${-w/2}" y="${-w*.317}" width="${w}" height="${w*.635}"/>`,oil=w=>im('oil.png',w,671/238),sph=w=>im('sphere.png',w,1064/1072);
-let GI=0;
-// dark green softgel, like the real capsule
-function sg(L,H){const id='sg'+(GI++);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7D57"/><stop offset=".28" stop-color="#2F4A30"/><stop offset=".75" stop-color="#16281A"/><stop offset="1" stop-color="#2C452D"/></linearGradient></defs><g style="filter:drop-shadow(0 ${H*.13}px ${H*.12}px rgba(50,70,20,.32))"><rect x="${-L/2}" y="${-H/2}" width="${L}" height="${H}" rx="${H*.5}" fill="url(#${id})"/></g><rect x="${-L*.36}" y="${-H*.36}" width="${L*.6}" height="${H*.13}" rx="${H*.065}" fill="#fff" opacity=".6"/><rect x="${L*.27}" y="${-H*.36}" width="${L*.07}" height="${H*.13}" rx="${H*.065}" fill="#fff" opacity=".45"/><path d="M${-L*.33} ${H*.36}H${L*.33}" stroke="#A9C77E" stroke-width="${H*.045}" stroke-linecap="round" opacity=".4"/>`}
+// capsule rebuilt from the real product photo (capsule.py)
+const sg=(L,H)=>`<image href="capsule.png" x="${-L/2}" y="${-L*.2016}" width="${L}" height="${L*.4032}" style="filter:drop-shadow(0 ${L*.05}px ${L*.045}px rgba(50,70,20,.34))"/>`;
 const ht=r=>`<circle r="${r}" fill="${LIM}" stroke="${OLV}" stroke-width="${r*.14}"/><ellipse cx="${-r*.34}" cy="${-r*.42}" rx="${r*.26}" ry="${r*.15}" fill="#fff" opacity=".85"/><text y="${r*.33}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r*.92}" fill="#3D4F0C">HT</text>`;
 const drop=r=>`<path d="M0 ${-r*1.5}C${r*.5} ${-r*.6} ${r} ${-r*.1} ${r} ${r*.35}A${r} ${r} 0 1 1 ${-r} ${r*.35}C${-r} ${-r*.1} ${-r*.5} ${-r*.6} 0 ${-r*1.5}Z" fill="${OIL}" stroke="#C79A12" stroke-width="${r*.12}"/><path d="M${-r*.5} ${r*.3}q0 ${r*.4} ${r*.35} ${r*.55}" stroke="#fff" stroke-width="${r*.2}" fill="none" stroke-linecap="round" opacity=".85"/>`;
 const xx=`<g ${SH}><path d="M-120 -120L120 120M120 -120L-120 120" stroke="#fff" stroke-width="66" stroke-linecap="round"/><path d="M-120 -120L120 120M120 -120L-120 120" stroke="${RED}" stroke-width="42" stroke-linecap="round"/></g>`;
 const ok=`<g ${SH}><circle r="54" fill="${GR2}" stroke="#fff" stroke-width="8"/><path d="M-24 2L-7 20L26 -18" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
-// ===================== 1 0–3.64 one capsule = 26 teaspoons =====================
-scene({s:0,e:3.64,cam:[[0,1,540,540],[1.5,1.03,540,530],[2.1,1,540,540],[4.2,1.02,540,535]],
- caps:[{at:-1,out:1.78,html:hy('เม็ดเดียว')+' !',size:112,y:812},{at:1.98,html:`= น้ำมันมะกอก ${hy('26 ช้อนชา')}`,size:74}],
+// ===================== 1 0–3.64 frame 0 already says it: 1 capsule = 26 teaspoons =====================
+scene({s:0,e:3.64,cam:[[0,1,540,540],[1.6,1.025,540,535],[2.2,1,540,540],[2.9,1,540,540],[3.3,1.03,540,535],[4.2,1.03,540,535]],
+ caps:[{at:-1,out:1.8,html:`น้ำมันมะกอก${hy('เม็ดเดียว')} !`,size:90},{at:1.98,html:`เทียบเท่า ${hy('26 ช้อนชา')}`,size:96}],
  build(sc){
-  A(sc,bot(350),{x:0,y:0}).fn=(it,t)=>{const k=mv(t,1.6,.5);it.X=lerp(330,330,k);it.Y=lerp(440,292,k);it.S=lerp(1,.6,k)};
-  A(sc,sg(400,170),{x:0,y:0}).fn=(it,t)=>{const k=mv(t,1.6,.5);it.X=lerp(730,690,k);it.Y=lerp(440,300,k)+8*Math.sin(t*3);it.S=lerp(1,.85,k)*(1+.05*Math.sin(cl(t/.4)*Math.PI));it.R=lerp(-22,-12,k)};
-  A(sc,ok,{x:868,y:300,at:.45,an:'stamp',out:1.55});
-  let n=0;[9,8,9].forEach((c,j)=>{for(let i=0;i<c;i++){A(sc,spo(112),{x:540+(i-(c-1)/2)*95,y:505+j*88,at:2.2+n*.045,an:'pop'});n++}});
-  A(sc,pill('เทียบจากปริมาณ Hydroxytyrosol (HT) 30 มก.','#EEF4D3','#4C5F12',29,650),{x:540,y:775,at:2.1,an:'fade'});
-  fade(sc)}});
+  A(sc,bot(205),{x:216,y:338});
+  A(sc,sg(282),{x:456,y:345,r:-14}).fn=(it,t)=>{it.Y=345+7*Math.sin(t*3);it.S=1+.07*Math.sin(cl((t-.05)/.4)*Math.PI)};
+  A(sc,`<path d="M-30 -16H30M-30 16H30" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`,{x:643,y:335});
+  A(sc,txt('26',222,RED,16,56)+txt('ช้อนชา',74,INK,10,146),{x:844,y:310}).fn=(it,t)=>{it.S=1+.09*Math.sin(cl(t/.35)*Math.PI)+.13*Math.sin(cl((t-2.84)/.4)*Math.PI)+.012*Math.sin(t*5)};
+  let n=0;[9,8,9].forEach((c,j)=>{for(let i=0;i<c;i++){const k=n++,y=556+j*80;A(sc,spo(110),{x:540+(i-(c-1)/2)*95,y}).fn=(it,t)=>{const a=Math.sin(cl((t-.15-k*.045)/.3)*Math.PI),b=Math.sin(cl((t-2.2-k*.045)/.3)*Math.PI);it.Y=y-20*(a+b);it.S=1+.16*(a+b)}}});
+  A(sc,pill('เทียบจากปริมาณ Hydroxytyrosol (HT) 30 มก.','#EEF4D3','#4C5F12',28,630),{x:540,y:794});}});
 
 // ===================== 2 3.64–5.88 olives, pressed, into the capsule, by Dr.PONG =====================
 scene({s:3.64,e:5.88,tr:'iris',cam:[[3.64,1,540,540],[5,1.05,540,520],[5.4,1,540,540]],
