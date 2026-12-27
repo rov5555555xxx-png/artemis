@@ -233,3 +233,5 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 
 - อยู่ใน Drive ไฟล์ `27/11/26.mp4` (id `1-1TbIKyHor9Cg0SUQjr8CmVCIxcu47gM`) มีถัง ฝา ผง ช้อน ช่วงที่ไม่มีตัวหนังสือทับดูที่ `output/src/2812-iso-soy-bestseller/README.md`
 - ข้อมูลบนฉลาก: 10 LB, โปรตีน 30 g ต่อครั้ง, 113 ครั้งต่อถัง (2 ช้อนต่อครั้ง = 226 ช้อน)
+
+- 28/12/26 ISO SOY bestseller v2 feedback: no coin stacks for "10 กว่าบาท" (use a glass with a hanging price tag). "2 ช้อน" = pour both scoops into one glass, then "= เฉลี่ย 10 กว่าบาท". Big numbers (226 ช้อน / 113 ครั้ง) must be understood at first look: say what they belong to and keep the chain on screen (1 ถัง → 226 ช้อน → 2 ช้อน = 1 ครั้ง → 113 ครั้ง), not a lone number over footage. On the brand shelf don't show a second pack of the hero product. Helpers `glassSvg`, `setGlass`, `scoopSvg` are in `output/src/2812-iso-soy-bestseller/main.js`.

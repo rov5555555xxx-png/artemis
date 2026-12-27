@@ -7,11 +7,19 @@ function vid(sc,k,o){const [n,sw,sh]=VI[k],w=o.w,h=o.h||w*sh/sw,q=1440/1080,it=A
   if(f!==last&&VF[k][f].complete){const s=Math.max(w/sw,h/sh),cw=w/s,ch=h/s;g.drawImage(VF[k][f],(sw-cw)*(o.fx??.5),(sh-ch)*(o.fy??.5),cw,ch,0,0,c.width,c.height);last=f}if(f0)f0(i,t)};return it}
 const full=(sc,k,o)=>vid(sc,k,{x:540,y:o.y||540,w:o.w||1080,...o});
 function shade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.55) 0,rgba(11,12,15,0) 26%,rgba(11,12,15,0) 63%,rgba(11,12,15,.9) 76%,rgba(11,12,15,1) 84%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
-const pimg=(k,h)=>{const r={max:497/792,clear:498/792,zero:486/792,babe:717/792,casein:511/792,pea:817/792,plant:524/792,isosoy:497/792,masssoy:788/792,ultra:738/792}[k];return `<image href="p/${k}.png" x="${-h*r/2}" y="${-h}" width="${h*r}" height="${h}" style="filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))"/>`};
+const pimg=(k,h)=>{const r={max:497/792,clear:498/792,zero:486/792,babe:717/792,casein:511/792,pea:817/792,plant:524/792,hydro:756/792,masssoy:788/792,ultra:738/792}[k];return `<image href="p/${k}.png" x="${-h*r/2}" y="${-h}" width="${h*r}" height="${h}" style="filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))"/>`};
 const crown=()=>`<g ${SH}><path d="M-92 44L-112 -48L-48 -4L0 -76L48 -4L112 -48L92 44Z" fill="${GLD}" ${K6}/><rect x="-94" y="36" width="188" height="30" rx="12" fill="${ORG}" ${K6}/><circle cx="-112" cy="-52" r="15" fill="#fff" ${K6}/><circle cy="-82" r="15" fill="#fff" ${K6}/><circle cx="112" cy="-52" r="15" fill="#fff" ${K6}/></g>`;
 const coin=(r,t)=>`<g ${SH}><circle r="${r}" fill="${GLD}" ${K6}/><circle r="${r*.78}" fill="none" stroke="#B87512" stroke-width="5"/></g><text y="${r*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r*(t.length>2?.8:1.0)}" fill="#7A4A12">${t}</text>`;
 const burst=(sc,x,y,t0,r1,r2,c)=>{for(let i=0;i<10;i++){const a=i*.628,p=A(sc,`<path d="M0 0H32" stroke="${c||'#FFE27A'}" stroke-width="10" stroke-linecap="round"/>`,{x,y,r:a*57.3,at:t0,out:t0+.2});p.fn=(it,t)=>{const k=eOC(cl((t-t0)/.35));it.X=x+(r1+r2*k)*Math.cos(a);it.Y=y+(r1+r2*k)*Math.sin(a)}}};
 const thump=(it,t,t0,a)=>{const k=t-t0;it.S=1+(k>0?(a||.08)*Math.exp(-k*5)*Math.cos(k*16):0)};
+
+// ---------- glass + side-view scoop, filled with the real powder photo ----------
+let GID=0;
+function glassSvg(w,h){const id='gl'+(GID++),P=`M${-w/2} ${-h/2}L${-w*.39} ${h/2-22}Q${-w*.38} ${h/2} ${-w*.3} ${h/2}H${w*.3}Q${w*.38} ${h/2} ${w*.39} ${h/2-22}L${w/2} ${-h/2}`;
+ return `<g ${SH}><clipPath id="${id}"><path d="${P}Z"/></clipPath><path d="${P}Z" fill="rgba(200,225,255,.13)"/><g clip-path="url(#${id})"><g class="pw"><image href="powder.jpg" x="${-w/2}" y="0" width="${w}" height="${w}" preserveAspectRatio="xMidYMid slice"/><image href="powder.jpg" x="${-w/2}" y="${w-2}" width="${w}" height="${w}"/></g><g class="lq"><rect x="${-w/2}" y="0" width="${w}" height="${h+40}" fill="#A9826C"/><rect x="${-w/2}" y="-6" width="${w}" height="34" rx="17" fill="#D9BFAE"/><circle cx="${-w*.2}" cy="12" r="9" fill="#EFDDD0"/><circle cx="${w*.12}" cy="8" r="12" fill="#EFDDD0"/><circle cx="${w*.27}" cy="15" r="7" fill="#EFDDD0"/></g></g><path d="M${-w*.37} ${-h*.36}L${-w*.3} ${h*.3}" stroke="#fff" stroke-width="${w*.05}" stroke-linecap="round" opacity=".5"/><path d="${P}" fill="none" stroke="${INK}" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g>`}
+const setGlass=(it,h,pw,lq)=>{it.inner.querySelector('.pw').setAttribute('transform',`translate(0 ${h/2-h*pw})`);const l=it.inner.querySelector('.lq');l.setAttribute('transform',`translate(0 ${h/2-h*lq})`);l.setAttribute('opacity',lq>0?1:0)};
+// handle to the left; dir -1 mirrors it
+function scoopSvg(){const id='sp'+(GID++);return `<g ${SH}><path d="M-60 -34L-262 -58" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M-60 -34L-262 -58" stroke="#FFD21F" stroke-width="32" stroke-linecap="round"/><path d="M-80 -44L-250 -64" stroke="#FFF0A0" stroke-width="7" stroke-linecap="round"/><g class="md"><clipPath id="${id}"><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44Z"/></clipPath><image href="powder.jpg" x="-85" y="-130" width="170" height="170" clip-path="url(#${id})"/><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44" fill="none" stroke="${INK}" stroke-width="6"/></g><path d="M-88 -48H88L74 46Q70 70 46 70H-46Q-70 70 -74 46Z" fill="#FFD21F" ${K6}/><path d="M-62 -30L-54 40" stroke="#FFF0A0" stroke-width="10" stroke-linecap="round"/></g>`}
 
 // ===================== 1 0–2.4 the brand's bestseller (real footage, crown from frame 0) =====================
 scene({s:0,e:2.4,cam:[[0,1,540,540],[2.8,1.03,540,545]],
@@ -33,14 +41,17 @@ scene({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,54
   A(sc,big('30 g',150),{x:812,y:560,at:4.42,an:'stamp',r:-4});A(sc,txt('โปรตีนต่อครั้ง',44,'#fff',10),{x:812,y:628,at:4.6,an:'pop'});
   fade(sc)}});
 
-// ===================== 3 5.02–6.64 about ten-something baht each time =====================
-scene({s:5.02,e:6.64,tr:'slide',cam:[[5.02,1,540,540],[5.7,1,540,540],[6.2,...Z(1.1,540,455)],[7.1,...Z(1.13,540,455)]],
+// ===================== 3 5.02–6.64 one glass, one price tag (user 28/12: no coins) =====================
+scene({s:5.02,e:6.64,tr:'slide',cam:[[5.02,1,540,540],[5.6,1,540,540],[6.2,1.05,540,520],[7.1,1.07,540,520]],
  caps:[{at:5.1,html:`ครั้งละ${hy('10 กว่าบาท')}`,cls:'big'}],
- build(sc){glow(sc,540,450,340);
-  vid(sc,'scoop',{x:290,y:440,w:400,rx:200,t0:5.02,sp:.5,pp:1,fx:.5});
-  A(sc,txt('=',150,'#fff',14),{x:560,y:490,at:5.4,an:'pop'});
-  [[810,565,96,'10',5.3],[735,415,66,'1',5.42],[885,415,66,'1',5.52],[810,295,66,'1',5.62]].forEach(([x,y,r,t,a])=>A(sc,coin(r,t),{x,y,at:a,an:'drop'}));
-  A(sc,pill('1 ครั้ง',CRM,INK,42,200),{x:290,y:680});A(sc,pill('10 กว่าบาท',ORG,INK,42,280),{x:810,y:695,at:6.0,an:'pop'});fade(sc)}});
+ build(sc){glow(sc,540,430,340);const H=470;
+  const g=A(sc,glassSvg(310,H),{x:370,y:400});g.fn=(it,t)=>{setGlass(it,H,0,.8+.012*Math.sin(t*9))};
+  A(sc,pill('โปรตีน 1 ครั้ง',CRM,INK,50,370),{x:370,y:698});
+  const sw=t=>9*Math.exp(-Math.max(0,t-5.62)*2.2)*Math.cos((t-5.62)*9);
+  // the tag hangs from the rim by a string and swings to rest
+  A(sc,`<path d="M0 0L230 116" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M0 0L230 116" stroke="${GLD}" stroke-width="8" stroke-linecap="round"/>`,{x:518,y:180,at:5.42,an:'fade'}).fn=(it,t)=>{it.R=sw(t)*.35};
+  A(sc,`<g transform="translate(0 108)">${tag('10 กว่าบาท',RED,'#fff',470,84)}</g>`,{x:752,y:296,at:5.42,an:'pop'}).fn=(it,t)=>{it.R=sw(t);it.X=752-sw(t)*.9};
+  fade(sc)}});
 
 // ===================== 4 6.64–8.34 you heard right: 30 g (lid comes off) =====================
 scene({s:6.64,e:8.34,tr:'zoom',cam:[[6.64,1,540,540],[8.8,1.08,540,500]],
@@ -48,15 +59,22 @@ scene({s:6.64,e:8.34,tr:'zoom',cam:[[6.64,1,540,540],[8.8,1.08,540,500]],
  build(sc){full(sc,'lid',{t0:6.6,sp:1,from:5});shade(sc);
   A(sc,big('30 g',230),{x:540,y:560,at:7.72,an:'stamp',r:-4});burst(sc,540,480,7.74,270,90)}});
 
-// ===================== 5 8.34–11.86 two scoops = one time = ten-something baht =====================
-scene({s:8.34,e:11.86,tr:'slide',cam:[[8.34,1,540,540],[9.6,1,540,540],[10.1,1.03,540,540],[12.3,1.07,540,530]],
+// ===================== 5 8.34–11.86 pour scoop 1 + scoop 2 into the glass, then = the price (user 28/12) =====================
+scene({s:8.34,e:11.86,tr:'slide',cam:[[8.34,1,540,540],[10.1,1,540,540],[10.6,1.03,540,530],[12.3,1.07,540,525]],
  caps:[{at:8.42,out:9.5,html:`กินครั้งละ ${hy('2 ช้อน')}`,cls:'big'},{at:9.6,out:10.5,html:`แล้ว 2 ช้อนนี้`,cls:'big'},{at:10.58,html:`ตกครั้งละ${hy('10 กว่าบาท')}`,size:84}],
- build(sc){glow(sc,540,400,340);
-  [[285,8.42,'ช้อนที่ 1'],[795,8.86,'ช้อนที่ 2']].forEach(([x,a,n],i)=>{const v=vid(sc,'scoop',{x,y:345,w:400,rx:34,t0:8.34,sp:.5,pp:1,from:i*9,at:a,an:i?'right':'left',fn:(it,t)=>{it.S=1-.16*eIO(cl((t-9.55)/.4));it.Y=345-45*eIO(cl((t-9.55)/.4))}});
-   A(sc,pill(n,CRM,INK,42,230),{x,y:560,at:a+.2,an:'pop'}).fn=(it,t)=>{it.Y=560-78*eIO(cl((t-9.55)/.4))}});
-  A(sc,txt('+',150,GLD,14),{x:540,y:400,at:8.9,an:'pop'}).fn=(it,t)=>{it.Y=400-45*eIO(cl((t-9.55)/.4))};
-  A(sc,`<path d="M-370 -26V-6Q-370 14 -350 14H-24L0 38L24 14H350Q370 14 370 -6V-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,{x:540,y:575,at:9.9,an:'fade'});
-  A(sc,pill('ครั้งละ 10 กว่าบาท',ORG,INK,62,620),{x:540,y:685,at:10.62,an:'stamp'});fade(sc)}});
+ build(sc){glow(sc,540,430,340);const H=390,P=[8.78,9.42],mv=t=>eIO(cl((t-10.12)/.42)),pour=(t,p)=>cl((t-p-.16)/.42);
+  const lv=t=>.2*pour(t,P[0])+.2*pour(t,P[1]);
+  // falling powder, drawn behind the glass outline
+  P.forEach((p,i)=>{const d=i?-1:1,st=A(sc,`<g></g>`,{x:0,y:0,at:p+.1,out:p+.6});let h='';for(let k=0;k<46;k++)h+=`<circle r="${5+(k*7%9)}" fill="${['#CDBDB3','#B9A79C','#DFD2C9'][k%3]}"/>`;st.inner.innerHTML=h;const cs=[...st.inner.querySelectorAll('circle')];
+   st.fn=(it,t)=>{const bot=515+H/2-H*lv(t);cs.forEach((c,k)=>{const q=(((t-p-.1)*3.2+k*.137)%1+1)%1,on=t-q/3.2>p+.08&&t-q/3.2<p+.52;c.setAttribute('cx',540-d*34+((k*37)%60-30)*(.5+.5*q));c.setAttribute('cy',236+(bot-236)*q*q);c.setAttribute('opacity',on?1:0)})}});
+  const g=A(sc,glassSvg(270,H),{x:540,y:515});g.fn=(it,t)=>{it.X=540-300*mv(t);it.Y=515-85*mv(t);setGlass(it,H,lv(t),t<10.2?0:.4+.38*eIO(cl((t-10.2)/.45)));it.S=1+(t>10.6?.03*Math.exp(-(t-10.6)*5)*Math.cos((t-10.6)*18):0)};
+  P.forEach((p,i)=>{const d=i?-1:1,m=A(sc,scoopSvg(),{x:0,y:0});m.fn=(it,t)=>{const inn=eOC(cl((t-(i?8.5:8.34))/.3)),go=eIO(cl((t-p+.2)/.26)),tip=eIO(cl((t-p)/.26)),bk=eIO(cl((t-p-.56)/.28));
+     const x0=540-d*250,x1=540-d*118;it.X=x0+(x1-x0)*go-d*560*bk-d*500*(1-inn);it.Y=235-55*go;it.inner.setAttribute('transform',`scale(${d} 1) rotate(${108*tip*(1-bk*.6)}) scale(.92)`);
+     const md=it.inner.querySelector('.md'),k=1-pour(t,p);md.setAttribute('transform',`translate(0 ${-44*(1-k)}) scale(1 ${Math.max(.01,k)})`);md.setAttribute('opacity',k<.03?0:1);it.O=bk>=1?0:1};
+   A(sc,pill('ช้อนที่ '+(i+1),i?ORG:CRM,INK,46,240),{x:540-d*340,y:400,at:p-.25+(i?0:-.02),an:'pop',out:10.02})});
+  A(sc,pill('1 ครั้ง',CRM,INK,50,220),{x:240,y:688,at:10.4,an:'pop'});
+  A(sc,txt('=',150,'#fff',14),{x:452,y:470,at:10.45,an:'pop'});
+  A(sc,txt('เฉลี่ย',72,'#fff',14),{x:752,y:330,at:10.55,an:'pop'});A(sc,big('10 กว่าบาท',94),{x:752,y:470,at:10.64,an:'stamp',r:-2});fade(sc)}});
 
 // ===================== 6 11.86–14.32 price short, protein tall =====================
 scene({s:11.86,e:14.32,tr:'zoom',cam:[[11.86,1,540,540],[12.9,1,540,540],[13.4,1.05,540,520],[14.8,1.08,540,520]],
@@ -85,7 +103,7 @@ scene({s:15.2,e:19.04,tr:'slide',cam:[[15.2,1,540,540],[16.0,1,540,540],[16.6,1.
  caps:[{at:15.28,out:17.12,html:`เลย${hy('ขายดีที่สุด')}`,cls:'big'},{at:17.18,out:18.2,html:`ในปี ${hy('2026')}`,cls:'big'},{at:18.26,html:`ของแบรนด์${hy('ฟิตเวย์')}`,cls:'big'}],
  build(sc){const D=eIO,k=t=>D(cl((t-15.95)/.4));
   shelfRow(sc,SHELF,360,190).forEach(i=>i.fn=(it,t)=>{it.O=1-.72*k(t)});plank(sc,360);
-  shelfRow(sc,[['ultra',150],['plant',345],['masssoy',745],['isosoy',930]],680,190).forEach(i=>i.fn=(it,t)=>{it.O=1-.72*k(t)});plank(sc,680);
+  shelfRow(sc,[['ultra',150],['plant',345],['masssoy',745],['hydro',930]],680,190).forEach(i=>i.fn=(it,t)=>{it.O=1-.72*k(t)});plank(sc,680);
   glow(sc,540,470,330,'rgba(246,150,30,.34)',{at:15.95,an:'fade'});
   A(sc,tub(440),{x:540,y:580}).fn=(it,t)=>{const q=eOB(cl((t-15.95)/.5));it.S=.44+.56*q;it.Y=578-88*q};
   A(sc,crown(),{x:540,y:222,at:16.75,an:'drop',s:1.1,r:-3});burst(sc,540,230,17.0,140,70);
@@ -96,7 +114,7 @@ scene({s:19.04,e:22.88,tr:'zoom',cam:[[19.04,1,540,540],[21.0,1,540,540],[22.0,1
  caps:[{at:19.12,out:20.96,html:`ใครจะเปลี่ยนมากิน${hy('ฟิตเวย์')}`,size:76},{at:21.04,html:`หาตัวที่${hy('คุ้มที่สุด')}`,cls:'big'}],
  build(sc){
   shelfRow(sc,[['max',110],['pea',290],['zero',455],['clear',620],['babe',795],['casein',975]],400,220);plank(sc,400);
-  shelfRow(sc,[['ultra',150],['plant',355]],715,220);A(sc,tub(230),{x:590,y:592});shelfRow(sc,[['masssoy',840],['isosoy',1005]],715,220);plank(sc,715);
+  shelfRow(sc,[['ultra',150],['plant',355]],715,220);A(sc,tub(230),{x:590,y:592});shelfRow(sc,[['masssoy',808]],715,220);shelfRow(sc,[['hydro',968]],715,188);plank(sc,715);
   lens(sc,{at:19.3,k:1.75,r:140,path:[[19.3,150,300],[20.0,455,300],[20.7,850,300],[21.4,840,610],[22.0,590,592],[23.4,590,592]]});
   burst(sc,590,592,22.1,190,70);A(sc,check(GR2),{x:735,y:470,at:22.2,an:'stamp',s:1.3});fade(sc)}});
 
@@ -108,14 +126,23 @@ scene({s:22.88,e:26,tr:'slide',cam:[[22.88,1,540,540],[26.4,1.05,540,520]],
   [['กินได้นาน',23.72],['โปรตีนสูง',24.42],['ราคาไม่แพง',25.24]].forEach(([n,a],i)=>{const y=235+i*200;A(sc,`<g ${SH}><rect x="-235" y="-72" width="470" height="144" rx="30" fill="${CRM}" ${K6}/></g><text x="38" y="21" text-anchor="middle" font-family="K" font-weight="900" font-size="56" fill="${INK}">${n}</text>`,{x:800,y});
    A(sc,`<circle r="36" fill="#fff" ${K6}/>`,{x:622,y});A(sc,check(GR2),{x:622,y,at:a,an:'stamp',s:1.12})});fade(sc)}});
 
-// ===================== 11 26–30.74 226 scoops = 113 times =====================
-scene({s:26,e:30.74,tr:'zoom',cam:[[26,1,540,540],[29.5,1.06,540,500],[31.2,1.08,540,500]],
- caps:[{at:26.08,out:27.34,html:`2 ช้อน = ${hy('1 ครั้ง')}`,cls:'big'},{at:27.42,out:29.52,html:`กินได้ถึง ${hy('226 ช้อน')}`,cls:'big'},{at:29.6,html:`หรือ ${hy('113 ครั้ง')}`,cls:'big'}],
- build(sc){full(sc,'pow',{t0:26,sp:.85});shade(sc);
-  const p=A(sc,pill('2 ช้อน = 1 ครั้ง',CRM,INK,58,520),{x:540,y:200,at:26.2,an:'down',out:29.4});
-  const n=A(sc,`<g class="n"></g>`,{x:540,y:570,at:27.5,an:'pop',out:29.52});n.fn=(it,t)=>{const v=Math.round(226*eOC(cl((t-27.5)/1.05)));it.inner.querySelector('.n').innerHTML=big(v,250);thump(it,t,28.6,.1)};
-  A(sc,txt('ช้อน',76,'#fff',14),{x:540,y:672,at:27.6,an:'pop',out:29.52});
-  A(sc,big('113',270),{x:540,y:570,at:29.72,an:'stamp'});A(sc,txt('ครั้ง',80,'#fff',14),{x:540,y:676,at:29.85,an:'pop'});burst(sc,540,480,29.76,270,90)}});
+// ===================== 11 26–30.74 one tub → 226 scoops → 113 times, readable at first look (user 28/12) =====================
+scene({s:26,e:30.74,tr:'zoom',cam:[[26,1,540,540],[29.4,1,540,540],[29.9,1.02,540,530],[31.2,1.04,540,530]],
+ caps:[{at:26.08,out:27.34,html:`2 ช้อน = ${hy('1 ครั้ง')}`,cls:'big'},{at:27.42,out:29.52,html:`1 ถัง ตักได้ ${hy('226 ช้อน')}`,size:84},{at:29.6,html:`กินได้ ${hy('113 ครั้ง')}`,cls:'big'}],
+ build(sc){glow(sc,540,430,340);const O=27.28;
+  // rule: 2 scoops = 1 glass
+  [[225,26.02],[470,26.2]].forEach(([x,a])=>A(sc,`<g transform="scale(.62)">${scoopSvg()}</g>`,{x,y:430,at:a,an:'pop',out:O}));
+  A(sc,pill('2 ช้อน',CRM,INK,56,250),{x:350,y:640,at:26.25,an:'pop',out:O});A(sc,txt('=',150,'#fff',14),{x:660,y:480,at:26.5,an:'pop',out:O});
+  const g=A(sc,glassSvg(210,300),{x:860,y:410,at:26.6,an:'pop',out:O});g.fn=it=>setGlass(it,300,0,.78);A(sc,pill('1 ครั้ง',ORG,INK,56,250),{x:860,y:640,at:26.75,an:'pop',out:O});
+  // the real open tub, then what comes out of it
+  vid(sc,'pow',{x:255,y:395,w:400,h:500,rx:36,t0:27.3,sp:1,fx:.42,at:27.3,an:'left'});A(sc,pill('1 ถัง',CRM,INK,60,230),{x:255,y:670,at:27.45,an:'pop'});
+  const box=(y,at,c)=>A(sc,`<g ${SH}><rect x="-262" y="-112" width="524" height="224" rx="34" fill="#1B1E25" stroke="${c}" stroke-width="8"/></g>`,{x:758,y,at,an:'pop'});
+  box(270,27.5,CRM);A(sc,`<g transform="translate(18 4) scale(.36)">${scoopSvg()}</g>`,{x:590,y:270,at:27.55,an:'pop'});
+  A(sc,`<g class="n"></g>`,{x:772,y:312,at:27.55,an:'pop'}).fn=(it,t)=>{it.inner.querySelector('.n').innerHTML=txt(Math.round(226*eOC(cl((t-27.55)/1.0))),126,'#FFC93C',12);thump(it,t,28.55,.12)};
+  A(sc,txt('ช้อน',58,'#fff',10),{x:944,y:312,at:27.65,an:'pop'});
+  A(sc,`<g ${SH}><path d="M-26 -34H26V2H56L0 42L-56 2H-26Z" fill="${GR2}" ${K6}/></g>`,{x:592,y:440,at:29.4,an:'down'});A(sc,txt('2 ช้อน = 1 ครั้ง',46,'#fff',10),{x:800,y:456,at:29.4,an:'pop'});
+  box(618,29.55,GLD);const g2=A(sc,`<g>${glassSvg(116,158)}</g>`,{x:582,y:618,at:29.6,an:'pop'});g2.fn=it=>setGlass(it,158,0,.78);
+  A(sc,txt('113',150,'#FFC93C',12),{x:762,y:668,at:29.74,an:'stamp'});A(sc,txt('ครั้ง',58,'#fff',10),{x:944,y:662,at:29.8,an:'pop'});burst(sc,762,618,29.76,290,60);fade(sc)}});
 
 // ===================== 12 30.74–33.78 cheap and true to the label =====================
 scene({s:30.74,e:33.78,tr:'slide',cam:[[30.74,1,540,540],[32.2,1,540,540],[32.8,1.04,540,520],[34.2,1.07,540,520]],
