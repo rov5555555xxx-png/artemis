@@ -32,7 +32,6 @@ scene({s:0,e:3.64,cam:[[0,1,540,540],[1.7,1.025,540,535],[2.1,1,540,540],[2.9,1,
   let n=0;[9,8,9].forEach((c,j)=>{for(let i=0;i<c;i++){const q=n++,X=540+(i-(c-1)/2)*95,y=556+j*80;if(!q)continue;A(sc,spo(110),{x:X,y,at:2.25+q*.036,an:'pop'})}});
   // the one big spoon of oil flies down and becomes spoon no. 1
   A(sc,spo(260),{x:0,y:0}).fn=(it,t)=>{const e=k(t);it.X=lerp(844,160,e);it.Y=lerp(425,556,e)+110*Math.sin(e*Math.PI)+5*Math.sin(t*3+1)*(1-e);it.S=lerp(1,.423,e)*(1+.12*hop(t,.6)*(1-e))};
-  A(sc,pill('เทียบจากปริมาณ Hydroxytyrosol (HT) 30 มก.','#EEF4D3','#4C5F12',28,630),{x:540,y:794});
   }});
 
 // ===================== 2 3.64–5.88 olives, pressed, into the capsule, by Dr.PONG =====================
