@@ -72,19 +72,19 @@ const drop=(sc,x,y0,y1,t0,d,L,H,o)=>{const c=A(sc,icap(L,H),{x,y:y0,...o});c.fn=
 scene({s:0,e:4.5,cam:[[0,1,540,540],[4.9,1.02,540,535]],
  caps:[{at:-1,out:1.86,html:`ควรกิน${hy('กี่เม็ดดี?')}`,cls:'big'},{at:1.96,out:2.86,html:`วันละ ${hy('1 เม็ด')} ?`,cls:'big'},{at:2.96,html:`หรือ ${rd('2 เม็ด')} ?`,cls:'big'}],
  build(sc){glow(sc,540,520,360);
-  A(sc,jarI(228),{x:540,y:556});
-  const L=A(sc,`${icap(118,92)}<g transform="translate(0 128)">${pill('1 เม็ด?',CRM,INK,54,230)}</g>`,{x:200,y:500}),R=A(sc,`<g transform="translate(0 -56)">${icap(106,82)}</g><g transform="translate(0 46)">${icap(106,82)}</g><g transform="translate(0 150)">${pill('2 เม็ด?',CRM,INK,54,230)}</g>`,{x:880,y:478});
+  A(sc,jarI(216),{x:540,y:580});
+  const L=A(sc,`${icap(118,92)}<g transform="translate(0 128)">${pill('1 เม็ด?',CRM,INK,54,230)}</g>`,{x:200,y:535}),R=A(sc,`<g transform="translate(0 -56)">${icap(106,82)}</g><g transform="translate(0 46)">${icap(106,82)}</g><g transform="translate(0 150)">${pill('2 เม็ด?',CRM,INK,54,230)}</g>`,{x:880,y:515});
   L.fn=(it,t)=>{const on=cl((t-1.96)/.2)*(1-cl((t-2.9)/.2));it.S=1+.16*on;it.R=on*4*Math.sin(t*9);it.O=1-.6*cl((t-2.96)/.2)};R.fn=(it,t)=>{const on=cl((t-2.98)/.2);it.S=1+.14*on;it.R=on*4*Math.sin(t*9);it.O=1-.6*cl((t-1.96)/.2)*(1-cl((t-2.96)/.15))};
-  const c=A(sc,comment(924),{x:540,y:172});c.fn=(it,t)=>{it.S=1+.05*Math.exp(-t*7)*Math.cos(t*22)+.035*cl((t-3)/.2)};
-  A(sc,`<path class="drw" d="M-86 0Q0 14 92 -4" stroke="${RED}" stroke-width="13" fill="none" stroke-linecap="round"/>`,{x:560,y:222,at:3.2}).fn=(it,t)=>drawOn(it.inner,eOC(cl((t-3.2)/.3)));
+  const c=A(sc,comment(900),{x:540,y:222});c.fn=(it,t)=>{it.S=1+.05*Math.exp(-t*7)*Math.cos(t*22)+.035*cl((t-3)/.2)};
+  A(sc,`<path class="drw" d="M-66 0Q0 13 74 -4" stroke="${RED}" stroke-width="13" fill="none" stroke-linecap="round"/>`,{x:590,y:272,at:3.2}).fn=(it,t)=>drawOn(it.inner,eOC(cl((t-3.2)/.3)));
   shade0(sc)}});
 
 // ===================== 2 4.5–8.12 one a day is enough =====================
 scene({s:4.5,e:8.12,tr:'zoom',cam:[[4.5,1,540,540],[8.6,1.03,540,535]],
  caps:[{at:4.6,out:6.24,html:`วันละ ${hy('1 เม็ด')} ก็พอ`,cls:'big'},{at:6.36,html:`ร่างกาย${hy('ไม่ต้องการเยอะ')}`,size:88}],
  build(sc){glow(sc,540,450,360);const O=6.28;
-  A(sc,photo('cap1.jpg',470,470),{x:300,y:420,r:-3,out:O});
-  A(sc,txt('1',360,'#FFC93C',26,120),{x:780,y:380,at:5.24,an:'stamp',out:O});A(sc,txt('เม็ด / วัน',84,'#fff',15),{x:780,y:640,at:5.5,an:'pop',out:O});
+  A(sc,photo('own2.jpg',532,630),{x:320,y:410,out:O});ring(sc,155,438,62,96,4.95,6,O,7);
+  A(sc,txt('1',360,'#FFC93C',26,120),{x:810,y:370,at:5.24,an:'stamp',out:O});A(sc,txt('เม็ด / วัน',80,'#fff',15),{x:810,y:630,at:5.5,an:'pop',out:O});
   A(sc,person({shirt:BLUE,mood:'happy'}),{x:215,y:770,s:1.12,at:6.3,an:'up'});
   const d=A(sc,dial(255),{x:705,y:590,at:6.34,an:'pop'});d.fn=(it,t)=>setDial(it,.12+.38*eOB(cl((t-7.05)/.5))+jig(t));
   drop(sc,705,150,470,6.62,.42,82,62,{at:6.5,an:'fade'});
@@ -147,7 +147,7 @@ scene({s:22.4,e:27.06,tr:'slide',cam:[[22.4,1,540,540],[24.8,1,540,540],[27.5,1.
 // ===================== 8 27.06–28.74 one capsule is the answer =====================
 scene({s:27.06,e:28.74,tr:'zoom',cam:[[27.06,1,540,540],[29.2,1.05,540,520]],
  caps:[{at:27.12,html:`1 เม็ด ${hy('ตอบโจทย์สุด')}`,size:92}],
- build(sc){glow(sc,540,450,400);A(sc,jarI(330),{x:310,y:440});A(sc,photo('cap1.jpg',400,400),{x:780,y:310,at:27.2,an:'pop',r:3});A(sc,big('1 เม็ด',150),{x:780,y:660,at:27.45,an:'stamp',r:-3});fade(sc)}});
+ build(sc){glow(sc,540,450,400);A(sc,jarI(330),{x:310,y:440});A(sc,photo('cap3.jpg',400,400),{x:780,y:310,at:27.2,an:'pop',r:3});A(sc,big('1 เม็ด',150),{x:780,y:660,at:27.45,an:'stamp',r:-3});fade(sc)}});
 
 // ===================== 9 28.74–32.08 the amount the FDA allows =====================
 scene({s:28.74,e:32.08,tr:'slide',cam:[[28.74,1,540,540],[32.6,1.03,540,535]],
@@ -161,9 +161,9 @@ scene({s:32.08,e:36.82,tr:'zoom',cam:[[32.08,1,540,540],[34.2,1.02,540,535],[34.
  build(sc){const O=34.28;glow(sc,540,450,380);
   A(sc,icap(150,116),{x:200,y:430,out:O,r:-8});A(sc,txt('=',150,'#fff',16,50),{x:425,y:430,at:32.4,an:'pop',out:O});
   const d=A(sc,dial(235),{x:755,y:530,at:32.55,an:'pop',out:O});d.fn=(it,t)=>setDial(it,.1+.4*eOB(cl((t-32.85)/.5))+jig(t)*.5);
-  A(sc,jarI(255),{x:540,y:505,at:34.34,an:'up'}).fn=(it,t)=>{it.S=1+.02*Math.sin(t*5)};
+  A(sc,jarI(236),{x:540,y:535,at:34.34,an:'up'}).fn=(it,t)=>{it.S=1+.02*Math.sin(t*5)};
   ['จ','อ','พ','พฤ','ศ','ส','อา'].forEach((n,i)=>{const x=i<4?0:1,px=[[150,170],[150,385],[150,600],[345,170],[735,170],[930,170],[930,385]][i];
-   const p=[[150,175],[150,400],[150,625],[540,140],[930,175],[930,400],[930,625]][i];
+   const p=[[150,175],[150,400],[150,625],[540,172],[930,175],[930,400],[930,625]][i];
    A(sc,`<g ${SH}><rect x="-98" y="-92" width="196" height="184" rx="26" fill="${CRM}" ${K6}/><path d="M-98 -36V-66Q-98 -92 -72 -92H72Q98 -92 98 -66V-36Z" fill="${ORG}" ${K6}/></g><text y="-48" text-anchor="middle" font-family="K" font-weight="900" font-size="42" fill="${INK}">${n}</text><g transform="translate(0 26)">${icap(66,50)}</g>`,{x:p[0],y:p[1],s:i==3?.88:1,at:34.4+i*.05,an:'pop'});
    A(sc,chk(32),{x:p[0]+82,y:p[1]+72,at:34.95+i*.17,an:'stamp'})});
   fade(sc)}});
