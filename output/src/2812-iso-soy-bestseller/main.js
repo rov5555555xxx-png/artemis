@@ -6,7 +6,7 @@ function vid(sc,k,o){const [n,sw,sh]=VI[k],w=o.w,h=o.h||w*sh/sw,q=1440/1080,it=A
  it.fn=(i,t)=>{let f=Math.max(0,Math.floor((t-o.t0)*30*(o.sp||1)+(o.from||0)));if(o.pp){const m=2*(n-1);f%=m;if(f>=n)f=m-f}f=Math.min(n-1,f);
   if(f!==last&&VF[k][f].complete){const s=Math.max(w/sw,h/sh),cw=w/s,ch=h/s;g.drawImage(VF[k][f],(sw-cw)*(o.fx??.5),(sh-ch)*(o.fy??.5),cw,ch,0,0,c.width,c.height);last=f}if(f0)f0(i,t)};return it}
 const full=(sc,k,o)=>vid(sc,k,{x:540,y:o.y||540,w:o.w||1080,...o});
-function shade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.55) 0,rgba(11,12,15,0) 26%,rgba(11,12,15,0) 63%,rgba(11,12,15,.9) 76%,rgba(11,12,15,1) 84%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
+function shade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.55) 0,rgba(11,12,15,0) 26%,rgba(11,12,15,0) 67%,rgba(11,12,15,.9) 80%,rgba(11,12,15,1) 88%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
 const pimg=(k,h)=>{const r={max:497/792,clear:498/792,zero:486/792,babe:717/792,casein:511/792,pea:817/792,plant:524/792,hydro:756/792,masssoy:788/792,ultra:738/792}[k];return `<image href="p/${k}.png" x="${-h*r/2}" y="${-h}" width="${h*r}" height="${h}" style="filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))"/>`};
 const crown=()=>`<g ${SH}><path d="M-92 44L-112 -48L-48 -4L0 -76L48 -4L112 -48L92 44Z" fill="${GLD}" ${K6}/><rect x="-94" y="36" width="188" height="30" rx="12" fill="${ORG}" ${K6}/><circle cx="-112" cy="-52" r="15" fill="#fff" ${K6}/><circle cy="-82" r="15" fill="#fff" ${K6}/><circle cx="112" cy="-52" r="15" fill="#fff" ${K6}/></g>`;
 const coin=(r,t)=>`<g ${SH}><circle r="${r}" fill="${GLD}" ${K6}/><circle r="${r*.78}" fill="none" stroke="#B87512" stroke-width="5"/></g><text y="${r*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r*(t.length>2?.8:1.0)}" fill="#7A4A12">${t}</text>`;
@@ -21,29 +21,18 @@ const setGlass=(it,h,pw,lq)=>{it.inner.querySelector('.pw').setAttribute('transf
 // handle to the left; dir -1 mirrors it
 function scoopSvg(){const id='sp'+(GID++);return `<g ${SH}><path d="M-60 -34L-262 -58" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M-60 -34L-262 -58" stroke="#FFD21F" stroke-width="32" stroke-linecap="round"/><path d="M-80 -44L-250 -64" stroke="#FFF0A0" stroke-width="7" stroke-linecap="round"/><g class="md"><clipPath id="${id}"><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44Z"/></clipPath><image href="powder.jpg" x="-85" y="-130" width="170" height="170" clip-path="url(#${id})"/><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44" fill="none" stroke="${INK}" stroke-width="6"/></g><path d="M-88 -48H88L74 46Q70 70 46 70H-46Q-70 70 -74 46Z" fill="#FFD21F" ${K6}/><path d="M-62 -30L-54 40" stroke="#FFF0A0" stroke-width="10" stroke-linecap="round"/></g>`}
 
-// ===================== 1 0–2.4 the whole tub fills the screen and slams in (user 28/12: no framed panel) =====================
-scene({s:0,e:2.4,cam:[[0,1,540,540],[2.8,1.0,540,540]],
- caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:92}],
- build(sc){const Y=428,W=764,hit=.2;
-  let rays='';for(let i=0;i<18;i++){const a=i*20*Math.PI/180,b=a+.17;rays+=`<path d="M0 0L${1100*Math.cos(a)} ${1100*Math.sin(a)}L${1100*Math.cos(b)} ${1100*Math.sin(b)}Z" fill="#FFD968"/>`}
-  A(sc,`<defs><radialGradient id="opg"><stop offset="0" stop-color="#FFC93C"/><stop offset=".5" stop-color="#F28A14"/><stop offset="1" stop-color="#7A2E05"/></radialGradient></defs><rect x="-700" y="-700" width="1400" height="1400" fill="url(#opg)"/>`,{x:540,y:Y});
-  const r=A(sc,`<g opacity=".5">${rays}</g>`,{x:540,y:Y});r.fn=(it,t)=>{it.R=t*16};
-  // shock rings + powder puff thrown out by the hit
-  [0,.1].forEach(d=>{const q=A(sc,`<circle r="330" fill="none" stroke="#FFF3DC" stroke-width="22"/>`,{x:540,y:Y});q.fn=(it,t)=>{const k=cl((t-hit-d)/.5);it.S=.8+1.5*eOC(k);it.O=k>0&&k<1?(1-k)*.9:0}});
-  const pf=A(sc,`<g style="filter:blur(15px)"></g>`,{x:540,y:770});let h='';for(let k=0;k<26;k++)h+=`<circle r="${44+(k*17%40)}" fill="${['#E8DCD2','#CDBDB3','#F4ECE4'][k%3]}"/>`;pf.inner.firstChild.innerHTML=h;const cs=[...pf.inner.querySelectorAll('circle')];
-  pf.fn=(it,t)=>{const k=cl((t-hit)/.9),e=eOC(k);cs.forEach((c,n)=>{const d=n%2?1:-1;c.setAttribute('cx',d*(250+(110+(n*53)%260)*e));c.setAttribute('cy',-((n*37)%150)*e+30*k);c.setAttribute('opacity',k>0?.85*(1-k):0)})};
-  const img=o=>`<image href="tub_big.png" x="${-W/2}" y="${-W*TR0/2}" width="${W}" height="${W*TR0}" ${o||''}/>`;
-  const b=A(sc,`<ellipse cy="${W*TR0/2-14}" rx="300" ry="26" fill="rgba(40,14,0,.6)" style="filter:blur(12px)"/>${img('style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 18px 26px rgba(50,18,0,.65))"')}<g style="mask-image:none"><mask id="opm" style="mask-type:alpha">${img()}</mask><g mask="url(#opm)"><rect class="sw" x="-70" y="-700" width="120" height="1400" fill="#fff" opacity=".42" style="filter:blur(20px)"/></g></g>`,{x:540,y:Y});
-  b.fn=(it,t)=>{const k=cl(t/hit),a=t-hit,sh=a>0?Math.exp(-a*9):0;it.S=t<hit?1.2-.24*k*k:1-.04*Math.exp(-a*8)*Math.cos(a*26)+.03*cl(a/2.2);it.X=540+15*sh*Math.sin(a*75);it.Y=Y+11*sh*Math.cos(a*62);
-   it.inner.querySelector('.sw').setAttribute('transform',`translate(${-640+1300*eIO(cl((t-.95)/.7))} 0) rotate(18)`)};
-  // price seal sits on the plain black lid corner, clear of the label
-  let st='';for(let i=0;i<40;i++){const q=i*9*Math.PI/180,R=i%2?150:172;st+=(i?'L':'M')+(R*Math.cos(q)).toFixed(1)+' '+(R*Math.sin(q)).toFixed(1)}
-  const p=A(sc,`<g ${SH}><path d="${st}Z" fill="${RED}" ${K6}/></g>${txt('ครั้งละ',50,'#fff',0,-52)}${txt('10',118,'#FFE27A',10,44)}${txt('กว่าบาท',54,'#fff',0,98)}`,{x:884,y:186,r:9});
-  p.fn=(it,t)=>{it.S=1+.22*Math.exp(-Math.max(0,t-.45)*6)*Math.cos((t-.45)*20)*(t>.45?1:0);it.R=9+2.5*Math.sin(t*4)};
-  const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,0) 69%,rgba(11,12,15,.9) 78%,rgba(11,12,15,1) 90%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}});
+// ===================== 1 0–2.4 podium: ours is number 1 (user picked option C, 29/12, lowered for TikTok's top bar) =====================
+// TikTok's top bar covers the first ~150 px: squeeze every scene down (y -> .92y+108); captions follow in head.html
+const low=o=>{o.cam=o.cam.map(([t,z,x,y])=>[t,z*.92,x,y-64.8/(z*.92)]);return scene(o)};
+scene({s:0,e:2.4,cam:[[0,1,540,540],[2.7,1.04,540,520]],caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:92}],
+ build(sc){glow(sc,540,440,400,'rgba(255,190,70,.35)');const P=(x,w,y,n,c)=>A(sc,`<g ${SH}><rect x="${-w/2}" y="0" width="${w}" height="460" rx="16" fill="${c}" ${K6}/></g>${txt(n,112,'#fff',12,104)}`,{x,y});
+  [['plant',185,715],['casein',895,735]].forEach(([k,x,y])=>{const q=A(sc,pimg(k,300),{x,y:y+2});q.inner.style.filter='brightness(0) drop-shadow(0 0 3px #aab4c4)'});
+  P(190,350,715,'2','#4B5363');P(890,350,735,'3','#4B5363');const one=P(540,380,675,'1',ORG);one.fn=(i,t)=>{const a=t-.25;i.Y=675+(a>0?14*Math.exp(-a*9)*Math.cos(a*26):0)};
+  const b=A(sc,tub(480),{x:540,y:424});b.fn=(i,t)=>{const q=cl(t/.25),a=t-.25;i.Y=424-70*(1-q)*(1-q)+(a>0?14*Math.exp(-a*9)*Math.cos(a*26):0);i.S=1+(a>0?.05*Math.exp(-a*8)*Math.cos(a*24):0)+(t>1.05?.035*Math.exp(-(t-1.05)*5)*Math.cos((t-1.05)*16):0)};
+  burst(sc,540,430,.25,300,120);fade(sc)}});
 
 // ===================== 2 2.4–5.02 in 2026 it is ISO SOY, 30 g =====================
-scene({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,540,520],[5.4,1.07,540,520]],
+low({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,540,520],[5.4,1.07,540,520]],
  caps:[{at:2.46,out:3.42,html:`ในปี ${hy('2026')}`,cls:'big'},{at:3.48,html:`ซอยโปรตีน ${hy('30 กรัม')}`,cls:'big'}],
  build(sc){glow(sc,400,450,330);
   A(sc,tub(520),{x:400,y:455}).fn=(it,t)=>{it.X=540-150*eIO(cl((t-3.35)/.4));it.R=1.5*Math.sin(t*2)};
@@ -54,7 +43,7 @@ scene({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,54
   fade(sc)}});
 
 // ===================== 3 5.02–6.64 one glass, one price tag (user 28/12: no coins) =====================
-scene({s:5.02,e:6.64,tr:'slide',cam:[[5.02,1,540,540],[5.6,1,540,540],[6.2,1.05,540,520],[7.1,1.07,540,520]],
+low({s:5.02,e:6.64,tr:'slide',cam:[[5.02,1,540,540],[5.6,1,540,540],[6.2,1.05,540,520],[7.1,1.07,540,520]],
  caps:[{at:5.1,html:`ครั้งละ${hy('10 กว่าบาท')}`,cls:'big'}],
  build(sc){glow(sc,540,430,340);const H=470;
   const g=A(sc,glassSvg(310,H),{x:370,y:400});g.fn=(it,t)=>{setGlass(it,H,0,.8+.012*Math.sin(t*9))};
@@ -72,7 +61,7 @@ scene({s:6.64,e:8.34,tr:'zoom',cam:[[6.64,1,540,540],[8.8,1.08,540,500]],
   A(sc,big('30 g',230),{x:540,y:560,at:7.72,an:'stamp',r:-4});burst(sc,540,480,7.74,270,90)}});
 
 // ===================== 5 8.34–11.86 pour scoop 1 + scoop 2 into the glass, then = the price (user 28/12) =====================
-scene({s:8.34,e:11.86,tr:'slide',cam:[[8.34,1,540,540],[10.1,1,540,540],[10.6,1.03,540,530],[12.3,1.07,540,525]],
+low({s:8.34,e:11.86,tr:'slide',cam:[[8.34,1,540,540],[10.1,1,540,540],[10.6,1.03,540,530],[12.3,1.07,540,525]],
  caps:[{at:8.42,out:9.5,html:`กินครั้งละ ${hy('2 ช้อน')}`,cls:'big'},{at:9.6,out:10.5,html:`แล้ว 2 ช้อนนี้`,cls:'big'},{at:10.58,html:`ตกครั้งละ${hy('10 กว่าบาท')}`,size:84}],
  build(sc){glow(sc,540,430,340);const H=390,P=[8.78,9.42],mv=t=>eIO(cl((t-10.12)/.42)),pour=(t,p)=>cl((t-p-.16)/.42);
   const lv=t=>.2*pour(t,P[0])+.2*pour(t,P[1]);
@@ -89,7 +78,7 @@ scene({s:8.34,e:11.86,tr:'slide',cam:[[8.34,1,540,540],[10.1,1,540,540],[10.6,1.
   A(sc,txt('เฉลี่ย',72,'#fff',14),{x:752,y:330,at:10.55,an:'pop'});A(sc,big('10 กว่าบาท',94),{x:752,y:470,at:10.64,an:'stamp',r:-2});fade(sc)}});
 
 // ===================== 6 11.86–14.32 price short, protein tall =====================
-scene({s:11.86,e:14.32,tr:'zoom',cam:[[11.86,1,540,540],[12.9,1,540,540],[13.4,1.05,540,520],[14.8,1.08,540,520]],
+low({s:11.86,e:14.32,tr:'zoom',cam:[[11.86,1,540,540],[12.9,1,540,540],[13.4,1.05,540,520],[14.8,1.08,540,520]],
  caps:[{at:11.94,out:13.05,html:`ราคา${tl('ไม่แพง')}`,cls:'big'},{at:13.14,html:`แต่${hy('โปรตีนสูง')}`,cls:'big'}],
  build(sc){glow(sc,540,450,340);
   A(sc,`<path d="M-420 0H420" stroke="#8C93A0" stroke-width="9" stroke-linecap="round"/>`,{x:540,y:712});
@@ -100,7 +89,7 @@ scene({s:11.86,e:14.32,tr:'zoom',cam:[[11.86,1,540,540],[12.9,1,540,540],[13.4,1
   fade(sc)}});
 
 // ===================== 7 14.32–15.2 customers love it =====================
-scene({s:14.32,e:15.2,tr:'iris',cam:[[14.32,1,540,540],[15.6,1.07,540,520]],caps:[{at:14.36,html:`ลูกค้าเลย${rd('ชอบ')}`,cls:'big'}],
+low({s:14.32,e:15.2,tr:'iris',cam:[[14.32,1,540,540],[15.6,1.07,540,520]],caps:[{at:14.36,html:`ลูกค้าเลย${rd('ชอบ')}`,cls:'big'}],
  build(sc){glow(sc,540,450,360);
   [[180,{shirt:BLUE,armL:'up',armR:'up',mood:'happy'}],[900,{g:'f',shirt:PINK,armL:'up',armR:'up',mood:'happy'}]].forEach(([x,o],i)=>{A(sc,person(o),{x,y:760,s:1.12}).fn=(it,t)=>{it.Y=760-34*Math.abs(Math.sin((t-14.3)*8+i))}});
   A(sc,tub(390),{x:540,y:500}).fn=(it,t)=>{it.S=1+.03*Math.sin(t*16)};
@@ -110,8 +99,8 @@ scene({s:14.32,e:15.2,tr:'iris',cam:[[14.32,1,540,540],[15.6,1.07,540,520]],caps
 // ===================== 8 15.2–19.04 the brand's own range, this one steps up =====================
 const SHELF=[['max',110],['pea',292],['zero',455],['clear',625],['babe',800],['casein',975]];
 const shelfRow=(sc,ks,y,h,s)=>ks.map(([k,x])=>A(sc,pimg(k,h),{x,y}));
-const plank=(sc,y)=>A(sc,`<g ${SH}><rect x="-560" y="0" width="1120" height="26" rx="8" fill="#5A4024" ${K6}/></g>`,{x:540,y});
-scene({s:15.2,e:19.04,tr:'slide',cam:[[15.2,1,540,540],[16.0,1,540,540],[16.6,1.04,540,520],[19.4,1.08,540,520]],
+const plank=(sc,y)=>A(sc,`<g ${SH}><rect x="-700" y="0" width="1400" height="26" rx="8" fill="#5A4024" ${K6}/></g>`,{x:540,y});
+low({s:15.2,e:19.04,tr:'slide',cam:[[15.2,1,540,540],[16.0,1,540,540],[16.6,1.04,540,520],[19.4,1.08,540,520]],
  caps:[{at:15.28,out:17.12,html:`เลย${hy('ขายดีที่สุด')}`,cls:'big'},{at:17.18,out:18.2,html:`ในปี ${hy('2026')}`,cls:'big'},{at:18.26,html:`ของแบรนด์${hy('ฟิตเวย์')}`,cls:'big'}],
  build(sc){const D=eIO,k=t=>D(cl((t-15.95)/.4));
   shelfRow(sc,SHELF,360,190).forEach(i=>i.fn=(it,t)=>{it.O=1-.72*k(t)});plank(sc,360);
@@ -122,7 +111,7 @@ scene({s:15.2,e:19.04,tr:'slide',cam:[[15.2,1,540,540],[16.0,1,540,540],[16.6,1.
   A(sc,pill('ขายดีที่สุด 2026',RED,'#fff',58,560),{x:540,y:712,at:17.3,an:'stamp',r:-2});fade(sc)}});
 
 // ===================== 9 19.04–22.88 looking for the best value in this brand =====================
-scene({s:19.04,e:22.88,tr:'zoom',cam:[[19.04,1,540,540],[21.0,1,540,540],[22.0,1.04,540,520],[23.3,1.07,540,520]],
+low({s:19.04,e:22.88,tr:'zoom',cam:[[19.04,1,540,540],[21.0,1,540,540],[22.0,1.04,540,520],[23.3,1.07,540,520]],
  caps:[{at:19.12,out:20.96,html:`ใครจะเปลี่ยนมากิน${hy('ฟิตเวย์')}`,size:76},{at:21.04,html:`หาตัวที่${hy('คุ้มที่สุด')}`,cls:'big'}],
  build(sc){
   shelfRow(sc,[['max',110],['pea',290],['zero',455],['clear',620],['babe',795],['casein',975]],400,220);plank(sc,400);
@@ -131,7 +120,7 @@ scene({s:19.04,e:22.88,tr:'zoom',cam:[[19.04,1,540,540],[21.0,1,540,540],[22.0,1
   burst(sc,590,592,22.1,190,70);A(sc,check(GR2),{x:735,y:470,at:22.2,an:'stamp',s:1.3});fade(sc)}});
 
 // ===================== 10 22.88–26 this one: lasts long, high protein, not expensive =====================
-scene({s:22.88,e:26,tr:'slide',cam:[[22.88,1,540,540],[26.4,1.05,540,520]],
+low({s:22.88,e:26,tr:'slide',cam:[[22.88,1,540,540],[26.4,1.05,540,520]],
  caps:[{at:22.94,out:23.66,html:`ต้อง${hy('ตัวนี้เลย')}`,cls:'big'},{at:23.72,out:24.36,html:hy('กินได้นาน'),cls:'big'},{at:24.42,out:25.18,html:hy('โปรตีนสูง'),cls:'big'},{at:25.24,html:hy('ราคาไม่แพง'),cls:'big'}],
  build(sc){glow(sc,300,440,320);
   vid(sc,'pan',{x:290,y:440,w:470,h:640,rx:34,t0:22.88,sp:.55,fx:.6});
@@ -139,7 +128,7 @@ scene({s:22.88,e:26,tr:'slide',cam:[[22.88,1,540,540],[26.4,1.05,540,520]],
    A(sc,`<circle r="36" fill="#fff" ${K6}/>`,{x:622,y});A(sc,check(GR2),{x:622,y,at:a,an:'stamp',s:1.12})});fade(sc)}});
 
 // ===================== 11 26–30.74 one tub → 226 scoops → 113 times, readable at first look (user 28/12) =====================
-scene({s:26,e:30.74,tr:'zoom',cam:[[26,1,540,540],[29.4,1,540,540],[29.9,1.02,540,530],[31.2,1.04,540,530]],
+low({s:26,e:30.74,tr:'zoom',cam:[[26,1,540,540],[29.4,1,540,540],[29.9,1.02,540,530],[31.2,1.04,540,530]],
  caps:[{at:26.08,out:27.34,html:`2 ช้อน = ${hy('1 ครั้ง')}`,cls:'big'},{at:27.42,out:29.52,html:`1 ถัง ตักได้ ${hy('226 ช้อน')}`,size:84},{at:29.6,html:`กินได้ ${hy('113 ครั้ง')}`,cls:'big'}],
  build(sc){glow(sc,540,430,340);const O=27.28;
   // rule: 2 scoops = 1 glass
@@ -157,7 +146,7 @@ scene({s:26,e:30.74,tr:'zoom',cam:[[26,1,540,540],[29.4,1,540,540],[29.9,1.02,54
   A(sc,txt('113',150,'#FFC93C',12),{x:762,y:668,at:29.74,an:'stamp'});A(sc,txt('ครั้ง',58,'#fff',10),{x:944,y:662,at:29.8,an:'pop'});burst(sc,762,618,29.76,290,60);fade(sc)}});
 
 // ===================== 12 30.74–33.78 cheap and true to the label =====================
-scene({s:30.74,e:33.78,tr:'slide',cam:[[30.74,1,540,540],[32.2,1,540,540],[32.8,1.04,540,520],[34.2,1.07,540,520]],
+low({s:30.74,e:33.78,tr:'slide',cam:[[30.74,1,540,540],[32.2,1,540,540],[32.8,1.04,540,520],[34.2,1.07,540,520]],
  caps:[{at:30.82,out:32.2,html:`หาโปรตีน${tl('ราคาถูก')}`,cls:'big'},{at:32.3,html:`และ${hy('ไม่ตกฉลาก')}`,cls:'big'}],
  build(sc){glow(sc,540,400,340);
   A(sc,tub(500),{x:540,y:350}).fn=(it,t)=>{it.R=1.2*Math.sin(t*2)};
@@ -166,7 +155,7 @@ scene({s:30.74,e:33.78,tr:'slide',cam:[[30.74,1,540,540],[32.2,1,540,540],[32.8,
   A(sc,`<g ${SH}><clipPath id="lab"><rect x="-430" y="-68" width="860" height="136" rx="26"/></clipPath><image href="lab.png" x="-430" y="-68" width="860" height="136" preserveAspectRatio="xMidYMid slice" clip-path="url(#lab)"/><rect x="-430" y="-68" width="860" height="136" rx="26" fill="none" stroke="#fff" stroke-width="8"/></g>`,{x:540,y:714,at:32.75,an:'up'});fade(sc)}});
 
 // ===================== 13 33.78–36.84 the sum =====================
-scene({s:33.78,e:36.84,tr:'zoom',cam:[[33.78,1,540,540],[35.2,1,540,540],[35.8,1.05,540,540],[37.3,1.08,540,540]],
+low({s:33.78,e:36.84,tr:'zoom',cam:[[33.78,1,540,540],[35.2,1,540,540],[35.8,1.05,540,540],[37.3,1.08,540,540]],
  caps:[{at:33.86,out:34.62,html:`ต้อง${hy('ตัวนี้เลย')}`,cls:'big'},{at:34.7,out:35.82,html:`หารเฉลี่ยมาแล้ว`,cls:'big'},{at:35.9,html:`ครั้งละ${hy('10 กว่าบาท')}`,cls:'big'}],
  build(sc){glow(sc,540,430,340);
   A(sc,tub(300),{x:250,y:330}).fn=(it,t)=>{const u=eIO(cl((t-34.3)/.4));it.X=540-290*u;it.Y=450-120*u;it.S=1.6-.6*u};
@@ -176,7 +165,7 @@ scene({s:33.78,e:36.84,tr:'zoom',cam:[[33.78,1,540,540],[35.2,1,540,540],[35.8,1
   A(sc,big('= 10 กว่าบาท',128),{x:540,y:672,at:35.95,an:'stamp'});fade(sc)}});
 
 // ===================== 14 36.84–38.5 price differs over time =====================
-scene({s:36.84,e:38.5,tr:'slide',cam:[[36.84,1,540,540],[38.9,1.06,540,500]],caps:[{at:36.92,html:`ราคาแต่ละช่วง<span class="bx">ไม่เท่ากัน</span>`,size:75}],
+low({s:36.84,e:38.5,tr:'slide',cam:[[36.84,1,540,540],[38.9,1.06,540,500]],caps:[{at:36.92,html:`ราคาแต่ละช่วง<span class="bx">ไม่เท่ากัน</span>`,size:75}],
  build(sc){glow(sc,540,450,340);const f=x=>450-150*Math.sin((x-120)/840*Math.PI*2.5+.6)*(1-.15*(x-120)/840);
   let d='';for(let x=130;x<=950;x+=10)d+=(d?'L':'M')+x+' '+f(x);
   A(sc,`<path d="M110 170V700H980" fill="none" stroke="#8C93A0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,{});
@@ -185,14 +174,14 @@ scene({s:36.84,e:38.5,tr:'slide',cam:[[36.84,1,540,540],[38.9,1.06,540,500]],cap
 
 // ===================== 15 38.5–40.54 coupons rain at the start of the month =====================
 const coupon=(w,c)=>`<g ${SH}><path d="M${-w/2} ${-w*.24}H${w/2}V${-w*.08}A${w*.08} ${w*.08} 0 0 0 ${w/2} ${w*.08}V${w*.24}H${-w/2}V${w*.08}A${w*.08} ${w*.08} 0 0 0 ${-w/2} ${-w*.08}Z" fill="${c||RED}" ${K6}/><path d="M${w*.2} ${-w*.18}V${w*.18}" stroke="#fff" stroke-width="5" stroke-dasharray="9 9"/></g><text x="${-w*.1}" y="${w*.075}" text-anchor="middle" font-family="K" font-weight="900" font-size="${w*.2}" fill="#fff">คูปอง</text>`;
-scene({s:38.5,e:40.54,tr:'zoom',cam:[[38.5,1,540,540],[40.9,1.07,540,500]],caps:[{at:38.58,out:39.76,html:`บางช่วง${hy('คูปองเยอะ')}`,cls:'big'},{at:39.84,html:`เป็นช่วง${hy('ต้นเดือน')}`,cls:'big'}],
+low({s:38.5,e:40.54,tr:'zoom',cam:[[38.5,1,540,540],[40.9,1.07,540,500]],caps:[{at:38.58,out:39.76,html:`บางช่วง${hy('คูปองเยอะ')}`,cls:'big'},{at:39.84,html:`เป็นช่วง${hy('ต้นเดือน')}`,cls:'big'}],
  build(sc){glow(sc,540,450,340);const W=640,H=480;A(sc,calendar(W,H,'ต้นเดือน'),{x:540,y:470});
   for(let i=0;i<10;i++){const x=540+(i%5-2)*122,y=470-H/2+190+(i/5|0)*150;A(sc,`<rect class="bg" x="-54" y="-62" width="108" height="124" rx="18" fill="${GLD}" opacity="0"/><text y="25" text-anchor="middle" font-family="K" font-weight="900" font-size="70" fill="${INK}">${i+1}</text>`,{x,y}).fn=(it,t)=>it.inner.querySelector('.bg').setAttribute('opacity',cl((t-39.8-i*.03)/.14))}
   for(let i=0;i<12;i++){const x=[80,1000,330,860,985,440,95,130,960,760,60,1010][i],v=520+70*(i%4),a=38.55+(i*.13);A(sc,coupon(170+(i%3)*24,[RED,ORG,GR2][i%3]),{x,y:0,r:-20+i*13%40}).fn=(it,t)=>{it.Y=-120+(t-a)*v;it.R=(-20+i*13%40)+14*Math.sin(t*4+i);it.O=t<a?0:1-(x>200&&x<900?cl((t-39.75)/.2):0)}}
   fade(sc)}});
 
 // ===================== 16 40.54–42.36 2,188 → 1,669 =====================
-scene({s:40.54,e:42.36,tr:'slide',cam:[[40.54,1,540,540],[42.8,1.06,540,520]],caps:[{at:40.6,out:41.3,html:`จาก 2,000 กว่า`,cls:'big'},{at:41.36,html:`เหลือ ${hy('1,600 กว่า')}`,cls:'big'}],
+low({s:40.54,e:42.36,tr:'slide',cam:[[40.54,1,540,540],[42.8,1.06,540,520]],caps:[{at:40.6,out:41.3,html:`จาก 2,000 กว่า`,cls:'big'},{at:41.36,html:`เหลือ ${hy('1,600 กว่า')}`,cls:'big'}],
  build(sc){glow(sc,540,450,340);const W=600,H=W*174/520;
   A(sc,card(W,H,`<image href="p2188a.png" x="-278" y="-84" width="478" height="${478*98/398}"/><image href="p2188b.png" x="-284" y="38" width="196" height="40"/>`),{x:540,y:298}).fn=(it,t)=>thump(it,t,40.75);
   A(sc,s1669(W),{x:540,y:622}).fn=(it,t)=>thump(it,t,41.4);
@@ -203,13 +192,13 @@ scene({s:40.54,e:42.36,tr:'slide',cam:[[40.54,1,540,540],[42.8,1.06,540,520]],ca
 // ---------- phone ----------
 const phone=(tx,c)=>`<g ${SH}><rect x="-150" y="-270" width="300" height="540" rx="42" fill="#0B0C0F" stroke="#8C93A0" stroke-width="7"/><rect x="-134" y="-254" width="268" height="508" rx="30" fill="#2B303B"/><path d="M-134 0V-224A30 30 0 0 1 -104 -254H104A30 30 0 0 1 134 -224V0Z" fill="#4A3A22"/></g><image href="tub.png" x="-92" y="-228" width="184" height="${184*TR0}"/><rect x="-118" y="26" width="236" height="104" rx="22" fill="${c}" ${K6}/><text y="99" text-anchor="middle" font-family="K" font-weight="900" font-size="62" fill="#fff">${tx}</text><path d="M-104 176H60M-104 212H10" stroke="rgba(255,255,255,.35)" stroke-width="11" stroke-linecap="round"/>`;
 // ===================== 17 42.36–43.92 two people, two prices =====================
-scene({s:42.36,e:43.92,tr:'zoom',cam:[[42.36,1,540,540],[44.4,1.06,540,500]],caps:[{at:42.44,html:`แต่ละคน<span class="bx">อาจไม่เท่ากัน</span>`,size:80}],
+low({s:42.36,e:43.92,tr:'zoom',cam:[[42.36,1,540,540],[44.4,1.06,540,500]],caps:[{at:42.44,html:`แต่ละคน<span class="bx">อาจไม่เท่ากัน</span>`,size:80}],
  build(sc){glow(sc,540,450,350);
   [[300,'฿16XX',GR2,'คนที่ 1'],[780,'฿ ? ? ?',ORG,'คนที่ 2']].forEach(([x,t0,c,n],i)=>{A(sc,phone(t0,c),{x,y:440,at:42.4+i*.12,an:i?'right':'left',r:i?3:-3});A(sc,pill(n,CRM,INK,42,210),{x,y:148,at:42.7+i*.12,an:'pop'})});
   A(sc,`<circle r="72" fill="${RED}" ${K6}/><path d="M-32 -16H32M-32 16H32M18 -38L-18 38" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`,{x:540,y:510,at:43.1,an:'stamp'});fade(sc)}});
 
 // ===================== 18 43.92–47.1 try it; not over 2,000 → order =====================
-scene({s:43.92,e:47.3,tr:'slide',cam:[[43.92,1,540,540],[44.9,1,540,540],[45.4,1.03,540,530],[47.4,1.07,540,530]],
+low({s:43.92,e:47.3,tr:'slide',cam:[[43.92,1,540,540],[44.9,1,540,540],[45.4,1.03,540,530],[47.4,1.07,540,530]],
  caps:[{at:44.0,out:44.86,html:`ลอง${hy('กดดู')}ครับ`,cls:'big'},{at:44.94,out:45.72,html:`ถ้า${tl('ไม่เกิน 2,000')}`,cls:'big'},{at:45.8,html:hy('สั่งได้เลย !'),cls:'big'}],
  build(sc){glow(sc,540,450,360,'rgba(53,196,106,.2)');
   A(sc,tub(440),{x:320,y:440,float:1});

@@ -23,6 +23,6 @@ function sign(t,c,fg){return `<rect x="-265" y="0" width="530" height="190" rx="
 function calendar(w,h,title,fs){const c=w/7;let s=`<g ${SH}><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="22" fill="${CRM}" ${K6}/><path d="M${-w/2} ${-h/2+98}V${-h/2+22}Q${-w/2} ${-h/2} ${-w/2+22} ${-h/2}H${w/2-22}Q${w/2} ${-h/2} ${w/2} ${-h/2+22}V${-h/2+98}Z" fill="${ORG}" ${K6}/></g>`;
  for(const x of [-w*.3,w*.3])s+=`<rect x="${x-9}" y="${-h/2-26}" width="18" height="50" rx="9" fill="#C9D2DE" stroke="${INK}" stroke-width="5"/>`;
  s+=`<text y="${-h/2+72}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs||60}" fill="${INK}">${title}</text>`;return s}
-function fade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.6) 0,rgba(11,12,15,0) 12%,rgba(11,12,15,0) 70%,rgba(11,12,15,.93) 77%,rgba(11,12,15,1) 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
+function fade(sc){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(11,12,15,.6) 0,rgba(11,12,15,0) 12%,rgba(11,12,15,0) 77%,rgba(11,12,15,.93) 83%,rgba(11,12,15,1) 100%)';sc.el.insertBefore(d,sc.el.querySelector('.cap'))}
 
 const card=(w,h,inner)=>`<g ${SH}><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${RED}" stroke-width="8"/></g>${inner}`;
