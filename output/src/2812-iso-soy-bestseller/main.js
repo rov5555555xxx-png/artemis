@@ -22,15 +22,18 @@ const setGlass=(it,h,pw,lq)=>{it.inner.querySelector('.pw').setAttribute('transf
 function scoopSvg(){const id='sp'+(GID++);return `<g ${SH}><path d="M-60 -34L-262 -58" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M-60 -34L-262 -58" stroke="#FFD21F" stroke-width="32" stroke-linecap="round"/><path d="M-80 -44L-250 -64" stroke="#FFF0A0" stroke-width="7" stroke-linecap="round"/><g class="md"><clipPath id="${id}"><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44Z"/></clipPath><image href="powder.jpg" x="-85" y="-130" width="170" height="170" clip-path="url(#${id})"/><path d="M-82 -44C-70 -92 -34 -112 4 -110C44 -108 74 -86 82 -44" fill="none" stroke="${INK}" stroke-width="6"/></g><path d="M-88 -48H88L74 46Q70 70 46 70H-46Q-70 70 -74 46Z" fill="#FFD21F" ${K6}/><path d="M-62 -30L-54 40" stroke="#FFF0A0" stroke-width="10" stroke-linecap="round"/></g>`}
 
 // ===================== 1 0–2.4 podium: ours is number 1 (user picked option C, 29/12, lowered for TikTok's top bar) =====================
-scene({s:0,e:2.4,cam:[[0,1,540,540],[2.7,1.04,540,520]],caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:92}],
- build(sc){glow(sc,540,440,400,'rgba(255,190,70,.35)');const P=(x,w,y,n,c)=>A(sc,`<g ${SH}><rect x="${-w/2}" y="0" width="${w}" height="460" rx="16" fill="${c}" ${K6}/></g>${txt(n,112,'#fff',12,104)}`,{x,y});
-  [['plant',185,715],['casein',895,735]].forEach(([k,x,y])=>{const q=A(sc,pimg(k,300),{x,y:y+2});q.inner.style.filter='brightness(0) drop-shadow(0 0 3px #aab4c4)'});
-  P(190,350,715,'2','#4B5363');P(890,350,735,'3','#4B5363');const one=P(540,380,675,'1',ORG);one.fn=(i,t)=>{const a=t-.25;i.Y=675+(a>0?14*Math.exp(-a*9)*Math.cos(a*26):0)};
-  const b=A(sc,tub(480),{x:540,y:424});b.fn=(i,t)=>{const q=cl(t/.25),a=t-.25;i.Y=424-70*(1-q)*(1-q)+(a>0?14*Math.exp(-a*9)*Math.cos(a*26):0);i.S=1+(a>0?.05*Math.exp(-a*8)*Math.cos(a*24):0)+(t>1.05?.035*Math.exp(-(t-1.05)*5)*Math.cos((t-1.05)*16):0)};
-  burst(sc,540,430,.25,300,120);fade(sc);
+scene({s:0,e:2.4,cam:[[0,1,540,540],[2.7,1.02,540,540]],caps:[{at:-1,html:`ขายดีที่สุดของ${hy('ฟิตเวย์')}`,size:92}],
+ build(sc){glow(sc,540,480,430,'rgba(255,190,70,.35)');const P=(x,w,y,n,c)=>A(sc,`<g ${SH}><rect x="${-w/2}" y="0" width="${w}" height="460" rx="16" fill="${c}" ${K6}/></g>${txt(n,104,'#fff',12,96)}`,{x,y});
+  [['plant',178,790],['casein',902,806]].forEach(([k,x,y])=>{const q=A(sc,pimg(k,320),{x,y:y+2});q.inner.style.filter='brightness(0) drop-shadow(0 0 3px #aab4c4)'});
+  P(190,350,790,'2','#4B5363');P(890,350,806,'3','#4B5363');const hop=t=>{const a=t-.25;return a>0?14*Math.exp(-a*9)*Math.cos(a*26):0},one=P(540,390,762,'1',ORG);one.fn=(i,t)=>{i.Y=762+hop(t)};
+  const W=460,land=.7,sq=t=>t>land?.035*Math.exp(-(t-land)*7)*Math.cos((t-land)*22):0;
+  const b=A(sc,tub(W),{x:540,y:0});b.fn=(i,t)=>{const q=cl(t/.25);i.Y=512-60*(1-q)*(1-q)+hop(t);i.S=1-sq(t)*.5};
+  // the crown drops on the lid
+  const c=A(sc,crown(),{x:540,y:0,at:.4,an:'none'});c.fn=(i,t)=>{const q=cl((t-.4)/(land-.4));i.Y=240-330*(1-q*q)+hop(t)+(t>land?-26*Math.exp(-(t-land)*6)*Math.abs(Math.sin((t-land)*13)):0);i.R=-5+16*(1-q)+(t>land?5*Math.exp(-(t-land)*4)*Math.sin((t-land)*18):0);i.S=.82;i.O=cl((t-.4)/.08)};
+  burst(sc,540,240,land,150,80);fade(sc);
   // only this scene sits lower (user 29/12): caption and bottom shade follow
-  sc.el.querySelectorAll('.cap').forEach(c=>c.style.top='878px');
-  const d=sc.el.querySelector('.cap').previousElementSibling;d.style.background='linear-gradient(rgba(11,12,15,.6) 0,rgba(11,12,15,0) 12%,rgba(11,12,15,0) 77%,rgba(11,12,15,.93) 83%,rgba(11,12,15,1) 100%)'}});
+  sc.el.querySelectorAll('.cap').forEach(c=>c.style.top='908px');
+  const d=sc.el.querySelector('.cap').previousElementSibling;d.style.background='linear-gradient(rgba(11,12,15,.5) 0,rgba(11,12,15,0) 12%,rgba(11,12,15,0) 80%,rgba(11,12,15,.93) 87%,rgba(11,12,15,1) 100%)'}});
 
 // ===================== 2 2.4–5.02 in 2026 it is ISO SOY, 30 g =====================
 scene({s:2.4,e:5.02,tr:'zoom',cam:[[2.4,1,540,540],[3.45,1,540,540],[3.9,1.04,540,520],[5.4,1.07,540,520]],
