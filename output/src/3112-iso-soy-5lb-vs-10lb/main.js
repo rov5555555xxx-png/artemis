@@ -7,7 +7,7 @@ const pop=(t,t0,a)=>{const k=t-t0;return k>0?(a||.09)*Math.exp(-k*6)*Math.cos(k*
 const land=(t,t0,h)=>{const q=cl((t-t0)/.28);return -(h||420)*(1-q*q)+(q>=1?-16*Math.exp(-(t-t0-.28)*7)*Math.abs(Math.sin((t-t0-.28)*13)):0)};
 const burst=(sc,x,y,t0,r1,r2)=>{for(let i=0;i<10;i++){const a=i*.628,p=A(sc,`<path d="M0 0H32" stroke="#FFE27A" stroke-width="10" stroke-linecap="round"/>`,{x,y,r:a*57.3,at:t0,out:t0+.2});p.fn=(it,t)=>{const k=eOC(cl((t-t0)/.35));it.X=x+(r1+r2*k)*Math.cos(a);it.Y=y+(r1+r2*k)*Math.sin(a)}}};
 const FL=['choc','haz','ses','milk','matcha','thai','plain','dark','chothai'];let CID=0;
-const fcard=(n,w)=>{const h=w*1.97,id='fc'+CID++;return `<g ${SH}><clipPath id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26"/></clipPath><image href="fl_${n}.jpg" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect class="fr" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26" fill="none" stroke="#fff" stroke-width="7"/></g>`};
+const fcard=(n,w,pre)=>{const h=w*1.97,id='fc'+CID++;return `<g ${SH}><clipPath id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26"/></clipPath><image href="${pre||'fl'}_${n}.jpg" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect class="fr" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26" fill="none" stroke="#fff" stroke-width="7"/></g>`};
 const big2=(t,fs)=>big(t,fs);
 const eq=()=>`<g ${SH}><rect x="-46" y="-34" width="92" height="24" rx="10" fill="${GR2}" ${K6}/><rect x="-46" y="10" width="92" height="24" rx="10" fill="${GR2}" ${K6}/></g>`;
 
@@ -43,7 +43,7 @@ scene({s:9.62,e:11.96,tr:'zoom',cam:[[9.62,1,540,540],[12.3,1.03,540,540]],caps:
   [148,366].forEach(x=>A(sc,pill('5 ปอนด์',CRM,INK,44,190),{x,y:752,at:10.62,an:'pop'}));A(sc,pill('10 ปอนด์',ORG,INK,54,270),{x:810,y:752,at:11.36,an:'pop'});fade(sc)}});
 
 // carousel: card index p sits in the centre
-function wheel(sc,pos,o){FL.forEach((n,k)=>{const c=A(sc,fcard(n,300),{x:540,y:488});c.fn=(i,t)=>{let d=((k-pos(t))%9+9)%9;if(d>4.5)d-=9;const a=Math.min(1,Math.abs(d));i.X=540+d*338+(o.dx?o.dx(t):0)*(1+0*d);i.S=1.08-.16*a;i.O=Math.abs(d)>2.3?0:(1-.45*a)*(k==o.pick?1:1-(o.dim?o.dim(t):0));if(k==o.pick&&o.sel){const s=o.sel(t),f=i.inner.querySelector('.fr');f.setAttribute('stroke',s>.5?GR2:'#fff');f.setAttribute('stroke-width',7+9*s);i.S+=.02*s+(o.t0?pop(t,o.t0,.08):0)}}})}
+function wheel(sc,pos,o){FL.forEach((n,k)=>{const c=A(sc,fcard(n,300,o.big&&['milk','matcha','thai','plain','dark'].includes(n)?'fd':'fl'),{x:540,y:488});c.fn=(i,t)=>{let d=((k-pos(t))%9+9)%9;if(d>4.5)d-=9;const a=Math.min(1,Math.abs(d));i.X=540+d*338+(o.dx?o.dx(t):0)*(1+0*d);i.S=1.08-.16*a;i.O=Math.abs(d)>2.3?0:(1-.45*a)*(k==o.pick?1:1-(o.dim?o.dim(t):0));if(k==o.pick&&o.sel){const s=o.sel(t),f=i.inner.querySelector('.fr');f.setAttribute('stroke',s>.5?GR2:'#fff');f.setAttribute('stroke-width',7+9*s);i.S+=.02*s+(o.t0?pop(t,o.t0,.08):0)}}})}
 // ===================== 5 11.96–14.4 not sure which flavour =====================
 scene({s:11.96,e:14.4,tr:'slide',cam:[[11.96,1,540,540],[14.7,1,540,540]],caps:[{at:12.0,out:13.3,html:`ใครยัง${rd('ไม่มั่นใจ')}`,cls:'big'},{at:13.36,html:`รสที่เลือก ${hy('อร่อยไหม?')}`,cls:'big'}],
  build(sc){wheel(sc,t=>-.3+6.3*(1-Math.pow(1-cl((t-11.96)/2.7),1.35)),{});
@@ -56,7 +56,7 @@ scene({s:14.4,e:15.72,tr:'zoom',cam:[[14.4,1,540,540],[16,1.02,540,540]],caps:[{
 
 // ===================== 7 15.72–19.16 sure about the taste =====================
 scene({s:15.72,e:19.16,tr:'slide',cam:[[15.72,1,540,540],[19.4,1.02,540,540]],caps:[{at:15.78,out:17.65,html:`ถ้ามั่นใจว่า${hy('อร่อยแน่')}`,cls:'big'},{at:17.8,html:`เป็นรส${hy('ถูกปากตัวเอง')}`,cls:'big'}],
- build(sc){const mv=t=>eIO(cl((t-17.62)/.45));wheel(sc,t=>5-.9*Math.pow(1-cl((t-15.72)/.8),2),{pick:5,dim:t=>.55*cl((t-16.4)/.25)+.45*mv(t),sel:t=>cl((t-16.4)/.2),t0:16.45,dx:t=>230*mv(t)});
+ build(sc){const mv=t=>eIO(cl((t-17.62)/.45));wheel(sc,t=>5-.9*Math.pow(1-cl((t-15.72)/.8),2),{big:1,pick:5,dim:t=>.55*cl((t-16.4)/.25)+.45*mv(t),sel:t=>cl((t-16.4)/.2),t0:16.45,dx:t=>230*mv(t)});
   const c=A(sc,check(GR2),{x:700,y:215,at:16.6,an:'stamp',s:1.6});c.fn=(i,t)=>{i.X=695+230*mv(t)};burst(sc,540,488,16.5,330,70);
   const p=A(sc,person({shirt:BLUE,armL:'up',armR:'up',mood:'happy'}),{x:270,y:800,at:17.7,an:'left',s:1.2});p.fn=(i,t)=>{i.Y=800-26*Math.abs(Math.sin((t-17.8)*7))};
   for(let k=0;k<4;k++){const t0=17.95+k*.17,h=A(sc,heart(RED,.75),{x:0,y:0,at:t0,an:'pop'});h.fn=(i,t)=>{const u=(t-t0)/1.5;i.X=[470,120,440,500][k]+14*Math.sin(t*5+k);i.Y=[520,300,330,420][k]-90*u;i.O=1-.6*cl(u)}}
