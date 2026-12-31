@@ -4,7 +4,7 @@ const pop=(t,t0,a)=>{const k=(t-t0+.06)/.5;return k<=0||k>=1?0:a*.75*Math.sin(Ma
 const g0=(sc,x,y,r)=>glow(sc,x||540,y||470,r||400,'rgba(120,150,190,.22)');
 const SS=(t,a,b)=>{const n=cl((t-a)/(b-a));return n*n*n*(n*(n*6-15)+10)},CR='#C8102E',GOLD='#FFD766',lerp=(a,b,k)=>a+(b-a)*k;
 const im=(src,w,ar,st)=>`<image href="${src}" x="${-w/2}" y="${-w*ar/2}" width="${w}" height="${w*ar}" style="filter:drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 20px 24px rgba(0,0,0,.6));${st||''}"/>`;
-const box=h=>im('box.png',h*900/2050,2050/900),blis=h=>im('blister.png',h*900/1720,1720/900),cap=w=>im('cap.png',w,432/804);
+const box=h=>im('box.png',h*900/2050,2050/900),blis=h=>im('blister.png',h*900/1720,1720/900),cap=w=>im('cap.png',w,583/1100);
 const tx=(t,fs,c,y,x)=>`<text x="${x||0}" y="${y||0}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${c}">${t}</text>`;
 let DR=0;const drop=(r,t,fs)=>{const id='dr'+DR++;return `<radialGradient id="${id}" cx=".36" cy=".5" r=".72"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".42" stop-color="#FFC83A"/><stop offset="1" stop-color="#D98504"/></radialGradient><path d="M0 ${-r*1.55}C${r*.34} ${-r*.95} ${r} ${-r*.42} ${r} ${r*.16}A${r} ${r} 0 0 1 ${-r} ${r*.16}C${-r} ${-r*.42} ${-r*.34} ${-r*.95} 0 ${-r*1.55}Z" fill="url(#${id})" style="filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))"/><path d="M${-r*.62} ${r*.2}C${-r*.62} ${-r*.12} ${-r*.42} ${-r*.4} ${-r*.24} ${-r*.62}" stroke="#fff" stroke-width="${r*.12}" fill="none" stroke-linecap="round" opacity=".8"/>${t?tx(t,fs||r*1.05,'#7A3E00',r*.52):''}`};
 // coupon ticket with a live countdown
@@ -27,30 +27,33 @@ let SP=0;const shop=(sc,r,tr,side,label)=>{const id='sp'+SP++,H=690,Z=H/1655,W=1
  A(sc,`<g ${SH}><path d="M${side*150} 0H${side*8}M${side*62} -52L${side*4} 0L${side*62} 52" stroke="${RED}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(${side*106} -106)">${ptag(label,RED,"#fff",200,40)}</g>`,{x:ax,y:ry}).fn=(i,t)=>{const k=SS(t,tr+.2,tr+.75);i.O=k;i.X=ax+side*(60*(1-k)+9*(1+Math.sin((t-tr)*6)))}};
 
 // 1 the real shop page
-scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอง ${hy('30 นาที')} มาแล้ว!`,cls:'big'},{at:1.7,html:`แอสตา ${rd('INGU')}`,cls:'big'}],
- build(sc){redGlow(sc);shop(sc,[953,1188,98,33],.3,1,'จำกัดเวลา');fade(sc)}});
+scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอง ${hy('30 นาที')} มาแล้ว!`,cls:'big'},{at:1.7,html:`แอสตา ${rd('IN*U')}`,cls:'big'}],
+ build(sc){redGlow(sc);shop(sc,[246,1117,232,56],.3,-1,'ราคานี้!');fade(sc)}});
 
-// 2 the real label: vitamin E line
+// 2 the real label: ring round "Tocotrienol Tocopherol (Provide Vitamin E 20%)"
 scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`ราคานี้ได้ ${hy('วิตามินอี')}`,cls:'big'},{at:4.5,html:`ที่เป็น${hy('ตัวคุณภาพ')}`,cls:'big'}],
- build(sc){redGlow(sc);const W=880,H=588;
-  A(sc,`<rect x="${-W/2-10}" y="${-H/2-10}" width="${W+20}" height="${H+20}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="lb"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="20"/></clipPath><g clip-path="url(#lb)"><g class="zm"><image href="ing.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" preserveAspectRatio="none"/><ellipse class="drw" cx="67" cy="238" rx="146" ry="34" fill="none" stroke="${GOLD}" stroke-width="9" transform="rotate(-2 67 238)"/></g></g>`,{x:540,y:478}).fn=(i,t)=>{
-   const q=SS(t,3.0,4.1),z=1+.28*q;i.inner.querySelector('.zm').setAttribute('transform',`translate(${-W/2*(1-z)-0*q} ${H/2*(1-z)}) scale(${z})`);const k=cl((t-3.8)/.42),d=i.inner.querySelector('.drw');drawOn(i.inner,k*k*(3-2*k));d.style.opacity=k>0?1:0};fade(sc)}});
+ build(sc){redGlow(sc);const W=880,H=560,k=W/1100;
+  A(sc,`<rect x="${-W/2-10}" y="${-H/2-10}" width="${W+20}" height="${H+20}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="lb"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="20"/></clipPath><g clip-path="url(#lb)"><g class="zm"><image href="ing.jpg" width="1100" height="1000"/><rect class="drw" x="46" y="501" width="456" height="127" rx="36" fill="none" stroke="${GOLD}" stroke-width="9" stroke-linecap="round"/></g></g>`,{x:540,y:478}).fn=(i,t)=>{
+   const q=SS(t,3.0,4.0),z=lerp(k,1.14,q),fx=lerp(-W/2,-W/2-30*z,q),fy=lerp(-H/2,-H/2-288*z,q);i.inner.querySelector('.zm').setAttribute('transform',`translate(${fx} ${fy}) scale(${z})`);const g=cl((t-3.75)/.5),d=i.inner.querySelector('.drw');drawOn(i.inner,g*g*(3-2*g));d.style.opacity=g>0?1:0};fade(sc)}});
 
-// 3 same kind of vitamin E as the 1,000+ baht ones
+// 3 IN*U first on the left, then linked to the 1,000+ baht jar on the right
 scene({s:5.5,e:8.62,tr:'slide',cam:[[0,1,540,540]],caps:[{at:5.56,out:6.7,html:`ที่อยู่ในตัว${rd('ราคาแพงๆ')}`,cls:'big'},{at:6.8,html:`คล้ายตัว${hy('หลักพัน')}เลย`,cls:'big'}],
- build(sc){redGlow(sc);const mv=t=>SS(t,6.55,7.25);
-  A(sc,plainJar(300),{x:540,y:430}).fn=(i,t)=>{i.X=lerp(540,290,mv(t))};A(sc,drop(76,'E'),{x:540,y:478}).fn=(i,t)=>{i.X=lerp(540,290,mv(t));i.S=1+pop(t,5.95,.14)};
-  A(sc,ptag('หลักพัน',INK,'#fff',330,72),{x:540,y:730}).fn=(i,t)=>{i.X=lerp(540,290,mv(t));i.S=1+pop(t,8.14,.14)};
-  A(sc,box(520),{x:790,y:430}).fn=(i,t)=>{const k=SS(t,6.75,7.4);i.X=790+140*(1-k);i.O=k};A(sc,drop(76,'E'),{x:704,y:560}).fn=(i,t)=>{const k=SS(t,7.15,7.65);i.O=k;i.S=.6+.4*k};
-  A(sc,`<path d="M-44 -20C-26 -44 -10 -34 4 -22S34 -4 46 -26M-44 24C-26 0 -10 10 4 22S34 40 46 18" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>`,{x:540,y:450}).fn=(i,t)=>{const k=SS(t,7.3,7.75);i.O=k;i.S=.6+.4*k};
-  A(sc,ptag('INGU',CR,'#fff',270,72),{x:790,y:730}).fn=(i,t)=>{i.O=SS(t,7.0,7.5)};fade(sc)}});
+ build(sc){redGlow(sc);
+  A(sc,box(540),{x:232,y:420});A(sc,ptag('IN*U',CR,'#fff',270,72),{x:232,y:742});
+  A(sc,`<path class="drw" d="M452 402C500 372 566 372 612 396" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(i,t)=>{const k=SS(t,6.1,6.75),d=i.inner.querySelector('.drw');d.style.opacity=k>0?1:0;drawOn(i.inner,k)};
+  A(sc,`<path d="M-36 -6L0 0L-2 -37" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:617,y:400}).fn=(i,t)=>{i.O=SS(t,6.6,6.8)};
+  A(sc,plainJar(296),{x:800,y:440}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k)};
+  A(sc,ptag('หลักพัน',INK,'#fff',330,72),{x:800,y:742}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k);i.S=1+pop(t,8.14,.14)};
+  A(sc,drop(66,'E'),{x:372,y:470}).fn=(i,t)=>{i.S=1+pop(t,5.95,.14)};
+  A(sc,drop(66,'E'),{x:372,y:470}).fn=(i,t)=>{const k=SS(t,6.55,7.3);i.O=k>0?1:0;i.X=lerp(372,800,k);i.Y=lerp(470,488,k)+16*Math.sin(Math.PI*k);i.S=1+.12*k};
+  A(sc,tx('คล้ายกัน',50,'#fff',0),{x:534,y:346}).fn=(i,t)=>{const k=SS(t,7.25,7.6);i.O=k;i.S=.8+.2*k};fade(sc)}});
 
 // 4 two forms of vitamin E, then astaxanthin joins
 scene({s:8.62,e:11.84,tr:'slide',cam:[[0,1,540,540]],caps:[{at:8.68,out:10.42,html:`วิตามินอี ${hy('2 ฟอร์ม')}`,cls:'big'},{at:10.54,html:`พร้อมด้วย${rd('แอสตาแซนธิน')}`,cls:'big'}],
  build(sc){redGlow(sc);const k=t=>SS(t,10.35,11.05);
   [['โทโคเฟอรอล',-1,8.72],['โทโคไตรอีนอล',1,9.1]].forEach(([n,s,t0])=>{A(sc,drop(150,'E')+`<g transform="translate(0 228)">${ptag(n,'#FFF6E0','#7A3E00',400,58)}</g>`,{x:540+s*225,y:440}).fn=(i,t)=>{const q=SS(t,t0,t0+.55),m=k(t);i.O=q;i.X=lerp(540+s*(225+80*(1-q)),540+s*215,m);i.Y=lerp(440,300,m);i.S=lerp(1,.56,m)}});
   A(sc,`<path d="M-34 0H34M0 -34V34" stroke="#fff" stroke-width="18" stroke-linecap="round"/>`,{x:540,y:440}).fn=(i,t)=>{const m=k(t);i.O=SS(t,9.45,9.8);i.Y=lerp(440,300,m);i.S=lerp(1,.7,m)};
-  A(sc,cap(470),{x:540,y:606}).fn=(i,t)=>{const q=SS(t,10.55,11.2);i.O=q;i.Y=606+80*(1-q);i.R=-8};
+  A(sc,`<radialGradient id="cg"><stop offset="0" stop-color="#FFE9D6" stop-opacity=".95"/><stop offset=".5" stop-color="#FFC9B0" stop-opacity=".55"/><stop offset="1" stop-color="#FF9C86" stop-opacity="0"/></radialGradient><ellipse rx="370" ry="200" fill="url(#cg)"/>`+cap(430),{x:540,y:592}).fn=(i,t)=>{const q=SS(t,10.55,11.2);i.O=q;i.Y=592+80*(1-q);i.R=-12};
   A(sc,ptag('แอสตาแซนธิน',CR,'#fff',480,62),{x:540,y:782}).fn=(i,t)=>{i.O=SS(t,10.95,11.35)};fade(sc)}});
 
 // 5 born and grown in the driest desert
@@ -77,8 +80,8 @@ scene({s:16.36,e:20.46,tr:'slide',cam:[[0,1,540,540]],caps:[{at:16.42,out:17.5,h
   fade(sc)}});
 
 // 8 the same page, ring on the price
-scene({s:20.46,e:23.36,tr:'slide',cam:[[0,1,540,540]],caps:[{at:20.52,out:21.84,html:`อยากลอง${rd('แอสตา INGU')}`,cls:'big'},{at:21.92,html:`ในราคาที่${hy('ไม่ใช่ราคาเต็ม')}`,cls:'big'}],
- build(sc){redGlow(sc);shop(sc,[277,1117,112,50],21.9,-1,'ลดแล้ว');fade(sc)}});
+scene({s:20.46,e:23.36,tr:'slide',cam:[[0,1,540,540]],caps:[{at:20.52,out:21.84,html:`อยากลอง${rd('แอสตา IN*U')}`,cls:'big'},{at:21.92,html:`ในราคาที่${hy('ไม่ใช่ราคาเต็ม')}`,cls:'big'}],
+ build(sc){redGlow(sc);shop(sc,[246,1117,232,56],21.9,-1,'ลดแล้ว');fade(sc)}});
 
 // 9 tap here
 scene({s:23.36,e:24.6,tr:'slide',cam:[[0,1,540,540]],caps:[{at:23.4,html:`ลองกด${hy('ตรงนี้')}เลยครับ`,cls:'big'}],
