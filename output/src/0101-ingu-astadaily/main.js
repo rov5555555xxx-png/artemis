@@ -21,14 +21,14 @@ const redGlow=sc=>{glow(sc,540,470,420,'rgba(214,30,56,.26)')};
 
 // the user's own shop page (source crop y 100–1235 of the 1080-wide screenshot). q 0 = whole page, q 1 = full width on the price band
 const RG=(c,cx,cy,rx,ry)=>`<ellipse class="${c}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${GOLD}" stroke-width="11" stroke-linecap="round" transform="rotate(-2 ${cx} ${cy})"/>`;
-// the whole shop page, uncropped and uncovered, on the left; words on the right. r=ring in source px [cx,cy,rx,ry]
-let SP=0;const shop=(sc,r,tr,words)=>{const id='sp'+SP++,H=900,Z=H/1655,W=1080*Z,X=65+W/2,Y=560;
- A(sc,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+16}" rx="30" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="${id}"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="24"/></clipPath><image href="shop.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" clip-path="url(#${id})"/><ellipse class="drw" cx="${r[0]*Z-W/2}" cy="${r[1]*Z-H/2}" rx="${r[2]*Z}" ry="${r[3]*Z}" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/>`,{x:X,y:Y}).fn=(i,t)=>{const q=cl((t-tr)/.45),d=i.inner.querySelector('.drw');d.style.opacity=q>0?1:0;drawOn(i.inner,q*q*(3-2*q))};
- words.forEach(([at,out,lines])=>A(sc,lines.map(([w,fs,c,y])=>`<text y="${y}" text-anchor="middle" font-family="K" font-weight="900" font-size="${fs}" fill="${c}" style="filter:drop-shadow(0 6px 5px rgba(0,0,0,.6))">${w}</text>`).join(''),{x:846,y:560}).fn=(i,t)=>{const a=at<0?1:SS(t,at,at+.4),b=1-SS(t,out-.25,out);i.O=Math.min(a,b);i.Y=560+34*(1-a)})};
+// promo style the user likes (2112 zinc): whole shop page dead centre, caption under it, gold ring + red arrow with a pill from the side. r=ring in source px [cx,cy,rx,ry], side -1 left / 1 right
+let SP=0;const shop=(sc,r,tr,side,label)=>{const id='sp'+SP++,H=690,Z=H/1655,W=1080*Z,X=540,Y=462,ry=Y-H/2+r[1]*Z,ax=X+side*(W/2+22);
+ A(sc,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+16}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="${id}"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="22"/></clipPath><image href="shop.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" clip-path="url(#${id})"/><ellipse class="drw" cx="${r[0]*Z-W/2}" cy="${r[1]*Z-H/2}" rx="${r[2]*Z}" ry="${r[3]*Z}" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/>`,{x:X,y:Y}).fn=(i,t)=>{const q=cl((t-tr)/.45),d=i.inner.querySelector('.drw');d.style.opacity=q>0?1:0;drawOn(i.inner,q*q*(3-2*q))};
+ A(sc,`<g ${SH}><path d="M${side*150} 0H${side*8}M${side*62} -52L${side*4} 0L${side*62} 52" stroke="${RED}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(${side*106} -106)">${ptag(label,RED,"#fff",200,40)}</g>`,{x:ax,y:ry}).fn=(i,t)=>{const k=SS(t,tr+.2,tr+.75);i.O=k;i.X=ax+side*(60*(1-k)+9*(1+Math.sin((t-tr)*6)))}};
 
 // 1 the real shop page
-scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[],
- build(sc){redGlow(sc);shop(sc,[953,1188,98,33],.35,[[-1,1.7,[['คูปอง',118,'#fff',-110],['30 นาที',100,GOLD,20],['มาแล้ว!',100,'#fff',150]]],[1.72,9,[['แอสตา',118,'#fff',-30],['INGU',128,'#FF6B6B',110]]]]);}});
+scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอง ${hy('30 นาที')} มาแล้ว!`,cls:'big'},{at:1.7,html:`แอสตา ${rd('INGU')}`,cls:'big'}],
+ build(sc){redGlow(sc);shop(sc,[953,1188,98,33],.3,1,'จำกัดเวลา');fade(sc)}});
 
 // 2 the real label: vitamin E line
 scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`ราคานี้ได้ ${hy('วิตามินอี')}`,cls:'big'},{at:4.5,html:`ที่เป็น${hy('ตัวคุณภาพ')}`,cls:'big'}],
@@ -77,8 +77,8 @@ scene({s:16.36,e:20.46,tr:'slide',cam:[[0,1,540,540]],caps:[{at:16.42,out:17.5,h
   fade(sc)}});
 
 // 8 the same page, ring on the price
-scene({s:20.46,e:23.36,tr:'slide',cam:[[0,1,540,540]],caps:[],
- build(sc){redGlow(sc);shop(sc,[277,1117,112,50],21.95,[[20.5,21.95,[['อยากลอง',80,'#fff',-90],['แอสตา',112,'#FF6B6B',40],['INGU',118,'#FF6B6B',170]]],[21.95,99,[['ไม่ใช่',122,GOLD,-30],['ราคาเต็ม',88,GOLD,100]]]]);}});
+scene({s:20.46,e:23.36,tr:'slide',cam:[[0,1,540,540]],caps:[{at:20.52,out:21.84,html:`อยากลอง${rd('แอสตา INGU')}`,cls:'big'},{at:21.92,html:`ในราคาที่${hy('ไม่ใช่ราคาเต็ม')}`,cls:'big'}],
+ build(sc){redGlow(sc);shop(sc,[277,1117,112,50],21.9,-1,'ลดแล้ว');fade(sc)}});
 
 // 9 tap here
 scene({s:23.36,e:24.6,tr:'slide',cam:[[0,1,540,540]],caps:[{at:23.4,html:`ลองกด${hy('ตรงนี้')}เลยครับ`,cls:'big'}],
