@@ -6,12 +6,16 @@ const burst=(sc,x,y,t0,r1,r2)=>{for(let i=0;i<10;i++){const a=i*.628,p=A(sc,`<pa
 const chk=r=>`<circle r="${r}" fill="${GR2}" ${K6}/><path d="M${-r*.46} ${r*.04}L${-r*.14} ${r*.38}L${r*.5} ${-r*.36}" stroke="#fff" stroke-width="${r*.28}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 // real zinc metal (photo) and its protein carrier: two glycines hugging one zinc
 const nug=r=>`<image href="nug.png" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" style="filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))"/>`;
-const hug=(r,sd)=>{const R=r*1.26,a=1.12,x=-sd*0,p=`M${sd*R*Math.cos(a)} ${-R*Math.sin(a)}A${R} ${R} 0 0 ${sd>0?1:0} ${sd*R*Math.cos(a)} ${R*Math.sin(a)}`;return `<path d="${p}" stroke="${INK}" stroke-width="${r*.62+Math.min(14,r*.2)}" fill="none" stroke-linecap="round"/><path d="${p}" stroke="${ORG}" stroke-width="${r*.62}" fill="none" stroke-linecap="round"/><path d="${p}" stroke="#FFC46B" stroke-width="${r*.12}" fill="none" stroke-linecap="round" transform="scale(1.07)"/>`};
-const unit=r=>nug(r)+hug(r,-1)+hug(r,1);
+// glycine, simplified: four linked balls holding the zinc at two points (chelate ring)
+let BG=0;const ball=(x,y,q,c0,c1)=>{const id='bl'+BG++;return `<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient><circle cx="${x}" cy="${y}" r="${q}" fill="url(#${id})" stroke="${INK}" stroke-width="${Math.max(3,q*.09)}"/><ellipse cx="${x-q*.32}" cy="${y-q*.4}" rx="${q*.24}" ry="${q*.15}" fill="#fff" opacity=".7" transform="rotate(-30 ${x-q*.32} ${y-q*.4})"/>`};
+const hug=(r,sd)=>{const a=[[1.22,-.88],[1.22,.88],[2.12,-.6],[2.12,.6]].map(([x,y])=>[sd*x*r,y*r]),L=(p,q)=>`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,d=L([0,0],a[0])+L([0,0],a[1])+L(a[0],a[2])+L(a[1],a[3])+L(a[2],a[3]);
+ return `<path d="${d}" stroke="${INK}" stroke-width="${r*.27}" stroke-linecap="round"/><path d="${d}" stroke="#E9EDF3" stroke-width="${r*.17}" stroke-linecap="round"/>`+a.map(([x,y],i)=>ball(x,y,r*(i<2?.4:.36),i<2?'#FFD08A':'#FFB653',i<2?'#F08A12':'#D96F05')).join('')};
+const unit=r=>hug(r,-1)+hug(r,1)+nug(r);
+let SHN=0;const sheet=w=>{const h=w*.69,id='shn'+SHN++;let e='';for(let i=0;i<=12;i++)e+=(i?'Q'+(-w/2+w*(i-.5)/12)+' '+(h/2+(i%2?14:-14))+' ':'M')+(-w/2+w*i/12)+' '+h/2;let f='';for(let i=12;i>=0;i--)f+=(i<12?'Q'+(-w/2+w*(i+.5)/12)+' '+(-h/2+(i%2?-14:14))+' ':'L')+(-w/2+w*i/12)+' '+(-h/2);return `<clipPath id="${id}"><path d="${e}${f}Z"/></clipPath><g style="filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))"><image href="sheet.jpg" x="${-w/2}" y="${-h/2-10}" width="${w}" height="${h+20}" preserveAspectRatio="none" clip-path="url(#${id})"/></g>`};
 // one capsule-shaped bar for the whole clip: 20 % real zinc metal | 80 % protein
 let CB=0;
 function bar(w){const h=w*.3,id='cb'+CB++,x=-w/2,y=-h/2,q=x+w*.2;let b='';for(let i=0;i<46;i++){const c=(i*83)%100/100,d=(i*37)%100/100;b+=`<circle cx="${q+w*.8*c}" cy="${y+h*d}" r="${h*.085}" fill="${i%2?'#FFB44D':'#E88512'}"/>`}
- return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/></clipPath><g ${SH}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="#262A33" stroke="#fff" stroke-width="16"/></g><g clip-path="url(#${id})"><g class="un"><rect x="${q}" y="${y}" width="${w*.8}" height="${h}" fill="#30343E"/></g><g class="pr"><rect x="${q}" y="${y}" width="${w*.8}" height="${h}" fill="${ORG}"/>${b}</g><image class="zn" href="metal.jpg" x="${x-w*.05}" y="${y-w*.0}" width="${w*.3}" height="${w*.3}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}z)"/><rect x="${x}" y="${y+h*.09}" width="${w}" height="${h*.13}" fill="#fff" opacity=".3"/></g><clipPath id="${id}z"><rect x="${x}" y="${y}" width="${w*.2}" height="${h}"/></clipPath><path d="M${q} ${y}V${-y}" stroke="#fff" stroke-width="10"/>`}
+ return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/></clipPath><g ${SH}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="#262A33" stroke="#fff" stroke-width="16"/></g><g clip-path="url(#${id})"><g class="un"><rect x="${q}" y="${y}" width="${w*.8}" height="${h}" fill="#30343E"/></g><g class="pr"><rect x="${q}" y="${y}" width="${w*.8}" height="${h}" fill="${ORG}"/>${b}</g><image class="zn" href="sheet.jpg" x="${x-w*.05}" y="${y-w*.0}" width="${w*.3}" height="${w*.3}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}z)"/><rect x="${x}" y="${y+h*.09}" width="${w}" height="${h*.13}" fill="#fff" opacity=".3"/></g><clipPath id="${id}z"><rect x="${x}" y="${y}" width="${w*.2}" height="${h}"/></clipPath><path d="M${q} ${y}V${-y}" stroke="#fff" stroke-width="10"/>`}
 const setBar=(it,z,p)=>{it.inner.querySelector('.zn').setAttribute('opacity',z);it.inner.querySelector('.pr').setAttribute('opacity',p)};
 const brk=(w,c)=>`<path d="M${-w/2} -26V0H${w/2}V-26M0 0V24" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 // back-of-jar card (drawn, to be swapped for the user's own photo)
@@ -30,8 +34,8 @@ scene({s:0,e:3.2,cam:[[0,1,540,540],[3.5,1.03,540,530]],caps:[{at:-1,html:`ซ�
 // ===================== 2 3.2–6.34 front says 15, back says 75 =====================
 scene({s:3.2,e:6.34,tr:'slide',cam:[[3.2,1,540,540],[6.6,1.02,540,540]],caps:[{at:3.26,out:4.24,html:`หน้าปกเขียน ${hy('15')}`,cls:'big'},{at:4.34,html:`แต่ด้านหลัง ${rd('75 มก.')}`,cls:'big'}],
  build(sc){g0(sc);const rg='<ellipse class="drw" cx="-197" cy="6" rx="228" ry="70" fill="none" stroke="'+RED+'" stroke-width="15" transform="rotate(-2)"/>';const a=A(sc,photo('store.jpg',900,562)+rg,{x:540,y:480});a.fn=(i,t)=>{const k=eIO(cl((t-4.24)/.4));i.X=540-275*k;i.Y=480-70*k;i.S=(1-.46*k)*(1+pop(t,3.84,.04));drawOn(i.inner,eOC(cl((t-3.8)/.3)))};A(sc,pill('หน้าปก 15',CRM,INK,60,340),{x:265,y:640,at:4.5,an:'pop'});
-  const b=A(sc,back(450),{x:795,y:480,at:4.34,an:'right'});b.fn=(i,t)=>{i.S=1+pop(t,5.28,.07)};
-  ring(sc,900,508,118,60,5.3,-4,null,12);fade(sc)}});
+  const b=A(sc,photo('label.jpg',450,480),{x:795,y:430,at:4.34,an:'right'});b.fn=(i,t)=>{i.S=1+pop(t,5.28,.07)};
+  ring(sc,945,557,72,36,5.3,-4,null,11);A(sc,pill('ด้านหลัง 75',CRM,INK,60,370),{x:795,y:745,at:5.3,an:'stamp'});fade(sc)}});
 
 // ===================== 3 6.34–8.74 but the limit is 40? =====================
 scene({s:6.34,e:8.74,tr:'zoom',cam:[[6.34,1,540,540],[9,1.03,540,530]],caps:[{at:6.4,html:`ไม่ควรกินเกิน ${rd('40 มก.')} ?`,cls:'big'}],
@@ -42,15 +46,16 @@ scene({s:6.34,e:8.74,tr:'zoom',cam:[[6.34,1,540,540],[9,1.03,540,530]],caps:[{at
   A(sc,`<path d="M0 -44L-24 0H24Z" fill="${RED}" ${K6}/><g transform="translate(0 78)">${txt('75 มก.',110,'#FF6A5C',18)}</g>`,{x:mx(75)-55,y:640,at:7.0,an:'pop'}).fn=(i,t)=>{i.S=1+pop(t,8.2,.12)};
   A(sc,txt('เกินไหม?',92,'#fff',16),{x:310,y:715,at:8.1,an:'pop',r:-4});fade(sc)}});
 
-// ===================== 4 8.74–11.28 look at the back =====================
-scene({s:8.74,e:11.28,tr:'slide',cam:[[8.74,1,540,540],[9.5,1,540,540],[10.4,1.05,600,520],[11.6,1.06,600,520]],caps:[{at:8.8,out:9.62,html:`ลองดู${hy('ด้านหลัง')}`,cls:'big'},{at:9.72,html:`ตัวนี้ให้ซิงค์ ${hy('75 มก.')}`,cls:'big'}],
- build(sc){g0(sc);A(sc,jarI(300),{x:250,y:490}).fn=(i,t)=>{const k=cl((t-9.0)/.35);i.inner.setAttribute('transform',`scale(${Math.max(.04,Math.abs(Math.cos(Math.PI*k)))} 1)`);i.O=1-.35*k};
-  A(sc,`<path class="drw" d="M-60 0H50" stroke="#FFC93C" stroke-width="16" stroke-linecap="round"/><path d="M36 -30L70 0L36 30" stroke="#FFC93C" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:465,y:490,at:9.2,an:'fade'});
-  A(sc,back(500),{x:785,y:480,at:9.18,an:'pop'}).fn=(i,t)=>{i.S=1+pop(t,10.36,.06)};ring(sc,905,511,132,64,10.38,-4,null,13);fade(sc)}});
+// ===================== 4 8.74–11.28 look at the back: the real label =====================
+const strip2=w=>photo('strip.jpg',w,w*130/420);
+scene({s:8.74,e:11.28,tr:'slide',cam:[[8.74,1,540,540],[11.6,1.02,540,535]],caps:[{at:8.8,out:9.62,html:`ลองดู${hy('ด้านหลัง')}`,cls:'big'},{at:9.72,html:`ตัวนี้ให้ซิงค์ ${hy('75 มก.')}`,cls:'big'}],
+ build(sc){g0(sc);A(sc,photo('full.jpg',610,610),{x:540,y:478}).fn=(i,t)=>{i.O=1-.72*cl((t-9.55)/.3)};
+  A(sc,strip2(930),{x:0,y:0}).fn=(i,t)=>{const k=eOB(cl((t-9.5)/.45));i.O=cl((t-9.5)/.1);i.S=(.3+.7*k)*(1+pop(t,10.36,.03));i.X=688+(540-688)*k;i.Y=463+7*k};
+  ring(sc,884,480,104,46,10.36,-3,null,13);fade(sc)}});
 
 // ===================== 5 11.28–14.62 only 20 % is zinc, where did 80 % go? =====================
 scene({s:11.28,e:14.62,tr:'zoom',cam:[[11.28,1,540,540],[12.5,1,540,540],[13,1.02,540,540],[15,1.03,540,540]],caps:[{at:11.34,out:12.58,html:`ซิงค์จริง ${hy('20%')}`,cls:'big'},{at:12.68,html:`อีก ${rd('80%')} หายไปไหน?`,cls:'big'}],
- build(sc){g0(sc);A(sc,`<image href="realcap.png" x="-190" y="-69" width="380" height="139" style="filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))"/>`,{x:540,y:240});
+ build(sc){g0(sc);A(sc,photo('strip2.jpg',740,740*70/400),{x:540,y:245});ring(sc,418,281,80,24,11.5,-2,null,9);
   const b=A(sc,bar(840),{x:540,y:490});b.fn=(i,t)=>{setBar(i,cl((t-11.6)/.3),0);i.S=1+pop(t,11.9,.05)+pop(t,12.98,.05)};
   A(sc,brk(150,'#DCE6F2')+`<g transform="translate(0 110)">${txt('20%',104,'#E8F0FA',18)}</g>`,{x:204,y:668,at:11.9,an:'pop'});
   A(sc,brk(640,'#FF6A5C')+`<g transform="translate(0 110)">${txt('80%',104,'#FF6A5C',18)}</g>`,{x:624,y:668,at:12.96,an:'pop'});
@@ -58,24 +63,23 @@ scene({s:11.28,e:14.62,tr:'zoom',cam:[[11.28,1,540,540],[12.5,1,540,540],[13,1.0
 
 // ===================== 6 14.62–17.24 protein bound to zinc, called glycine =====================
 scene({s:14.62,e:17.24,tr:'iris',cam:[[14.62,1,540,540],[17.5,1.04,540,520]],caps:[{at:14.7,out:16.14,html:`คือ${hy('โปรตีน')}ที่จับกับซิงค์`,cls:'big'},{at:16.22,html:`เรียกว่า ${hy('ไกลซีน')}`,cls:'big'}],
- build(sc){g0(sc);A(sc,nug(165),{x:540,y:470}).fn=(i,t)=>{i.S=1+pop(t,15.76,.09);i.R=3*Math.sin(t*2)};
-  A(sc,txt('ซิงค์',92,'#fff',18,32),{x:540,y:470});
-  [-1,1].forEach(sd=>{A(sc,hug(165,sd),{x:540,y:470}).fn=(i,t)=>{const k=eOB(cl((t-15.4)/.4));i.X=540+sd*(230*(1-k));i.S=1+pop(t,15.78,.05)+.01*Math.sin(t*6)};
-   A(sc,txt('โปรตีน',74,'#FFC46B',15),{x:540+sd*375,y:262,at:15.0,an:'pop',out:16.24});A(sc,pill('ไกลซีน',ORG,'#fff',66,290),{x:540+sd*365,y:262,at:16.5+(sd>0?.1:0),an:'stamp'})});
-  burst(sc,540,470,15.78,300,60);fade(sc)}});
+ build(sc){g0(sc);[-1,1].forEach(sd=>{A(sc,hug(150,sd),{x:540,y:440}).fn=(i,t)=>{const k=eOB(cl((t-15.4)/.4));i.X=540+sd*(150*(1-k));i.O=1;i.S=1+pop(t,15.78,.05)}});
+  A(sc,nug(150),{x:540,y:440}).fn=(i,t)=>{i.S=1+pop(t,15.76,.09)};A(sc,txt('ซิงค์',92,'#fff',18,32),{x:540,y:440});
+  [-1,1].forEach(sd=>{A(sc,txt('โปรตีน',78,'#FFC46B',16),{x:540+sd*330,y:700,at:14.95,an:'pop',out:16.24});A(sc,pill('ไกลซีน',ORG,'#fff',70,310),{x:540+sd*320,y:690,at:16.4+(sd>0?.1:0),an:'stamp'})});
+  burst(sc,540,440,15.78,190,60);fade(sc)}});
 
 // ===================== 7 17.24–20.12 80 % is all protein · because zinc is a metal =====================
 scene({s:17.24,e:20.12,tr:'slide',cam:[[17.24,1,540,540],[18.8,1.02,540,540],[18.95,1,540,540],[20.4,1.05,540,470]],caps:[{at:17.3,out:18.84,html:`${hy('80%')} คือโปรตีนทั้งหมด`,cls:'big'},{at:18.96,html:`เพราะซิงค์คือ ${rd('สังกะสี')}`,cls:'big'}],
  build(sc){const O=18.86;g0(sc);const b=A(sc,bar(840),{x:540,y:440,out:O});b.fn=(i,t)=>{setBar(i,1,cl((t-17.55)/.35));i.S=1+pop(t,17.6,.06)};
   A(sc,txt('โปรตีน',120,'#fff',22,42),{x:624,y:440,at:18.2,an:'stamp',out:O});
   A(sc,brk(150,'#DCE6F2')+`<g transform="translate(0 100)">${txt('20%',84,'#E8F0FA',16)}</g>`,{x:204,y:618,out:O});A(sc,brk(640,ORG)+`<g transform="translate(0 100)">${txt('80%',110,'#FFC46B',18)}</g>`,{x:624,y:618,at:17.4,an:'pop',out:O});
-  A(sc,nug(280),{x:540,y:478,at:18.96,an:'pop'}).fn=(i,t)=>{i.S=1+pop(t,19.6,.05);i.R=4*Math.sin(t*1.5)};
-  A(sc,pill('สังกะสีของจริง',CRM,INK,60,480),{x:540,y:715,at:19.55,an:'stamp',r:-2});fade(sc)}});
+  A(sc,`<image href="roof.jpg" x="-640" y="-584" width="1280" height="1167"/>`,{x:540,y:420,at:18.9,an:'fade'}).fn=(i,t)=>{i.S=1+.07*cl((t-18.9)/1.4)};
+  A(sc,pill('หลังคาสังกะสี',CRM,INK,72,520),{x:540,y:255,at:19.5,an:'stamp',r:-2});fade(sc)}});
 
 // ===================== 8 20.12–22.36 on its own = eating metal =====================
 scene({s:20.12,e:22.36,tr:'zoom',cam:[[20.12,1,540,540],[22.7,1.04,540,530]],caps:[{at:20.18,out:20.88,html:`ถ้ากิน${hy('เดี่ยวๆ')}`,cls:'big'},{at:20.96,html:`เหมือนกิน${rd('สังกะสี')}`,cls:'big'}],
  build(sc){g0(sc);A(sc,`<g ${SH}><circle r="262" fill="#F4F6FA" ${K6}/><circle r="196" fill="#E4E8EF" stroke="#C9D0DB" stroke-width="5"/></g>`,{x:400,y:490});
-  A(sc,nug(150),{x:400,y:480}).fn=(i,t)=>{const k=cl((t-20.2)/.3);i.Y=480-420*(1-k*k);i.S=1+pop(t,20.5,.12)};
+  A(sc,sheet(330),{x:400,y:488,r:-8}).fn=(i,t)=>{const k=cl((t-20.2)/.3);i.Y=480-420*(1-k*k);i.S=1+pop(t,20.5,.12)};
   A(sc,`<path d="M0 -170V190M-34 -170V-90Q-34 -50 0 -50Q34 -50 34 -90V-170" stroke="${INK}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -170V190M-34 -170V-90Q-34 -50 0 -50Q34 -50 34 -90V-170" stroke="#DDE3EC" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:86,y:490});
   A(sc,person({shirt:BLUE,mood:'sad'}),{x:850,y:785,s:1.18}).fn=(i,t)=>{i.R=t>21.5?2.5*Math.sin(t*22)*Math.exp(-(t-21.5)*2.5):0};
   A(sc,txt('?!',150,'#FF6A5C',20),{x:975,y:262,at:21.5,an:'stamp',r:8});fade(sc)}});
@@ -93,9 +97,9 @@ scene({s:22.36,e:26.62,tr:'slide',cam:[[22.36,1,540,540],[27,1,540,540]],caps:[{
   [[410,22.6],[540,22.95],[480,23.3]].forEach(([y,t0],n)=>{const a=A(sc,nug(62),{x:0,y,out:24.0});a.fn=(i,t)=>{const q=(t-t0)/.42;i.X=q<1?-80+(WX-125+80)*Math.max(0,q):WX-125-(230+70*n)*eOC(cl((t-t0-.42)/.6));i.Y=y+(q>1?(n-1)*70*eOC(cl((t-t0-.42)/.6)):0);i.R=q*120}});
   A(sc,cross(),{x:WX-20,y:480,at:23.4,an:'stamp',out:24.0,s:1.5});
   // with protein: grabbed, then carried through
-  [[480,25.12,0],[480,25.5,1],[480,25.88,2]].forEach(([y,t0,n])=>{const x0=370-n*0,xs=[400,230,120][n],ys=[480,330,640][n];
-   A(sc,nug(66),{x:xs,y:ys,at:24.02,an:'pop'}).fn=mv;[-1,1].forEach(sd=>{A(sc,hug(66,sd),{x:xs,y:ys,at:24.3}).fn=(i,t)=>{mv(i,t);i.X+=sd*170*(1-eOB(cl((t-24.5-n*.08)/.35)))}});
-   function mv(i,t){const k=eIO(cl((t-t0)/.75));i.X=xs+([900,790,930][n]-xs)*k;i.Y=ys+([400,560,680][n]-ys)*k*k+(480-ys)*Math.sin(Math.PI*k)*.9;i.S=1+pop(t,24.8+n*.08,.1)}});
+  [[25.12,0],[25.5,1],[25.88,2]].forEach(([t0,n])=>{const xs=[400,190,330][n],ys=[480,330,680][n];
+   [-1,1].forEach(sd=>{A(sc,hug(47,sd),{x:xs,y:ys,at:24.3,an:'fade'}).fn=(i,t)=>{mv(i,t);i.X+=sd*110*(1-eOB(cl((t-24.45-n*.08)/.35)))}});A(sc,nug(47),{x:xs,y:ys,at:24.02,an:'pop'}).fn=mv;
+   function mv(i,t){const k=eIO(cl((t-t0)/.7));i.X=xs+([890,800,900][n]-xs)*k;i.Y=ys+([385,540,690][n]-ys)*k*k+(480-ys)*Math.sin(Math.PI*k)*.9;i.S=1+pop(t,24.8+n*.08,.1)}});
   A(sc,chk(50),{x:1012,y:225,at:26.2,an:'stamp'});fade(sc)}});
 
 // ===================== 10 26.62–31.02 so that is why 75 mg: 75 × 20 % = 15 =====================
@@ -110,6 +114,6 @@ scene({s:26.62,e:31.02,tr:'iris',cam:[[26.62,1,540,540],[31.4,1.02,540,540]],cap
 scene({s:31.02,e:34.9,tr:'slide',cam:[[31.02,1,540,540],[35,1.03,540,530]],caps:[{at:31.1,out:32.02,html:`${hy('โปรตีน 80%')}`,cls:'big'},{at:32.1,out:33.04,html:`พาซิงค์อีก ${hy('20%')}`,cls:'big'},{at:33.12,html:`${tl('เข้าสู่ร่างกาย')}`,cls:'big'}],
  build(sc){g0(sc);A(sc,jarI(265),{x:190,y:530});
   A(sc,person({shirt:TEAL,mood:'happy',armL:'up',armR:'up'}),{x:850,y:795,s:1.3}).fn=(i,t)=>{i.S=1.3*(1+pop(t,33.2,.04))};
-  for(let n=0;n<7;n++){const t0=31.2+n*.42;A(sc,unit(52),{x:0,y:0}).fn=(i,t)=>{const k=cl((t-t0)/1.15);i.X=300+(850-300)*k;i.Y=430-210*Math.sin(Math.PI*k)+60*k;i.S=k>.82?1-(k-.82)/.18*.7:cl(k*8);i.O=k<=0||k>=1?0:1;i.R=k*40}}
+  for(let n=0;n<7;n++){const t0=31.2+n*.42;A(sc,unit(40),{x:0,y:0}).fn=(i,t)=>{const k=cl((t-t0)/1.15);i.X=300+(850-300)*k;i.Y=430-210*Math.sin(Math.PI*k)+60*k;i.S=k>.82?1-(k-.82)/.18*.7:cl(k*8);i.O=k<=0||k>=1?0:1;i.R=k*40}}
   A(sc,txt('โปรตีน',66,'#FFC46B',14),{x:530,y:470,at:31.4,an:'pop'});A(sc,`<path d="M-90 0H90M60 -28L94 0L60 28" stroke="#FFC46B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:530,y:520,at:31.5,an:'fade'});A(sc,txt('พาซิงค์เข้าไป',56,'#fff',13),{x:530,y:600,at:32.2,an:'pop'});
   A(sc,chk(58),{x:985,y:640,at:33.35,an:'stamp'});fade(sc)}});
