@@ -10,3 +10,5 @@
 - v7: whole shop page and whole label shown still and large, top edge ~18 px from the frame top (no zoom, no extra price tags).
 
 - v8: ring round the whole vitamin E band. Sound = the UNMODIFIED skill scripts/music_bright.py (118 BPM) + sfx_v8.py; v8b = music_v8b.py (124 BPM, the 1812/1912/2112 zinc track).
+
+- v9: founder photo moved onto the empty area of the shop page (spot marked by the user); sound = v8.
