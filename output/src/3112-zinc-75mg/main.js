@@ -24,37 +24,30 @@ function back(w){const h=w*1.12;let s=`<g ${SH}><rect x="${-w/2}" y="${-h/2}" wi
  return s+`<rect x="${-w*.46}" y="${-h/2+w*.51}" width="${w*.92}" height="${w*.24}" rx="16" fill="#FFF1C9"/><text x="${-w*.42}" y="${-h/2+w*.67}" font-family="K" font-weight="900" font-size="${w*.115}" fill="${INK}">ซิงค์</text><text x="${w*.42}" y="${-h/2+w*.68}" text-anchor="end" font-family="K" font-weight="900" font-size="${w*.15}" fill="${INK}">75 มก.</text>`}
 const g0=(sc,x,y,r)=>glow(sc,x||540,y||470,r||400,'rgba(120,150,190,.22)');
 
-// ===================== 1 0–3.2 what is "75 mg zinc"? (suspicious: magnifier over the jar) =====================
+// ===================== 1 0–3.2 real box, back side, magnifier on the printed 75 mg =====================
 scene({s:0,e:3.2,cam:[[0,1,540,540],[3.5,1.025,540,530]],caps:[{at:-1,html:`ซิงค์ ${rd('75 มก.')} คืออะไร?`,cls:'big'}],
- build(sc){glow(sc,420,470,430,'rgba(226,60,48,.30)');
-  A(sc,jarI(330),{x:330,y:492}).fn=(i,t)=>{i.R=-4+1.5*Math.sin(t*2);i.S=1+pop(t,.02,.04)};
-  A(sc,person({shirt:BLU,mood:'sad',armL:'hip',armR:'up'}),{x:872,y:872,s:1.08}).fn=(i,t)=>{i.R=1.5*Math.sin(t*3)};
-  // magnifier: opens on the jar, then keeps searching slightly
-  A(sc,`<g ${SH}><path d="M128 128L228 236" stroke="${INK}" stroke-width="66" stroke-linecap="round"/><path d="M132 132L224 232" stroke="#B5652B" stroke-width="46" stroke-linecap="round"/><circle r="196" fill="#FFF8E8" stroke="${INK}" stroke-width="48"/><circle r="196" fill="none" stroke="#E3E9F1" stroke-width="28"/></g><g transform="translate(0 42)">${txt('75',215,RED,0)}</g><g transform="translate(0 124)">${txt('มิลลิกรัม',66,INK,0)}</g><path d="M-150 -62A164 164 0 0 1 -62 -150" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".95"/>`,{x:430,y:440}).fn=(i,t)=>{i.X=430+12*Math.sin(t*2.1);i.Y=440+8*Math.sin(t*2.9);i.S=1+pop(t,.04,.08)+pop(t,1.72,.12)};
-  const bub=(a,w)=>`<g ${SH}><path d="M${-w/2+34} -56H${w/2-34}Q${w/2} -56 ${w/2} -22V22Q${w/2} 56 ${w/2-34} 56H40L22 92L-6 56H${-w/2+34}Q${-w/2} 56 ${-w/2} 22V-22Q${-w/2} -56 ${-w/2+34} -56Z" fill="#fff" ${K6}/></g><text y="22" text-anchor="middle" font-family="K" font-weight="900" font-size="62" fill="${INK}">${a}</text>`;
-  A(sc,bub('ตั้ง 75 เลย?',350),{x:830,y:222,out:1.5}).fn=(i,t)=>{i.S=1+pop(t,.06,.08)};
-  A(sc,bub('เยอะไปไหม?',360),{x:830,y:222,at:1.6,an:'pop'});fade(sc)}});
+ build(sc){g0(sc);A(sc,photo('boxback.jpg',880,594),{x:540,y:475}).fn=(i,t)=>{i.S=1+pop(t,.02,.03)};
+  A(sc,`<g ${SH}><path d="M-150 150L-226 240" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M-152 152L-222 236" stroke="#B5652B" stroke-width="44" stroke-linecap="round"/><circle r="212" fill="#fff" stroke="${INK}" stroke-width="44"/></g><clipPath id="lz1"><circle r="206"/></clipPath><g clip-path="url(#lz1)"><image href="boxzoom.jpg" x="-215" y="-215" width="430" height="430"/></g><circle r="212" fill="none" stroke="#E3E9F1" stroke-width="26"/><path d="M-168 -76A184 184 0 0 1 -76 -168" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-150 52Q0 78 150 48" stroke="${RED}" stroke-width="16" fill="none" stroke-linecap="round" class="drw"/>`,{x:735,y:520}).fn=(i,t)=>{i.X=735+6*Math.sin(t*2.1);i.Y=520+5*Math.sin(t*2.9);i.S=1+pop(t,.04,.07)+pop(t,1.72,.1);drawOn(i.inner,eOC(cl((t-1.7)/.3)))};fade(sc)}});
 
 // ===================== 2 3.2–6.34 front says 15, back says 75 =====================
 scene({s:3.2,e:6.34,tr:'slide',cam:[[3.2,1,540,540],[6.6,1.02,540,540]],caps:[{at:3.26,out:4.24,html:`หน้าปกเขียน ${hy('15')}`,cls:'big'},{at:4.34,html:`แต่ด้านหลัง ${rd('75 มก.')}`,cls:'big'}],
- build(sc){g0(sc);const rg='<ellipse class="drw" cx="-197" cy="6" rx="228" ry="70" fill="none" stroke="'+RED+'" stroke-width="15" transform="rotate(-2)"/>';const a=A(sc,photo('store.jpg',900,562)+rg,{x:540,y:480});a.fn=(i,t)=>{const k=eIO(cl((t-4.24)/.4));i.X=540-275*k;i.Y=480-70*k;i.S=(1-.46*k)*(1+pop(t,3.84,.04));drawOn(i.inner,eOC(cl((t-3.8)/.3)))};A(sc,pill('หน้าปก 15',CRM,INK,60,340),{x:265,y:640,at:4.5,an:'pop'});
-  const b=A(sc,photo('label.jpg',450,480),{x:795,y:430,at:4.34,an:'right'});b.fn=(i,t)=>{i.S=1+pop(t,5.28,.07)};
-  ring(sc,945,557,72,36,5.3,-4,null,11);A(sc,pill('ด้านหลัง 75',CRM,INK,60,370),{x:795,y:745,at:5.3,an:'stamp'});fade(sc)}});
+ build(sc){g0(sc);const rg='<ellipse class="drw" cx="-197" cy="6" rx="228" ry="70" fill="none" stroke="'+RED+'" stroke-width="15" transform="rotate(-2)"/>';const a=A(sc,photo('store.jpg',900,562)+rg,{x:540,y:480});a.fn=(i,t)=>{const k=eIO(cl((t-4.24)/.4));i.X=540-251*k;i.Y=480-30*k;i.S=(1-.53*k)*(1+pop(t,3.84,.04));drawOn(i.inner,eOC(cl((t-3.8)/.3)))};A(sc,pill('หน้าปก 15',CRM,INK,60,340),{x:289,y:735,at:4.5,an:'pop'});
+  const b=A(sc,photo('label.jpg',410,437),{x:790,y:430,at:4.34,an:'right'});b.fn=(i,t)=>{i.S=1+pop(t,5.28,.07)};
+  ring(sc,927,546,66,33,5.3,-4,null,11);A(sc,pill('ด้านหลัง 75',CRM,INK,60,370),{x:790,y:735,at:5.3,an:'stamp'});fade(sc)}});
 
 // ===================== 3 6.34–8.74 but the limit is 40? (height bar: the 75 load does not fit under 40) =====================
-scene({s:6.34,e:8.74,tr:'zoom',cam:[[6.34,1,540,540],[7.3,1,540,540],[9,1.02,540,535]],caps:[{at:6.4,html:`ไม่ควรกินเกิน ${rd('40 มก.')} ?`,cls:'big'}],
- build(sc){g0(sc);const HIT=7.3,dx=t=>t<HIT?-760*(1-Math.pow(cl((t-6.4)/(HIT-6.4)),1.15)):-34*Math.exp(-(t-HIT)*5)*Math.abs(Math.sin((t-HIT)*9)),sk=t=>t>HIT?Math.exp(-(t-HIT)*5)*Math.sin((t-HIT)*42):0;
-  A(sc,`<rect x="-60" y="752" width="1200" height="120" fill="#2B303B"/><path d="M-60 752H1140" stroke="#59616F" stroke-width="8"/><path d="M-40 806H1140" stroke="#F6C343" stroke-width="10" stroke-dasharray="70 46"/>`,{});
+scene({s:6.34,e:8.74,tr:'zoom',cam:[[6.34,1.8,842,322],[6.98,1.86,842,320],[7.42,1,640,540],[7.75,1,640,540],[8.25,1.08,618,520],[9,1.09,618,519]],caps:[{at:6.4,html:`ไม่ควรกินเกิน ${rd('40 มก.')} ?`,cls:'big'}],
+ build(sc){g0(sc,680);const HIT=7.75,dx=t=>t<HIT?-860*(1-Math.pow(cl((t-6.95)/(HIT-6.95)),1.1)):-34*Math.exp(-(t-HIT)*5)*Math.abs(Math.sin((t-HIT)*9)),sk=t=>t>HIT?Math.exp(-(t-HIT)*5)*Math.sin((t-HIT)*42):0;
+  A(sc,`<rect x="-60" y="752" width="1500" height="120" fill="#2B303B"/><path d="M-60 752H1440" stroke="#59616F" stroke-width="8"/><path d="M-40 806H1440" stroke="#F6C343" stroke-width="10" stroke-dasharray="70 46"/>`,{});
   // far post, then truck, then the bar in front
   A(sc,`<rect x="985" y="400" width="34" height="356" fill="#8A93A3" ${K6}/><rect x="668" y="400" width="26" height="356" fill="#6B7382" ${K6}/>`,{});
-  const j=A(sc,jarI(236),{x:470,y:430});j.fn=(i,t)=>{const h=cl((t-HIT)/.12);i.X=470+dx(t)-14*h;i.Y=428+(t<HIT?3*Math.sin(t*38):0);i.R=-7*h+4*sk(t)};
+  const j=A(sc,jarI(236)+`<g transform="translate(0 62) rotate(-4)">${pill('75 มก.',RED,'#fff',92,330)}</g>`,{x:470,y:430});j.fn=(i,t)=>{const h=cl((t-HIT)/.12);i.X=470+dx(t)-14*h;i.Y=428+(t<HIT?3*Math.sin(t*38):0);i.R=-7*h+4*sk(t)};
   const wh=(x)=>`<g transform="translate(${x} 716)"><circle r="46" fill="#1B1E25" ${K6}/><circle r="20" fill="#C9D2DE"/><g class="wh"><path d="M-17 0H17M0 -17V17" stroke="${INK}" stroke-width="6"/></g></g>`;
   A(sc,`<g ${SH}><rect x="300" y="640" width="352" height="46" rx="8" fill="#33405A" ${K6}/><path d="M300 640V586H318V640" fill="#33405A" ${K6}/><path d="M652 690V528Q652 506 674 506H772Q790 506 798 522L828 588Q872 594 872 630V690Z" fill="${BLU}" ${K6}/><path d="M700 534H762Q770 534 774 542L796 590H700Z" fill="#CFE6FF" ${K6}/><rect x="846" y="620" width="22" height="24" rx="6" fill="#FFE27A" ${K6}/></g>${wh(388)}${wh(560)}${wh(776)}`,{}).fn=(i,t)=>{i.X=dx(t);i.Y=t<HIT?2*Math.sin(t*38+1):0;i.inner.querySelectorAll('.wh').forEach(w=>w.setAttribute('transform',`rotate(${dx(t)*1.25})`))};
   let st='';for(let k=0;k<9;k++)st+=`<path d="M${-240+k*62} 28L${-212+k*62} -28H${-181+k*62}L${-209+k*62} 28Z" fill="${INK}"/>`;
-  A(sc,`<clipPath id="bm3"><rect x="-215" y="-28" width="430" height="56" rx="10"/></clipPath><g ${SH}><rect x="-215" y="-28" width="430" height="56" rx="10" fill="${GLD}"/></g><g clip-path="url(#bm3)">${st}</g><rect x="-215" y="-28" width="430" height="56" rx="10" fill="none" ${K6}/><g transform="translate(20 -138)" ${SH}><circle r="112" fill="#fff" ${K6}/><circle r="93" fill="none" stroke="${RED}" stroke-width="26"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="108" fill="${INK}">40</text><text y="58" text-anchor="middle" font-family="K" font-weight="900" font-size="38" fill="${INK}">มก.</text></g>`,{x:822,y:428}).fn=(i,t)=>{i.X=822+9*sk(t);i.R=1.6*sk(t);i.S=1+pop(t,6.95,.04)};
+  A(sc,`<clipPath id="bm3"><rect x="-215" y="-28" width="430" height="56" rx="10"/></clipPath><g ${SH}><rect x="-215" y="-28" width="430" height="56" rx="10" fill="${GLD}"/></g><g clip-path="url(#bm3)">${st}</g><rect x="-215" y="-28" width="430" height="56" rx="10" fill="none" ${K6}/><g transform="translate(20 -138)" ${SH}><circle r="112" fill="#fff" ${K6}/><circle r="93" fill="none" stroke="${RED}" stroke-width="26"/><text y="20" text-anchor="middle" font-family="K" font-weight="900" font-size="108" fill="${INK}">40</text><text y="58" text-anchor="middle" font-family="K" font-weight="900" font-size="38" fill="${INK}">มก.</text></g>`,{x:822,y:428}).fn=(i,t)=>{i.X=822+9*sk(t);i.R=1.6*sk(t);i.S=1+pop(t,6.62,.1)+pop(t,7.4,.07)};
   burst(sc,612,430,HIT,40,70);
-  A(sc,txt('75',210,'#FF6A5C',24)+txt('มก.',84,'#FF6A5C',17,84),{x:190,y:350}).fn=(i,t)=>{i.X=190+Math.min(0,dx(t));i.S=1+pop(t,HIT+.05,.12)+pop(t,8.15,.1)};
-  A(sc,txt('เกินไหม?',72,'#fff',15),{x:190,y:535,at:8.05,an:'pop',r:-4});fade(sc)}});
+  fade(sc)}});
 
 // ===================== 4 8.74–11.28 look at the back: the real label =====================
 const strip2=w=>photo('strip.jpg',w,w*130/420);
