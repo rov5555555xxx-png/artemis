@@ -30,10 +30,10 @@ scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอ�
  build(sc){redGlow(sc);shop(sc,.25);
   A(sc,`<g ${SH}><circle r="112" fill="#fff"/></g><clipPath id="fc"><circle r="104"/></clipPath><image href="ing_face.jpg" x="-104" y="-104" width="208" height="208" clip-path="url(#fc)"/><g transform="translate(0 122)">${ptag('ผู้ก่อตั้ง อิงกุ',CR,'#fff',224,33)}</g>`,{x:940,y:330}).fn=(i,t)=>{const k=SS(t,1.1,1.55);i.O=k;i.X=940+14*(1-k)};fade(sc)}});
 
-// 2 the real label, whole and STILL (user: "ภาพ2ไม่ต้องซูม"); ring round "Tocotrienol Tocopherol (Provide Vitamin E 20%)"
+// 2 the real label, whole and STILL (user: "ภาพ2ไม่ต้องซูม"); ring round the WHOLE vitamin E band (both languages + 50 mg)
 scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`ราคานี้ได้ ${hy('วิตามินอี')}`,cls:'big'},{at:4.5,html:`ที่เป็น${hy('ตัวคุณภาพ')}`,cls:'big'}],
  build(sc){redGlow(sc);sc.el.style.setProperty('--topk',0);const k=.816,W=1100*k,H=1000*k;
-  A(sc,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+16}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="lb"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="22"/></clipPath><g clip-path="url(#lb)"><g transform="translate(${-W/2} ${-H/2}) scale(${k})"><image href="ing.jpg" width="1100" height="1000"/><rect class="drw" x="46" y="501" width="456" height="127" rx="36" fill="none" stroke="${GOLD}" stroke-width="11" stroke-linecap="round"/></g></g>`,{x:540,y:434}).fn=(i,t)=>{const g=SS(t,3.5,4.1),d=i.inner.querySelector('.drw');drawOn(i.inner,g);d.style.opacity=g>0?1:0};fade(sc)}});
+  A(sc,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+16}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="lb"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="22"/></clipPath><g clip-path="url(#lb)"><g transform="translate(${-W/2} ${-H/2}) scale(${k})"><image href="ing.jpg" width="1100" height="1000"/><rect class="drw" x="38" y="492" width="1028" height="204" rx="60" fill="none" stroke="${GOLD}" stroke-width="11" stroke-linecap="round"/></g></g>`,{x:540,y:434}).fn=(i,t)=>{const g=SS(t,3.5,4.1),d=i.inner.querySelector('.drw');drawOn(i.inner,g);d.style.opacity=g>0?1:0};fade(sc)}});
 
 // 3 IN*U first on the left, then linked to the 1,000+ baht jar on the right
 scene({s:5.5,e:8.62,tr:'slide',cam:[[0,1,540,540]],caps:[{at:5.56,out:6.7,html:`ที่อยู่ในตัว${rd('ราคาแพงๆ')}`,cls:'big'},{at:6.8,html:`คล้ายตัว${hy('หลักพัน')}เลย`,cls:'big'}],
