@@ -4,3 +4,4 @@
 - Pack pictures: straightened from photos the user sent (some look like customer review photos).
 - Label: vitamin E = Tocotrienol + Tocopherol 50 mg (20 %), astaxanthin 6 mg from Haematococcus (NatAxtin), 1 capsule a day.
 - NatAxtin is grown in the Atacama Desert, Chile (nutritioninsight.com, biospace.com).
+- Founder photo (`ing_face.jpg`, not committed): crop of a Harper's Bazaar Singapore photo by Brandon Chia, https://www.harpersbazaar.com.sg/beauty/skincare/ing-kitiyadisai-ingu-skin-interview . Copyrighted: needs permission before posting.
