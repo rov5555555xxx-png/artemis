@@ -27,9 +27,10 @@ const g0=(sc,x,y,r)=>glow(sc,x||540,y||470,r||400,'rgba(120,150,190,.22)');
 // ===================== 1 0–3.2 real box: the ZINC name first, then zoom in and a red ring on 75 mg =====================
 scene({s:0,e:3.2,cam:[[0,1,540,540],[3.6,1,540,540]],caps:[{at:-1,html:`ซิงค์ ${rd('75 มก.')} คืออะไร?`,cls:'big'}],
  build(sc){g0(sc);const W=900,H=553,k=W/912,px=(861-118)*k-W/2,py=(523-130)*k-H/2;
-  A(sc,`<rect x="${-W/2-10}" y="${-H/2-10}" width="${W+20}" height="${H+20}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="bx1"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="20"/></clipPath><g clip-path="url(#bx1)"><g class="zm"><image href="box1.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" preserveAspectRatio="none"/><ellipse class="drw" cx="${px}" cy="${py}" rx="106" ry="42" fill="none" stroke="${RED}" stroke-width="7.5" transform="rotate(-3 ${px} ${py})"/></g></g>`,{x:540,y:478}).fn=(i,t)=>{
-   const q=eIO(cl((t-.5)/.6)),z=1+1.75*q+.12*cl((t-1.1)/2.1)+pop(t,1.74,.12);
-   i.inner.querySelector('.zm').setAttribute('transform',`scale(${z}) translate(${-px*q*.94} ${-py*q})`);drawOn(i.inner,eOC(cl((t-1.12)/.3)))};fade(sc)}});
+  A(sc,`<rect x="${-W/2-10}" y="${-H/2-10}" width="${W+20}" height="${H+20}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="bx1"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="20"/></clipPath><g clip-path="url(#bx1)"><g class="zm"><image href="box1.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" preserveAspectRatio="none"/><ellipse class="drw" cx="${px}" cy="${py}" rx="106" ry="42" fill="none" stroke="${RED}" stroke-width="7.5" stroke-linecap="round" transform="rotate(-3 ${px} ${py})"/></g></g>`,{x:540,y:478}).fn=(i,t)=>{
+   // one single move: smootherstep zoom in log scale with a straight on-screen path, plus a drift that starts from zero speed; no pop
+   const n=cl((t-.35)/1.15),q=n*n*n*(n*(n*6-15)+10),u=Math.max(0,t-.8),z=Math.exp(1.0*q+.03*u*u/(u+.8)),X=W/2-(W/2-px)*z+46*q,Y=py*(1-q);
+   i.inner.querySelector('.zm').setAttribute('transform',`translate(${X} ${Y}) scale(${z}) translate(${-px} ${-py})`);const k=cl((t-1.34)/.42);drawOn(i.inner,k*k*(3-2*k));i.inner.querySelector('.drw').style.opacity=k>0?1:0};fade(sc)}});
 
 // ===================== 2 3.2–6.34 front 15 | back label cut from "ส่วนประกอบสำคัญ" down, so 75 is large =====================
 scene({s:3.2,e:6.34,tr:'slide',cam:[[3.2,1,540,540],[6.8,1,540,540]],caps:[{at:3.26,out:4.2,html:`หน้าปกเขียน ${hy('15')}`,cls:'big'},{at:4.3,html:`แต่ด้านหลัง ${rd('75 มก.')}`,cls:'big'}],
