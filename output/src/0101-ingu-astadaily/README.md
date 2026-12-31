@@ -1,0 +1,6 @@
+# INGU (IN U) AstaDaily, 30-minute coupon clip, 1:1, 29.2 s
+- `des.jpg`: https://wordpress.org/photos/photo/3706b0dc2b/ (CC0). Arid plateau, exact place not stated.
+- `geo.js`: South America outline from the `world-atlas` package (Natural Earth, public domain).
+- Pack pictures: straightened from photos the user sent (some look like customer review photos).
+- Label: vitamin E = Tocotrienol + Tocopherol 50 mg (20 %), astaxanthin 6 mg from Haematococcus (NatAxtin), 1 capsule a day.
+- NatAxtin is grown in the Atacama Desert, Chile (nutritioninsight.com, biospace.com).
