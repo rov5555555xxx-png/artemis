@@ -21,15 +21,19 @@ const redGlow=sc=>{glow(sc,540,470,420,'rgba(214,30,56,.26)')};
 
 // the user's own shop page (source crop y 100–1235 of the 1080-wide screenshot). q 0 = whole page, q 1 = full width on the price band
 const RG=(c,cx,cy,rx,ry)=>`<ellipse class="${c}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${GOLD}" stroke-width="11" stroke-linecap="round" transform="rotate(-2 ${cx} ${cy})"/>`;
-// promo style the user likes (2112 zinc): whole shop page dead centre, caption under it, gold ring + red arrow with a pill from the side. r=ring in source px [cx,cy,rx,ry], side -1 left / 1 right
-let SP=0;const shop=(sc,r,tr,side,label)=>{const id='sp'+SP++,H=690,Z=H/1655,W=1080*Z,X=540,Y=462,ry=Y-H/2+r[1]*Z,ax=X+side*(W/2+22);
- A(sc,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+16}" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="${id}"><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="22"/></clipPath><image href="shop.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" clip-path="url(#${id})"/><ellipse class="drw" cx="${r[0]*Z-W/2}" cy="${r[1]*Z-H/2}" rx="${r[2]*Z}" ry="${r[3]*Z}" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/>`,{x:X,y:Y}).fn=(i,t)=>{const q=cl((t-tr)/.45),d=i.inner.querySelector('.drw');d.style.opacity=q>0?1:0;drawOn(i.inner,q*q*(3-2*q))};
- A(sc,`<g ${SH}><path d="M${side*150} 0H${side*8}M${side*62} -52L${side*4} 0L${side*62} 52" stroke="${RED}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(${side*106} -106)">${ptag(label,RED,"#fff",200,40)}</g>`,{x:ax,y:ry}).fn=(i,t)=>{const k=SS(t,tr+.2,tr+.75);i.O=k;i.X=ax+side*(60*(1-k)+9*(1+Math.sin((t-tr)*6)))}};
+// whole shop page centred first, then it grows onto the price band so the price is readable on a phone (t0 = zoom start)
+let SP=0;const shop=(sc,t0,label)=>{const id='sp'+SP++,Z=690/1655;
+ A(sc,`<rect class="fr" rx="28" fill="#fff" style="filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))"/><clipPath id="${id}"><rect class="cp" rx="22"/></clipPath><g clip-path="url(#${id})"><g class="pg"><image href="shop.jpg" width="1080" height="1655"/><ellipse class="drw" cx="244" cy="1117" rx="222" ry="53" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/></g></g>`,{x:540,y:462}).fn=(i,t)=>{
+  const q=SS(t,t0,t0+.95),I=i.inner,W=lerp(1080*Z,900,q),H=lerp(690,600,q),z=Z*Math.pow(1.72/Z,q),u=(z-Z)/(1.72-Z),px=lerp(0,-4,u),b=(k,p)=>{const e=I.querySelector(k);e.setAttribute('x',-W/2-p);e.setAttribute('y',-H/2-p);e.setAttribute('width',W+2*p);e.setAttribute('height',H+2*p)};b('.fr',8);b('.cp',0);i.Y=lerp(462,478,q);
+  // keep the price band's centre on a straight path from its place on the full page to the lower part of the window
+  const y0=-345+1145*Z,cy=lerp(y0,150,q),x0=-540*Z,fx=Math.max(lerp(x0,-450+6,q),-1e9);I.querySelector('.pg').setAttribute('transform',`translate(${Math.min(fx,-W/2)} ${Math.min(cy-1145*z,-H/2)}) scale(${z})`);
+  const g=cl((t-t0-.8)/.45),d=I.querySelector('.drw');d.style.opacity=g>0?1:0;drawOn(I,g*g*(3-2*g))};
+ A(sc,`<g ${SH}><path d="M0 -84V-10M-40 -46L0 -4L40 -46" stroke="${RED}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(0 -138)">${ptag(label,RED,'#fff',244,56)}</g>`,{x:545,y:504}).fn=(i,t)=>{const k=SS(t,t0+.75,t0+1.15);i.O=k;i.Y=504-40*(1-k)+7*Math.sin((t-t0)*6)}};
 
-// 1 the real shop page
+// 1 the real shop page, grows onto the price, founder beside it
 scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอง ${hy('30 นาที')} มาแล้ว!`,cls:'big'},{at:1.7,html:`แอสตา ${rd('IN*U')}`,cls:'big'}],
- build(sc){redGlow(sc);shop(sc,[246,1117,232,56],.3,-1,'ราคานี้!');
-  A(sc,`<g ${SH}><circle r="122" fill="#fff"/></g><clipPath id="fc"><circle r="113"/></clipPath><image href="ing_face.jpg" x="-113" y="-113" width="226" height="226" clip-path="url(#fc)"/><g transform="translate(0 150)">${ptag('อิ๊ง INGU',CR,'#fff',226,44)}</g>${tx('ผู้ก่อตั้งแบรนด์',35,'#fff',234)}`,{x:900,y:380}).fn=(i,t)=>{const k=SS(t,1.0,1.55);i.O=k;i.X=900+70*(1-k)};fade(sc)}});
+ build(sc){redGlow(sc);shop(sc,.25,'ราคานี้!');
+  A(sc,`<g ${SH}><circle r="152" fill="#fff"/></g><clipPath id="fc"><circle r="142"/></clipPath><image href="ing_face.jpg" x="-142" y="-142" width="284" height="284" clip-path="url(#fc)"/><g transform="translate(0 168)">${ptag('ผู้ก่อตั้ง อิงกุ',CR,'#fff',300,44)}</g>`,{x:838,y:284}).fn=(i,t)=>{const k=SS(t,1.15,1.6);i.O=k;i.X=838+60*(1-k)};fade(sc)}});
 
 // 2 the real label: ring round "Tocotrienol Tocopherol (Provide Vitamin E 20%)"
 scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`ราคานี้ได้ ${hy('วิตามินอี')}`,cls:'big'},{at:4.5,html:`ที่เป็น${hy('ตัวคุณภาพ')}`,cls:'big'}],
@@ -40,14 +44,14 @@ scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`
 // 3 IN*U first on the left, then linked to the 1,000+ baht jar on the right
 scene({s:5.5,e:8.62,tr:'slide',cam:[[0,1,540,540]],caps:[{at:5.56,out:6.7,html:`ที่อยู่ในตัว${rd('ราคาแพงๆ')}`,cls:'big'},{at:6.8,html:`คล้ายตัว${hy('หลักพัน')}เลย`,cls:'big'}],
  build(sc){redGlow(sc);
-  A(sc,box(500),{x:232,y:520});A(sc,ptag('IN*U',CR,'#fff',270,70),{x:232,y:196});
-  A(sc,`<path class="drw" d="M452 472C500 442 566 442 612 466" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(i,t)=>{const k=SS(t,6.1,6.75),d=i.inner.querySelector('.drw');d.style.opacity=k>0?1:0;drawOn(i.inner,k)};
-  A(sc,`<path d="M-36 -6L0 0L-2 -37" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:617,y:470}).fn=(i,t)=>{i.O=SS(t,6.6,6.8)};
-  A(sc,plainJar(296),{x:800,y:542}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k)};
-  A(sc,ptag('หลักพัน',GOLD,INK,350,82),{x:800,y:196}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k);i.S=1+pop(t,8.14,.14)};
-  A(sc,drop(66,'E'),{x:372,y:566}).fn=(i,t)=>{i.S=1+pop(t,5.95,.14)};
-  A(sc,drop(66,'E'),{x:372,y:566}).fn=(i,t)=>{const k=SS(t,6.55,7.3);i.O=k>0?1:0;i.X=lerp(372,800,k);i.Y=lerp(566,592,k)+16*Math.sin(Math.PI*k);i.S=1+.12*k};
-  A(sc,tx('คล้ายกัน',50,'#fff',0),{x:534,y:416}).fn=(i,t)=>{const k=SS(t,7.25,7.6);i.O=k;i.S=.8+.2*k};fade(sc)}});
+  A(sc,box(450),{x:236,y:570});A(sc,ptag('IN*U',CR,'#fff',256,64),{x:236,y:284});
+  A(sc,`<path class="drw" d="M452 512C500 482 566 482 612 506" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round"/>`,{x:0,y:0}).fn=(i,t)=>{const k=SS(t,6.1,6.75),d=i.inner.querySelector('.drw');d.style.opacity=k>0?1:0;drawOn(i.inner,k)};
+  A(sc,`<path d="M-36 -6L0 0L-2 -37" stroke="${GOLD}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,{x:617,y:510}).fn=(i,t)=>{i.O=SS(t,6.6,6.8)};
+  A(sc,plainJar(262),{x:800,y:598}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k)};
+  A(sc,ptag('หลักพัน',GOLD,INK,330,76),{x:800,y:290}).fn=(i,t)=>{const k=SS(t,6.0,6.6);i.O=k;i.X=800+110*(1-k);i.S=1+pop(t,8.14,.14)};
+  A(sc,drop(66,'E'),{x:368,y:606}).fn=(i,t)=>{i.S=1+pop(t,5.95,.14)};
+  A(sc,drop(66,'E'),{x:368,y:606}).fn=(i,t)=>{const k=SS(t,6.55,7.3);i.O=k>0?1:0;i.X=lerp(368,800,k);i.Y=lerp(606,644,k)+16*Math.sin(Math.PI*k);i.S=1+.12*k};
+  A(sc,tx('คล้ายกัน',50,'#fff',0),{x:534,y:456}).fn=(i,t)=>{const k=SS(t,7.25,7.6);i.O=k;i.S=.8+.2*k};fade(sc)}});
 
 // 4 two forms of vitamin E, then astaxanthin joins
 scene({s:8.62,e:11.84,tr:'slide',cam:[[0,1,540,540]],caps:[{at:8.68,out:10.42,html:`วิตามินอี ${hy('2 ฟอร์ม')}`,cls:'big'},{at:10.54,html:`พร้อมด้วย${rd('แอสตาแซนธิน')}`,cls:'big'}],
@@ -82,7 +86,7 @@ scene({s:16.36,e:20.46,tr:'slide',cam:[[0,1,540,540]],caps:[{at:16.42,out:17.5,h
 
 // 8 the same page, ring on the price
 scene({s:20.46,e:23.36,tr:'slide',cam:[[0,1,540,540]],caps:[{at:20.52,out:21.84,html:`อยากลอง${rd('แอสตา IN*U')}`,cls:'big'},{at:21.92,html:`ในราคาที่${hy('ไม่ใช่ราคาเต็ม')}`,cls:'big'}],
- build(sc){redGlow(sc);shop(sc,[246,1117,232,56],21.9,-1,'ลดแล้ว');fade(sc)}});
+ build(sc){redGlow(sc);shop(sc,21.2,'ลดแล้ว');fade(sc)}});
 
 // 9 tap here
 scene({s:23.36,e:24.6,tr:'slide',cam:[[0,1,540,540]],caps:[{at:23.4,html:`ลองกด${hy('ตรงนี้')}เลยครับ`,cls:'big'}],
