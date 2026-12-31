@@ -24,20 +24,28 @@ function back(w){const h=w*1.12;let s=`<g ${SH}><rect x="${-w/2}" y="${-h/2}" wi
  return s+`<rect x="${-w*.46}" y="${-h/2+w*.51}" width="${w*.92}" height="${w*.24}" rx="16" fill="#FFF1C9"/><text x="${-w*.42}" y="${-h/2+w*.67}" font-family="K" font-weight="900" font-size="${w*.115}" fill="${INK}">ซิงค์</text><text x="${w*.42}" y="${-h/2+w*.68}" text-anchor="end" font-family="K" font-weight="900" font-size="${w*.15}" fill="${INK}">75 มก.</text>`}
 const g0=(sc,x,y,r)=>glow(sc,x||540,y||470,r||400,'rgba(120,150,190,.22)');
 
-// ===================== 1 0–3.2 real box, back side, magnifier on the printed 75 mg =====================
-scene({s:0,e:3.2,cam:[[0,1,540,540],[3.5,1.025,540,530]],caps:[{at:-1,html:`ซิงค์ ${rd('75 มก.')} คืออะไร?`,cls:'big'}],
- build(sc){g0(sc);A(sc,photo('boxback.jpg',880,594),{x:540,y:475}).fn=(i,t)=>{i.S=1+pop(t,.02,.03)};
-  A(sc,`<g ${SH}><path d="M150 150L226 240" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M152 152L222 236" stroke="#B5652B" stroke-width="44" stroke-linecap="round"/><circle r="212" fill="#fff" stroke="${INK}" stroke-width="44"/></g><clipPath id="lz1"><circle r="206"/></clipPath><g clip-path="url(#lz1)"><rect x="-215" y="-215" width="430" height="430" fill="#23262D"/><image class="im" href="boxlens.jpg" width="1760" height="1188" preserveAspectRatio="none"/></g><circle r="212" fill="none" stroke="#E3E9F1" stroke-width="26"/><path d="M-168 -76A184 184 0 0 1 -76 -168" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-150 52Q0 78 150 48" stroke="${RED}" stroke-width="16" fill="none" stroke-linecap="round" class="drw"/>`,{x:735,y:520}).fn=(i,t)=>{
-   // path: product name -> ingredient line -> along the line -> stops on the printed 75
-   const a=eIO(cl((t-.12)/.6)),b=eIO(cl((t-.78)/.82)),X=342+393*b,Y=400+128*a-8*b,ox=96*b,oy=60*a+3*b;
-   i.X=X+5*Math.sin(t*2.1)*b;i.Y=Y+4*Math.sin(t*2.9)*b;const im=i.inner.querySelector('.im');im.setAttribute('x',-2*(X+ox-100));im.setAttribute('y',-2*(Y+oy-178));
-   i.S=1+pop(t,1.74,.12);drawOn(i.inner,eOC(cl((t-1.78)/.3)))};fade(sc)}});
+// ===================== 1 0–3.2 the printed 75 blasts out of the real box back; giant and readable on frame 0 =====================
+scene({s:0,e:3.2,cam:[[0,1,540,540],[1.72,1,540,540],[1.84,1.05,540,520],[2.4,1.01,540,535],[3.6,1.02,540,532]],shake:t=>(t<.35?14*(1-t/.35):t>1.76&&t<2.2?18*(1-(t-1.76)/.44):0)*Math.sin(t*95),caps:[{at:-1,html:`ซิงค์ ${rd('75 มก.')} คืออะไร?`,cls:'big'}],
+ build(sc){glow(sc,700,450,430,'rgba(226,60,48,.42)');
+  let ry='';for(let k=0;k<18;k++){const a=k*20*Math.PI/180,b=a+.13;ry+=`<path d="M0 0L${900*Math.cos(a)} ${900*Math.sin(a)}L${900*Math.cos(b)} ${900*Math.sin(b)}Z"/>`}
+  A(sc,`<g fill="#FF5A48" opacity=".13">${ry}</g>`,{x:705,y:450}).fn=(i,t)=>{i.R=t*14};
+  A(sc,`<g style="filter:drop-shadow(0 24px 26px rgba(0,0,0,.65))"><path d="M-172 -300L-186 -288V306L-172 312Z" fill="#0F1115"/><image href="boxcut.jpg" x="-172" y="-312" width="344" height="626" preserveAspectRatio="none"/><rect x="-172" y="-312" width="344" height="626" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></g><ellipse cx="112" cy="-176" rx="60" ry="27" fill="none" stroke="${RED}" stroke-width="11" transform="rotate(2 112 -176)"/>`,{x:272,y:490}).fn=(i,t)=>{i.X=272-10*Math.exp(-t*7)-20*pop(t,1.76,1)*(t>1.76?1:0);i.R=-4+1.2*Math.sin(t*2.4)};
+  // debris thrown out with the number
+  for(let k=0;k<26;k++){const a=(k*137.5)%360*Math.PI/180,v=300+(k*71)%260,z=7+(k*13)%13,c=['#FFD44D','#FF6A5C','#fff'][k%3];A(sc,`<rect x="${-z}" y="${-z*.6}" width="${2*z}" height="${z*1.2}" rx="3" fill="${c}"/>`,{x:0,y:0}).fn=(i,t)=>{const t0=t>=1.76?1.76:-.12,q=t-t0,d=v*(1-Math.exp(-q*3.2));i.X=715+(d+90)*Math.cos(a);i.Y=440+(d*.8+70)*Math.sin(a)+110*q*q;i.R=q*260+k*40;i.O=cl(1.5-q*1.15)}}
+  A(sc,`<path d="${(()=>{let d='';for(let k=0;k<28;k++){const a=k*Math.PI/14,r=k%2?205+(k*37)%26:272+(k*53)%38;d+=(k?'L':'M')+(r*1.05*Math.cos(a)).toFixed(0)+' '+(r*.92*Math.sin(a)).toFixed(0)}return d+'Z'})()}" fill="${RED}" stroke="#fff" stroke-width="12" stroke-linejoin="round" ${SH}/>`,{x:725,y:462}).fn=(i,t)=>{i.S=1+.02*Math.sin(t*11)+pop(t,.0,.08)+pop(t,1.76,.14);i.R=2*Math.sin(t*2)};
+  A(sc,`<g transform="translate(9 12)">${txt('75',345,'#5A0F0A',26)}</g>${txt('75',345,'#FFD23F',20)}`,{x:722,y:510,r:-4}).fn=(i,t)=>{i.S=1+.1*Math.exp(-t*9)*Math.cos(t*20)+pop(t,1.76,.22)+.012*Math.sin(t*9)};
+  A(sc,txt('มิลลิกรัม',92,'#fff',20),{x:722,y:640,r:-4}).fn=(i,t)=>{i.S=1+pop(t,2.14,.12)};
+  A(sc,`<g transform="translate(6 8)">${txt('?',210,'#5A0F0A',22)}</g>${txt('?',210,'#fff',20)}`,{x:918,y:300,at:2.62,an:'stamp',r:10}).fn=(i,t)=>{i.R=10+7*Math.sin((t-2.62)*9)};fade(sc)}});
 
-// ===================== 2 3.2–6.34 front says 15, back says 75 =====================
-scene({s:3.2,e:6.34,tr:'slide',cam:[[3.2,1,540,540],[6.6,1.02,540,540]],caps:[{at:3.26,out:4.24,html:`หน้าปกเขียน ${hy('15')}`,cls:'big'},{at:4.34,html:`แต่ด้านหลัง ${rd('75 มก.')}`,cls:'big'}],
- build(sc){g0(sc);const rg='<ellipse class="drw" cx="-197" cy="6" rx="228" ry="70" fill="none" stroke="'+RED+'" stroke-width="15" transform="rotate(-2)"/>';const a=A(sc,photo('store.jpg',900,562)+rg,{x:540,y:480});a.fn=(i,t)=>{const k=eIO(cl((t-4.24)/.4));i.X=540-251*k;i.Y=480-30*k;i.S=(1-.53*k)*(1+pop(t,3.84,.04));drawOn(i.inner,eOC(cl((t-3.8)/.3)))};A(sc,pill('หน้าปก 15',CRM,INK,60,340),{x:289,y:735,at:4.5,an:'pop'});
-  const b=A(sc,photo('label.jpg',410,437),{x:790,y:430,at:4.34,an:'right'});b.fn=(i,t)=>{i.S=1+pop(t,5.28,.07)};
-  ring(sc,927,546,66,33,5.3,-4,null,11);A(sc,pill('ด้านหลัง 75',CRM,INK,60,370),{x:790,y:735,at:5.3,an:'stamp'});fade(sc)}});
+// ===================== 2 3.2–6.34 front 15 / back 75: giant numbers under the real pictures =====================
+const num2=(n,c,d)=>`<g transform="translate(8 11)">${txt(n,300,d,24)}</g>${txt(n,300,c,20)}`;
+scene({s:3.2,e:6.34,tr:'slide',cam:[[3.2,1,540,540],[5.24,1,540,540],[5.4,1.02,545,540],[6.8,1.025,545,540]],shake:t=>t>5.26&&t<5.6?14*(1-(t-5.26)/.34)*Math.sin(t*95):0,caps:[{at:3.26,out:4.24,html:`หน้าปกเขียน ${hy('15')}`,cls:'big'},{at:4.34,html:`แต่ด้านหลัง ${rd('75 มก.')}`,cls:'big'}],
+ build(sc){g0(sc);const G=A(sc,`<circle r="330" fill="rgba(226,60,48,.5)" style="filter:blur(40px)"/>`,{x:790,y:520});G.fn=(i,t)=>{i.O=cl((t-4.45)/.3)};
+  const rg='<ellipse class="drw" cx="-197" cy="6" rx="228" ry="70" fill="none" stroke="'+RED+'" stroke-width="15" transform="rotate(-2)"/>';
+  A(sc,photo('store.jpg',900,562)+rg,{x:540,y:480}).fn=(i,t)=>{const k=eIO(cl((t-4.14)/.34));i.X=540-252*k;i.Y=480-172*k;i.S=(1-.553*k)*(1+pop(t,3.84,.04));drawOn(i.inner,eOC(cl((t-3.8)/.3)))};
+  A(sc,pill('หน้าปก',CRM,INK,54,250),{x:288,y:452,at:4.4,an:'pop'});A(sc,num2('15','#FFC93C','#8A4A0C'),{x:288,y:752,at:4.36,an:'pop'}).fn=(i,t)=>{const k=eOC(cl((t-5.24)/.2));i.S=1-.14*k;i.O=1-.25*k};
+  A(sc,photo('back75.jpg',402,251)+`<ellipse class="drw" cx="22" cy="-8" rx="146" ry="54" fill="none" stroke="${RED}" stroke-width="13" transform="rotate(-2 22 -8)"/>`,{x:792,y:308,at:4.42,an:'right'}).fn=(i,t)=>{i.S=1+pop(t,5.26,.06);drawOn(i.inner,eOC(cl((t-4.72)/.25)))};
+  A(sc,pill('ด้านหลัง',CRM,INK,54,270),{x:792,y:452,at:4.62,an:'pop'});A(sc,num2('75','#FF5A48','#5A0F0A'),{x:792,y:752,at:4.58,an:'stamp'}).fn=(i,t)=>{i.S=1+.1*eOC(cl((t-5.24)/.12))+pop(t,5.28,.2)};fade(sc)}});
 
 // ===================== 3 6.34–8.74 but the limit is 40? (height bar: the 75 load does not fit under 40) =====================
 scene({s:6.34,e:8.74,tr:'zoom',cam:[[6.34,1.8,842,322],[6.98,1.86,842,320],[7.42,1,640,540],[7.75,1,640,540],[8.25,1.08,618,520],[9,1.09,618,519]],caps:[{at:6.4,html:`ไม่ควรกินเกิน ${rd('40 มก.')} ?`,cls:'big'}],
