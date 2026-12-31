@@ -14,3 +14,5 @@
 - v9: founder photo moved onto the empty area of the shop page (spot marked by the user); sound = v8.
 
 - v10: no ring on the price in scene 1 (user asked to try without); its squeak removed.
+
+- v11: owner photo on screen from frame 0, label "เจ้าของแบรนด์ อิงกุ"; the 1/8 page counter is covered in scene 1; its pop-in sound removed.

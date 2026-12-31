@@ -28,8 +28,8 @@ let SP=0;const shop=(sc,t0)=>{const id='sp'+SP++,H=816,Z=H/1655,W=1080*Z;sc.el.s
 // (t0=99 = no ring: user "ลองไม่ต้องวงซิ")
 // 1 the whole page from frame 0, founder on the empty area of the page (user marked the spot; clear of the blister and the price band)
 scene({s:0,e:2.74,cam:[[0,1,540,540]],caps:[{at:-1,out:1.62,html:`คูปอง ${hy('30 นาที')} มาแล้ว!`,cls:'big'},{at:1.7,html:`แอสตา ${rd('IN*U')}`,cls:'big'}],
- build(sc){redGlow(sc);shop(sc,99);
-  A(sc,`<g transform="scale(.9)"><g ${SH}><circle r="112" fill="#fff"/></g><clipPath id="fc"><circle r="104"/></clipPath><image href="ing_face.jpg" x="-104" y="-104" width="208" height="208" clip-path="url(#fc)"/><g transform="translate(0 122)">${ptag('ผู้ก่อตั้ง อิงกุ',CR,'#fff',224,33)}</g></g>`,{x:640,y:411}).fn=(i,t)=>{const k=SS(t,1.1,1.55);i.O=k;i.Y=411+14*(1-k)};fade(sc)}});
+ build(sc){redGlow(sc);shop(sc,99);A(sc,`<rect x="-26" y="-20" width="52" height="40" rx="8" fill="#dfdfdf"/>`,{x:766,y:510});
+  A(sc,`<g transform="scale(.9)"><g ${SH}><circle r="112" fill="#fff"/></g><clipPath id="fc"><circle r="104"/></clipPath><image href="ing_face.jpg" x="-104" y="-104" width="208" height="208" clip-path="url(#fc)"/><g transform="translate(0 122)">${ptag('เจ้าของแบรนด์ อิงกุ',CR,'#fff',284,30)}</g></g>`,{x:648,y:411});fade(sc)}});
 
 // 2 the real label, whole and STILL (user: "ภาพ2ไม่ต้องซูม"); ring round the WHOLE vitamin E band (both languages + 50 mg)
 scene({s:2.74,e:5.5,tr:'slide',cam:[[0,1,540,540]],caps:[{at:2.8,out:4.42,html:`ราคานี้ได้ ${hy('วิตามินอี')}`,cls:'big'},{at:4.5,html:`ที่เป็น${hy('ตัวคุณภาพ')}`,cls:'big'}],
