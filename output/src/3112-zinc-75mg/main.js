@@ -99,7 +99,7 @@ scene({s:22.36,e:26.62,tr:'slide',cam:[[22.36,1,540,540],[27,1,540,540]],caps:[{
   // with protein: grabbed, then carried through
   [[25.12,0],[25.5,1],[25.88,2]].forEach(([t0,n])=>{const xs=[400,190,330][n],ys=[480,330,680][n];
    [-1,1].forEach(sd=>{A(sc,hug(47,sd),{x:xs,y:ys,at:24.3,an:'fade'}).fn=(i,t)=>{mv(i,t);i.X+=sd*110*(1-eOB(cl((t-24.45-n*.08)/.35)))}});A(sc,nug(47),{x:xs,y:ys,at:24.02,an:'pop'}).fn=mv;
-   function mv(i,t){const k=eIO(cl((t-t0)/.7));i.X=xs+([890,800,900][n]-xs)*k;i.Y=ys+([385,540,690][n]-ys)*k*k+(480-ys)*Math.sin(Math.PI*k)*.9;i.S=1+pop(t,24.8+n*.08,.1)}});
+   function mv(i,t){const k=eIO(cl((t-t0)/.7));i.X=xs+([890,890,790][n]-xs)*k;i.Y=ys+([385,690,540][n]-ys)*k*k+(480-ys)*Math.sin(Math.PI*k)*.9;i.S=1+pop(t,24.8+n*.08,.1)}});
   A(sc,chk(50),{x:1012,y:225,at:26.2,an:'stamp'});fade(sc)}});
 
 // ===================== 10 26.62–31.02 so that is why 75 mg: 75 × 20 % = 15 =====================
