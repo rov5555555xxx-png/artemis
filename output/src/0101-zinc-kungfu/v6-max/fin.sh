@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 def f(i):
     s=np.zeros((2160,2160,3),np.float32)
     for j in range(16):s+=np.asarray(Image.open(f'f/{i}_{j//4}.jpg' if j%4==0 else f'w/{i}_{j}.jpg').convert('RGB'))
-    Image.fromarray((s/16+.5).astype(np.uint8)).save(f'a/{i}.jpg',quality=96,subsampling=0)
+    Image.fromarray((s/16+.5).astype(np.uint8)).save(f'a/{i}.jpg',quality=96,subsampling=2)
 if __name__=='__main__':
     L=list(map(int,open('wf.txt').read().split()))
     with ProcessPoolExecutor(4) as e:list(e.map(f,L))
