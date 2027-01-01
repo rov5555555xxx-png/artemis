@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:600;src:url(kanit-latin-600-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(kanit-latin-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(kanit-latin-900-normal.woff2)}
+@font-face{font-family:K;font-weight:600;src:url(kanit-thai-600-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:800;src:url(kanit-thai-800-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:K;font-weight:900;src:url(kanit-thai-900-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden;background:#0E0F12}
+body{font-family:K,sans-serif;color:#23283B}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#0E0F12}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0;will-change:transform}
+.cam>svg{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:visible}
+.cap{position:absolute;left:50%;top:836px;transform-origin:50% 50%;white-space:nowrap;font-weight:900;font-size:78px;line-height:1.2;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.6),0 14px 30px rgba(0,0,0,.55);opacity:0}
+.cap .g{display:inline-block;opacity:0}
+.cap .hy{color:#F3D9A4;text-shadow:0 6px 0 #7A5B2E,0 14px 30px rgba(0,0,0,.6);background:linear-gradient(transparent 80%,rgba(217,185,138,.7) 80% 94%,transparent 94%) no-repeat 0 0/0% 100%;padding:0 4px}
+.cap .rd{color:#FF6B6E;text-shadow:0 6px 0 #6E1416,0 14px 30px rgba(0,0,0,.6)}
+.cap .tl{color:#5EE0C8;text-shadow:0 6px 0 #0E5A50,0 14px 30px rgba(0,0,0,.6)}
+.cap.big{font-size:92px}
+.tape{position:absolute;width:120px;height:38px;background:rgba(246,184,60,.75);top:-22px;left:50%;margin-left:-60px;transform:rotate(-4deg)}
+#safe{display:none;position:absolute;left:130px;top:130px;width:820px;height:820px;border:3px dashed #f0f;z-index:99}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#FFE9B8,rgba(255,220,150,0) 75%);opacity:0;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="stage">
