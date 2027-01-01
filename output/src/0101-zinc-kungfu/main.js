@@ -98,6 +98,26 @@ Object.assign(OPN,{
   +HX(400,y+4,.88,P,{t,m:'yell',shirt:YS,front:J=>onHead(P,gog)(J)+`<path d="M${J.ch[0]-34} ${J.ch[1]-14}L${J.ch[0]} ${J.ch[1]+50}L${J.ch[0]+34} ${J.ch[1]-14}" stroke="#E5483A" stroke-width="13" fill="none"/><circle cx="${J.ch[0]}" cy="${J.ch[1]+66}" r="25" fill="#FFD04A" ${K6}/>`})+T3(190,690,1,duck)+T3(610,692,.9,buckS)
   +T3(400,190,1,`<g ${SH}><path d="M-330 -52H330L300 0L330 52H-330L-300 0Z" fill="#E02A30" ${K6}/></g>${Tx(0,22,62,'#fff','แชมป์เล่นน้ำ 3 ปีซ้อน')}`)}
 });
+// openings 15..18: one man, the state he is in after playing water all day; no words in the picture, no liquid on him but sweat
+Object.assign(POSE,{lean:{L:-13,H:12,la:[-34,-18],ra:[24,10],ll:[-20,14],rl:[22,-14],dy:0},old:{L:36,H:-14,la:[-62,58],ra:[22,46],ll:[-16,16],rl:[26,-10],dy:0},flat:{L:0,H:0,la:[-9,-4],ra:[24,40],ll:[-7,-3],rl:[8,5],dy:0},wrap:{L:0,H:9,la:[-26,52],ra:[26,-52],ll:[-82,64],rl:[82,-64],dy:0}});
+const sweat=(x,y,t,n=3)=>Array.from({length:n},(_,i)=>{const q=(t*1.3+i/n)%1,sd=i%2?1:-1;return `<g transform="translate(${x+sd*(74+q*34)} ${y-20+i*16+q*46})" opacity="${cl((1-q)*3)}"><path d="M0 -15Q12 2 0 10Q-12 2 0 -15Z" fill="#9FDCFF" stroke="${INK}" stroke-width="4"/></g>`}).join('');
+const buckE=`<g ${SH}><path d="M-74 -62H74L54 78H-54Z" fill="#4A7BE0" ${K6}/><path d="M-66 -24H66" stroke="#8FB2F5" stroke-width="10"/><ellipse cy="-62" rx="74" ry="20" fill="#20345F" ${K6}/></g>`;
+const steam=(x,y,w,t,n=6)=>Array.from({length:n},(_,i)=>{const q=(t*.55+i*.37)%1;return `<circle cx="${x+((i*83)%w)-w/2+Math.sin(t*3+i)*14}" cy="${y-q*300}" r="${26+q*44}" fill="#DCE3EC" opacity="${.42*Math.sin(Math.PI*q)}"/>`}).join('');
+const headOf=(P,x,y,s)=>{const J=joints(P);return [x+J.hd[0]*s,y+(J.hd[1]+J.oy)*s]};
+Object.assign(OPN,{
+15:t=>{const k=Math.sin(t*46)*3,P=mixP(POSE.lean,{...POSE.lean,ll:[-30,26],rl:[32,-26]},.5+.5*Math.sin(t*40)),x=430,hd=headOf(P,x,FL,1.12),p=hW(x,FL,1.12,P,'hr');
+  return `<g ${SH}><rect x="215" y="205" width="400" height="${FL-205}" rx="10" fill="#6B3F22" ${K6}/><rect x="245" y="235" width="340" height="${FL-235}" fill="#F7D58A" ${K6}/></g><path d="M215 235L96 285V${FL+10}L215 ${FL}Z" fill="#A8683A" ${K6}/><path d="M192 330L122 355V540L192 530ZM192 590L122 602V770L192 768Z" fill="#8F5630" ${K6}/><circle cx="116" cy="566" r="13" fill="${GD}" ${K6}/>`
+  +HX(x+k*.4,FL,1.12,P,{t,m:'tired',shirt:YS,front:onHead(P,gog)})+sweat(hd[0],hd[1],t,4)+T3(690,FL-38,.95,duck)},
+16:t=>{const br=1+.02*Math.sin(t*7),q=.5+.5*Math.sin(t*3),gy=330-t*50,G=mixP(POSE.cheer,POSE.palmUp,.5);return T3(640,FL-44,.95,buckE,104)
+  +T3(105,FL-50,1,`<g transform="rotate(90) scale(${br} 1)">${hero(POSE.flat,{t:0,m:'tired',shirt:YS,front:onHead(POSE.flat,gog)})}</g>`)
+  +T3(300,FL-112+Math.sin(t*7)*3,.9,duck)
+  +`<g opacity=".72" transform="translate(${420+Math.sin(t*5)*10} ${gy+230}) scale(.72)">${hero({...POSE.hit,L:0,H:0,ll:[-6,-3],rl:[6,3]},{t,m:'calm',shirt:'#EAF6FF',front:onHead({L:0,H:0},gog)})}</g><ellipse cx="${420+Math.sin(t*5)*10}" cy="${gy-118}" rx="58" ry="14" fill="none" stroke="#FFD04A" stroke-width="11"/>`},
+17:t=>{const w=.5+.5*Math.sin(t*9),P=mixP(POSE.old,{...POSE.old,ll:[-24,8],rl:[14,-4],L:39},w),x=330+t*26,hd=headOf(P,x,FL,1.14),p=hW(x,FL,1.14,P,'hr'),sh=Math.sin(t*44)*3;
+  return HX(x,FL,1.14,P,{t,m:'tired',shirt:YS,front:onHead(P,gog)})+`<path d="M${p[0]-22} ${p[1]-10}Q${p[0]+4} ${p[1]-42} ${p[0]+26} ${p[1]-10}L${p[0]+34+sh} ${FL+2}" stroke="${INK}" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${p[0]-22} ${p[1]-10}Q${p[0]+4} ${p[1]-42} ${p[0]+26} ${p[1]-10}L${p[0]+34+sh} ${FL+2}" stroke="#A8683A" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+sweat(hd[0],hd[1],t,4)
+  +T3(140,FL-76,.95,buckE,-4)+T3(140,FL-165,.9,duck)},
+18:t=>{const x=400,y=FL-4,sh=Math.sin(t*50)*2.5,P=POSE.wrap,s=1.3,hd=headOf(P,x,y,s);return [[120,FL-76,0],[690,FL-70,0],[130,FL-196,4],[250,FL-62,98],[655,FL-196,-5],[120,FL-318,-3]].map(([a,b,r])=>T3(a,b,.86,buckE,r)).join('')
+  +`<g transform="translate(${sh} 0)">`+HX(x,y,s,P,{t:0,m:'tired',shirt:YS,front:onHead(P,gog)})+`<path d="M${x-62} ${hd[1]+92}Q${x-190} ${hd[1]+130} ${x-206} ${FL-6}Q${x} ${FL+34} ${x+206} ${FL-6}Q${x+190} ${hd[1]+130} ${x+62} ${hd[1]+92}Q${x} ${hd[1]+142} ${x-62} ${hd[1]+92}Z" fill="#E5483A" ${K6}/><path d="M${x-20} ${hd[1]+124}Q${x-34} ${hd[1]+230} ${x-10} ${FL+6}M${x-120} ${hd[1]+170}Q${x-140} ${FL-90} ${x-130} ${FL-4}M${x+120} ${hd[1]+170}Q${x+140} ${FL-90} ${x+130} ${FL-4}" stroke="#B9302A" stroke-width="8" fill="none" stroke-linecap="round"/></g>`+sweat(hd[0],hd[1]-10,t,3)+T3(x+150,FL-22,.9,duck)}
+});
 // 1 opening: OPN[n], then the master exactly as in v1
 scene({s:0,e:2.28,cam:[[0,1,540,540]],caps:[{at:-1,out:1.04,html:`โปรฯ คน${hy('ชอบเล่นน้ำ')}`,cls:'big'},{at:1.1,html:`ชอบ${hy('ปล่อยน้ำ!')}`,cls:'big'}],
  build(sc){dojo(sc);DYN(sc,t=>{const K=[[0,'throwB'],[.42,'throwA'],[.68,'throwB'],[1.06,'charge',.14],[1.2,'palm',.16]],P=poseAt(K,t),kf=t>1.06,x=300,s=1.3;let h='';
