@@ -1,4 +1,7 @@
 # INGU (IN U) AstaDaily, 30-minute coupon clip, 1:1, 29.2 s
+
+**Do not use this clip as a model for new clips (user, 01/01/27).** Start from the earlier approved clips instead.
+
 - `des.jpg`: https://wordpress.org/photos/photo/3706b0dc2b/ (CC0). Arid plateau, exact place not stated.
 - `geo.js`: South America outline from the `world-atlas` package (Natural Earth, public domain).
 - Pack pictures: straightened from photos the user sent (some look like customer review photos).
