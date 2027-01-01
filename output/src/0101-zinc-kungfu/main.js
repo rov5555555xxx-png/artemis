@@ -11,9 +11,9 @@ function dojo(sc,o={}){const mx=o.mx||540,my=o.my||440,r=o.r||330;
 const big2={cls:'big'};
 const vatN={n:0};
 // water jar (ong) with a level window; lv 0..1
-function vat(lv,t){const id='vt'+vatN.n++%40,y=150-250*lv;let w='';for(let i=0;i<=12;i++)w+=`L${-160+i*27} ${y+Math.sin(i*1.1+t*6)*6}`;
+function vat(lv,t){const id='vt'+vatN.n++,y=150-250*lv;let w='';for(let i=0;i<=12;i++)w+=`L${-160+i*27} ${y+Math.sin(i*1.1+t*6)*6}`;
  return `<g ${SH}><path d="M-112 -170H112L124 -140Q206 -60 190 50Q176 150 112 180H-112Q-176 150 -190 50Q-206 -60 -124 -140Z" fill="#8C4A26" ${K6}/><rect x="-130" y="-196" width="260" height="42" rx="18" fill="#A85C30" ${K6}/></g><clipPath id="${id}"><path d="M-92 -118H92Q150 -50 140 46Q130 126 84 146H-84Q-130 126 -140 46Q-150 -50 -92 -118Z"/></clipPath><path d="M-92 -118H92Q150 -50 140 46Q130 126 84 146H-84Q-130 126 -140 46Q-150 -50 -92 -118Z" fill="#2A1710" stroke="${GD}" stroke-width="8"/><g clip-path="url(#${id})">${lv>0?`<path d="M-160 200${w}L170 200Z" fill="${WAT}"/><path d="M-160 200${w}L170 200Z" fill="none" stroke="${WSH}" stroke-width="8"/>`:''}</g><path d="M-96 -84Q-120 -30 -112 30" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".35"/>`}
-const znB=r=>{const id='zg'+BG0++%60;return `<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#C4CDD9"/><stop offset="1" stop-color="#7C8797"/></radialGradient><circle r="${r}" fill="url(#${id})" stroke="${INK}" stroke-width="${r*.12}"/><text y="${r*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r}" fill="${INK}">Zn</text>`};let BG0=0;
+const znB=r=>{const id='zg'+BG0++;return `<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#C4CDD9"/><stop offset="1" stop-color="#7C8797"/></radialGradient><circle r="${r}" fill="url(#${id})" stroke="${INK}" stroke-width="${r*.12}"/><text y="${r*.36}" text-anchor="middle" font-family="K" font-weight="900" font-size="${r}" fill="${INK}">Zn</text>`};let BG0=0;
 const bowl=`<path d="M-44 -16H44Q40 30 0 30Q-40 30 -44 -16Z" fill="#C9D2DE" ${K6}/><ellipse cy="-16" rx="44" ry="12" fill="#8D99A9" ${K6}/>`;
 // hero in world: x, floor y, scale, flip
 const HX=(x,y,s,P,o)=>`<g transform="translate(${x} ${y}) scale(${o&&o.flip?-s:s} ${s})">${hero(P,o)}</g>`;
@@ -26,14 +26,27 @@ const puff=(x,y,r,o)=>`<g transform="translate(${x} ${y})" opacity="${o}"><path 
 const flashR=(x,y,k,c='#FFE9B8')=>k<=0||k>=1?'':`<circle cx="${x}" cy="${y}" r="${60+k*420}" fill="none" stroke="${c}" stroke-width="${26*(1-k)}" opacity="${1-k}"/>`;
 const lvPill=(t,c,w)=>pill(t,c,'#fff',46,w);
 
-// 1 opening: man throws a bowl of water; on "ปล่อยน้ำ" he turns into the master
-scene({s:0,e:2.28,cam:[[0,1,540,540]],caps:[{at:-1,out:1.04,html:`โปรฯ คน${hy('ชอบเล่นน้ำ')}`,cls:'big'},{at:1.1,html:`ชอบ${hy('ปล่อยน้ำ!')}`,cls:'big'}],
- build(sc){dojo(sc);DYN(sc,t=>{const K=[[0,'throwB'],[.42,'throwA'],[.68,'throwB'],[1.06,'charge',.14],[1.2,'palm',.16]],P=poseAt(K,t),kf=t>1.06,x=300,s=1.3;let h='';
-  if(!kf){const p=hW(x,FL,s,P,'hr');const t0=t<.55?-.3:.8,k=cl((t-t0)/.16);if(t<.42||t>.8)h+=arcW([p[0]+40,p[1]-10],[850,430],130,24,74,k,t)+sprayS(t,t0+.1,850,420,16,420,-60,170,900,.9);
-   h+=HX(x,FL,s,P,{t,m:'yell',shirt:'#F3A93B'})+T3(p[0]+26,p[1],1,bowl,t<.42||t>.68?70:-10)}
-  else{const p=hW(x,FL,s,P,'hr'),k=cl((t-1.28)/.22);if(t>1.28)h+=jet([p[0]+20,p[1]],[880,470],26,90,k,t,14);h+=HX(x,FL,s,P,{kf:1,t,m:'yell',hands:'palm'});if(t>1.45)h+=sprayS(t,1.45,960,470,18,520,180,150,900,.9);if(t>1.28)h+=T3(p[0]+34,p[1],.62+.05*Math.sin(t*30),splash(70,t))+flashR(x,520,(t-1.02)/.4)}
+// 1 opening (v2): a real water fight, so "เล่นน้ำ" reads at once; on "ปล่อยน้ำ" he turns into the master. OPEN picks the variant
+const OPEN=window.OPENV||'gun';
+Object.assign(POSE,{aim:{L:6,H:2,la:[62,88],ra:[84,90],ll:[-26,-20],rl:[30,-4],dy:0},tip:{L:12,H:4,la:[96,92],ra:[112,98],ll:[-30,-30],rl:[36,-6],dy:0},
+ hit:{L:-14,H:-10,la:[-118,-150],ra:[112,150],ll:[-22,-4],rl:[26,8],dy:0},hitB:{L:-24,H:-14,la:[-128,-160],ra:[104,140],ll:[-34,-6],rl:[38,10],dy:0},sit:{L:0,H:0,la:[-112,-150],ra:[112,150],ll:[-82,64],rl:[82,-64],dy:0}});
+const gunS=`<g ${SH}><path d="M-34 -2H-2L-10 48H-38Z" fill="#F6961E" ${K6}/><path d="M-62 -34H96Q106 -34 106 -24V-8Q106 2 96 2H-50Q-66 2 -66 -14Z" fill="#35C46A" ${K6}/><rect x="104" y="-27" width="30" height="20" rx="6" fill="#F6961E" ${K6}/><rect x="-44" y="-84" width="96" height="50" rx="20" fill="#DDF3FF" ${K6}/><path d="M-38 -60H46V-54Q46 -38 30 -38H-24Q-38 -38 -38 -54Z" fill="${WAT}"/><path d="M28 2V26H58V2" fill="#F6961E" ${K6}/><path d="M-40 -20H60" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></g>`;
+const buckS=`<g ${SH}><path d="M-74 -62H74L54 78H-54Z" fill="#4A7BE0" ${K6}/><path d="M-66 -24H66" stroke="#8FB2F5" stroke-width="10"/><ellipse cy="-62" rx="74" ry="20" fill="${WAT}" ${K6}/></g>`;
+const hitS=(x,y,r,t)=>T3(x,y,1,splash(r,t))+[0,1,2,3,4,5,6,7].map(i=>{const q=(t*2.6+i*.37)%1,a=(-150+i*43)*Math.PI/180;return `<g opacity="${cl((1-q)*3)}">${T3(x+Math.cos(a)*(r*.7+q*120),y+Math.sin(a)*(r*.7+q*100)+q*q*90,1,wdrop(10+i%3*4),a*57.3+90)}</g>`}).join('');
+const pud=(x,w,y=FL)=>`<path d="M${x-w} ${y+10}Q${x-w*.5} ${y-16} ${x} ${y-6}Q${x+w*.6} ${y-18} ${x+w} ${y+10}Q${x+w*.3} ${y+34} ${x-w} ${y+10}Z" fill="${WAT}" ${K6}/>`;
+const wave=(x,y,w,h,t)=>`<path d="M${x} ${y}Q${x+w*.2} ${y-h*1.1} ${x+w*.62} ${y-h}Q${x+w*.95} ${y-h*.92} ${x+w} ${y-h*.35}Q${x+w*1.04} ${y-h*.1} ${x+w*.9} ${y-h*.16+8*Math.sin(t*12)}Q${x+w*.97} ${y+h*.2} ${x+w*.83} ${y+h*.12}Q${x+w*.84} ${y+h*.45+8*Math.cos(t*11)} ${x+w*.7} ${y+h*.2}Q${x+w*.5} ${y-h*.2} ${x} ${y+h*.34}Z" fill="${WAT}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M${x+w*.16} ${y-h*.3}Q${x+w*.4} ${y-h*.86} ${x+w*.74} ${y-h*.66}M${x+w*.2} ${y-h*.04}Q${x+w*.42} ${y-h*.5} ${x+w*.76} ${y-h*.34}" stroke="${WSH}" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="90 30" stroke-dashoffset="${-t*420}"/>`;
+scene({s:0,e:2.28,cam:[[0,1,540,540]],caps:[{at:-1,out:1.04,html:`โปรฯ คน${hy('ชอบเล่นน้ำ')}`,cls:'big'},{at:1.12,html:`ชอบ${hy('ปล่อยน้ำ!')}`,cls:'big'}],
+ build(sc){dojo(sc);DYN(sc,t=>{const s=1.16,x=235,fx=845,kf=t>1.06,sh=Math.sin(t*38)*3;let h='';
+  const K=kf?[[1,'aim'],[1.06,'charge',.14],[1.22,'palm',.14]]:[[0,OPEN==='bucket'?'tip':'aim']],P=poseAt(K,t),p=hW(x,FL,s,P,'hr');
+  if(OPEN==='pool'&&!kf){const px=400,bob=Math.sin(t*9)*6;h+=`<ellipse cx="${px}" cy="${FL-96}" rx="290" ry="58" fill="${WAT}" ${K6}/>`+cres(px,FL-170,275,-172,-100,30,1,t)+cres(px,FL-170,275,-8,-80,30,1,t)+HX(px,FL-34+bob,1.12,POSE.sit,{t,m:'yell',shirt:'#F3A93B'})
+    +`<g ${SH}><path d="M${px-300} ${FL-104}Q${px} ${FL-10} ${px+300} ${FL-104}L${px+280} ${FL-14}Q${px} ${FL+48} ${px-280} ${FL-14}Z" fill="#2BB3A3" ${K6}/><path d="M${px-298} ${FL-74}Q${px} ${FL+18} ${px+298} ${FL-74}" stroke="#FFD04A" stroke-width="20" fill="none"/></g>`+T3(px+205,FL-120+bob,1,`<path d="M-44 10Q-46 44 0 44Q48 44 50 2Q30 14 16 6Q24 -14 12 -28Q-4 -44 -24 -32Q-38 -20 -32 -2Q-44 0 -44 10Z" fill="#FFD04A" ${K6}/><path d="M-32 -16L-56 -10L-32 -4Z" fill="#F6961E" ${K6}/><circle cx="-14" cy="-18" r="5" fill="${INK}"/>`);return h}
+  const pool=OPEN==='pool',FP=kf&&t>1.4?'hitB':'hit';
+  if(!pool)h+=pud(fx-10,190)+HX(fx+sh,FL,s,poseAt([[0,'hit'],[1.4,'hitB',.2]],t),{t,m:'yell',shirt:'#2BB3A3',flip:1});
+  if(!kf){if(OPEN==='gun'){h+=ribbon(u=>[p[0]+150+(fx-60-p[0]-150)*u,p[1]-18-60*u*(1-u)+Math.sin(u*9-t*16)*5],u=>11+15*u,1,t)+hitS(fx-50,p[1]-14,74,t);h+=HX(x,FL,s,P,{t,m:'happy',shirt:'#F3A93B'})+T3(p[0]+18+Math.sin(t*50)*2,p[1]-2,1,gunS)}
+   else{h+=HX(x,FL,s,P,{t,m:'yell',shirt:'#F3A93B'})+wave(p[0]+66,p[1]-20,400,190,t)+T3(p[0]+24,p[1]-20,1,buckS,72)}}
+  else{const k=cl((t-1.38)/.16);if(t>1.36)h+=(pool?strm:(f,w,k,t)=>ribbon(f,u=>w(u)*(k<1?1-Math.pow(Math.min(1,u/Math.max(.05,k)),2.2):1)+1,Math.max(.05,k),t))(u=>[p[0]+20+((pool?880:fx-60)-p[0]-20)*u,p[1]-24*u+Math.sin(u*9-t*13)*12*u],u=>26+46*u,k,t);if(!pool&&t>1.52)h+=hitS(fx-62,p[1]-14,98,t);h+=HX(x,FL,s,P,{kf:1,t,m:'yell',hands:'palm'});if(t>1.36)h+=T3(p[0]+34,p[1],.6+.05*Math.sin(t*30),splash(70,t));h+=flashR(x,520,(t-1.02)/.4)}
   return h});
-  A(sc,jarI(150),{x:850,y:FL-132,s:1});fade(sc)}});
+  A(sc,jarI(138),{x:OPEN==='pool'?850:545,y:FL-121});fade(sc)}});
 
 // 2 only wind
 scene({s:2.28,e:3.84,tr:'zoom',cam:[[0,1,540,540]],caps:[{at:2.34,out:3.02,html:`เล่นทุกวันจน…`,cls:'big'},{at:3.08,html:`${rd('ออกแต่ลม!')}`,cls:'big'}],

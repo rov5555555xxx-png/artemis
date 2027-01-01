@@ -109,6 +109,9 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 
 ## Gotchas
 
+- SVG redrawn every frame: give clipPath/gradient ids an ever-growing counter, never `n%40`. A repeated id that also sits in a hidden scene switches the clip off for one frame (white bar flash, user caught it 01/01/27). Before every render run `output/src/0101-zinc-kungfu/ids.js` (checks all frames; must say 0 bad frames).
+- Opening must be understood in one glance: two people and a known prop (water gun + friend getting wet) beat one person throwing something abstract. The kung fu water clip (`output/src/0101-zinc-kungfu/`, jointed hero in rig.js) is one the user loved.
+
 - Emoji don't render; draw SVG icons.
 - `.kt` uses `-webkit-text-stroke` + `paint-order:stroke fill` for thick outlines.
 - When templating `heroSvg` text, don't blanket-replace `>Mg</text>` (jar labels use it too).
