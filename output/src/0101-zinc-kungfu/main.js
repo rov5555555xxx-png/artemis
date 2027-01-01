@@ -19,7 +19,7 @@ const bowl=`<path d="M-44 -16H44Q40 30 0 30Q-40 30 -44 -16Z" fill="#C9D2DE" ${K6
 const HX=(x,y,s,P,o)=>`<g transform="translate(${x} ${y}) scale(${o&&o.flip?-s:s} ${s})">${hero(P,o)}</g>`;
 const hW=(x,y,s,P,w,flip)=>{const h=handAt(P,w);return [x+(flip?-1:1)*h[0]*s,y+h[1]*s]};
 // straight-ish jet from p to q with a wave
-const strm=(f,w,k,t)=>{k=Math.max(.05,k);const e=f(k),e0=f(k-.04),g=Math.atan2(e[1]-e0[1],e[0]-e0[0])*57.3;return ribbon(f,w,k,t)+`<g transform="translate(${e}) rotate(${g})">${foam(0,0,w(k)*1.25,t)}</g>`};
+const strm=(f,w,k,t)=>{k=Math.max(.05,k);const e=f(k),e0=f(k-.04),g=Math.atan2(e[1]-e0[1],e[0]-e0[0])*57.3;const z=cl((k-.8)/.2);return ribbon(f,u=>w(u)*(1-(1-z)*Math.pow(Math.min(1,u/k),2.2))+1,k,t)+(z>0?`<g transform="translate(${e}) rotate(${g}) scale(${z})">${foam(0,0,w(k)*1.25,t)}</g>`:'')};
 const jet=(p,q,w0,w1,k,t,amp=22)=>strm(u=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u+(Math.abs(q[0]-p[0])>Math.abs(q[1]-p[1])?Math.sin(u*9-t*13)*amp*u:0)],u=>w0+(w1-w0)*u*.75,k,t);
 const arcW=(p,q,h,w0,w1,k,t)=>strm(u=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u-h*4*u*(1-u)],u=>w0+(w1-w0)*u*.6,k,t);
 const puff=(x,y,r,o)=>`<g transform="translate(${x} ${y})" opacity="${o}"><path d="M${-r} ${r*.3}Q${-r*1.2} ${-r*.5} ${-r*.3} ${-r*.5}Q0 ${-r*1.1} ${r*.5} ${-r*.5}Q${r*1.3} ${-r*.3} ${r} ${r*.35}Q${r*.4} ${r*.75} 0 ${r*.45}Q${-r*.6} ${r*.8} ${-r} ${r*.3}Z" fill="#8E97A6" stroke="${INK}" stroke-width="6"/></g>`;
@@ -28,8 +28,8 @@ const lvPill=(t,c,w)=>pill(t,c,'#fff',46,w);
 
 // 1 opening: man throws a bowl of water; on "ปล่อยน้ำ" he turns into the master
 scene({s:0,e:2.28,cam:[[0,1,540,540]],caps:[{at:-1,out:1.04,html:`โปรฯ คน${hy('ชอบเล่นน้ำ')}`,cls:'big'},{at:1.1,html:`ชอบ${hy('ปล่อยน้ำ!')}`,cls:'big'}],
- build(sc){dojo(sc);DYN(sc,t=>{const K=[[0,'throwB'],[.42,'throwA'],[.68,'throwB'],[1.0,'charge',.16],[1.2,'palm',.16]],P=poseAt(K,t),kf=t>1.06,x=300,s=1.3;let h='';
-  if(!kf){const p=hW(x,FL,s,P,'hr');const t0=t<.55?-.3:.68,k=cl((t-t0)/.3);if(t<.42||t>.68)h+=arcW([p[0]+40,p[1]-10],[850,430],130,24,74,k,t)+sprayS(t,t0+.1,850,420,16,420,-60,170,900,.9);
+ build(sc){dojo(sc);DYN(sc,t=>{const K=[[0,'throwB'],[.42,'throwA'],[.68,'throwB'],[1.06,'charge',.14],[1.2,'palm',.16]],P=poseAt(K,t),kf=t>1.06,x=300,s=1.3;let h='';
+  if(!kf){const p=hW(x,FL,s,P,'hr');const t0=t<.55?-.3:.8,k=cl((t-t0)/.16);if(t<.42||t>.8)h+=arcW([p[0]+40,p[1]-10],[850,430],130,24,74,k,t)+sprayS(t,t0+.1,850,420,16,420,-60,170,900,.9);
    h+=HX(x,FL,s,P,{t,m:'yell',shirt:'#F3A93B'})+T3(p[0]+26,p[1],1,bowl,t<.42||t>.68?70:-10)}
   else{const p=hW(x,FL,s,P,'hr'),k=cl((t-1.28)/.22);if(t>1.28)h+=jet([p[0]+20,p[1]],[880,470],26,90,k,t,14);h+=HX(x,FL,s,P,{kf:1,t,m:'yell',hands:'palm'});if(t>1.45)h+=sprayS(t,1.45,960,470,18,520,180,150,900,.9);if(t>1.28)h+=T3(p[0]+34,p[1],.62+.05*Math.sin(t*30),splash(70,t))+flashR(x,520,(t-1.02)/.4)}
   return h});
@@ -76,8 +76,8 @@ scene({s:9.96,e:11.2,tr:'slide',cam:[[0,1,540,540]],caps:[{at:10.0,html:`แต�
 
 // 8 splash, splash, wet all over, jar running low
 scene({s:11.2,e:13.0,tr:'zoom',cam:[[0,1,540,540]],caps:[{at:11.24,out:12.1,html:`${hy('สาดเอา! สาดเอา!')}`,cls:'big'},{at:12.16,html:`จน${hy('เปียกแฉะ')}`,cls:'big'}],
- build(sc){dojo(sc);DYN(sc,t=>{const K=[[11.1,'throwA'],[11.3,'throwB',.14],[11.58,'throwA',.16],[11.78,'throwB',.14],[12.2,'look',.25]],P=poseAt(K,t),x=390,s=1.32,p=hW(x,FL,s,P,'hr');let h='';
-  for(const t0 of[11.34,11.82]){const d=t-t0;if(d>0&&d<.42)h+=`<g opacity="${cl((.42-d)*8)}">${arcW([p[0]+40,p[1]],[860,420],120,26,84,cl(d/.18),t)}</g>`;h+=sprayS(t,t0+.12,880,400,16,480,-90,260,1000,.9)}
+ build(sc){dojo(sc);DYN(sc,t=>{const K=[[11.1,'throwA'],[11.3,'throwB',.14],[11.67,'throwA',.12],[11.8,'throwB',.12],[12.2,'look',.25]],P=poseAt(K,t),x=390,s=1.32,p=hW(x,FL,s,P,'hr');let h='';
+  for(const t0 of[11.44,11.91]){const d=t-t0;if(d>0&&d<.23)h+=`<g opacity="${cl((.23-d)*12)}">${arcW([p[0]+40,p[1]],[860,420],120,26,84,cl(d/.13),t)}</g>`;h+=sprayS(t,t0+.12,880,400,16,480,-90,260,1000,.9)}
   h+=HX(x,FL,s,P,{t,m:t>12.2?'shock':'yell',shirt:'#F3A93B'});if(t<12.2)h+=T3(p[0]+26,p[1],1,bowl,70);
   if(t>12.2){const o=cl((t-12.2)*5);h+=`<g opacity="${o}"><path d="M${x-210} ${FL+8}Q${x-120} ${FL-22} ${x} ${FL-8}Q${x+150} ${FL-26} ${x+240} ${FL+8}Q${x+80} ${FL+40} ${x-210} ${FL+8}Z" fill="${WAT}" ${K6}/>`;for(let i=0;i<8;i++){const q=((t*1.5+i*.37)%1),X=x+[-120,-84,110,86,-60,64,-150,140][i],Y=[330,520,350,540,250,260,600,610][i];h+=T3(X,Y+q*q*190,1-q*.3,wdrop(13))}h+='</g>';
    h+=T3(800,500,eOB(cl((t-12.25)/.3)),`<g ${SH}><path d="M-92 -66H92L70 96H-70Z" fill="#4A7BE0" ${K6}/></g><ellipse cy="-66" rx="92" ry="22" fill="#26437F" ${K6}/><path d="M-92 -66Q0 -210 92 -66" fill="none" stroke="#C9D2DE" stroke-width="9"/>`,12)}
@@ -128,7 +128,7 @@ scene({s:23.4,e:26.6,tr:'slide',cam:[[0,1,540,540]],caps:[{at:23.46,out:24.95,ht
 // 15 friends water fight
 scene({s:26.6,e:27.84,tr:'zoom',cam:[[0,1,540,540]],caps:[{at:26.66,html:`ที่ผู้ชาย${hy('ชอบเล่นกัน')}`}],
  build(sc){dojo(sc);DYN(sc,t=>{const A1=poseAt([[26.5,'throwA'],[26.75,'throwB',.16],[27.2,'throwA',.16],[27.45,'throwB',.16]],t),B1=poseAt([[26.5,'throwB'],[26.95,'throwA',.16],[27.2,'throwB',.16]],t),s=1.15;const a=hW(250,FL,s,A1,'hr'),b=hW(830,FL,s,B1,'hr',1);let h='';
-  const d=(t0,p,q)=>{const k=t-t0;return k>0&&k<.5?`<g opacity="${cl((.5-k)*8)}">${arcW(p,q,190,20,62,cl(k/.2),t)}</g>`:''};h+=d(26.8,a,[760,430])+d(27.25,b,[330,430])+d(27.5,a,[760,430])+sprayS(t,26.95,740,420,14,420,-90,200)+sprayS(t,27.4,350,420,14,420,-90,200);
+  const d=(t0,p,q)=>{const k=t-t0;return k>0&&k<.29?`<g opacity="${cl((.29-k)*10)}">${arcW(p,q,190,20,62,cl(k/.14),t)}</g>`:''};h+=d(26.9,a,[760,430])+d(27.35,b,[330,430])+d(27.6,a,[760,430])+sprayS(t,26.95,740,420,14,420,-90,200)+sprayS(t,27.4,350,420,14,420,-90,200);
   return h+HX(250,FL,s,A1,{t,m:'happy',shirt:'#F3A93B'})+T3(a[0]+22,a[1],.9,bowl,70)+HX(830,FL,s,B1,{t,m:'yell',shirt:'#2BB3A3',flip:1})+T3(b[0]-22,b[1],.9,bowl,-70)});fade(sc)}});
 
 // 16 one capsule after a meal
