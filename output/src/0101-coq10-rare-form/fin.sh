@@ -24,7 +24,7 @@ for i in range(2112):
 P
 for c in 0 1 2 3; do ffmpeg -v error -y -framerate 60 -start_number $((c*528)) -i q/%04d.jpg -frames:v 528 -c:v libx264 -pix_fmt yuv420p -crf 18 -preset veryfast -threads 2 p$c.mp4 & done; wait
 printf "file p%d.mp4\n" 0 1 2 3 > l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy v.mp4
-O=/home/user/artemis/output/0101-coq10-rare-form-1x1
+O=/home/user/artemis/output/0101-coq10-rare-form-v2-1x1
 for x in "fm " "fmn -music-sfx-only"; do set -- $x; ffmpeg -v error -y -i v.mp4 -i $1.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart $O$2.mp4; ls -lh $O$2.mp4 | awk '{print $5}'; ffprobe -v error -count_packets -select_streams v -show_entries stream=width,height,avg_frame_rate,nb_read_packets,duration -of csv=p=0 $O$2.mp4; done
 cat > ver.py <<'P'
 import subprocess,sys,numpy as np

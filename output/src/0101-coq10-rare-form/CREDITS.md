@@ -1,0 +1,1 @@
+Dark-yellow powder (`q10_src.jpg`, cropped to `pb.jpg`): "Coenzyme Q10 powder" by Awkwafaba, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coenzyme_Q10_powder.jpg (cropped, sharpened, slightly brightened). Keep the on-screen credit.

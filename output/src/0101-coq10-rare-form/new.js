@@ -1,6 +1,5 @@
 // ===== CoQ10 ubiquinol, the rare form (Dr.Aum) 01/01/27, 35.2 s =====
-const PWR=849/1303;
-function dish(r,img){const w=r*1.78,id='ds'+(BID++);return `<g ${SH}><circle r="${r+14}" fill="#8FA0B5" stroke="${INK}" stroke-width="6"/><circle r="${r+4}" fill="none" stroke="#E3ECF5" stroke-width="7"/><circle r="${r-6}" fill="#20242C" stroke="${INK}" stroke-width="5"/></g><clipPath id="${id}"><circle r="${r-10}"/></clipPath><g clip-path="url(#${id})"><image href="${img}" x="${-w/2}" y="${-w*PWR/2}" width="${w}" height="${w*PWR}" style="filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))"/></g><path d="M${-r*.8} ${-r*.42}A${r*.9} ${r*.9} 0 0 1 ${-r*.3} ${-r*.85}" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/>`}
+function photo(w,img){const h=w/2,id='ds'+(BID++);return `<g ${SH}><rect x="${-h-11}" y="${-h-11}" width="${w+22}" height="${w+22}" rx="40" fill="#fff" stroke="${INK}" stroke-width="6"/></g><clipPath id="${id}"><rect x="${-h}" y="${-h}" width="${w}" height="${w}" rx="30"/></clipPath><image href="${img}" x="${-h}" y="${-h}" width="${w}" height="${w}" clip-path="url(#${id})"/>`}
 function glow(sc,x,y,r,o){return A(sc,`<circle r="${r}" fill="rgba(246,195,67,.26)" style="filter:blur(28px)"/>`,{x,y,...o})}
 const XX=`<path d="M-46 -46L46 46M46 -46L-46 46" stroke="#fff" stroke-width="38" stroke-linecap="round"/><path d="M-46 -46L46 46M46 -46L-46 46" stroke="${RED}" stroke-width="24" stroke-linecap="round"/>`;
 const CROWN=`<g ${SH}><path d="M-46 26L-56 -28L-24 -4L0 -42L24 -4L56 -28L46 26Z" fill="${GLD}" ${K6}/></g>`;
@@ -8,20 +7,21 @@ function caps0(w){return `<g ${SH}><rect x="${-w/2}" y="${-w*.22}" width="${w}" 
 function rays2(sc,x,y,at){const r=A(sc,[...Array(16)].map((_,i)=>`<path transform="rotate(${i*22.5})" d="M-10 -235L0 -330L10 -235Z" fill="${i%2?'#FFF0C4':GLD}"/>`).join(''),{x,y,at,an:'grow',spin:14});return r}
 
 // 1 · 0–5.34 rare form: real powder + box from frame 0, then the colour test
-scene({s:0,e:5.34,cam:[[0,1,540,540],[2.75,1.03,540,535],[3.25,...Z(1.62,305,525)],[4.15,...Z(1.68,305,525)],[4.6,1,540,540],[6,1.03,540,535]],
+scene({s:0,e:5.34,cam:[[0,1,540,540],[2.75,1.03,540,535],[3.25,...Z(1.5,305,565)],[4.15,...Z(1.55,305,565)],[4.6,1,540,540],[6,1.03,540,535]],
  caps:[{at:-1,out:3.0,size:84,html:`ฟอร์ม${hy('หายาก')}มากในไทย`},{at:3.2,out:4.2,html:`ต้องสี${hy('เหลืองอ่อน')}`,cls:'big'},{at:4.3,html:`ไม่ใช่<span class="rd">เหลืองเข้ม</span>นะ`,cls:'big'}],
  build(sc){
   glow(sc,305,525,270);
-  const d=A(sc,dish(192,'pw.png'),{x:305,y:535});d.fn=(it,t)=>{it.S=1+.06*Math.exp(-t*7)*Math.cos(t*18)};
+  const d=A(sc,photo(400,'pa.jpg'),{x:305,y:535});d.fn=(it,t)=>{it.S=1+.06*Math.exp(-t*7)*Math.cos(t*18)};
   const b=A(sc,box(292),{x:755,y:535,float:1,out:3.05});
   const w=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#7A5B2E" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round" transform="translate(0 10)">โคคิวเท็น</text><text text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#FFD766" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">โคคิวเท็น</text>`,{x:540,y:270,out:2.85});
   w.fn=(it,t)=>{it.S=1+.1*Math.exp(-t*8)*Math.cos(t*20)+.018*Math.sin(t*5)};
-  ring(sc,305,535,224,220,1.3,-4,2.95,12);redArrow(sc,438,362,1.45,35,2.95,80,17);
+  ring(sc,305,568,205,165,1.3,-3,2.95,11);redArrow(sc,452,425,1.45,40,2.95,80,17);
   A(sc,chip('ผงของจริง','#fff',INK,34),{x:305,y:752,out:2.95});
-  for(let i=0;i<6;i++){const a=i*1.05+.3;A(sc,star(20,'#FFF6DE'),{x:305+212*Math.cos(a),y:535+196*Math.sin(a),at:3.3+i*.09,out:4.3,an:'pop',spin:70})}
-  A(sc,dish(192,'pw2.png'),{x:775,y:535,at:4.3,an:'right'});
-  A(sc,`<g transform="scale(1.25)">${check(GRN)}</g>`,{x:440,y:395,at:4.5,an:'stamp'});
-  A(sc,XX,{x:775,y:535,at:4.95,an:'stamp',s:1.5});
+  for(let i=0;i<6;i++){const a=i*1.05+.3;A(sc,star(20,'#FFF6DE'),{x:305+[-205,0,205,205,0,-205][i],y:535+[-205,-212,-150,150,200,120][i],at:3.3+i*.09,out:4.3,an:'pop',spin:70})}
+  A(sc,photo(400,'pb.jpg'),{x:775,y:535,at:4.3,an:'right'});
+  A(sc,`<g transform="scale(1.25)">${check(GRN)}</g>`,{x:492,y:350,at:4.5,an:'stamp'});
+  A(sc,XX,{x:948,y:362,at:4.95,an:'stamp',s:1.05});
+  A(sc,`<text text-anchor="middle" font-family="K" font-size="21" fill="#fff" opacity=".8" stroke="${INK}" stroke-width="4" paint-order="stroke">ภาพ: Awkwafaba / CC BY-SA 4.0</text>`,{x:775,y:776,at:4.35,an:'right'});
   A(sc,chip('เหลืองอ่อน','#FFF3B0',INK,40),{x:305,y:262,at:4.45,an:'pop'});A(sc,chip('เหลืองเข้ม','#E0912B','#fff',40),{x:775,y:262,at:4.5,an:'pop'});
   fade(sc)}});
 
