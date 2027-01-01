@@ -1,0 +1,3 @@
+// node re.js <worker> <of> <listfile> <outdir>
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [,,w,n,lf,od]=process.argv;const L=fs.readFileSync(lf,'utf8').trim().split(/\s+/).map(Number).filter((_,i)=>i%n==w);const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:2});await p.goto('file://'+process.cwd()+'/index.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+for(const k of L){const i=k>>2,j=k&3;await p.evaluate(t=>new Promise(r=>{render(t);requestAnimationFrame(()=>requestAnimationFrame(r))}),i/60+j/480);fs.writeFileSync(`${od}/${i}_${j}.jpg`,await p.screenshot({type:'jpeg',quality:94}))}await br.close()})()
