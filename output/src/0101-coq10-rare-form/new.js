@@ -16,8 +16,8 @@ scene({s:0,e:5.34,cam:[[0,1,540,540],[2.75,1.03,540,535],[3.25,...Z(1.62,305,525
   const b=A(sc,box(292),{x:755,y:535,float:1,out:3.05});
   const w=A(sc,`<text text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#7A5B2E" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round" transform="translate(0 10)">โคคิวเท็น</text><text text-anchor="middle" font-family="K" font-weight="900" font-size="176" fill="#FFD766" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">โคคิวเท็น</text>`,{x:540,y:270,out:2.85});
   w.fn=(it,t)=>{it.S=1+.1*Math.exp(-t*8)*Math.cos(t*20)+.018*Math.sin(t*5)};
-  A(sc,chip('ผงของจริง','#fff',INK,34),{x:305,y:752,out:2.95});
   ring(sc,305,535,224,220,1.3,-4,2.95,12);redArrow(sc,438,362,1.45,35,2.95,80,17);
+  A(sc,chip('ผงของจริง','#fff',INK,34),{x:305,y:752,out:2.95});
   for(let i=0;i<6;i++){const a=i*1.05+.3;A(sc,star(20,'#FFF6DE'),{x:305+212*Math.cos(a),y:535+196*Math.sin(a),at:3.3+i*.09,out:4.3,an:'pop',spin:70})}
   A(sc,dish(192,'pw2.png'),{x:775,y:535,at:4.3,an:'right'});
   A(sc,`<g transform="scale(1.25)">${check(GRN)}</g>`,{x:440,y:395,at:4.5,an:'stamp'});
@@ -78,8 +78,8 @@ scene({s:13.84,e:15.36,tr:'zoom',cam:[[13.84,1,540,540],[15.9,1.05,540,520]],
  caps:[{at:13.92,html:`แต่${hy('แพงกว่า')}นิดหน่อย`,cls:'big'}],
  build(sc){
   const coin=`<g ${SH}><ellipse cy="20" rx="108" ry="34" fill="#B47A14" ${K6}/><rect x="-108" y="0" width="216" height="20" fill="#B47A14"/><path d="M-108 0V20M108 0V20" ${K6}/><ellipse rx="108" ry="34" fill="${GLD}" ${K6}/><ellipse rx="76" ry="21" fill="none" stroke="#B47A14" stroke-width="5"/></g><text y="12" text-anchor="middle" font-family="K" font-weight="900" font-size="34" fill="#8A5A0C">฿</text>`;
-  [[310,1,5],[770,0,6]].forEach(([cx,o,n])=>{for(let i=0;i<n;i++)A(sc,coin,{x:cx,y:640-i*44,at:i===5?14.45:-1,an:'drop'});
-   const q=A(sc,bead(64,o),{x:cx,y:0});q.fn=(it,t)=>{const up=o?0:44*eOB(cl((t-14.85)/.3));it.Y=348-up+(o?0:0)}});
+  [[310,1,5],[770,0,6]].forEach(([cx,o,n])=>{for(let i=0;i<n;i++)A(sc,coin,{x:cx,y:640-i*44,at:i===5?14.45:-1,an:'right'});
+   const q=A(sc,bead(64,o),{x:cx,y:0});q.fn=(it,t)=>{const u=eOC(cl((t-14.25)/.25)),dn=eBn(cl((t-14.85)/.4)),up=o?0:130*u-86*dn;it.Y=348-up}});
   A(sc,chip('ฟอร์มทั่วไป','#8D5A3E','#fff',38),{x:310,y:735});A(sc,chip('ยูบิควินอล',GLD,INK,38),{x:770,y:735});
   A(sc,`<path d="M-250 0H150" stroke="#fff" stroke-width="6" stroke-dasharray="14 14" opacity=".7"/>`,{x:540,y:438,at:14.5,an:'fade'});
   ring(sc,770,428,136,58,14.92,-2);redArrow(sc,925,372,15.0,48,null,70,15);

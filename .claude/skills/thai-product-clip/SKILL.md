@@ -61,6 +61,8 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 - **INZENT Magnesium Bisglycinate (iFLOW), brown jar, blue hex label, 800 mg/tablet, 30 tablets** — cutout `assets/products/inzent_magnesium.png`. The user wants the product shown at the start and again on the "ผลิตที่ไทย โรงงานไทย" line.
 
 
+- **Dr.Aum Ubiquinol CoQ10 (cream box, red label, 30 capsules, 36.14 mg = CoQ10 30 mg):** clean box `assets/products/draum_ubiquinol_coq10_box.png`. Whisper hears ubiquinol as 'อยู่วิคุยน้อง', cell as 'เซียว', yellow as 'เรือง'. Clips: `2612-coq10-ubiquinol` (v9) and `0101-coq10-rare-form` (01/01/27, storyboard approved first time: real pale-yellow powder cut from footage in a lab dish, two bodies, plug and lamp, coin stacks, cell charging a battery, cells filling with Q10; 60 fps).
+
 - **INZENT Vitamin D3+K2 (orange/yellow label, brown jar, 30 capsules)** — cutout `assets/products/inzent_d3k2.png`; 1 capsule = 15 mcg = 600 IU (from the user's footage).
 
 - Zinc iCAP boxes (black/silver box, 30 and 60 capsules; 60 launched 15/11/26): `assets/products/inzent_zinc_icap_box30.png`, `..._box60.png`. The boxes look identical apart from the small count — always pair them with a '30 เม็ด/60 เม็ด' pill.
