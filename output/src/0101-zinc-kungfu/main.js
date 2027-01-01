@@ -118,6 +118,10 @@ Object.assign(OPN,{
 18:t=>{const x=400,y=FL-4,sh=Math.sin(t*50)*2.5,P=POSE.wrap,s=1.3,hd=headOf(P,x,y,s);return [[120,FL-76,0],[690,FL-70,0],[130,FL-196,4],[250,FL-62,98],[655,FL-196,-5],[120,FL-318,-3]].map(([a,b,r])=>T3(a,b,.86,buckE,r)).join('')
   +`<g transform="translate(${sh} 0)">`+HX(x,y,s,P,{t:0,m:'tired',shirt:YS,front:onHead(P,gog)})+`<path d="M${x-62} ${hd[1]+92}Q${x-190} ${hd[1]+130} ${x-206} ${FL-6}Q${x} ${FL+34} ${x+206} ${FL-6}Q${x+190} ${hd[1]+130} ${x+62} ${hd[1]+92}Q${x} ${hd[1]+142} ${x-62} ${hd[1]+92}Z" fill="#E5483A" ${K6}/><path d="M${x-20} ${hd[1]+124}Q${x-34} ${hd[1]+230} ${x-10} ${FL+6}M${x-120} ${hd[1]+170}Q${x-140} ${FL-90} ${x-130} ${FL-4}M${x+120} ${hd[1]+170}Q${x+140} ${FL-90} ${x+130} ${FL-4}" stroke="#B9302A" stroke-width="8" fill="none" stroke-linecap="round"/></g>`+sweat(hd[0],hd[1]-10,t,3)+T3(x+150,FL-22,.9,duck)}
 });
+// 19: the v1 opening (bowl of water)
+OPN[19]=t=>{const x=300,s=1.3,P=poseAt([[0,'throwB'],[.42,'throwA'],[.68,'throwB']],t),p=hW(x,FL,s,P,'hr'),t0=t<.55?-.3:.8,k=cl((t-t0)/.16);let h='';
+ if(t<.42||t>.8)h+=arcW([p[0]+40,p[1]-10],[850,430],130,24,74,k,t)+sprayS(t,t0+.1,850,420,16,420,-60,170,900,.9);
+ return h+HX(x,FL,s,P,{t,m:'yell',shirt:YS})+T3(p[0]+26,p[1],1,bowl,t<.42||t>.68?70:-10)};
 // 1 opening: OPN[n], then the master exactly as in v1
 scene({s:0,e:2.28,cam:[[0,1,540,540]],caps:[{at:-1,out:1.04,html:`โปรฯ คน${hy('ชอบเล่นน้ำ')}`,cls:'big'},{at:1.1,html:`ชอบ${hy('ปล่อยน้ำ!')}`,cls:'big'}],
  build(sc){dojo(sc);DYN(sc,t=>{const K=[[0,'throwB'],[.42,'throwA'],[.68,'throwB'],[1.06,'charge',.14],[1.2,'palm',.16]],P=poseAt(K,t),kf=t>1.06,x=300,s=1.3;let h='';
