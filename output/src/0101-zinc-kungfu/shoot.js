@@ -1,0 +1,3 @@
+// node shoot.js page.html outPrefix f0 f1 : every frame to fr/<prefix>_<n>.jpg
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [,,pg,o,a,b]=process.argv;const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/'+pg);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+for(let i=+a;i<+b;i++){await p.evaluate(t=>new Promise(r=>{render(t);requestAnimationFrame(()=>requestAnimationFrame(r))}),i/30);fs.writeFileSync(`fr/${o}_${i}.jpg`,await p.screenshot({type:'jpeg',quality:95}))}await br.close()})()

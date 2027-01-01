@@ -1,0 +1,5 @@
+// mismatched frames: alone, a fresh page each time, up to 7 shots, majority wins -> fr/F_n.jpg
+const {chromium}=require('playwright');const fs=require('fs'),c=require('crypto');const h=b=>c.createHash('md5').update(b).digest('hex').slice(0,8);(async()=>{const br=await chromium.launch();
+for(const n of process.argv.slice(2).map(Number)){const V={};const add=(k,b)=>{const x=h(b);(V[x]=V[x]||{b,k:[]}).k.push(k)};add('A',fs.readFileSync(`fr/A_${n}.jpg`));add('B',fs.readFileSync(`fr/B_${n}.jpg`));
+for(let s=0;s<3;s++){const p=await br.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:2});await p.goto('file://'+process.cwd()+'/i10.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.evaluate(t=>render(t),n/30);await p.waitForTimeout(120);add('s'+s,await p.screenshot({type:'jpeg',quality:95}));await p.close()}
+const o=Object.values(V).sort((a,b)=>b.k.length-a.k.length);fs.writeFileSync(`fr/F_${n}.jpg`,o[0].b);console.log(n,o.map(x=>x.k.join('+')).join(' | '))}await br.close()})()

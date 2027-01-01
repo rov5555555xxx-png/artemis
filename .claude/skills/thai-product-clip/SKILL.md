@@ -109,6 +109,7 @@ From their re-edit of the 11/12 zinc clip — they layered these on top of our c
 
 ## Gotchas
 
+- **Capture can drop part of a picture for one frame** (zinc kung fu v3: half the hero missing at 3 frames, page code was fine). Before delivering, capture every frame in two separate passes (`output/src/0101-zinc-kungfu/shoot.js`), compare (`cmp.py`), re-shoot mismatches (`fix.js`), then compare the finished mp4 with the clean stills (`ver.py`, must list no frames). An id check on the page alone is not enough.
 - SVG redrawn every frame: give clipPath/gradient ids an ever-growing counter, never `n%40`. A repeated id that also sits in a hidden scene switches the clip off for one frame (white bar flash, user caught it 01/01/27). Before every render run `output/src/0101-zinc-kungfu/ids.js` (checks all frames; must say 0 bad frames).
 - Opening must be understood in one glance: two people and a known prop (water gun + friend getting wet) beat one person throwing something abstract. The kung fu water clip (`output/src/0101-zinc-kungfu/`, jointed hero in rig.js) is one the user loved.
 
