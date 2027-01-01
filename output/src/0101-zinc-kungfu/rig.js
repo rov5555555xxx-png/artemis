@@ -22,7 +22,7 @@ const POSE={
 };
 const mixP=(a,b,k)=>{const m=(x,y)=>x+(y-x)*k,q=(x,y)=>[m(x[0],y[0]),m(x[1],y[1])];return {L:m(a.L,b.L),H:m(a.H,b.H),la:q(a.la,b.la),ra:q(a.ra,b.ra),ll:q(a.ll,b.ll),rl:q(a.rl,b.rl),dy:m(a.dy,b.dy)}};
 // keys: [[t,'pose'],...] each change takes d seconds with a small overshoot
-const poseAt=(K,t,d=.26)=>{let p=POSE[K[0][1]];for(let i=1;i<K.length;i++){const k=(t-K[i][0])/(K[i][2]||d);if(k<=0)break;p=mixP(p,POSE[K[i][1]],k>=1?1:eOB(k)*.55+eIO(k)*.45)}return p};
+const poseAt=(K,t,d=.26)=>{let p=POSE[K[0][1]];for(let i=1;i<K.length;i++){const k=(t-K[i][0])/((K[i][2]||d)*1.3);if(k<=0)break;p=mixP(p,POSE[K[i][1]],k>=1?1:Math.sin(Math.PI*k/2)**2)}return p};
 const V=(p,a,l)=>{const r=a*Math.PI/180;return [p[0]+Math.sin(r)*l,p[1]+Math.cos(r)*l]};
 const SZ={tor:118,ua:62,fa:60,th:84,sh:82};
 function joints(P){const hip=[0,0],tl=-P.L,ch=[Math.sin(P.L*Math.PI/180)*SZ.tor,-Math.cos(P.L*Math.PI/180)*SZ.tor],c=Math.cos(P.L*Math.PI/180),s=Math.sin(P.L*Math.PI/180);
